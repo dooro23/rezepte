@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spitzkohl-Puten-Bräter mit Ingwer & Limette</title>
+  <title>Spitzkohl-Puten-Bräter mit Ingwer & Limette · Comfort Kitchen Club</title>
 
   <!-- Strukturierte Metadaten für die automatische Übersichtsseite -->
   <script id="recipe-meta" type="application/json">
@@ -25,9 +25,17 @@
 
   <script>
     (function () {
-      const saved = localStorage.getItem("cookbook-theme");
-      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
+      if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
+
+      let saved = localStorage.getItem("cookbook-theme-v2");
+      if (!saved) {
+        saved = "light";
+        localStorage.setItem("cookbook-theme-v2", "light");
+      }
+      localStorage.setItem("cookbook-theme", saved);
+      document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,15 +43,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4EF;
+      --bg: #F6F3EC;
       --dot: rgba(25, 24, 23, 0.055);
       --surface: #FFFFFF;
-      --surface-subtle: #EFECE6;
+      --surface-subtle: #EFECE5;
       --ink: #191817;
       --ink-secondary: #57534E;
-      --ink-muted: #8C867E;
-      --line: #E4E0D8;
-      --line-strong: #CEC7BB;
+      --ink-muted: #8A847B;
+      --line: #E4DFD6;
+      --line-strong: #CCC5B8;
       --btn-bg: #191817;
       --btn-fg: #FFFFFF;
       --btn-hover: #2E2C2A;
@@ -103,7 +111,6 @@
       margin: 0 auto;
     }
 
-    /* Top Utility Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -161,7 +168,6 @@
       color: var(--ok);
     }
 
-    /* Editorial Header */
     .header {
       padding-bottom: 26px;
       margin-bottom: 36px;
@@ -213,11 +219,7 @@
       border-top: 1px solid var(--line);
     }
 
-    .spec {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .spec { display: flex; flex-direction: column; gap: 2px; }
 
     .spec-label {
       font-family: var(--mono);
@@ -238,7 +240,6 @@
       font-size: 13.5px;
     }
 
-    /* Main Grid */
     .grid {
       display: grid;
       grid-template-columns: 350px 1fr;
@@ -278,7 +279,6 @@
       line-height: 1.1;
     }
 
-    /* Portion Stepper */
     .servings {
       display: inline-flex;
       align-items: center;
@@ -315,7 +315,6 @@
       border-right: 1px solid var(--line);
     }
 
-    /* Progress & Toolbar */
     .ing-toolbar {
       display: flex;
       justify-content: space-between;
@@ -353,7 +352,6 @@
 
     .text-btn:hover { color: var(--ink); }
 
-    /* Ingredients List */
     .ing-list { list-style: none; }
 
     .ing-row {
@@ -429,14 +427,14 @@
       margin-top: 1px;
     }
 
-    /* Bring! Module */
-    .bring-module {
+    /* Shopping / Export Module (Gäste & Chef-Modus) */
+    .shopping-module {
       margin-top: 20px;
       padding-top: 18px;
       border-top: 1px solid var(--line);
     }
 
-    .bring-meta {
+    .shop-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -479,14 +477,23 @@
     .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-primary svg { width: 15px; height: 15px; }
 
+    .sub-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
     .deeplink-anchor {
-      display: block;
-      text-align: center;
-      margin-top: 9px;
       font-size: 12px;
       color: var(--ink-secondary);
       text-decoration: underline;
       text-underline-offset: 3px;
+      background: none;
+      border: none;
+      font-family: var(--sans);
+      cursor: pointer;
     }
 
     .deeplink-anchor:hover { color: var(--ink); }
@@ -601,7 +608,6 @@
       max-width: 620px;
     }
 
-    /* Timer Control */
     .timer-wrap { margin: 14px 0 0 30px; }
 
     .timer {
@@ -673,7 +679,6 @@
 
     .timer-reset:hover { color: var(--ink); }
 
-    /* Subtle Nutrition Footer */
     .nutrition-footer {
       margin-top: 36px;
       padding-top: 20px;
@@ -688,6 +693,8 @@
       letter-spacing: 0.08em;
       color: var(--ink-muted);
       margin-bottom: 10px;
+      user-select: none;
+      cursor: default;
     }
 
     .nutrition-row {
@@ -708,7 +715,6 @@
       .chips, .step-body, .timer-wrap, .nutrition-footer { margin-left: 0; }
     }
 
-    /* DIN A4 Print Stylesheet (immer tintensparend hell) */
     @media print {
       :root, [data-theme="dark"] {
         --bg: #FFFFFF;
@@ -719,19 +725,12 @@
         --ink-muted: #666666;
         --line: #DDDDDD;
       }
-      body {
-        background: #FFFFFF !important;
-        padding: 0 !important;
-        font-size: 12.5px;
-      }
-      .topbar, .bring-module, .ing-toolbar, .progress-track,
+      body { background: #FFFFFF !important; padding: 0 !important; font-size: 12.5px; }
+      .topbar, .shopping-module, .ing-toolbar, .progress-track,
       .servings-btn, .step-toggle, .timer-wrap, .steps-progress {
         display: none !important;
       }
-      .grid {
-        grid-template-columns: 240px 1fr !important;
-        gap: 28px !important;
-      }
+      .grid { grid-template-columns: 240px 1fr !important; gap: 28px !important; }
       .sidebar { position: static !important; }
       .panel { padding: 14px !important; }
       .step { padding: 12px 0 !important; page-break-inside: avoid; opacity: 1 !important; }
@@ -743,7 +742,7 @@
 <body>
   <div class="page">
     <nav class="topbar cookbook-back-link">
-      <a href="../index.html" class="back-link">← Alle Rezepte</a>
+      <a href="../index.html" class="back-link">← Comfort Kitchen Club</a>
       <div class="utility-actions">
         <button type="button" class="util-btn" id="wakeLockBtn" style="display:none;">
           <span id="wakeDot">○</span>
@@ -793,7 +792,7 @@
     </header>
 
     <div class="grid">
-      <!-- ZUTATEN & BRING -->
+      <!-- ZUTATEN & EINKAUFSLISTE -->
       <aside class="sidebar">
         <div class="panel">
           <div class="section-head">
@@ -815,8 +814,25 @@
 
           <ul class="ing-list" id="ingList"></ul>
 
-          <div class="bring-module">
-            <div class="bring-meta">
+          <!-- GÄSTE-ANSICHT (Standard für alle Besucher) -->
+          <div class="shopping-module" id="guestShopModule">
+            <div class="shop-meta">
+              <span>Einkaufsliste</span>
+              <span id="guestExportCount"></span>
+            </div>
+            <button type="button" class="btn-primary" id="btnCopyList">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="btnCopyLabel">Offene Zutaten kopieren</span>
+            </button>
+            <div class="feedback" id="copyFeedback"></div>
+          </div>
+
+          <!-- CHEF-MODUS (Versteckt – nur auf deinen eigenen Geräten aktiv) -->
+          <div class="shopping-module" id="chefBringModule" style="display:none;">
+            <div class="shop-meta">
               <span class="status-indicator">
                 <span class="dot" id="statusDot"></span>
                 <span id="statusText">Bring!-Verbindung wird geprüft</span>
@@ -833,9 +849,14 @@
               <span id="btnBringLabel">Auf die Bring!-Liste setzen</span>
             </button>
 
-            <a href="#" target="_blank" rel="noopener" class="deeplink-anchor" id="bringDeeplink">
-              Als Rezept in Bring! öffnen
-            </a>
+            <div class="sub-actions">
+              <a href="#" target="_blank" rel="noopener" class="deeplink-anchor" id="bringDeeplink">
+                Als Rezept in Bring! öffnen
+              </a>
+              <button type="button" class="deeplink-anchor" id="btnChefCopy">
+                Als Text kopieren
+              </button>
+            </div>
 
             <div class="feedback" id="bringFeedback"></div>
           </div>
@@ -855,7 +876,7 @@
         <div id="stepList"></div>
 
         <footer class="nutrition-footer">
-          <div class="nutrition-title" id="nutritionHeading">Nährwerte pro Portion</div>
+          <div class="nutrition-title" id="nutritionHeading" title="Nährwertangaben">Nährwerte pro Portion</div>
           <div class="nutrition-row">
             <span>Energie <strong id="nKcal">348 kcal</strong></span>
             <span>Eiweiß <strong id="nProt">36 g</strong></span>
@@ -872,15 +893,17 @@
     const RECIPE_SETTINGS = {
       serviceUrl: "https://rezeptebringimport.pkawan84.workers.dev",
       canonicalUrl: window.location.href.startsWith("http")
-        ? window.location.href.split("#")[0]
-        : "https://sites.google.com/view/rezept",
+        ? window.location.href.split("?")[0].split("#")[0]
+        : "https://dooro23.github.io/rezepte/",
       recipeTitle: "Spitzkohl-Puten-Bräter mit Ingwer & Limette",
-      collectionName: "Rezeptsammlung"
+      collectionName: "Comfort Kitchen Club"
     };
 
     const BASE_PORTIONS = 4;
     let portions = 4;
     let cloudPush = false;
+    let bringInitialized = false;
+    let isChef = localStorage.getItem("ckc-chef") === "1";
 
     const PER_PORTION_MACROS = {
       kcal: 348,
@@ -959,7 +982,7 @@
       }
     ];
 
-    // Theme & Print & WakeLock
+    // Theme, Print & WakeLock
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
@@ -970,6 +993,7 @@
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("cookbook-theme-v2", next);
       localStorage.setItem("cookbook-theme", next);
       syncThemeUI();
     });
@@ -1003,7 +1027,6 @@
       wakeBtn.addEventListener("click", toggleWakeLock);
     }
 
-    // Ingredients & Steps Logic
     const checked = new Set();
     const timers = {};
 
@@ -1064,7 +1087,7 @@
           if (checked.has(item.id)) checked.delete(item.id);
           else checked.add(item.id);
           renderIngredients();
-          updateBringUI();
+          updateShoppingUI();
         });
         list.appendChild(li);
       });
@@ -1220,14 +1243,60 @@
       document.getElementById("nFib").textContent = `${PER_PORTION_MACROS.fiber} g`;
     }
 
-    function updateBringUI() {
+    // Universelle Einkaufsliste in die Zwischenablage kopieren
+    async function copyShoppingList(feedbackElId) {
       const openItems = getOpenItems();
+      if (!openItems.length) return;
+      const lines = [
+        `${RECIPE_SETTINGS.recipeTitle} (${portions} ${portions === 1 ? "Portion" : "Portionen"})`,
+        "",
+        ...openItems.map((x) => `• ${x.schemaLine}`)
+      ];
+      const fb = document.getElementById(feedbackElId);
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        fb.textContent = `${openItems.length} Zutaten in die Zwischenablage kopiert ✓`;
+        fb.className = "feedback ok";
+        setTimeout(() => (fb.className = "feedback"), 2600);
+      } catch (_) {
+        fb.textContent = "Kopieren im Browser nicht möglich.";
+        fb.className = "feedback err";
+      }
+    }
+
+    document.getElementById("btnCopyList").addEventListener("click", () => copyShoppingList("copyFeedback"));
+    document.getElementById("btnChefCopy").addEventListener("click", () => copyShoppingList("bringFeedback"));
+
+    // Umschaltung Gäste-Modul vs. Chef-Modus (Bring!)
+    function updateShoppingUI() {
+      const openItems = getOpenItems();
+      const guestMod = document.getElementById("guestShopModule");
+      const chefMod = document.getElementById("chefBringModule");
+
+      if (!isChef) {
+        guestMod.style.display = "block";
+        chefMod.style.display = "none";
+        document.getElementById("guestExportCount").textContent = `${openItems.length} Artikel`;
+        const copyBtn = document.getElementById("btnCopyList");
+        const copyLbl = document.getElementById("btnCopyLabel");
+        if (openItems.length === 0) {
+          copyBtn.disabled = true;
+          copyLbl.textContent = "Alle Zutaten abgehakt";
+        } else {
+          copyBtn.disabled = false;
+          copyLbl.textContent = `${openItems.length} offene Zutaten kopieren`;
+        }
+        return;
+      }
+
+      guestMod.style.display = "none";
+      chefMod.style.display = "block";
+      if (!bringInitialized) initBringStatus();
+
       const pushBtn = document.getElementById("btnBringPush");
       const btnLabel = document.getElementById("btnBringLabel");
       const deeplink = document.getElementById("bringDeeplink");
-      const countEl = document.getElementById("exportCount");
-
-      countEl.textContent = `${openItems.length} Artikel`;
+      document.getElementById("exportCount").textContent = `${openItems.length} Artikel`;
 
       const recipeToken = encodeBase64Url({
         t: RECIPE_SETTINGS.recipeTitle,
@@ -1251,17 +1320,13 @@
       pushBtn.disabled = false;
       deeplink.style.pointerEvents = "auto";
       deeplink.style.opacity = "1";
-
-      if (cloudPush) {
-        btnLabel.textContent = `${openItems.length} Zutaten direkt an Bring! senden`;
-        deeplink.style.display = "block";
-      } else {
-        btnLabel.textContent = `${openItems.length} Zutaten in Bring! öffnen`;
-        deeplink.style.display = "none";
-      }
+      btnLabel.textContent = cloudPush
+        ? `${openItems.length} Zutaten direkt an Bring! senden`
+        : `${openItems.length} Zutaten in Bring! öffnen`;
     }
 
     async function initBringStatus() {
+      bringInitialized = true;
       const dot = document.getElementById("statusDot");
       const txt = document.getElementById("statusText");
       try {
@@ -1270,7 +1335,7 @@
         if (data && data.cloudPush === true) {
           cloudPush = true;
           dot.classList.add("live");
-          txt.textContent = "Bring! Cloud-Push verbunden";
+          txt.textContent = "Bring! Cloud-Push aktiv";
         } else {
           cloudPush = false;
           txt.textContent = "Bring! Deeplink aktiv";
@@ -1279,7 +1344,7 @@
         cloudPush = false;
         txt.textContent = "Bring! Deeplink aktiv";
       }
-      updateBringUI();
+      updateShoppingUI();
     }
 
     document.getElementById("btnBringPush").addEventListener("click", async () => {
@@ -1310,7 +1375,7 @@
         if (res.ok && result.ok !== false) {
           const added = result.added ?? openItems.length;
           const listInfo = result.listName ? ` (${result.listName})` : "";
-          fb.textContent = `${added} Zutaten zur Liste hinzugefügt${listInfo}.`;
+          fb.textContent = `${added} Zutaten zur Bring!-Liste hinzugefügt${listInfo}.`;
           fb.className = "feedback ok";
         } else {
           throw new Error(result.error || "Übertragung fehlgeschlagen");
@@ -1324,13 +1389,32 @@
       }
     });
 
+    // Geheimer 3-fach-Klick auf "Nährwerte pro Portion" zum Umschalten des Chef-Modus
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("nutritionHeading").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => (tapCount = 0), 800);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        isChef = !isChef;
+        if (isChef) localStorage.setItem("ckc-chef", "1");
+        else localStorage.removeItem("ckc-chef");
+        updateShoppingUI();
+        const heading = document.getElementById("nutritionHeading");
+        heading.textContent = isChef ? "✓ Chef-Modus aktiviert (Bring! sichtbar)" : "Gäste-Ansicht aktiviert";
+        setTimeout(renderNutrition, 1800);
+      }
+    });
+
     function updatePortions(next) {
       portions = Math.max(1, Math.min(12, next));
       document.getElementById("portionLabel").textContent = `${portions} Port.`;
       renderIngredients();
       renderSteps();
       renderNutrition();
-      updateBringUI();
+      updateShoppingUI();
     }
 
     document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
@@ -1338,14 +1422,13 @@
     document.getElementById("btnReset").addEventListener("click", () => {
       checked.clear();
       renderIngredients();
-      updateBringUI();
+      updateShoppingUI();
     });
 
     renderIngredients();
     renderSteps();
     renderNutrition();
-    updateBringUI();
-    initBringStatus();
+    updateShoppingUI();
   </script>
 </body>
 </html>
