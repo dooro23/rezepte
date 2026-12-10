@@ -11,7 +11,7 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
-// 1. Google Fonts beim Bauen lokal herunterladen (100 % DSGVO-konform ohne Google-Verbindung beim Besucher)
+// 1. Lokale DSGVO-Schriften herunterladen
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
 
@@ -19,15 +19,13 @@ let fontsReady = false;
 try {
   const cssRes = await fetch(GOOGLE_FONTS_URL, {
     headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     }
   });
   if (cssRes.ok) {
     let cssText = await cssRes.text();
     const urlMatches = [...cssText.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)];
     const uniqueUrls = [...new Set(urlMatches.map((m) => m[1].replace(/['"]/g, "")))];
-
     let idx = 0;
     for (const remoteUrl of uniqueUrls) {
       idx++;
@@ -41,46 +39,25 @@ try {
     }
     fs.writeFileSync(path.join(FONTS_DIR, "fonts.css"), cssText, "utf8");
     fontsReady = true;
-    console.log(`Lokale Schriften eingebettet: ${uniqueUrls.length} Dateien.`);
   }
 } catch (err) {
-  console.warn("Lokaler Font-Download übersprungen, nutze System-Schriften:", err.message);
+  console.warn("Lokale Schriften übersprungen:", err.message);
 }
 
 function applyLocalFonts(html, cssHref) {
-  let out = html
-    .replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, "")
-    .replace(/<link[^>]*fonts\.gstatic\.com[^>]*>\s*/gi, "");
-  if (fontsReady) {
-    out = out.replace(/<\/head>/i, `  <link rel="stylesheet" href="${cssHref}" />\n</head>`);
-  }
+  let out = html.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, "").replace(/<link[^>]*fonts\.gstatic\.com[^>]*>\s*/gi, "");
+  if (fontsReady) out = out.replace(/<\/head>/i, `  <link rel="stylesheet" href="${cssHref}" />\n</head>`);
   return out;
 }
 
-// Upgrade bestehender & künftiger Rezepte auf System-Hell/Dunkel-Standard
-function applySystemThemeLogic(html) {
-  let out = html.replace(
-    /let\s+saved\s*=\s*localStorage\.getItem\(["']cookbook-theme-v2["']\);[\s\S]*?document\.documentElement\.setAttribute\(["']data-theme["'][^;]+;/,
-    `const manual = localStorage.getItem("ckc-theme-manual");
-      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");`
-  );
-
-  out = out.replace(
-    /localStorage\.setItem\(["']cookbook-theme-v2["'],\s*next\);\s*(?:localStorage\.setItem\(["']cookbook-theme["'],\s*next\);)?/g,
-    `const sysNow = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
-      else localStorage.setItem("ckc-theme-manual", next);`
-  );
-  return out;
+if (fs.existsSync(path.join(ROOT, "style.css"))) {
+  fs.copyFileSync(path.join(ROOT, "style.css"), path.join(OUT_DIR, "style.css"));
 }
 
-// Hauptseiten kopieren & DSGVO-Fonts anwenden
 for (const rootPage of ["index.html", "impressum.html"]) {
   const src = path.join(ROOT, rootPage);
   if (fs.existsSync(src)) {
-    const raw = fs.readFileSync(src, "utf8");
-    fs.writeFileSync(path.join(OUT_DIR, rootPage), applyLocalFonts(raw, "./fonts/fonts.css"), "utf8");
+    fs.writeFileSync(path.join(OUT_DIR, rootPage), applyLocalFonts(fs.readFileSync(src, "utf8"), "./fonts/fonts.css"), "utf8");
   }
 }
 
@@ -88,31 +65,31 @@ if (fs.existsSync(path.join(ROOT, "assets"))) {
   fs.cpSync(path.join(ROOT, "assets"), path.join(OUT_DIR, "assets"), { recursive: true });
 }
 
-function stripTags(str = "") {
-  return str.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
-}
-function escAttr(str = "") {
-  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}
-function matchFirst(html, regex) {
-  const m = html.match(regex);
-  return m ? stripTags(m[1]) : "";
-}
-function extractIngredients(html) {
-  const names = new Set();
-  const regex = /\bn\s*:\s*["']([^"']+)["']/g;
-  let m;
-  while ((m = regex.exec(html)) !== null) names.add(m[1].trim());
-  return Array.from(names);
+function escHtml(str = "") {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function stripTags(str = "") {
+  return str.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function tagColorClass(tag = "") {
+  const t = tag.toLowerCase();
+  if (t.includes("protein") || t.includes("frisch") || t.includes("vegetarisch") || t.includes("gemüse") || t.includes("glutenfrei")) return "t-sage";
+  if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) return "t-amber";
+  if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell")) return "t-warm";
+  return "";
+}
+
+const TEMPLATE_PATH = path.join(ROOT, "recipe-template.html");
+const recipeTemplate = fs.existsSync(TEMPLATE_PATH) ? fs.readFileSync(TEMPLATE_PATH, "utf8") : "";
 const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const recipes = [];
 
 if (fs.existsSync(RECIPES_DIR)) {
   const allEntries = fs.readdirSync(RECIPES_DIR);
-
   const imageMap = new Map();
+
   for (const entry of allEntries) {
     const ext = path.extname(entry).toLowerCase();
     if (IMAGE_EXTS.has(ext)) {
@@ -121,93 +98,105 @@ if (fs.existsSync(RECIPES_DIR)) {
     }
   }
 
-  const htmlFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".html")).sort((a, b) => a.localeCompare(b, "de"));
+  // A) Neue JSON-Rezepte kompilieren
+  const jsonFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".json")).sort((a, b) => a.localeCompare(b, "de"));
+  const compiledSlugs = new Set();
 
-  for (const file of htmlFiles) {
+  for (const file of jsonFiles) {
     const fullPath = path.join(RECIPES_DIR, file);
-    let html = fs.readFileSync(fullPath, "utf8");
     const stat = fs.statSync(fullPath);
-    const slug = file.replace(/\.html$/i, "");
+    const slug = file.replace(/\.json$/i, "");
+    compiledSlugs.add(slug.toLowerCase());
 
-    let meta = {};
-    const metaBlock = html.match(/<script[^>]*id=["']recipe-meta["'][^>]*>([\s\S]*?)<\/script>/i);
-    if (metaBlock) {
-      try { meta = JSON.parse(metaBlock[1]); } catch (_) {}
-    }
+    const data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+    const matchedImg = imageMap.get(slug.toLowerCase());
+    const cardImageUrl = matchedImg ? `rezepte/${encodeURIComponent(matchedImg)}` : (data.image || "");
+    const localImgSrc = matchedImg ? `./${encodeURIComponent(matchedImg)}` : (data.image || "");
 
-    const title = meta.title || matchFirst(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i) || matchFirst(html, /<title[^>]*>([\s\S]*?)<\/title>/i) || slug;
-    const summary = meta.summary || matchFirst(html, /<p[^>]*class=["'][^"']*(?:lead|subtitle)[^"']*["'][^>]*>([\s\S]*?)<\/p>/i) || "";
+    const tagsHtml = (data.categories || []).map((t) => `<span class="tag ${tagColorClass(t)}">${escHtml(t)}</span>`).join("");
+    const titleHtml = data.titleDisplay || escHtml(data.title);
+    const copyHtml = `<div class="tag-row">${tagsHtml}</div><h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>`;
 
-    let categories = Array.isArray(meta.categories) ? meta.categories : [];
-    if (!categories.length) {
-      const kicker = matchFirst(html, /<div[^>]*class=["'][^"']*kicker[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
-      if (kicker) categories = kicker.split(/[·•,/|]/).map((s) => s.trim()).filter(Boolean);
-    }
+    const headerInner = localImgSrc
+      ? `<div class="header-split"><div class="header-copy">${copyHtml}</div><figure class="hero-photo"><img src="${localImgSrc}" alt="${escHtml(data.title)}" loading="eager" /></figure></div>`
+      : copyHtml;
 
-    const kcalMatch = html.match(/kcal\s*:\s*(\d+)/i) || html.match(/(\d+)\s*kcal/i);
-    const protMatch = html.match(/protein\s*:\s*(\d+)/i) || html.match(/Eiweiß[^>]*>(\d+)\s*g/i);
-    const prepMin = Number(meta.prepMin ?? 0);
-    const cookMin = Number(meta.cookMin ?? 0);
-    const totalMin = Number(meta.totalMin || (prepMin + cookMin) || 0);
-    const ingredients = extractIngredients(html);
+    const specsHtml = (data.specs || [])
+      .map((sp) => `<div class="spec"><span class="spec-label">${escHtml(sp.label)}</span><span class="spec-val">${escHtml(sp.value || "")}</span></div>`)
+      .join("");
 
-    const matchedImgFile = imageMap.get(slug.toLowerCase());
-    const cardImageUrl = matchedImgFile ? `rezepte/${encodeURIComponent(matchedImgFile)}` : (meta.image || "");
-    const localRecipeImgSrc = matchedImgFile ? `./${encodeURIComponent(matchedImgFile)}` : (meta.image || "");
+    let pageHtml = recipeTemplate
+      .replace("{{PAGE_TITLE}}", escHtml(`${data.title} · Comfort Kitchen Club`))
+      .replace("{{META_DESC}}", escHtml(data.summary || ""))
+      .replace("{{HEADER_INNER_HTML}}", headerInner)
+      .replace("{{SPECS_HTML}}", specsHtml)
+      .replace("{{RECIPE_JSON}}", JSON.stringify(data));
 
-    // Lokale Fonts + System-Theme anwenden
-    html = applyLocalFonts(html, "../fonts/fonts.css");
-    html = applySystemThemeLogic(html);
+    pageHtml = applyLocalFonts(pageHtml, "../fonts/fonts.css");
+    fs.writeFileSync(path.join(OUT_RECIPES, `${slug}.html`), pageHtml, "utf8");
 
-    if (localRecipeImgSrc && !html.includes("hero-photo")) {
-      const photoCss = `<style>
-        .header-split{display:grid;grid-template-columns:1.28fr 0.92fr;gap:28px;align-items:center;}
-        .hero-photo{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-subtle);aspect-ratio:4/3;}
-        .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
-        @media(max-width:760px){.header-split{grid-template-columns:1fr;gap:18px;}.hero-photo{aspect-ratio:16/10;}}
-        @media print{.hero-photo{display:none!important;}.header-split{display:block!important;}}
-      </style>`;
-      html = html.replace(/<\/head>/i, `${photoCss}\n</head>`);
-      html = html.replace(
-        /<header class="header">([\s\S]*?)<div class="specs-bar">/i,
-        `<header class="header"><div class="header-split"><div class="header-copy">$1</div><figure class="hero-photo"><img src="${localRecipeImgSrc}" alt="${escAttr(title)}" loading="eager" /></figure></div><div class="specs-bar">`
-      );
-    }
-
-    if (!html.includes("cookbook-back-link")) {
-      const fallbackNav = `<style>.auto-back-bar{max-width:1040px;margin:0 auto 18px;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;font-size:13px;}.auto-back-bar a{color:inherit;opacity:.75;text-decoration:none;border:1px solid rgba(128,128,128,.3);padding:5px 11px;border-radius:6px;display:inline-block;}@media print{.auto-back-bar{display:none!important;}}</style><nav class="auto-back-bar cookbook-back-link"><a href="../index.html">← Comfort Kitchen Club</a></nav>`;
-      html = html.replace(/<body([^>]*)>/i, `<body$1>${fallbackNav}`);
-    }
-
-    // Dezenter Impressum/Datenschutz-Link unten auf jeder Rezeptseite
-    if (!html.includes("impressum.html")) {
-      const legalBar = `<style>.ckc-legal-foot{max-width:1040px;margin:48px auto 0;padding-top:16px;border-top:1px solid var(--line,rgba(128,128,128,.2));display:flex;justify-content:space-between;font-family:var(--mono,monospace);font-size:11px;color:var(--ink-muted,#888);}.ckc-legal-foot a{color:inherit;text-decoration:none;}.ckc-legal-foot a:hover{text-decoration:underline;}@media print{.ckc-legal-foot{display:none!important;}}</style><div class="ckc-legal-foot"><span>Comfort Kitchen Club</span><a href="../impressum.html">Impressum &amp; Datenschutz</a></div>`;
-      html = html.replace(/<script>/i, `${legalBar}\n  <script>`);
-    }
-
-    fs.writeFileSync(path.join(OUT_RECIPES, file), html, "utf8");
+    const prepMin = Number(data.prepMin || 0);
+    const cookMin = Number(data.cookMin || 0);
+    const totalMin = Number(data.totalMin || prepMin + cookMin || 0);
+    const macros = data.macros || {};
 
     recipes.push({
       slug,
-      url: `rezepte/${encodeURIComponent(file)}`,
+      url: `rezepte/${encodeURIComponent(slug + ".html")}`,
       image: cardImageUrl,
-      title,
-      summary,
-      categories,
+      title: data.title,
+      titleDisplay: titleHtml,
+      summary: data.summary || "",
+      categories: data.categories || [],
       prepMin,
       cookMin,
       totalMin,
-      equipment: meta.equipment || "",
-      servings: Number(meta.servings || 0),
-      kcal: Number(meta.kcal ?? (kcalMatch ? kcalMatch[1] : 0)),
-      protein: Number(meta.protein ?? (protMatch ? protMatch[1] : 0)),
-      carbs: Number(meta.carbs || 0),
-      fat: Number(meta.fat || 0),
-      ingredients,
+      equipment: data.equipment || "",
+      servings: Number(data.servings || 4),
+      unitShort: data.unitShort || "Port.",
+      kcal: Number(macros.kcal || 0),
+      protein: Number(macros.protein || 0),
+      carbs: Number(macros.carbs || 0),
+      fat: Number(macros.fat || 0),
+      ingredients: (data.ingredients || []).map((i) => i.n),
+      date: data.date || stat.mtime.toISOString().slice(0, 10)
+    });
+  }
+
+  // B) Übergangs-Fallback für noch vorhandene alte .html-Rezepte (bis sie ersetzt sind)
+  const leftoverHtml = allEntries.filter((f) => f.toLowerCase().endsWith(".html") && !compiledSlugs.has(f.replace(/\.html$/i, "").toLowerCase()));
+  for (const file of leftoverHtml) {
+    const fullPath = path.join(RECIPES_DIR, file);
+    const stat = fs.statSync(fullPath);
+    const slug = file.replace(/\.html$/i, "");
+    let html = applyLocalFonts(fs.readFileSync(fullPath, "utf8"), "../fonts/fonts.css");
+    fs.writeFileSync(path.join(OUT_RECIPES, file), html, "utf8");
+
+    let meta = {};
+    const m = html.match(/<script[^>]*id=["']recipe-meta["'][^>]*>([\s\S]*?)<\/script>/i);
+    if (m) { try { meta = JSON.parse(m[1]); } catch (_) {} }
+    const title = meta.title || stripTags((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || slug);
+    const matchedImg = imageMap.get(slug.toLowerCase());
+    recipes.push({
+      slug,
+      url: `rezepte/${encodeURIComponent(file)}`,
+      image: matchedImg ? `rezepte/${encodeURIComponent(matchedImg)}` : "",
+      title,
+      titleDisplay: escHtml(title),
+      summary: meta.summary || "",
+      categories: meta.categories || [],
+      prepMin: Number(meta.prepMin || 0),
+      cookMin: Number(meta.cookMin || 0),
+      totalMin: Number(meta.prepMin || 0) + Number(meta.cookMin || 0),
+      servings: Number(meta.servings || 4),
+      unitShort: "Port.",
+      kcal: Number(meta.kcal || 0),
+      protein: Number(meta.protein || 0),
+      ingredients: [],
       date: meta.date || stat.mtime.toISOString().slice(0, 10)
     });
   }
 }
 
 fs.writeFileSync(path.join(OUT_DIR, "recipes.json"), JSON.stringify({ updatedAt: new Date().toISOString(), count: recipes.length, recipes }, null, 2), "utf8");
-console.log(`Fertig: ${recipes.length} Rezept(e) indexiert.`);
+console.log(`Fertig: ${recipes.length} Rezept(e) gebaut.`);
