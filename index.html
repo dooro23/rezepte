@@ -22,6 +22,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#" class="brand-nav" id="homeTopLink">
+        <span id="topCountHome" style="font-size:13px;font-weight:500;color:var(--ink-muted);"></span>
         <span class="brand-name" id="topBrandScroll" style="display:none;">Comfort Kitchen <em>Club.</em></span>
       </a>
       <div class="top-actions">
@@ -115,10 +116,13 @@
     document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
 
     const heroEl = document.getElementById("heroSection");
+    const topCount = document.getElementById("topCountHome");
     const topBrand = document.getElementById("topBrandScroll");
     if ("IntersectionObserver" in window && heroEl) {
       new IntersectionObserver(([entry]) => {
-        topBrand.style.display = !entry.isIntersecting ? "inline" : "none";
+        const scrolledPast = !entry.isIntersecting;
+        topCount.style.display = scrolledPast ? "none" : "inline";
+        topBrand.style.display = scrolledPast ? "inline" : "none";
       }, { threshold: 0.15 }).observe(heroEl);
     }
 
@@ -260,6 +264,7 @@
         if (!res.ok) throw new Error("Kein Index");
         const data = await res.json();
         allRecipes = data.recipes || [];
+        topCount.textContent = `${allRecipes.length} ${allRecipes.length === 1 ? "Rezept" : "Rezepte"}`;
 
         const rndBtn = document.getElementById("randomBtn");
         if (allRecipes.length > 1) {
