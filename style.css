@@ -27,7 +27,7 @@
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
-/* Neutrales Anthrazit-Schwarz (null Braun in den Boxen) + warmer Terrakotta-Schimmer oben */
+/* Neutrales Anthrazit-Schwarz + warmer Terrakotta-Schimmer oben */
 [data-theme="dark"] {
   --bg: #111112;
   --bg-glow: rgba(232, 122, 80, 0.07);
@@ -220,10 +220,12 @@ body {
 .step.completed .step-check { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
 .step.completed .step-check svg { opacity: 1; }
 
-.chips { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 11px 36px; line-height: 1.5; }
-.chip { font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-muted); background: none; border: none; padding: 0; }
+/* Bündige Zutaten-Zeile ohne hängenden Mittelpunkt bei Umbruch */
+.chips { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; row-gap: 3px; margin: 0 0 11px 36px; overflow: clip; line-height: 1.5; }
+.chip { position: relative; font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-muted); background: none; border: none; padding: 0; }
 .chip strong { font-weight: 500; color: var(--ink-secondary); }
-.chip + .chip::before { content: "·"; margin: 0 8px; color: var(--line-strong); }
+.chip::before { content: "·"; position: absolute; left: -18px; top: 0; width: 18px; text-align: center; color: var(--line-strong); pointer-events: none; }
+
 .step-body { margin-left: 36px; font-size: 15px; color: var(--ink-secondary); line-height: 1.66; max-width: 620px; }
 
 .timer-wrap { margin: 14px 0 0 36px; }
