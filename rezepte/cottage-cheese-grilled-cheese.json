@@ -1,0 +1,130 @@
+{
+  "title": "Cottage Cheese Grilled Cheese „Pickle & Crunch“",
+  "titleDisplay": "Cottage Cheese Grilled Cheese <em>„Pickle &amp; Crunch“</em>",
+  "summary": "Mehlfrei gebackenes Sandwich auf Basis von körnigem Frischkäse und Flohsamenschalen, außen in einer Butter-Parmesan-Kruste gebraten, innen gefüllt mit geschmolzenem Käse, Dijon-Senf und heiß eingelegten Essiggurken-Radieschen.",
+  "categories": ["Airfryer", "Pfanne", "High-Protein", "Glutenfrei"],
+  "prepMin": 15,
+  "cookMin": 19,
+  "servings": 1,
+  "unitSingular": "Sandwich",
+  "unitPlural": "Sandwiches",
+  "unitShort": "Sandwich",
+  "equipment": "Airfryer (oder Backofen) + Pfanne",
+  "date": "2026-12-10",
+  "modes": [
+    { "id": "airfryer", "label": "Vorbacken: Airfryer" },
+    { "id": "oven", "label": "Vorbacken: Backofen" }
+  ],
+  "specs": [
+    { "label": "Vorbereitung", "value": "15 Min." },
+    { "label": "Garzeit", "value": "ca. 19 Min.", "byMode": { "oven": "ca. 25 Min." } },
+    { "label": "Methode", "value": "Airfryer + Pfanne", "byMode": { "oven": "Backofen + Pfanne" } },
+    { "label": "Ausbeute", "value": "1 Sandwich", "scaleWithPortions": true }
+  ],
+  "macros": { "kcal": 650, "protein": 70, "carbs": 8, "fat": 36, "fiber": 4 },
+  "ingredients": [
+    { "id": "radieschen", "n": "Radieschen", "qty": 5, "unit": "Stück", "bringNote": "frisch", "prep": "in sehr dünne Scheiben gehobelt" },
+    { "id": "zwiebel", "n": "Rote Zwiebel", "qty": 0.5, "unit": "Stück", "bringNote": "klein", "prep": "klein, in feinen Ringen" },
+    { "id": "gurkenwasser", "n": "Gewürzgurken", "qty": 120, "unit": "ml", "bringNote": "für Essiggurkenwasser", "prep": "Sud direkt aus dem Gewürzgurkenglas abgemessen" },
+    { "id": "sudgewuerz", "n": "Chiliflocken", "qty": 0.5, "unit": "TL", "bringNote": "oder Senfkörner (optional)", "prep": "oder Senfkörner, optional für den heißen Aufguss" },
+    { "id": "frischkaese", "n": "Körniger Frischkäse", "qty": 200, "unit": "g", "bringNote": "1 Becher", "prep": "im feinen Sieb kurz abgetropft" },
+    { "id": "eier", "n": "Eier", "qty": 2, "unit": "Stück", "bringNote": "Größe L", "prep": "Größe L" },
+    { "id": "flohsamen", "n": "Flohsamenschalen", "qty": 1, "unit": "TL", "bringNote": "gemahlen", "prep": "gemahlen, bindet austretende Molke (alternativ {1:EL} Mandelmehl)" },
+    { "id": "gewuerzpulver", "n": "Knoblauchpulver", "qty": 0.5, "unit": "TL", "bringNote": "und Zwiebelpulver", "prep": "sowie {0.5:TL} Zwiebelpulver, Salz & schwarzer Pfeffer" },
+    { "id": "gratinkaese", "n": "Gratinkäse light", "qty": 95, "unit": "g", "bringNote": "gerieben", "prep": "aufgeteilt: {50:g} in den Teig + {45:g} in die Füllung" },
+    { "id": "parmesan", "n": "Parmesan", "qty": 25, "unit": "g", "bringNote": "fein gerieben", "prep": "aufgeteilt: {15:g} in den Teig + {10:g} für die Pfannenkruste" },
+    { "id": "senf", "n": "Dijon-Senf", "qty": 1, "unit": "TL", "bringNote": "", "prep": "alternativ körniger Senf" },
+    { "id": "schnittlauch", "n": "Schnittlauch", "qty": 1, "unit": "EL", "bringNote": "frisch (oder Dill)", "prep": "frisch (oder Dill), fein geschnitten" },
+    { "id": "butter", "n": "Butter", "qty": 1, "unit": "TL", "bringNote": "", "prep": "zum Ausbacken in der Pfanne" }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Radieschen und Zwiebel heiß einlegen",
+      "timerSec": 900,
+      "chips": [
+        { "label": "Radieschen", "qty": 5, "unit": "Stück" },
+        { "label": "Rote Zwiebel", "qty": 0.5, "unit": "Stück" },
+        { "label": "Essiggurkenwasser", "qty": 120, "unit": "ml" }
+      ],
+      "text": "Radieschen und rote Zwiebel in dünne Scheiben bzw. Ringe hobeln und in ein hitzebeständiges Gefäß geben. Das Essiggurkenwasser (optional mit Chiliflocken oder Senfkörnern) kurz aufkochen, sprudelnd heiß über das Gemüse gießen und 15 Minuten ziehen lassen – die Hitze nimmt der Zwiebel die rohe Schärfe, während die Radieschen knackig bleiben."
+    },
+    {
+      "num": 2,
+      "title": "Frischkäse abtropfen und glatt pürieren",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Körniger Frischkäse", "qty": 200, "unit": "g" },
+        { "label": "Eier", "qty": 2, "unit": "Stück" },
+        { "label": "Knoblauch- & Zwiebelpulver", "qty": 0.5, "unit": "TL" }
+      ],
+      "text": "Den körnigen Frischkäse in einem feinen Sieb kurz abtropfen lassen, damit überschüssige Molke abläuft. Zusammen mit den Eiern, Knoblauchpulver, Zwiebelpulver, einer Prise Salz und schwarzem Pfeffer mit dem Pürierstab oder im Mixer glatt pürieren."
+    },
+    {
+      "num": 3,
+      "title": "Käse und Flohsamenschalen einrühren und quellen lassen",
+      "timerSec": 120,
+      "chips": [
+        { "label": "Gratinkäse (Teig)", "qty": 50, "unit": "g" },
+        { "label": "Parmesan (Teig)", "qty": 15, "unit": "g" },
+        { "label": "Flohsamenschalen", "qty": 1, "unit": "TL" }
+      ],
+      "text": "Gemahlene Flohsamenschalen sowie den Teig-Anteil von Gratinkäse ({50:g}) und Parmesan ({15:g}) mit einem Löffel unterheben. Die Masse 2 Minuten ruhen lassen, bis die Flohsamenschalen anziehen und der Teig streichfähig wird."
+    },
+    {
+      "num": 4,
+      "title": "Brotscheiben im Airfryer vorbacken",
+      "timerSec": 840,
+      "chips": [
+        { "label": "2 Rechtecke pro Sandwich", "static": true },
+        { "label": "Airfryer 175 °C", "static": true },
+        { "label": "13–15 Min.", "static": true }
+      ],
+      "text": "Die Masse auf zugeschnittenem Backpapier pro Sandwich zu zwei gleich großen, ca. 0,8 cm dünnen Rechtecken ausstreichen. Im Airfryer bei 175 °C für 13 bis 15 Minuten backen, bis die Oberfläche durchgehend gestockt und goldbraun ist (bei zwei Ebenen nach der Hälfte der Zeit die Einschübe tauschen).",
+      "byMode": {
+        "oven": {
+          "title": "Brotscheiben im Backofen vorbacken",
+          "timerSec": 1200,
+          "chips": [
+            { "label": "2 Rechtecke pro Sandwich", "static": true },
+            { "label": "Backofen 190 °C O/U", "static": true },
+            { "label": "18–22 Min.", "static": true }
+          ],
+          "text": "Den Backofen auf 190 °C Ober-/Unterhitze (175 °C Umluft) vorheizen. Den Teig auf mit Backpapier belegtem Blech pro Sandwich zu zwei gleich großen, ca. 0,8 cm dünnen Rechtecken verstreichen und 18 bis 22 Minuten backen, bis die Ränder bräunen und die Mitte fest gestockt ist."
+        }
+      }
+    },
+    {
+      "num": 5,
+      "title": "Scheiben abkühlen lassen und Gemüse trockentupfen",
+      "timerSec": 240,
+      "chips": [
+        { "label": "4 Min. Ruhepause", "static": true }
+      ],
+      "text": "Die gebackenen Scheiben 3 bis 4 Minuten auf dem Backpapier ruhen lassen – erst beim leichten Abkühlen festigt sich die Käsestruktur, sodass sich die Scheiben reißfest lösen lassen. Währenddessen die eingelegten Radieschen und Zwiebeln abgießen und auf Küchenpapier gründlich trockentupfen."
+    },
+    {
+      "num": 6,
+      "title": "Sandwich mit Käse, Senf und Kräutern schichten",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Dijon-Senf", "qty": 1, "unit": "TL" },
+        { "label": "Gratinkäse (Füllung)", "qty": 45, "unit": "g" },
+        { "label": "Schnittlauch / Dill", "qty": 1, "unit": "EL" }
+      ],
+      "text": "Beide Scheiben vom Papier lösen und wenden, sodass die glatte Unterseite nach außen zeigt. Eine Innenseite dünn mit Dijon-Senf bestreichen, die Hälfte des Füllungs-Gratinkäses darauf verteilen, die abgetupften Radieschen, Zwiebeln und Kräuter auflegen und mit dem restlichen Gratinkäse bedecken (der Käse umschließt das Gemüse von beiden Seiten und hält das Brot trocken). Zweite Scheibe auflegen."
+    },
+    {
+      "num": 7,
+      "title": "In der Butter-Parmesan-Pfanne knusprig ausbacken",
+      "timerSec": 300,
+      "chimeAtSec": 150,
+      "chips": [
+        { "label": "Butter", "qty": 1, "unit": "TL" },
+        { "label": "Parmesan (Kruste)", "qty": 10, "unit": "g" },
+        { "label": "Je Seite 2–3 Min.", "static": true }
+      ],
+      "text": "Die Butter in einer beschichteten Pfanne bei mittlerer Hitze schmelzen. Die Hälfte des Krusten-Parmesans direkt auf den Pfannenboden streuen, das Sandwich hineinlegen und 2 bis 3 Minuten braten, bis eine goldbraune Käsekruste entsteht (Signalton zum Wenden nach 2:30 Min.). Den übrigen Parmesan in die Pfanne streuen, das Sandwich darauf wenden und weitere 2 bis 3 Minuten braten, bis der Käse im Inneren vollständig geschmolzen ist."
+    }
+  ]
+}
