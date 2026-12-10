@@ -22,7 +22,6 @@
     <div class="header-inner">
       <a href="../index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
         <span class="back-pill" aria-hidden="true">←</span>
-        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
       </a>
       <div class="top-actions">
@@ -227,20 +226,64 @@
       }
     }
 
-    function formatQuantity(qty, unit, minOne = false) {
-      if (qty === null || qty === undefined) return "";
+    function getScaledValue(qty, minOne = false) {
       let scaled = (qty * portions) / BASE_PORTIONS;
       if (minOne) scaled = Math.max(1, Math.round(scaled));
+      return scaled;
+    }
+
+    function toCookbookFraction(val) {
+      const r = Math.round(val * 4) / 4;
+      if (Math.abs(val - r) < 0.06) {
+        const whole = Math.floor(r);
+        const frac = Math.round((r - whole) * 100) / 100;
+        const fMap = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+        if (frac === 0) return String(whole);
+        if (fMap[frac]) return whole > 0 ? `${whole}${fMap[frac]}` : fMap[frac];
+      }
+      return String(Math.round(val * 10) / 10).replace(".", ",");
+    }
+
+    function adaptUnitPlural(unit = "", scaled = 2) {
+      if (!unit || unit === "Stück") return "";
+      if (unit.includes("|")) { const [s, p] = unit.split("|"); return scaled <= 1 ? s : p; }
+      if (unit === "Zehe" || unit === "Zehen") return scaled <= 1 ? "Zehe" : "Zehen";
+      if (unit === "Stange" || unit === "Stangen") return scaled <= 1 ? "Stange" : "Stangen";
+      if (unit === "Dose" || unit === "Dosen") return scaled <= 1 ? "Dose" : "Dosen";
+      return unit;
+    }
+
+    function formatHumanQty(qty, unit, minOne = false, prefix = "") {
+      if (qty === null || qty === undefined) return "";
+      const scaled = getScaledValue(qty, minOne);
+      if (unit === "g" || unit === "ml") {
+        const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
+        return `${prefix}${rounded} ${unit}`;
+      }
+      const u = adaptUnitPlural(unit, scaled);
+      return `${prefix}${toCookbookFraction(scaled)}${u ? " " + u : ""}`.trim();
+    }
+
+    function formatBringQty(qty, unit, minOne = false) {
+      if (qty === null || qty === undefined) return "";
+      const scaled = getScaledValue(qty, minOne);
       if (unit === "g" || unit === "ml") {
         const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
         return `${rounded} ${unit}`;
       }
       const rounded = Math.round(scaled * 10) / 10;
-      return `${String(rounded).replace(".", ",")} ${unit || ""}`.trim();
+      const u = (unit || "").includes("|") ? unit.split("|")[1] : (unit || "");
+      return `${String(rounded).replace(".", ",")} ${u}`.trim();
+    }
+
+    function pickLabelPlural(label = "", scaled = 2) {
+      if (!label.includes("|")) return label;
+      const [sing, plur] = label.split("|");
+      return scaled <= 1 ? sing : plur;
     }
 
     function formatTokens(str = "") {
-      return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => formatQuantity(Number(q), u));
+      return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => formatHumanQty(Number(q), u));
     }
 
     function renderModes() {
@@ -285,11 +328,15 @@
 
     function getOpenItems() {
       return getResolvedIngredients().filter((item) => !checked.has(item.id)).map((item) => {
-        const qStr = formatQuantity(item.qty, item.unit, item.minOne);
+        const targetName = item.bringName || item.n.replace("|", "/");
+        const qBring = formatBringQty(item.qty, item.unit, item.minOne);
+        const qHuman = formatHumanQty(item.qty, item.unit, item.minOne, item.prefix || "");
         const note = formatTokens(item.bringNote || "");
-        const sParts = [qStr, note].filter(Boolean);
-        const schemaLine = qStr ? `${qStr} ${item.n}${note ? " (" + note + ")" : ""}` : `${item.n}${note ? " (" + note + ")" : ""}`;
-        return { n: item.n, s: sParts.join(", "), schemaLine };
+        const sParts = [qBring, note].filter(Boolean);
+        const displayName = item.qty !== null && item.n.includes("|") ? pickLabelPlural(item.n, getScaledValue(item.qty, item.minOne)) : item.n.replace("|", "/");
+        const copyLine = qHuman ? `${qHuman} ${displayName}` : displayName;
+        const schemaLine = qBring ? `${qBring} ${targetName}${note ? " (" + note + ")" : ""}` : `${targetName}${note ? " (" + note + ")" : ""}`;
+        return { n: targetName, s: sParts.join(", "), schemaLine, copyLine };
       });
     }
 
@@ -299,14 +346,16 @@
       list.innerHTML = "";
       items.forEach((item) => {
         const isChecked = checked.has(item.id);
-        const qStr = formatQuantity(item.qty, item.unit, item.minOne);
+        const scaled = item.qty !== null && item.qty !== undefined ? getScaledValue(item.qty, item.minOne) : 2;
+        const qStr = formatHumanQty(item.qty, item.unit, item.minOne, item.prefix || "");
+        const nameStr = pickLabelPlural(item.n, scaled);
         const prep = formatTokens(item.prep || "");
         const li = document.createElement("li");
         li.className = "ing-row" + (isChecked ? " checked" : "");
         li.innerHTML = `
           <span class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
           <div class="ing-content">
-            <div class="ing-line-main"><span class="ing-name">${esc(item.n)}</span>${qStr ? `<span class="ing-qty">${esc(qStr)}</span>` : ""}</div>
+            <div class="ing-line-main"><span class="ing-name">${esc(nameStr)}</span>${qStr ? `<span class="ing-qty">${esc(qStr)}</span>` : ""}</div>
             ${prep ? `<span class="ing-prep">${esc(prep)}</span>` : ""}
           </div>`;
         li.addEventListener("click", () => {
@@ -377,11 +426,15 @@
         const el = document.createElement("article");
         el.id = `step-el-${num}`;
         el.className = "step" + (isDone ? " completed" : "");
-        const chipsMarkup = (step.chips || []).map((c) =>
-          c.static
-            ? `<span class="chip">${esc(formatTokens(c.label))}</span>`
-            : `<span class="chip"><strong>${esc(formatQuantity(c.qty, c.unit, c.minOne))}</strong> ${esc(c.label)}</span>`
-        ).join("");
+
+        // Ausschließlich echte Zutaten unter der Schritt-Überschrift anzeigen
+        const ingChips = (step.chips || []).filter((c) => !c.static && c.qty !== undefined && c.qty !== null);
+        const chipsMarkup = ingChips.map((c) => {
+          const scaled = getScaledValue(c.qty, c.minOne);
+          const qStr = formatHumanQty(c.qty, c.unit, c.minOne, c.prefix || "");
+          const lbl = pickLabelPlural(c.label, scaled);
+          return `<span class="chip"><strong>${esc(qStr)}</strong> ${esc(lbl)}</span>`;
+        }).join("");
 
         let timerMarkup = "";
         if (step.timerSec > 0) {
@@ -479,7 +532,7 @@
       const openItems = getOpenItems();
       if (!openItems.length) return;
       const uWord = portions === 1 ? U_SING : U_PLUR;
-      const lines = [`${DATA.title} (${portions} ${uWord})`, "", ...openItems.map((x) => `• ${x.schemaLine}`)];
+      const lines = [`${DATA.title} (${portions} ${uWord})`, "", ...openItems.map((x) => `• ${x.copyLine}`)];
       const fb = document.getElementById(feedbackElId);
       try {
         await navigator.clipboard.writeText(lines.join("\n"));
