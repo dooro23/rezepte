@@ -116,9 +116,10 @@
           <h2 class="section-title">Zubereitung</h2>
           <div class="steps-tools">
             <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
-            <div class="steps-progress">
+            <div class="steps-progress" id="stepsProgressWrap">
               <span id="stepsCounter"></span>
-              <button type="button" class="text-btn" id="btnStepsReset" style="display:none;">Reset</button>
+              <span>·</span>
+              <button type="button" class="text-btn" id="btnStepsReset">Zurücksetzen</button>
             </div>
           </div>
         </div>
@@ -168,7 +169,6 @@
       return typeof ov === "object" && !Array.isArray(ov) ? { ...obj, ...ov } : { ...obj, value: ov };
     }
 
-    // Theme, Share, Print & WakeLock
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -276,14 +276,12 @@
         return `<div class="spec"><span class="spec-label">${esc(sp.label)}</span><span class="spec-val">${esc(val)}</span></div>`;
       });
       if (DATA.macros && DATA.macros.kcal) {
-        html.push(`<div class="spec spec-macro"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal · ${DATA.macros.protein} g Eiweiß</span></div>`);
+        html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal · ${DATA.macros.protein} g Eiweiß</span></div>`);
       }
       document.getElementById("specsBar").innerHTML = html.join("");
     }
 
-    function getResolvedIngredients() {
-      return (DATA.ingredients || []).map(resolveMode);
-    }
+    function getResolvedIngredients() { return (DATA.ingredients || []).map(resolveMode); }
 
     function getOpenItems() {
       return getResolvedIngredients().filter((item) => !checked.has(item.id)).map((item) => {
@@ -361,8 +359,14 @@
       const steps = (DATA.steps || []).map(resolveMode);
       const container = document.getElementById("stepList");
       container.innerHTML = "";
-      document.getElementById("stepsCounter").textContent = `${doneSteps.size} / ${steps.length} erledigt`;
-      document.getElementById("btnStepsReset").style.display = doneSteps.size > 0 ? "inline" : "none";
+
+      const progWrap = document.getElementById("stepsProgressWrap");
+      if (doneSteps.size > 0) {
+        progWrap.style.display = "flex";
+        document.getElementById("stepsCounter").textContent = `${doneSteps.size} / ${steps.length} erledigt`;
+      } else {
+        progWrap.style.display = "none";
+      }
 
       steps.forEach((step, idx) => {
         const num = step.num || idx + 1;
@@ -374,7 +378,9 @@
         el.id = `step-el-${num}`;
         el.className = "step" + (isDone ? " completed" : "");
         const chipsMarkup = (step.chips || []).map((c) =>
-          c.static ? `<span class="chip">${esc(formatTokens(c.label))}</span>` : `<span class="chip">${esc(formatQuantity(c.qty, c.unit, c.minOne))} ${esc(c.label)}</span>`
+          c.static
+            ? `<span class="chip">${esc(formatTokens(c.label))}</span>`
+            : `<span class="chip"><strong>${esc(formatQuantity(c.qty, c.unit, c.minOne))}</strong> ${esc(c.label)}</span>`
         ).join("");
 
         let timerMarkup = "";
@@ -396,18 +402,25 @@
         }
 
         el.innerHTML = `
-          <div class="step-top">
+          <div class="step-top" id="s-top-${num}" role="button" tabindex="0" aria-pressed="${isDone}">
             <div class="step-heading"><span class="step-index">${String(num).padStart(2, "0")}</span><h3 class="step-name">${esc(step.title)}</h3></div>
-            <button type="button" class="step-toggle" id="s-done-${num}">${isDone ? "Erledigt ✓" : "Abhaken"}</button>
+            <span class="step-check" title="${isDone ? "Schritt wieder öffnen" : "Schritt erledigt"}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
           </div>
           ${chipsMarkup ? `<div class="chips">${chipsMarkup}</div>` : ""}
           <p class="step-body">${esc(formatTokens(step.text))}</p>
           ${timerMarkup}`;
         container.appendChild(el);
 
-        document.getElementById(`s-done-${num}`).addEventListener("click", () => {
+        const topRow = document.getElementById(`s-top-${num}`);
+        const toggleDone = () => {
           if (doneSteps.has(num)) doneSteps.delete(num); else doneSteps.add(num);
           renderSteps();
+        };
+        topRow.addEventListener("click", toggleDone);
+        topRow.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDone(); }
         });
 
         if (step.timerSec > 0) {
@@ -428,8 +441,7 @@
                 syncTopLiveTimer();
               }, 1000);
             }
-            syncTopLiveTimer();
-            renderSteps();
+            syncTopLiveTimer(); renderSteps();
           });
           document.getElementById(`t-reset-${num}`).addEventListener("click", () => {
             clearInterval(t.id); t.running = false; t.ringing = false; t.left = t.total; syncTopLiveTimer(); renderSteps();
