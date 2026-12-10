@@ -13,7 +13,7 @@
     "prepMin": 18,
     "cookMin": 12,
     "servings": 4,
-    "equipment": "Auflaufform + Pfanne (+ Airfryer)",
+    "equipment": "Pfanne + Auflaufform (+ Airfryer)",
     "kcal": 995,
     "protein": 64,
     "carbs": 72,
@@ -27,12 +27,8 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
       if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
-
       let saved = localStorage.getItem("cookbook-theme-v2");
-      if (!saved) {
-        saved = "light";
-        localStorage.setItem("cookbook-theme-v2", "light");
-      }
+      if (!saved) { saved = "light"; localStorage.setItem("cookbook-theme-v2", "light"); }
       localStorage.setItem("cookbook-theme", saved);
       document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
     })();
@@ -58,11 +54,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-    body {
-      background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 20px 20px; color: var(--ink); font-family: var(--sans); font-size: 15px;
-      line-height: 1.6; padding: 24px 20px 80px; transition: background-color 0.2s, color 0.2s;
-    }
+    body { background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 20px 20px; color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; padding: 24px 20px 80px; transition: background-color 0.2s, color 0.2s; }
     .page { max-width: 1040px; margin: 0 auto; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .back-link { font-family: var(--mono); font-size: 12px; color: var(--ink-secondary); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
@@ -333,7 +325,7 @@
     const PER_PORTION_MACROS = { kcal: 995, protein: 64, carbs: 72, fat: 48, fiber: 6 };
 
     const INGREDIENTS = [
-      { id: "rinderhack", n: "Rinderhackfleisch", qty: 800, unit: "g", bringNote: "", prep: "in 2 Etappen anbraten" },
+      { id: "rinderhack", n: "Rinderhackfleisch", qty: 800, unit: "g", bringNote: "", prep: "in 2 Etappen kräftig anbraten" },
       { id: "gnocchi", n: "Gnocchi", qty: 800, unit: "g", bringNote: "frisch aus dem Kühlregal", prep: "aus dem Kühlregal, ungekocht" },
       { id: "zucchini", n: "Zucchini", qty: 300, unit: "g", bringNote: "ca. 1 mittelgroße", prep: "ca. 1 Stück, in 1,5 cm große Würfel geschnitten" },
       { id: "schalotten", n: "Schalotten", qty: 4, unit: "Stück", bringNote: "", prep: "fein gewürfelt" },
@@ -342,7 +334,7 @@
       { id: "bruehe", n: "Hühnerbrühe", qty: 350, unit: "ml", bringNote: "oder 1,5 TL Brühpulver", prep: "heiß angerührt (ca. 1,5 TL Brühpulver)" },
       { id: "gratinkaese", n: "Gratinkäse light", qty: 120, unit: "g", bringNote: "gerieben", prep: "gerieben, zum Überbacken" },
       { id: "parmesan", n: "Parmesan", qty: 50, unit: "g", bringNote: "fein gerieben", prep: "fein gerieben (3/5 in die Sauce, 2/5 für die Kruste)" },
-      { id: "senf", n: "Senf", qty: 1, unit: "TL", bringNote: "mittelscharf", prep: "mittelscharf, stabilisiert die Sauce" },
+      { id: "senf", n: "Senf", qty: 1, unit: "TL", bringNote: "mittelscharf", prep: "mittelscharf, stabilisiert die Emulsion" },
       { id: "zitronensaft", n: "Zitronensaft", qty: 1, unit: "TL", bringNote: "frisch", prep: "frisch gepresst" },
       { id: "trueffeloel", n: "Trüffelöl", qty: 1.5, unit: "TL", bringNote: "", prep: "erst nach dem Backen kalt darüberträufeln" },
       { id: "bratoel", n: "Bratöl", qty: 2, unit: "EL", bringNote: "neutral", prep: "neutrales Pflanzenöl für Pfanne und Zucchini" },
@@ -376,25 +368,373 @@
             ? [{ label: "Zucchini", qty: 300, unit: "g" }, { label: "Airfryer 200 °C", static: true }, { label: "8–10 Min.", static: true }]
             : [{ label: "Zucchini", qty: 300, unit: "g" }, { label: "Pfanne · hohe Hitze", static: true }, { label: "3–4 Min.", static: true }],
           text: isAir
-            ? "Die Zucchiniwürfel mit wenig Bratöl mischen, aber noch nicht salzen, damit kein Zellwasser austritt. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten bräunen (nach der Hälfte der Zeit schütteln). Erst danach leicht salzen."
-            : "Die Zucchiniwürfel ungesalzen in einer stark erhitzten Pfanne mit etwas Bratöl 3 bis 4 Minuten kräftig anbraten, bis deutliche Röstkanten entstehen. Erst am Ende leicht salzen und auf einem Teller beiseitestellen."
+            ? "Die Zucchiniwürfel mit 1 TL Bratöl mischen, aber noch nicht salzen, damit kein Zellwasser austritt. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen."
+            : "Die Zucchiniwürfel ungesalzen in einer stark erhitzten Pfanne mit 1 EL Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Erst am Ende leicht salzen und auf einem Teller beiseitestellen."
         },
         {
           num: 3,
-          title: "Rinderhack portionsweise kräftig anbraten",
+          title: "Rinderhack portionsweise anbraten",
           timerSec: 0,
           chips: [
             { label: "Rinderhackfleisch", qty: 800, unit: "g" },
             { label: "Schalotten", qty: 4, unit: "Stück" },
             { label: "2 Etappen", static: true }
           ],
-          text: "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen in etwas Bratöl krümelig und kräftig braun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Anschließend das gesamte Fleisch mit den Schalottenwürfeln vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
+          text: "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (jeweils die Hälfte) in etwas Bratöl krümelig und dunkelbraun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Anschließend das gesamte Fleisch mit den Schalottenwürfeln vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
         },
         {
           num: 4,
-          title: "Ablöschen und Gnocchi in der Brühe ziehen lassen",
+          title: "Ablöschen und Gnocchi kurz ziehen lassen",
           timerSec: 2 * 60,
           chips: [
             { label: "Senf", qty: 1, unit: "TL" },
             { label: "Hühnerbrühe", qty: 350, unit: "ml" },
-            { label: "Gnocchi", qty
+            { label: "Gnocchi", qty: 800, unit: "g" }
+          ],
+          text: "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie erwärmen sich vor und geben oberflächlich Stärke ab, welche die Sauce sämig bindet."
+        },
+        {
+          num: 5,
+          title: "Joghurt und Trüffelpesto ohne Hitze einrühren",
+          timerSec: 0,
+          chips: [
+            { label: "Griechischer Joghurt", qty: 200, unit: "g" },
+            { label: "Steinpilz-Trüffelpesto", qty: 95, unit: "g" },
+            { label: "Parmesan", qty: 30, unit: "g" },
+            { label: "Zitronensaft", qty: 1, unit: "TL" },
+            { label: "Herd aus", static: true }
+          ],
+          text: "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht ausflockt und die hitzeempfindlichen Trüffelaromen erhalten bleiben. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, drei Fünftel des Parmesans und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+        },
+        {
+          num: 6,
+          title: "Überbacken und kaltes Trüffelöl auftragen",
+          timerSec: 12 * 60,
+          chips: [
+            { label: "Gratinkäse light", qty: 120, unit: "g" },
+            { label: "Parmesan", qty: 20, unit: "g" },
+            { label: "Trüffelöl", qty: 1.5, unit: "TL" },
+            { label: "220 °C · 10–12 Min.", static: true }
+          ],
+          text: "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst unmittelbar vor dem Servieren das kalte Trüffelöl darüberträufeln."
+        }
+      ];
+    }
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("cookbook-theme-v2", next);
+      localStorage.setItem("cookbook-theme", next);
+      syncThemeUI();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    let wakeLock = null;
+    const wakeBtn = document.getElementById("wakeLockBtn");
+    if ("wakeLock" in navigator) {
+      wakeBtn.style.display = "inline-flex";
+      wakeBtn.addEventListener("click", async () => {
+        try {
+          if (wakeLock) { await wakeLock.release(); wakeLock = null; }
+          else {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => { wakeLock = null; updateWakeUI(); });
+          }
+        } catch (_) {}
+        updateWakeUI();
+      });
+      function updateWakeUI() {
+        wakeBtn.classList.toggle("active", Boolean(wakeLock));
+        document.getElementById("wakeDot").textContent = wakeLock ? "●" : "○";
+        document.getElementById("wakeLabel").textContent = wakeLock ? "Display bleibt an" : "Display wachhalten";
+      }
+    }
+
+    function setMode(mode) {
+      zucchiniMode = mode;
+      document.getElementById("modeAirfryer").classList.toggle("mode-active", mode === "airfryer");
+      document.getElementById("modePan").classList.toggle("mode-active", mode === "pan");
+      document.getElementById("specEquip").textContent = mode === "airfryer" ? "Pfanne + Airfryer + Auflaufform" : "Pfanne + Auflaufform";
+      if (timers[2] && !timers[2].running) {
+        const nextSec = mode === "airfryer" ? 9 * 60 : 4 * 60;
+        timers[2].total = nextSec;
+        timers[2].left = nextSec;
+      }
+      renderSteps();
+    }
+    document.getElementById("modeAirfryer").addEventListener("click", () => setMode("airfryer"));
+    document.getElementById("modePan").addEventListener("click", () => setMode("pan"));
+
+    function formatQuantity(qty, unit) {
+      if (qty === null) return "";
+      const scaled = (qty * portions) / BASE_PORTIONS;
+      if (unit === "g" || unit === "ml") {
+        const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
+        return `${rounded} ${unit}`;
+      }
+      const rounded = Math.round(scaled * 10) / 10;
+      return `${String(rounded).replace(".", ",")} ${unit}`.trim();
+    }
+
+    function encodeBase64Url(data) {
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function getOpenItems() {
+      return INGREDIENTS.filter((item) => !checked.has(item.id)).map((item) => {
+        const qStr = formatQuantity(item.qty, item.unit);
+        const sParts = [qStr, item.bringNote].filter(Boolean);
+        const schemaLine = qStr
+          ? `${qStr} ${item.n}${item.bringNote ? " (" + item.bringNote + ")" : ""}`
+          : `${item.n}${item.bringNote ? " (" + item.bringNote + ")" : ""}`;
+        return { n: item.n, s: sParts.join(", "), schemaLine };
+      });
+    }
+
+    function renderIngredients() {
+      const list = document.getElementById("ingList");
+      list.innerHTML = "";
+      INGREDIENTS.forEach((item) => {
+        const isChecked = checked.has(item.id);
+        const qStr = formatQuantity(item.qty, item.unit);
+        const li = document.createElement("li");
+        li.className = "ing-row" + (isChecked ? " checked" : "");
+        li.innerHTML = `
+          <span class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <div class="ing-content">
+            <div class="ing-line-main"><span class="ing-name">${item.n}</span>${qStr ? `<span class="ing-qty">${qStr}</span>` : ""}</div>
+            ${item.prep ? `<span class="ing-prep">${item.prep}</span>` : ""}
+          </div>`;
+        li.addEventListener("click", () => {
+          if (checked.has(item.id)) checked.delete(item.id); else checked.add(item.id);
+          renderIngredients(); updateShoppingUI();
+        });
+        list.appendChild(li);
+      });
+      const openLen = INGREDIENTS.length - checked.size;
+      document.getElementById("openCounter").textContent = `${openLen} von ${INGREDIENTS.length} offen`;
+      document.getElementById("ingProgress").style.width = `${Math.round((checked.size / INGREDIENTS.length) * 100)}%`;
+    }
+
+    function formatClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function playTone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22, 0.44].forEach((offset) => {
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = 740;
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.16);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.18);
+        });
+      } catch (_) {}
+    }
+
+    function renderSteps() {
+      const steps = buildSteps();
+      const container = document.getElementById("stepList");
+      container.innerHTML = "";
+      document.getElementById("stepsCounter").textContent = `${doneSteps.size} / ${steps.length} erledigt`;
+      document.getElementById("btnStepsReset").style.display = doneSteps.size > 0 ? "inline" : "none";
+
+      steps.forEach((step) => {
+        const isDone = doneSteps.has(step.num);
+        if (step.timerSec > 0 && !timers[step.num]) {
+          timers[step.num] = { total: step.timerSec, left: step.timerSec, running: false, ringing: false, id: null };
+        }
+        const el = document.createElement("article");
+        el.className = "step" + (isDone ? " completed" : "");
+        const chipsMarkup = step.chips.map((c) => (c.static ? `<span class="chip">${c.label}</span>` : `<span class="chip">${formatQuantity(c.qty, c.unit)} ${c.label}</span>`)).join("");
+
+        let timerMarkup = "";
+        if (step.timerSec > 0) {
+          const t = timers[step.num];
+          const pct = Math.min(100, ((t.total - t.left) / t.total) * 100);
+          const stateClass = (t.running ? " running" : "") + (t.ringing ? " ringing" : "");
+          timerMarkup = `
+            <div class="timer-wrap">
+              <div class="timer${stateClass}">
+                <span class="timer-readout" id="t-read-${step.num}">${formatClock(t.left)}</span>
+                <button type="button" class="timer-btn" id="t-toggle-${step.num}">${t.running ? "Pause" : "Timer starten"}</button>
+                <button type="button" class="timer-reset" id="t-reset-${step.num}" aria-label="Timer zurücksetzen">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                </button>
+                <div class="timer-progress" id="t-prog-${step.num}" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }
+
+        el.innerHTML = `
+          <div class="step-top">
+            <div class="step-heading"><span class="step-index">${String(step.num).padStart(2, "0")}</span><h3 class="step-name">${step.title}</h3></div>
+            <button type="button" class="step-toggle" id="s-done-${step.num}">${isDone ? "Erledigt ✓" : "Abhaken"}</button>
+          </div>
+          <div class="chips">${chipsMarkup}</div>
+          <p class="step-body">${step.text}</p>
+          ${timerMarkup}`;
+        container.appendChild(el);
+
+        document.getElementById(`s-done-${step.num}`).addEventListener("click", () => {
+          if (doneSteps.has(step.num)) doneSteps.delete(step.num); else doneSteps.add(step.num);
+          renderSteps();
+        });
+
+        if (step.timerSec > 0) {
+          const t = timers[step.num];
+          document.getElementById(`t-toggle-${step.num}`).addEventListener("click", () => {
+            if (t.running) { clearInterval(t.id); t.running = false; }
+            else {
+              if (t.left <= 0) t.left = t.total;
+              t.ringing = false; t.running = true;
+              t.id = setInterval(() => {
+                t.left--;
+                const rEl = document.getElementById(`t-read-${step.num}`);
+                const pEl = document.getElementById(`t-prog-${step.num}`);
+                if (rEl) rEl.textContent = formatClock(Math.max(0, t.left));
+                if (pEl) pEl.style.width = `${Math.min(100, ((t.total - t.left) / t.total) * 100)}%`;
+                if (t.left <= 0) { clearInterval(t.id); t.running = false; t.ringing = true; playTone(); renderSteps(); }
+              }, 1000);
+            }
+            renderSteps();
+          });
+          document.getElementById(`t-reset-${step.num}`).addEventListener("click", () => {
+            clearInterval(t.id); t.running = false; t.ringing = false; t.left = t.total; renderSteps();
+          });
+        }
+      });
+    }
+
+    document.getElementById("btnStepsReset").addEventListener("click", () => { doneSteps.clear(); renderSteps(); });
+
+    function renderNutrition() {
+      const totalKcal = PER_PORTION_MACROS.kcal * portions;
+      document.getElementById("nutritionHeading").textContent =
+        `Nährwerte pro Portion (Gesamtansatz für ${portions} ${portions === 1 ? "Portion" : "Portionen"}: ca. ${totalKcal} kcal)`;
+    }
+
+    async function copyShoppingList(feedbackElId) {
+      const openItems = getOpenItems();
+      if (!openItems.length) return;
+      const lines = [`${RECIPE_SETTINGS.recipeTitle} (${portions} ${portions === 1 ? "Portion" : "Portionen"})`, "", ...openItems.map((x) => `• ${x.schemaLine}`)];
+      const fb = document.getElementById(feedbackElId);
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        fb.textContent = `${openItems.length} Zutaten in die Zwischenablage kopiert ✓`;
+        fb.className = "feedback ok";
+        setTimeout(() => (fb.className = "feedback"), 2600);
+      } catch (_) { fb.textContent = "Kopieren nicht möglich."; fb.className = "feedback err"; }
+    }
+    document.getElementById("btnCopyList").addEventListener("click", () => copyShoppingList("copyFeedback"));
+    document.getElementById("btnChefCopy").addEventListener("click", () => copyShoppingList("bringFeedback"));
+
+    function updateShoppingUI() {
+      const openItems = getOpenItems();
+      const guestMod = document.getElementById("guestShopModule");
+      const chefMod = document.getElementById("chefBringModule");
+      if (!isChef) {
+        guestMod.style.display = "block"; chefMod.style.display = "none";
+        document.getElementById("guestExportCount").textContent = `${openItems.length} Artikel`;
+        const copyBtn = document.getElementById("btnCopyList");
+        copyBtn.disabled = openItems.length === 0;
+        document.getElementById("btnCopyLabel").textContent = openItems.length === 0 ? "Alle Zutaten abgehakt" : `${openItems.length} offene Zutaten kopieren`;
+        return;
+      }
+      guestMod.style.display = "none"; chefMod.style.display = "block";
+      if (!bringInitialized) initBringStatus();
+
+      const pushBtn = document.getElementById("btnBringPush");
+      const btnLabel = document.getElementById("btnBringLabel");
+      const deeplink = document.getElementById("bringDeeplink");
+      document.getElementById("exportCount").textContent = `${openItems.length} Artikel`;
+
+      const recipeToken = encodeBase64Url({
+        t: RECIPE_SETTINGS.recipeTitle, a: RECIPE_SETTINGS.collectionName,
+        u: RECIPE_SETTINGS.canonicalUrl, y: portions, i: openItems.map((x) => x.schemaLine)
+      });
+      deeplink.href = `https://api.getbring.com/rest/bringrecipes/deeplink?url=${encodeURIComponent(RECIPE_SETTINGS.serviceUrl + "/r/" + recipeToken)}&source=web&baseQuantity=${portions}&requestedQuantity=${portions}`;
+
+      if (openItems.length === 0) {
+        pushBtn.disabled = true; btnLabel.textContent = "Keine offenen Zutaten";
+        deeplink.style.pointerEvents = "none"; deeplink.style.opacity = "0.4";
+        return;
+      }
+      pushBtn.disabled = false; deeplink.style.pointerEvents = "auto"; deeplink.style.opacity = "1";
+      btnLabel.textContent = cloudPush ? `${openItems.length} Zutaten direkt an Bring! senden` : `${openItems.length} Zutaten in Bring! öffnen`;
+    }
+
+    async function initBringStatus() {
+      bringInitialized = true;
+      try {
+        const res = await fetch(`${RECIPE_SETTINGS.serviceUrl}/status?t=${Date.now()}`);
+        const data = await res.json();
+        cloudPush = Boolean(data && data.cloudPush);
+        if (cloudPush) document.getElementById("statusDot").classList.add("live");
+        document.getElementById("statusText").textContent = cloudPush ? "Bring! Cloud-Push aktiv" : "Bring! Deeplink aktiv";
+      } catch (_) {
+        cloudPush = false; document.getElementById("statusText").textContent = "Bring! Deeplink aktiv";
+      }
+      updateShoppingUI();
+    }
+
+    document.getElementById("btnBringPush").addEventListener("click", async () => {
+      const openItems = getOpenItems();
+      if (!openItems.length) return;
+      const fb = document.getElementById("bringFeedback"); fb.className = "feedback";
+      if (!cloudPush) { window.open(document.getElementById("bringDeeplink").href, "_blank", "noopener"); return; }
+      const pushBtn = document.getElementById("btnBringPush");
+      const btnLabel = document.getElementById("btnBringLabel");
+      const prev = btnLabel.textContent; pushBtn.disabled = true; btnLabel.textContent = "Wird übertragen…";
+      try {
+        const token = encodeBase64Url({ i: openItems.map((x) => ({ n: x.n, s: x.s })) });
+        const res = await fetch(`${RECIPE_SETTINGS.serviceUrl}/push?d=${token}&t=${Date.now()}`);
+        const result = await res.json();
+        if (res.ok && result.ok !== false) {
+          fb.textContent = `${result.added ?? openItems.length} Zutaten zur Bring!-Liste hinzugefügt${result.listName ? " (" + result.listName + ")" : ""}.`;
+          fb.className = "feedback ok";
+        } else throw new Error(result.error || "Fehler");
+      } catch (err) {
+        fb.textContent = `Direkt-Übertragung fehlgeschlagen (${err.message}).`; fb.className = "feedback err";
+      } finally { pushBtn.disabled = false; btnLabel.textContent = prev; }
+    });
+
+    let tapCount = 0, tapTimer = null;
+    document.getElementById("nutritionHeading").addEventListener("click", () => {
+      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => (tapCount = 0), 800);
+      if (tapCount >= 3) {
+        tapCount = 0; isChef = !isChef;
+        if (isChef) localStorage.setItem("ckc-chef", "1"); else localStorage.removeItem("ckc-chef");
+        updateShoppingUI();
+        document.getElementById("nutritionHeading").textContent = isChef ? "✓ Chef-Modus aktiviert (Bring! sichtbar)" : "Gäste-Ansicht aktiviert";
+        setTimeout(renderNutrition, 1800);
+      }
+    });
+
+    function updatePortions(next) {
+      portions = Math.max(1, Math.min(12, next));
+      document.getElementById("portionLabel").textContent = `${portions} Port.`;
+      renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+    }
+    document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
+    document.getElementById("btnPlus").addEventListener("click", () => updatePortions(portions + 1));
+    document.getElementById("btnReset").addEventListener("click", () => { checked.clear(); renderIngredients(); updateShoppingUI(); });
+
+    renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+  </script>
+</body>
+</html>
