@@ -1,0 +1,13 @@
+Erstelle bzw. konvertiere das folgende Rezept als eigenständige HTML-Datei exakt nach der angehängten Vorlage des "Comfort Kitchen Club" (`spitzkohl-puten-braeter.html`).
+
+Technische Pflicht-Elemente (nichts weglassen oder umbauen):
+1. Vollständiger `<script id="recipe-meta" type="application/json">`-Block im `<head>` (title, summary, categories, prepMin, cookMin, servings, equipment, kcal, protein, carbs, fat, heutiges date).
+2. Exakt identisches CSS & Layout (Instrument Serif / Inter / JetBrains Mono, Hell-Modus als fester Standard über `cookbook-theme-v2` + Dunkel-Schalter, Wake-Lock, DIN-A4 `@media print`).
+3. Alle interaktiven Module beibehalten: Portionsrechner (skaliert Zutatenliste UND Schritt-Chips), Fortschrittsbalken, Schritt-Erledigt-Zähler, WebAudio-Timer bei Garzeiten.
+4. Einkaufslisten-Trennung beibehalten: Standardmäßig Gäste-Kopierbutton (`#guestShopModule`), versteckter Bring!-Cloud-Push (`#chefBringModule` über `ckc-chef` / 3× Klick auf `#nutritionHeading` / `?chef=1` mit Worker `https://rezeptebringimport.pkawan84.workers.dev`).
+5. Falls ein Gericht zwei Zubereitungsarten hat (z. B. Airfryer vs. Backofen), baue oben einen dezenten Umschalter im Stil der `.util-btn`-Buttons ein.
+
+Inhaltlicher Standard (Zero-Bias):
+- Sachliche, präzise Kochbuch-Sprache: Streiche jede Werbe-, Influencer- und Hype-Sprache (keine Wörter wie "perfekt", "himmlisch", "wolkenweich", "Gamechanger", "ultimativ", "Schlemmer-").
+- Kein Diät- oder Fitness-Framing ("guilt-free", "Sünde", "Schlankmacher"). Nährwerte ehrlich und realistisch pro 1 normaler Portion ausweisen.
+- Klare sensorische Garpunkte nennen (z. B. "bis die Ränder bräunen", "bissfest") und einen sauberen Dateinamen ohne Leerzeichen/Umlaute vorschlagen (z. B. `loewenkoepfe-spitzkohl.html`).
