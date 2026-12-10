@@ -16,13 +16,13 @@
   ],
   "macros": { "kcal": 348, "protein": 36, "carbs": 18, "fat": 12, "fiber": 9 },
   "ingredients": [
-    { "id": "spitzkohl", "n": "Spitzkohl", "qty": 900, "unit": "g", "bringNote": "großer Kopf", "prep": "geputzt, längs durch den Strunk in 8 Spalten geschnitten" },
-    { "id": "zwiebeln", "n": "Zwiebeln", "qty": 280, "unit": "g", "bringNote": "mild, ca. 3 Stück", "prep": "milde Sorte (z. B. Gemüse- oder Candy-Zwiebeln), geviertelt" },
+    { "id": "spitzkohl", "n": "Spitzkohl", "qty": 900, "unit": "g", "bringNote": "großer Kopf", "prep": "längs durch den Strunk in 8 Spalten geschnitten" },
+    { "id": "zwiebeln", "n": "Zwiebeln", "qty": 280, "unit": "g", "bringNote": "mild, ca. 3 Stück", "prep": "milde Sorte, geschält und geviertelt" },
     { "id": "putenhack", "n": "Putenhacksteaks", "qty": 560, "unit": "g", "bringNote": "vorgegart, Paprika-Marinade", "prep": "vorgegart, paprika-mariniert, in mundgerechte Stücke geteilt" },
     { "id": "brokkoli", "n": "Brokkoli", "qty": 350, "unit": "g", "bringNote": "TK-Röschen", "prep": "tiefgekühlte Röschen" },
     { "id": "ingwer", "n": "Ingwer", "qty": 30, "unit": "g", "bringNote": "frisch", "prep": "frisch, geschält und fein gerieben" },
     { "id": "huehnerbruehe", "n": "Hühnerbrühe", "qty": 200, "unit": "ml", "bringNote": "", "prep": "heiß" },
-    { "id": "limetten", "n": "Limetten", "qty": 2, "unit": "Stück", "bringNote": "unbehandelt", "prep": "unbehandelt, Schalenabrieb und Saft" },
+    { "id": "limetten", "n": "Limette|Limetten", "bringName": "Limetten", "qty": 2, "unit": "Stück", "bringNote": "unbehandelt", "prep": "unbehandelt, Schalenabrieb und Saft" },
     { "id": "oel", "n": "Olivenöl", "qty": 1.5, "unit": "EL", "bringNote": "oder Rapsöl", "prep": "oder neutrales Pflanzenöl" },
     { "id": "salz", "n": "Salz", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "nach Geschmack" },
     { "id": "pfeffer", "n": "Schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "frisch gemahlen", "prep": "frisch gemahlen" }
@@ -30,54 +30,48 @@
   "steps": [
     {
       "num": 1,
-      "title": "Vorbereiten und Bräter aufheizen",
+      "title": "Vorbereitung",
       "timerSec": 0,
       "chips": [
         { "label": "Spitzkohl", "qty": 900, "unit": "g" },
         { "label": "Zwiebeln", "qty": 280, "unit": "g" },
-        { "label": "Öl", "qty": 1.5, "unit": "EL" },
-        { "label": "200 °C Umluft", "static": true }
+        { "label": "Olivenöl", "qty": 1.5, "unit": "EL" }
       ],
       "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 8 Spalten schneiden, sodass die einzelnen Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit dem Öl, wenig Salz und schwarzem Pfeffer vermengen."
     },
     {
       "num": 2,
-      "title": "Spitzkohl und Zwiebeln anrösten",
+      "title": "Anrösten",
       "timerSec": 900,
-      "chips": [
-        { "label": "Ohne Deckel", "static": true },
-        { "label": "15 Min.", "static": true }
-      ],
+      "chips": [],
       "text": "Die Spitzkohl-Spalten mit den Schnittflächen nach unten sowie die Zwiebelviertel in den heißen Bräter legen. Ohne Deckel auf mittlerer Schiene 15 Minuten rösten, bis die Ränder deutlich bräunen. In der Zwischenzeit die Putenhacksteaks in mundgerechte Stücke teilen und den Ingwer fein reiben."
     },
     {
       "num": 3,
-      "title": "Mit Ingwer-Brühe und Fleisch schmoren",
+      "title": "Schmoren",
       "timerSec": 900,
       "chips": [
         { "label": "Putenhacksteaks", "qty": 560, "unit": "g" },
         { "label": "Ingwer", "qty": 30, "unit": "g" },
-        { "label": "Hühnerbrühe", "qty": 200, "unit": "ml" },
-        { "label": "Mit Deckel", "static": true }
+        { "label": "Hühnerbrühe", "qty": 200, "unit": "ml" }
       ],
       "text": "Den geriebenen Ingwer in die heiße Hühnerbrühe einrühren. Die Putenhackstücke zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und den Deckel aufsetzen. Im geschlossenen Bräter 15 Minuten schmoren. Währenddessen die gefrorenen Brokkoli-Röschen in einem Sieb kurz unter warmem Wasser abspülen und gut abtropfen lassen."
     },
     {
       "num": 4,
-      "title": "Brokkoli offen mitrösten",
+      "title": "Brokkoli mitgaren",
       "timerSec": 660,
       "chips": [
-        { "label": "Brokkoli", "qty": 350, "unit": "g" },
-        { "label": "Ohne Deckel", "static": true }
+        { "label": "Brokkoli", "qty": 350, "unit": "g" }
       ],
       "text": "Den Deckel abnehmen, die abgetropften Brokkoli-Röschen in die Zwischenräume setzen und mit etwas Sud vom Bräterboden beträufeln. Offen weitere 10 bis 12 Minuten garen, bis der Brokkoli bissfest ist und die Oberfläche leicht gebräunt ist."
     },
     {
       "num": 5,
-      "title": "Mit Limette abschmecken",
+      "title": "Abschmecken",
       "timerSec": 0,
       "chips": [
-        { "label": "Limetten", "qty": 2, "unit": "Stück" }
+        { "label": "Limette|Limetten", "qty": 2, "unit": "Stück" }
       ],
       "text": "Den Bräter aus dem Ofen nehmen. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Vor dem Servieren nach Bedarf mit Salz und Pfeffer abschmecken."
     }
