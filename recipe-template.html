@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{META_DESC}}" />
+  <title>{{PAGE_TITLE}}</title>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
+      if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
+      const manual = localStorage.getItem("ckc-theme-manual");
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
+        <span class="back-pill" aria-hidden="true">←</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Comfort Kitchen <em>Club</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn timer-live" id="topLiveTimer" style="display:none;" title="Zum laufenden Timer springen">
+          <span>⏱</span>
+          <span id="topLiveTimerText">00:00</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="wakeLockBtn" style="display:none;" title="Display beim Kochen eingeschaltet lassen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <span class="btn-text" id="wakeLabel">Display wach</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="shareRecipeBtn" title="Rezept-Link teilen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="btn-text" id="shareRecipeLabel">Teilen</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="printBtn" title="Auf DIN A4 drucken">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-text">Drucken</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln" title="Hell / Dunkel wechseln">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <header class="header">
+      {{HEADER_INNER_HTML}}
+      <div class="specs-bar" id="specsBar">{{SPECS_HTML}}</div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="section-head">
+            <h2 class="section-title">Zutaten</h2>
+            <div class="servings" aria-label="Portionsrechner">
+              <button type="button" class="servings-btn" id="btnMinus" aria-label="Portion reduzieren">−</button>
+              <span class="servings-val" id="portionLabel"></span>
+              <button type="button" class="servings-btn" id="btnPlus" aria-label="Portion erhöhen">+</button>
+            </div>
+          </div>
+
+          <div class="ing-toolbar">
+            <span id="openCounter"></span>
+            <button type="button" class="text-btn" id="btnReset">Auswahl aufheben</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="ingProgress"></div>
+          </div>
+
+          <ul class="ing-list" id="ingList"></ul>
+
+          <div class="shopping-module" id="guestShopModule">
+            <div class="shop-meta">
+              <span>Einkaufsliste</span>
+              <span id="guestExportCount"></span>
+            </div>
+            <button type="button" class="btn-primary" id="btnCopyList">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="btnCopyLabel">Offene Zutaten kopieren</span>
+            </button>
+            <div class="feedback" id="copyFeedback"></div>
+          </div>
+
+          <div class="shopping-module" id="chefBringModule" style="display:none;">
+            <div class="shop-meta">
+              <span class="status-indicator">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">Bring!-Verbindung wird geprüft</span>
+              </span>
+              <span id="exportCount"></span>
+            </div>
+            <button type="button" class="btn-primary" id="btnBringPush">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span id="btnBringLabel">Auf die Bring!-Liste setzen</span>
+            </button>
+            <div class="sub-actions">
+              <a href="#" target="_blank" rel="noopener" class="deeplink-anchor" id="bringDeeplink">Als Rezept in Bring! öffnen</a>
+              <button type="button" class="deeplink-anchor" id="btnChefCopy">Als Text kopieren</button>
+            </div>
+            <div class="feedback" id="bringFeedback"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="steps-header">
+          <h2 class="section-title">Zubereitung</h2>
+          <div class="steps-tools">
+            <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
+            <div class="steps-progress">
+              <span id="stepsCounter"></span>
+              <button type="button" class="text-btn" id="btnStepsReset" style="display:none;">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stepList"></div>
+
+        <footer class="nutrition-footer">
+          <div class="nutrition-title" id="nutritionHeading"></div>
+          <div class="nutrition-row" id="nutritionRow"></div>
+        </footer>
+      </main>
+    </div>
+
+    <footer class="legal-bar">
+      <span>Comfort Kitchen Club</span>
+      <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+    </footer>
+  </div>
+
+  <script id="recipe-data" type="application/json">{{RECIPE_JSON}}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("recipe-data").textContent);
+    const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
+    const CANONICAL_URL = window.location.href.startsWith("http") ? window.location.href.split("?")[0].split("#")[0] : "https://comfortkitchenclub.de/";
+
+    const BASE_PORTIONS = Number(DATA.servings || 4);
+    let portions = BASE_PORTIONS;
+    const U_SING = DATA.unitSingular || "Portion";
+    const U_PLUR = DATA.unitPlural || "Portionen";
+    const U_SHORT = DATA.unitShort || "Port.";
+
+    let activeMode = Array.isArray(DATA.modes) && DATA.modes.length ? DATA.modes[0].id : null;
+    let cloudPush = false, bringInitialized = false;
+    let isChef = localStorage.getItem("ckc-chef") === "1";
+
+    const checked = new Set();
+    const doneSteps = new Set();
+    const timers = {};
+
+    function esc(s = "") {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function resolveMode(obj) {
+      if (!activeMode || !obj || !obj.byMode || !obj.byMode[activeMode]) return obj;
+      const ov = obj.byMode[activeMode];
+      return typeof ov === "object" && !Array.isArray(ov) ? { ...obj, ...ov } : { ...obj, value: ov };
+    }
+
+    // Theme, Share, Print & WakeLock
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+
+    mqDark.addEventListener("change", (e) => {
+      if (!localStorage.getItem("ckc-theme-manual")) {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+        syncThemeUI();
+      }
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      const sysNow = mqDark.matches ? "dark" : "light";
+      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
+      else localStorage.setItem("ckc-theme-manual", next);
+      syncThemeUI();
+    });
+
+    document.getElementById("shareRecipeBtn").addEventListener("click", async () => {
+      const lbl = document.getElementById("shareRecipeLabel");
+      if (navigator.share) {
+        try { await navigator.share({ title: DATA.title, url: CANONICAL_URL }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(CANONICAL_URL);
+        lbl.textContent = "Kopiert ✓";
+        setTimeout(() => (lbl.textContent = "Teilen"), 2000);
+      } catch (_) {}
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    let wakeLock = null;
+    const wakeBtn = document.getElementById("wakeLockBtn");
+    if ("wakeLock" in navigator) {
+      wakeBtn.style.display = "inline-flex";
+      wakeBtn.addEventListener("click", async () => {
+        try {
+          if (wakeLock) { await wakeLock.release(); wakeLock = null; }
+          else {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => { wakeLock = null; updateWakeUI(); });
+          }
+        } catch (_) {}
+        updateWakeUI();
+      });
+      function updateWakeUI() {
+        wakeBtn.classList.toggle("active", Boolean(wakeLock));
+        document.getElementById("wakeLabel").textContent = wakeLock ? "Bleibt an" : "Display wach";
+      }
+    }
+
+    function formatQuantity(qty, unit, minOne = false) {
+      if (qty === null || qty === undefined) return "";
+      let scaled = (qty * portions) / BASE_PORTIONS;
+      if (minOne) scaled = Math.max(1, Math.round(scaled));
+      if (unit === "g" || unit === "ml") {
+        const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
+        return `${rounded} ${unit}`;
+      }
+      const rounded = Math.round(scaled * 10) / 10;
+      return `${String(rounded).replace(".", ",")} ${unit || ""}`.trim();
+    }
+
+    function formatTokens(str = "") {
+      return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => formatQuantity(Number(q), u));
+    }
+
+    function renderModes() {
+      const wrap = document.getElementById("modeGroup");
+      if (!activeMode) { wrap.style.display = "none"; return; }
+      wrap.style.display = "inline-flex";
+      wrap.innerHTML = "";
+      DATA.modes.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mode-btn" + (m.id === activeMode ? " mode-active" : "");
+        btn.textContent = m.label;
+        btn.addEventListener("click", () => {
+          activeMode = m.id;
+          (DATA.steps || []).forEach((rawStep, i) => {
+            const st = resolveMode(rawStep);
+            const num = st.num || i + 1;
+            if (st.timerSec > 0 && timers[num] && !timers[num].running) {
+              timers[num].total = st.timerSec;
+              timers[num].left = st.timerSec;
+            }
+          });
+          renderModes(); renderSpecs(); renderIngredients(); renderSteps(); updateShoppingUI();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSpecs() {
+      const specs = (DATA.specs || []).map(resolveMode);
+      const html = specs.map((sp) => {
+        const val = sp.scaleWithPortions ? `${portions} ${portions === 1 ? U_SING : U_PLUR}` : formatTokens(sp.value);
+        return `<div class="spec"><span class="spec-label">${esc(sp.label)}</span><span class="spec-val">${esc(val)}</span></div>`;
+      });
+      if (DATA.macros && DATA.macros.kcal) {
+        html.push(`<div class="spec spec-macro"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal · ${DATA.macros.protein} g Eiweiß</span></div>`);
+      }
+      document.getElementById("specsBar").innerHTML = html.join("");
+    }
+
+    function getResolvedIngredients() {
+      return (DATA.ingredients || []).map(resolveMode);
+    }
+
+    function getOpenItems() {
+      return getResolvedIngredients().filter((item) => !checked.has(item.id)).map((item) => {
+        const qStr = formatQuantity(item.qty, item.unit, item.minOne);
+        const note = formatTokens(item.bringNote || "");
+        const sParts = [qStr, note].filter(Boolean);
+        const schemaLine = qStr ? `${qStr} ${item.n}${note ? " (" + note + ")" : ""}` : `${item.n}${note ? " (" + note + ")" : ""}`;
+        return { n: item.n, s: sParts.join(", "), schemaLine };
+      });
+    }
+
+    function renderIngredients() {
+      const items = getResolvedIngredients();
+      const list = document.getElementById("ingList");
+      list.innerHTML = "";
+      items.forEach((item) => {
+        const isChecked = checked.has(item.id);
+        const qStr = formatQuantity(item.qty, item.unit, item.minOne);
+        const prep = formatTokens(item.prep || "");
+        const li = document.createElement("li");
+        li.className = "ing-row" + (isChecked ? " checked" : "");
+        li.innerHTML = `
+          <span class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <div class="ing-content">
+            <div class="ing-line-main"><span class="ing-name">${esc(item.n)}</span>${qStr ? `<span class="ing-qty">${esc(qStr)}</span>` : ""}</div>
+            ${prep ? `<span class="ing-prep">${esc(prep)}</span>` : ""}
+          </div>`;
+        li.addEventListener("click", () => {
+          if (checked.has(item.id)) checked.delete(item.id); else checked.add(item.id);
+          renderIngredients(); updateShoppingUI();
+        });
+        list.appendChild(li);
+      });
+      const openLen = items.length - checked.size;
+      document.getElementById("openCounter").textContent = `${openLen} von ${items.length} offen`;
+      document.getElementById("ingProgress").style.width = `${items.length ? Math.round((checked.size / items.length) * 100) : 0}%`;
+    }
+
+    function formatClock(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function playTone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22, 0.44].forEach((offset) => {
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = 740;
+          gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.16);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.18);
+        });
+      } catch (_) {}
+    }
+
+    function syncTopLiveTimer() {
+      const topBtn = document.getElementById("topLiveTimer");
+      const topTxt = document.getElementById("topLiveTimerText");
+      const activeKey = Object.keys(timers).find((k) => timers[k].running || timers[k].ringing);
+      if (!activeKey) { topBtn.style.display = "none"; return; }
+      const t = timers[activeKey];
+      topBtn.style.display = "inline-flex";
+      topBtn.dataset.step = activeKey;
+      topTxt.textContent = t.ringing ? "Fertig!" : formatClock(Math.max(0, t.left));
+    }
+
+    document.getElementById("topLiveTimer").addEventListener("click", () => {
+      const num = document.getElementById("topLiveTimer").dataset.step;
+      const el = document.getElementById(`step-el-${num}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    function renderSteps() {
+      const steps = (DATA.steps || []).map(resolveMode);
+      const container = document.getElementById("stepList");
+      container.innerHTML = "";
+      document.getElementById("stepsCounter").textContent = `${doneSteps.size} / ${steps.length} erledigt`;
+      document.getElementById("btnStepsReset").style.display = doneSteps.size > 0 ? "inline" : "none";
+
+      steps.forEach((step, idx) => {
+        const num = step.num || idx + 1;
+        const isDone = doneSteps.has(num);
+        if (step.timerSec > 0 && !timers[num]) {
+          timers[num] = { total: step.timerSec, left: step.timerSec, running: false, ringing: false, id: null };
+        }
+        const el = document.createElement("article");
+        el.id = `step-el-${num}`;
+        el.className = "step" + (isDone ? " completed" : "");
+        const chipsMarkup = (step.chips || []).map((c) =>
+          c.static ? `<span class="chip">${esc(formatTokens(c.label))}</span>` : `<span class="chip">${esc(formatQuantity(c.qty, c.unit, c.minOne))} ${esc(c.label)}</span>`
+        ).join("");
+
+        let timerMarkup = "";
+        if (step.timerSec > 0) {
+          const t = timers[num];
+          const pct = Math.min(100, ((t.total - t.left) / t.total) * 100);
+          const stateClass = (t.running ? " running" : "") + (t.ringing ? " ringing" : "");
+          timerMarkup = `
+            <div class="timer-wrap">
+              <div class="timer${stateClass}">
+                <span class="timer-readout" id="t-read-${num}">${formatClock(t.left)}</span>
+                <button type="button" class="timer-btn" id="t-toggle-${num}">${t.running ? "Pause" : "Timer starten"}</button>
+                <button type="button" class="timer-reset" id="t-reset-${num}" aria-label="Timer zurücksetzen">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                </button>
+                <div class="timer-progress" id="t-prog-${num}" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }
+
+        el.innerHTML = `
+          <div class="step-top">
+            <div class="step-heading"><span class="step-index">${String(num).padStart(2, "0")}</span><h3 class="step-name">${esc(step.title)}</h3></div>
+            <button type="button" class="step-toggle" id="s-done-${num}">${isDone ? "Erledigt ✓" : "Abhaken"}</button>
+          </div>
+          ${chipsMarkup ? `<div class="chips">${chipsMarkup}</div>` : ""}
+          <p class="step-body">${esc(formatTokens(step.text))}</p>
+          ${timerMarkup}`;
+        container.appendChild(el);
+
+        document.getElementById(`s-done-${num}`).addEventListener("click", () => {
+          if (doneSteps.has(num)) doneSteps.delete(num); else doneSteps.add(num);
+          renderSteps();
+        });
+
+        if (step.timerSec > 0) {
+          const t = timers[num];
+          document.getElementById(`t-toggle-${num}`).addEventListener("click", () => {
+            if (t.running) { clearInterval(t.id); t.running = false; }
+            else {
+              if (t.left <= 0) t.left = t.total;
+              t.ringing = false; t.running = true;
+              t.id = setInterval(() => {
+                t.left--;
+                const rEl = document.getElementById(`t-read-${num}`);
+                const pEl = document.getElementById(`t-prog-${num}`);
+                if (rEl) rEl.textContent = formatClock(Math.max(0, t.left));
+                if (pEl) pEl.style.width = `${Math.min(100, ((t.total - t.left) / t.total) * 100)}%`;
+                if (step.chimeAtSec && t.left === step.chimeAtSec) playTone();
+                if (t.left <= 0) { clearInterval(t.id); t.running = false; t.ringing = true; playTone(); renderSteps(); }
+                syncTopLiveTimer();
+              }, 1000);
+            }
+            syncTopLiveTimer();
+            renderSteps();
+          });
+          document.getElementById(`t-reset-${num}`).addEventListener("click", () => {
+            clearInterval(t.id); t.running = false; t.ringing = false; t.left = t.total; syncTopLiveTimer(); renderSteps();
+          });
+        }
+      });
+      syncTopLiveTimer();
+    }
+
+    document.getElementById("btnStepsReset").addEventListener("click", () => { doneSteps.clear(); renderSteps(); });
+
+    function renderNutrition() {
+      const m = DATA.macros || {};
+      const totalKcal = (m.kcal || 0) * portions;
+      const uWord = portions === 1 ? U_SING : U_PLUR;
+      document.getElementById("nutritionHeading").textContent =
+        `Nährwerte pro ${U_SING} (Gesamtansatz für ${portions} ${uWord}: ca. ${totalKcal} kcal)`;
+      const parts = [];
+      if (m.kcal) parts.push(`<span>Energie <strong>${m.kcal} kcal</strong></span>`);
+      if (m.protein !== undefined) parts.push(`<span>Eiweiß <strong>${m.protein} g</strong></span>`);
+      if (m.carbs !== undefined) parts.push(`<span>Kohlenhydrate <strong>${m.carbs} g</strong></span>`);
+      if (m.fat !== undefined) parts.push(`<span>Fett <strong>${m.fat} g</strong></span>`);
+      if (m.fiber !== undefined) parts.push(`<span>Ballaststoffe <strong>${m.fiber} g</strong></span>`);
+      document.getElementById("nutritionRow").innerHTML = parts.join("");
+    }
+
+    function encodeBase64Url(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function copyShoppingList(feedbackElId) {
+      const openItems = getOpenItems();
+      if (!openItems.length) return;
+      const uWord = portions === 1 ? U_SING : U_PLUR;
+      const lines = [`${DATA.title} (${portions} ${uWord})`, "", ...openItems.map((x) => `• ${x.schemaLine}`)];
+      const fb = document.getElementById(feedbackElId);
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        fb.textContent = `${openItems.length} Zutaten in die Zwischenablage kopiert ✓`;
+        fb.className = "feedback ok";
+        setTimeout(() => (fb.className = "feedback"), 2600);
+      } catch (_) { fb.textContent = "Kopieren nicht möglich."; fb.className = "feedback err"; }
+    }
+    document.getElementById("btnCopyList").addEventListener("click", () => copyShoppingList("copyFeedback"));
+    document.getElementById("btnChefCopy").addEventListener("click", () => copyShoppingList("bringFeedback"));
+
+    function updateShoppingUI() {
+      const openItems = getOpenItems();
+      const guestMod = document.getElementById("guestShopModule");
+      const chefMod = document.getElementById("chefBringModule");
+      if (!isChef) {
+        guestMod.style.display = "block"; chefMod.style.display = "none";
+        document.getElementById("guestExportCount").textContent = `${openItems.length} Artikel`;
+        const copyBtn = document.getElementById("btnCopyList");
+        copyBtn.disabled = openItems.length === 0;
+        document.getElementById("btnCopyLabel").textContent = openItems.length === 0 ? "Alle Zutaten abgehakt" : `${openItems.length} offene Zutaten kopieren`;
+        return;
+      }
+      guestMod.style.display = "none"; chefMod.style.display = "block";
+      if (!bringInitialized) initBringStatus();
+
+      const pushBtn = document.getElementById("btnBringPush");
+      const btnLabel = document.getElementById("btnBringLabel");
+      const deeplink = document.getElementById("bringDeeplink");
+      document.getElementById("exportCount").textContent = `${openItems.length} Artikel`;
+
+      const recipeToken = encodeBase64Url({
+        t: DATA.title, a: "Comfort Kitchen Club", u: CANONICAL_URL, y: portions, i: openItems.map((x) => x.schemaLine)
+      });
+      deeplink.href = `https://api.getbring.com/rest/bringrecipes/deeplink?url=${encodeURIComponent(SERVICE_URL + "/r/" + recipeToken)}&source=web&baseQuantity=${portions}&requestedQuantity=${portions}`;
+
+      if (openItems.length === 0) {
+        pushBtn.disabled = true; btnLabel.textContent = "Keine offenen Zutaten";
+        deeplink.style.pointerEvents = "none"; deeplink.style.opacity = "0.4";
+        return;
+      }
+      pushBtn.disabled = false; deeplink.style.pointerEvents = "auto"; deeplink.style.opacity = "1";
+      btnLabel.textContent = cloudPush ? `${openItems.length} Zutaten direkt an Bring! senden` : `${openItems.length} Zutaten in Bring! öffnen`;
+    }
+
+    async function initBringStatus() {
+      bringInitialized = true;
+      try {
+        const res = await fetch(`${SERVICE_URL}/status?t=${Date.now()}`);
+        const d = await res.json();
+        cloudPush = Boolean(d && d.cloudPush);
+        if (cloudPush) document.getElementById("statusDot").classList.add("live");
+        document.getElementById("statusText").textContent = cloudPush ? "Bring! Cloud-Push aktiv" : "Bring! Deeplink aktiv";
+      } catch (_) {
+        cloudPush = false; document.getElementById("statusText").textContent = "Bring! Deeplink aktiv";
+      }
+      updateShoppingUI();
+    }
+
+    document.getElementById("btnBringPush").addEventListener("click", async () => {
+      const openItems = getOpenItems();
+      if (!openItems.length) return;
+      const fb = document.getElementById("bringFeedback"); fb.className = "feedback";
+      if (!cloudPush) { window.open(document.getElementById("bringDeeplink").href, "_blank", "noopener"); return; }
+      const pushBtn = document.getElementById("btnBringPush");
+      const btnLabel = document.getElementById("btnBringLabel");
+      const prev = btnLabel.textContent; pushBtn.disabled = true; btnLabel.textContent = "Wird übertragen…";
+      try {
+        const token = encodeBase64Url({ i: openItems.map((x) => ({ n: x.n, s: x.s })) });
+        const res = await fetch(`${SERVICE_URL}/push?d=${token}&t=${Date.now()}`);
+        const result = await res.json();
+        if (res.ok && result.ok !== false) {
+          fb.textContent = `${result.added ?? openItems.length} Zutaten zur Bring!-Liste hinzugefügt${result.listName ? " (" + result.listName + ")" : ""}.`;
+          fb.className = "feedback ok";
+        } else throw new Error(result.error || "Fehler");
+      } catch (err) {
+        fb.textContent = `Direkt-Übertragung fehlgeschlagen (${err.message}).`; fb.className = "feedback err";
+      } finally { pushBtn.disabled = false; btnLabel.textContent = prev; }
+    });
+
+    let tapCount = 0, tapTimer = null;
+    document.getElementById("nutritionHeading").addEventListener("click", () => {
+      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => (tapCount = 0), 800);
+      if (tapCount >= 3) {
+        tapCount = 0; isChef = !isChef;
+        if (isChef) localStorage.setItem("ckc-chef", "1"); else localStorage.removeItem("ckc-chef");
+        updateShoppingUI();
+        document.getElementById("nutritionHeading").textContent = isChef ? "✓ Chef-Modus aktiviert (Bring! sichtbar)" : "Gäste-Ansicht aktiviert";
+        setTimeout(renderNutrition, 1800);
+      }
+    });
+
+    function updatePortionLabel() {
+      const label = U_SHORT.endsWith(".") ? `${portions} ${U_SHORT}` : `${portions} ${portions === 1 ? U_SING : U_PLUR}`;
+      document.getElementById("portionLabel").textContent = label;
+    }
+
+    function updatePortions(next) {
+      portions = Math.max(1, Math.min(12, next));
+      updatePortionLabel(); renderSpecs(); renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+    }
+    document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
+    document.getElementById("btnPlus").addEventListener("click", () => updatePortions(portions + 1));
+    document.getElementById("btnReset").addEventListener("click", () => { checked.clear(); renderIngredients(); updateShoppingUI(); });
+
+    updatePortionLabel(); renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+  </script>
+</body>
+</html>
