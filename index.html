@@ -81,11 +81,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
     body {
       background-color: var(--bg);
@@ -102,10 +98,7 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
-    .page {
-      max-width: 1040px;
-      margin: 0 auto;
-    }
+    .page { max-width: 1040px; margin: 0 auto; }
 
     .topbar {
       display: flex;
@@ -137,11 +130,7 @@
       display: inline-block;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       background: var(--surface);
@@ -159,17 +148,9 @@
       transition: all 0.15s;
     }
 
-    .icon-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
+    .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
 
-    .hero {
-      margin-bottom: 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .hero { margin-bottom: 34px; display: flex; flex-direction: column; gap: 12px; }
 
     .hero-title {
       font-family: var(--serif);
@@ -180,16 +161,13 @@
       color: var(--ink);
     }
 
-    .hero-title em {
-      font-style: italic;
-      color: var(--accent);
-    }
+    .hero-title em { font-style: italic; color: var(--accent); }
 
     .hero-sub {
       color: var(--ink-secondary);
       font-size: 16.5px;
-      max-width: 650px;
-      line-height: 1.58;
+      max-width: 630px;
+      line-height: 1.56;
     }
 
     .controls-panel {
@@ -201,21 +179,12 @@
       box-shadow: var(--shadow);
     }
 
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-wrap {
-      flex: 1;
-      min-width: 220px;
-      position: relative;
-    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-wrap { flex: 1; min-width: 220px; position: relative; }
 
     .search-input {
       width: 100%;
-      padding: 11px 38px 11px 38px;
+      padding: 11px 38px;
       border: 1px solid var(--line-strong);
       border-radius: 8px;
       background: var(--surface-warm);
@@ -226,10 +195,7 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .search-input:focus {
-      border-color: var(--ink);
-      background: var(--surface);
-    }
+    .search-input:focus { border-color: var(--ink); background: var(--surface); }
 
     .search-icon {
       position: absolute;
@@ -292,10 +258,7 @@
       transition: all 0.15s;
     }
 
-    .pill:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
 
     .pill.active {
       background: var(--btn-bg);
@@ -315,11 +278,7 @@
       margin-bottom: 16px;
     }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tag {
       font-family: var(--mono);
@@ -333,32 +292,19 @@
       border-radius: 5px;
     }
 
-    .tag.t-warm {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
+    .tag.t-warm { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .tag.t-sage { background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage); }
+    .tag.t-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
 
-    .tag.t-sage {
-      background: var(--sage-soft);
-      border-color: var(--sage-border);
-      color: var(--sage);
-    }
-
-    .tag.t-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
-
+    /* Showcase Card */
     .showcase-card {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 28px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
       border-radius: 14px;
-      padding: 30px;
+      padding: 28px;
       text-decoration: none;
       color: inherit;
       margin-bottom: 28px;
@@ -366,10 +312,7 @@
       transition: border-color 0.2s, transform 0.2s;
     }
 
-    .showcase-card:hover {
-      border-color: var(--ink);
-      transform: translateY(-2px);
-    }
+    .showcase-card:hover { border-color: var(--ink); transform: translateY(-2px); }
 
     .showcase-eyebrow {
       font-family: var(--mono);
@@ -388,7 +331,7 @@
       font-weight: 400;
       font-size: clamp(1.9rem, 3.4vw, 2.6rem);
       line-height: 1.08;
-      margin: 12px 0 12px;
+      margin: 12px 0;
       color: var(--ink);
     }
 
@@ -419,18 +362,36 @@
       background: var(--surface-warm);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .showcase-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .showcase-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      background: var(--surface-subtle);
     }
+
+    .showcase-img-wrap img,
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .showcase-card:hover .showcase-img-wrap img,
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .showcase-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .mini-spec-label {
       font-family: var(--mono);
@@ -459,11 +420,7 @@
       display: block;
     }
 
-    .ing-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .ing-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .ing-chip {
       font-size: 12px;
@@ -474,20 +431,16 @@
       border-radius: 5px;
     }
 
-    .card .ing-chip {
-      background: var(--surface-warm);
-      font-size: 11.5px;
-    }
+    .card .ing-chip { background: var(--surface-warm); font-size: 11.5px; }
 
+    /* Grid & Cards */
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 20px;
     }
 
-    .recipe-grid.two-up {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    .recipe-grid.two-up { grid-template-columns: repeat(2, 1fr); }
 
     .card {
       display: flex;
@@ -503,9 +456,15 @@
       transition: border-color 0.18s, transform 0.18s;
     }
 
-    .card:hover {
-      border-color: var(--ink);
-      transform: translateY(-2px);
+    .card:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    .card-img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      margin-bottom: 14px;
+      background: var(--surface-subtle);
     }
 
     .card-top {
@@ -513,7 +472,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card-num {
@@ -526,9 +485,9 @@
     .card-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 1.7rem;
+      font-size: 1.68rem;
       line-height: 1.12;
-      margin: 10px 0 9px;
+      margin: 8px 0 9px;
       color: var(--ink);
     }
 
@@ -542,6 +501,8 @@
       overflow: hidden;
       margin-bottom: 16px;
     }
+
+    .card.has-photo .card-desc { -webkit-line-clamp: 2; }
 
     .card-ings { margin-bottom: 18px; }
 
@@ -562,10 +523,7 @@
       color: var(--ink-secondary);
     }
 
-    .stat-group strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
+    .stat-group strong { color: var(--ink); font-weight: 500; }
 
     .arrow-circle {
       width: 28px;
@@ -603,11 +561,7 @@
       margin-bottom: 16px;
     }
 
-    .guest-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .guest-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
     .guest-feat h3 {
       font-family: var(--serif);
@@ -617,11 +571,7 @@
       color: var(--ink);
     }
 
-    .guest-feat p {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      line-height: 1.52;
-    }
+    .guest-feat p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.52; }
 
     .empty-state {
       background: var(--surface);
@@ -649,7 +599,7 @@
     <nav class="topbar">
       <span class="brand-kicker">
         <span class="brand-dot"></span>
-        <span id="uiKicker">Erprobte Rezepte · Klar gekocht</span>
+        <span id="uiKicker">Rezeptsammlung</span>
       </span>
       <div class="top-actions">
         <button type="button" class="icon-btn" id="randomBtn" style="display:none;" title="Zufälliges Rezept öffnen">
@@ -672,7 +622,7 @@
         <em id="uiTitleAccent">Club.</em>
       </h1>
       <p class="hero-sub" id="uiSubtitle">
-        Wohlfühlessen für jeden Tag – ehrlich aufgeschrieben, ohne Werbebanner und direkt zum Mitkochen am Herd oder Smartphone gedacht.
+        Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf.
       </p>
     </header>
 
@@ -687,7 +637,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Worauf hast du Lust? (Gericht, Zutat wie Spitzkohl, Ofen…)"
+            placeholder="Gericht, Zutat (z. B. Spitzkohl, Feta, Gnocchi) oder Gerät suchen…"
           />
           <button type="button" class="clear-btn" id="clearSearch" aria-label="Suche leeren">×</button>
         </div>
@@ -732,10 +682,10 @@
   <script>
     const COOKBOOK_INFO = {
       pageTitle: "Comfort Kitchen Club",
-      kicker: "Erprobte Rezepte · Klar gekocht",
+      kicker: "Rezeptsammlung",
       titleMain: "Comfort Kitchen",
       titleAccent: "Club.",
-      subtitle: "Wohlfühlessen für jeden Tag – ehrlich aufgeschrieben, ohne Werbebanner und direkt zum Mitkochen am Herd oder Smartphone gedacht."
+      subtitle: "Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf."
     };
 
     document.title = COOKBOOK_INFO.pageTitle;
@@ -778,38 +728,25 @@
     });
 
     function esc(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function tagColorClass(tag = "") {
       const t = tag.toLowerCase();
-      if (t.includes("protein") || t.includes("frisch") || t.includes("veggie") || t.includes("gemüse") || t.includes("glutenfrei")) {
-        return "t-sage";
-      }
-      if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) {
-        return "t-amber";
-      }
-      if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell") || t.includes("liebling")) {
-        return "t-warm";
-      }
+      if (t.includes("protein") || t.includes("frisch") || t.includes("vegetarisch") || t.includes("gemüse") || t.includes("glutenfrei")) return "t-sage";
+      if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) return "t-amber";
+      if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell")) return "t-warm";
       return "";
     }
 
     const PANTRY_IGNORE = new Set([
-      "salz", "pfeffer", "schwarzer pfeffer", "wasser", "öl", "olivenöl",
-      "rapsöl", "pflanzenöl", "sonnenblumenöl", "zucker", "prise salz"
+      "salz", "pfeffer", "schwarzer pfeffer", "salz & schwarzer pfeffer", "wasser",
+      "öl", "olivenöl", "rapsöl", "bratöl", "pflanzenöl", "sonnenblumenöl", "zucker", "prise salz"
     ]);
 
     function getKeyIngredients(ings = [], max = 5) {
       const clean = ings.filter((i) => !PANTRY_IGNORE.has(i.trim().toLowerCase()));
-      return {
-        shown: clean.slice(0, max),
-        rest: Math.max(0, clean.length - max)
-      };
+      return { shown: clean.slice(0, max), rest: Math.max(0, clean.length - max) };
     }
 
     let allRecipes = [];
@@ -822,9 +759,7 @@
 
       allRecipes.forEach((r) => {
         if (r.totalMin > 0 && r.totalMin <= 30) fastCount++;
-        (r.categories || []).forEach((c) => {
-          counts[c] = (counts[c] || 0) + 1;
-        });
+        (r.categories || []).forEach((c) => { counts[c] = (counts[c] || 0) + 1; });
       });
 
       const sortedCats = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "de"));
@@ -856,15 +791,16 @@
     }
 
     function renderShowcaseHTML(r, eyebrowText) {
-      const tags = (r.categories || [])
-        .map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`)
-        .join("");
-
+      const tags = (r.categories || []).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
       const { shown, rest } = getKeyIngredients(r.ingredients, 6);
       const ingChips = shown
         .map((i) => `<span class="ing-chip">${esc(i)}</span>`)
         .concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : [])
         .join("");
+
+      const sideVisualOrIngs = r.image
+        ? `<div class="showcase-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="eager" /></div>`
+        : (shown.length ? `<div><span class="ing-preview-label">Hauptzutaten</span><div class="ing-chips">${ingChips}</div></div>` : "");
 
       return `
         <a class="showcase-card" href="${r.url}">
@@ -876,6 +812,7 @@
             <span class="cta-inline">Zum Rezept →</span>
           </div>
           <div class="showcase-side">
+            ${r.image ? sideVisualOrIngs : ""}
             <div class="showcase-specs">
               <div>
                 <span class="mini-spec-label">Gesamtzeit</span>
@@ -894,25 +831,14 @@
                 <span class="mini-spec-val">${r.kcal ? r.kcal + " kcal" : "–"}</span>
               </div>
             </div>
-            ${
-              shown.length
-                ? `<div>
-                    <span class="ing-preview-label">Hauptzutaten</span>
-                    <div class="ing-chips">${ingChips}</div>
-                  </div>`
-                : ""
-            }
+            ${!r.image ? sideVisualOrIngs : ""}
           </div>
         </a>
       `;
     }
 
     function renderCardHTML(r, idx) {
-      const tags = (r.categories || [])
-        .slice(0, 3)
-        .map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`)
-        .join("");
-
+      const tags = (r.categories || []).slice(0, 3).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
       const { shown, rest } = getKeyIngredients(r.ingredients, 4);
       const ingChips = shown
         .map((i) => `<span class="ing-chip">${esc(i)}</span>`)
@@ -925,15 +851,16 @@
       if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
 
       return `
-        <a class="card" href="${r.url}">
+        <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
           <div>
+            ${r.image ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" /></div>` : ""}
             <div class="card-top">
               <div class="card-tags">${tags}</div>
               <span class="card-num">NR. ${String(idx).padStart(2, "0")}</span>
             </div>
             <h2 class="card-title">${esc(r.title)}</h2>
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
-            ${shown.length ? `<div class="card-ings"><div class="ing-chips">${ingChips}</div></div>` : ""}
+            ${!r.image && shown.length ? `<div class="card-ings"><div class="ing-chips">${ingChips}</div></div>` : ""}
           </div>
           <div class="card-stats">
             <div class="stat-group">${stats.join("") || "<span>Rezept öffnen</span>"}</div>
@@ -960,15 +887,7 @@
           return false;
         }
         if (!query) return true;
-        const haystack = [
-          r.title,
-          r.summary,
-          r.equipment,
-          ...(r.categories || []),
-          ...(r.ingredients || [])
-        ]
-          .join(" ")
-          .toLowerCase();
+        const haystack = [r.title, r.summary, r.equipment, ...(r.categories || []), ...(r.ingredients || [])].join(" ").toLowerCase();
         return query.split(/\s+/).every((word) => haystack.includes(word));
       });
 
@@ -979,19 +898,14 @@
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
-      document.getElementById("activeFilterHint").textContent =
-        activeCategory !== "Alle" ? `Filter: ${activeCategory}` : "";
+      document.getElementById("activeFilterHint").textContent = activeCategory !== "Alle" ? `Filter: ${activeCategory}` : "";
 
       if (!filtered.length) {
         featuredZone.innerHTML = "";
         gridHeader.style.display = "flex";
         document.getElementById("resultCount").textContent = "0 Treffer";
         container.className = "";
-        container.innerHTML = `
-          <div class="empty-state">
-            <p>Kein passendes Gericht gefunden. Probier einen anderen Suchbegriff oder setze den Filter zurück.</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="empty-state"><p>Kein passendes Gericht gefunden.</p></div>`;
         return;
       }
 
