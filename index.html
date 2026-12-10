@@ -19,10 +19,9 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header home-header" id="siteHeader">
     <div class="header-inner">
       <a href="#" class="brand-nav" id="homeTopLink">
-        <span id="topCountHome" style="font-size:13px;font-weight:500;color:var(--ink-muted);"></span>
         <span class="brand-name" id="topBrandScroll" style="display:none;">Comfort Kitchen <em>Club.</em></span>
       </a>
       <div class="top-actions">
@@ -49,7 +48,7 @@
         <em id="uiTitleAccent">Club.</em>
       </h1>
       <p class="hero-sub" id="uiSubtitle">
-        Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf.
+        Eine Sammlung erprobter Alltagsgerichte.
       </p>
     </header>
 
@@ -68,7 +67,6 @@
           <select id="sortSelect" class="sort-select" aria-label="Sortierung">
             <option value="date">Neueste zuerst</option>
             <option value="time">Schnellste zuerst</option>
-            <option value="protein">Meistes Eiweiß</option>
             <option value="az">Alphabetisch (A–Z)</option>
           </select>
         </div>
@@ -107,7 +105,7 @@
       pageTitle: "Comfort Kitchen Club",
       titleMain: "Comfort Kitchen",
       titleAccent: "Club.",
-      subtitle: "Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf."
+      subtitle: "Eine Sammlung erprobter Alltagsgerichte."
     };
 
     document.title = COOKBOOK_INFO.pageTitle;
@@ -115,13 +113,13 @@
     document.getElementById("uiTitleAccent").textContent = COOKBOOK_INFO.titleAccent;
     document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
 
+    const siteHeader = document.getElementById("siteHeader");
     const heroEl = document.getElementById("heroSection");
-    const topCount = document.getElementById("topCountHome");
     const topBrand = document.getElementById("topBrandScroll");
     if ("IntersectionObserver" in window && heroEl) {
       new IntersectionObserver(([entry]) => {
         const scrolledPast = !entry.isIntersecting;
-        topCount.style.display = scrolledPast ? "none" : "inline";
+        siteHeader.classList.toggle("is-scrolled", scrolledPast);
         topBrand.style.display = scrolledPast ? "inline" : "none";
       }, { threshold: 0.15 }).observe(heroEl);
     }
@@ -167,30 +165,40 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function roundTo5(mins) {
+      return Math.max(5, Math.round(mins / 5) * 5);
+    }
+
+    function formatYield(r) {
+      const n = Number(r.servings || 0);
+      if (!n) return "";
+      if (r.unitPlural && r.unitSingular) return `${n} ${n === 1 ? r.unitSingular : r.unitPlural}`;
+      return `${n} ${n === 1 ? "Portion" : "Portionen"}`;
+    }
+
     let allRecipes = [];
     let activeCategory = "Alle";
     const QUICK_30 = "Unter 30 Min.";
+    const PRIMARY_FILTERS = ["Airfryer", "Ofen", "Pfanne", "One-Pot", "Vegetarisch"];
 
     function buildFilterTabs() {
-      const counts = {};
       let fastCount = 0;
+      const counts = {};
       allRecipes.forEach((r) => {
         if ((r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell")) fastCount++;
         (r.categories || []).forEach((c) => {
-          if (c !== "Schnell") counts[c] = (counts[c] || 0) + 1;
+          if (PRIMARY_FILTERS.includes(c)) counts[c] = (counts[c] || 0) + 1;
         });
       });
-
-      const meaningfulCats = Object.keys(counts)
-        .filter((c) => counts[c] < allRecipes.length)
-        .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "de"));
 
       const tabsWrap = document.getElementById("filterTabs");
       tabsWrap.innerHTML = "";
 
       const items = ["Alle"];
       if (fastCount > 0 && fastCount < allRecipes.length) items.push(QUICK_30);
-      meaningfulCats.forEach((c) => items.push(c));
+      PRIMARY_FILTERS.forEach((c) => {
+        if (counts[c] && counts[c] < allRecipes.length) items.push(c);
+      });
 
       items.forEach((key) => {
         const btn = document.createElement("button");
@@ -205,9 +213,9 @@
     function renderCardHTML(r) {
       const titleHtml = r.titleDisplay || esc(r.title);
       const stats = [];
-      if (r.totalMin) stats.push(`<span><strong>${r.totalMin} Min.</strong></span>`);
-      if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
-      if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
+      if (r.totalMin) stats.push(`<span>ca. ${roundTo5(r.totalMin)} Min.</span>`);
+      const yieldTxt = formatYield(r);
+      if (yieldTxt) stats.push(`<span>${esc(yieldTxt)}</span>`);
 
       return `
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
@@ -244,7 +252,6 @@
       filtered.sort((a, b) => {
         if (sortBy === "az") return a.title.localeCompare(b.title, "de");
         if (sortBy === "time") return (a.totalMin || 999) - (b.totalMin || 999);
-        if (sortBy === "protein") return (b.protein || 0) - (a.protein || 0);
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
@@ -264,7 +271,6 @@
         if (!res.ok) throw new Error("Kein Index");
         const data = await res.json();
         allRecipes = data.recipes || [];
-        topCount.textContent = `${allRecipes.length} ${allRecipes.length === 1 ? "Rezept" : "Rezepte"}`;
 
         const rndBtn = document.getElementById("randomBtn");
         if (allRecipes.length > 1) {
