@@ -4,13 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Rezepte" />
-  <title>Rezeptsammlung</title>
+  <meta name="apple-mobile-web-app-title" content="Küche & Rezepte" />
+  <title>Küche & Rezepte</title>
   <script>
     (function () {
-      const saved = localStorage.getItem("cookbook-theme");
-      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      // Hell ist immer Standard (außer der Nutzer schaltet aktiv auf Dunkel um)
+      let saved = localStorage.getItem("cookbook-theme-v2");
+      if (!saved) {
+        saved = "light";
+        localStorage.setItem("cookbook-theme-v2", "light");
+      }
+      localStorage.setItem("cookbook-theme", saved);
+      document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,18 +23,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F4EF;
+      --bg: #F6F3EC;
+      --bg-glow: rgba(180, 76, 39, 0.055);
       --dot: rgba(25, 24, 23, 0.055);
       --surface: #FFFFFF;
-      --surface-subtle: #EFECE6;
+      --surface-subtle: #EFECE5;
+      --surface-warm: #FAF7F2;
       --ink: #191817;
       --ink-secondary: #57534E;
-      --ink-muted: #8C867E;
-      --line: #E4E0D8;
-      --line-strong: #CEC7BB;
+      --ink-muted: #8A847B;
+      --line: #E4DFD6;
+      --line-strong: #CCC5B8;
       --btn-bg: #191817;
       --btn-fg: #FFFFFF;
-      --accent-warm: #B44C27;
+      --accent: #B44C27;
+      --accent-soft: #FCEFE9;
+      --accent-border: #F0D2C5;
+      --sage: #2D6A4F;
+      --sage-soft: #EAF4EE;
+      --sage-border: #C7E0D2;
+      --amber: #8C5A12;
+      --amber-soft: #FBF3E2;
+      --amber-border: #EAD6AE;
+      --shadow: 0 10px 30px rgba(25, 24, 23, 0.045);
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -37,9 +53,11 @@
 
     [data-theme="dark"] {
       --bg: #151413;
+      --bg-glow: rgba(224, 122, 84, 0.06);
       --dot: rgba(255, 250, 240, 0.04);
       --surface: #1E1C1A;
       --surface-subtle: #282522;
+      --surface-warm: #23201D;
       --ink: #EDEAE4;
       --ink-secondary: #B5AFA6;
       --ink-muted: #807A72;
@@ -47,7 +65,16 @@
       --line-strong: #423D37;
       --btn-bg: #EDEAE4;
       --btn-fg: #151413;
-      --accent-warm: #E07A54;
+      --accent: #E07A54;
+      --accent-soft: #2C1E19;
+      --accent-border: #4A2E24;
+      --sage: #63C393;
+      --sage-soft: #172820;
+      --sage-border: #254234;
+      --amber: #E2AE58;
+      --amber-soft: #2A2216;
+      --amber-border: #473820;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,13 +86,16 @@
 
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--bg-glow), transparent 65%),
+        radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 100% 520px, 20px 20px;
+      background-repeat: no-repeat, repeat;
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
       line-height: 1.6;
-      padding: 28px 20px 80px;
+      padding: 24px 20px 72px;
       transition: background-color 0.2s, color 0.2s;
     }
 
@@ -74,12 +104,14 @@
       margin: 0 auto;
     }
 
-    /* Top Utility Bar */
+    /* Top Masthead */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
@@ -89,14 +121,31 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--line-strong);
       color: var(--ink-secondary);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 6px 11px;
       font-family: var(--mono);
       font-size: 11.5px;
@@ -104,7 +153,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s, color 0.15s;
+      text-decoration: none;
+      transition: all 0.15s;
     }
 
     .icon-btn:hover {
@@ -112,38 +162,48 @@
       color: var(--ink);
     }
 
-    /* Editorial Hero */
+    /* Editorial Landing Hero */
     .hero {
-      margin-bottom: 32px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .hero-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      margin-bottom: 10px;
+      font-size: clamp(2.7rem, 6vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
     }
 
     .hero-sub {
       color: var(--ink-secondary);
-      font-size: 15.5px;
-      max-width: 600px;
+      font-size: 16.5px;
+      max-width: 650px;
+      line-height: 1.58;
     }
 
-    /* Controls: Search, Sort & Filter Pills */
+    /* Search & Filter Command Bar */
     .controls-panel {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px 18px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
     }
 
     .search-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -155,35 +215,54 @@
 
     .search-input {
       width: 100%;
-      padding: 10px 14px 10px 36px;
+      padding: 11px 38px 11px 38px;
       border: 1px solid var(--line-strong);
-      border-radius: 7px;
-      background: var(--bg);
+      border-radius: 8px;
+      background: var(--surface-warm);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 14.5px;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
 
     .search-input:focus {
       border-color: var(--ink);
+      background: var(--surface);
     }
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-muted);
       pointer-events: none;
     }
 
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
     .sort-select {
-      padding: 10px 12px;
+      padding: 10px 13px;
       border: 1px solid var(--line-strong);
-      border-radius: 7px;
-      background: var(--bg);
+      border-radius: 8px;
+      background: var(--surface-warm);
       color: var(--ink);
       font-family: var(--mono);
       font-size: 12px;
@@ -206,8 +285,8 @@
       color: var(--ink-secondary);
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.04em;
-      padding: 4px 11px;
+      letter-spacing: 0.03em;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
@@ -224,21 +303,197 @@
       color: var(--btn-fg);
     }
 
-    .meta-bar {
+    /* Section Divider */
+    .section-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       color: var(--ink-muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    /* Recipe Grid */
+    /* Tinted Tags */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--ink-secondary);
+      padding: 2.5px 8px;
+      border-radius: 5px;
+    }
+
+    .tag.t-warm {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .tag.t-sage {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--sage);
+    }
+
+    .tag.t-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Featured Wide Showcase Card */
+    .showcase-card {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 30px;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .showcase-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .showcase-eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .showcase-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      line-height: 1.08;
+      margin: 12px 0 12px;
+      color: var(--ink);
+    }
+
+    .showcase-desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+      margin-bottom: 22px;
+    }
+
+    .cta-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 7px;
+      transition: opacity 0.15s;
+    }
+
+    .showcase-card:hover .cta-inline {
+      opacity: 0.88;
+    }
+
+    .showcase-side {
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .showcase-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-spec-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .mini-spec-val {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Ingredient Preview Chips */
+    .ing-preview-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .ing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ing-chip {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .card .ing-chip {
+      background: var(--surface-warm);
+      font-size: 11.5px;
+    }
+
+    /* Boutique Recipe Grid */
     .recipe-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 20px;
+    }
+
+    .recipe-grid.two-up {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .card {
@@ -247,10 +502,11 @@
       justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 22px;
       text-decoration: none;
       color: inherit;
+      box-shadow: var(--shadow);
       transition: border-color 0.18s, transform 0.18s;
     }
 
@@ -262,92 +518,138 @@
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag {
+    .card-num {
       font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--surface-subtle);
-      color: var(--ink-secondary);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    .card-time {
-      font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-muted);
-      white-space: nowrap;
+      letter-spacing: 0.06em;
     }
 
     .card-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       line-height: 1.12;
-      margin-bottom: 10px;
+      margin: 10px 0 9px;
       color: var(--ink);
     }
 
     .card-desc {
-      font-size: 13.8px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.52;
+      line-height: 1.54;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-ings {
       margin-bottom: 18px;
     }
 
-    .card-footer {
+    .card-stats {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-top: 13px;
+      justify-content: space-between;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
+      gap: 10px;
+    }
+
+    .stat-group {
+      display: flex;
+      gap: 16px;
       font-family: var(--mono);
       font-size: 11.5px;
       color: var(--ink-secondary);
     }
 
-    .macros-inline strong {
+    .stat-group strong {
       color: var(--ink);
       font-weight: 500;
     }
 
-    .card-arrow {
-      color: var(--ink-muted);
-      transition: transform 0.15s, color 0.15s;
+    .arrow-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      transition: all 0.15s;
     }
 
-    .card:hover .card-arrow {
-      transform: translateX(3px);
+    .card:hover .arrow-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateX(2px);
+    }
+
+    /* Guest Colophon Footer */
+    .guest-footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .guest-footer-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .guest-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .guest-feat h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.3rem;
+      margin-bottom: 5px;
       color: var(--ink);
+    }
+
+    .guest-feat p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.52;
     }
 
     .empty-state {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 36px 24px;
+      border-radius: 12px;
+      padding: 40px 24px;
       text-align: center;
       color: var(--ink-secondary);
     }
 
+    @media (max-width: 820px) {
+      .showcase-card { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+      .recipe-grid.two-up { grid-template-columns: 1fr; }
+      .guest-features { grid-template-columns: 1fr; gap: 18px; }
+    }
+
     @media (max-width: 600px) {
-      body { padding: 18px 14px 60px; }
+      body { padding: 16px 14px 56px; }
       .recipe-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -355,24 +657,39 @@
 <body>
   <div class="page">
     <nav class="topbar">
-      <span class="brand-kicker">Kochbuch · Rezeptsammlung</span>
-      <button type="button" class="icon-btn" id="themeToggle" aria-label="Darstellung wechseln">
-        <span id="themeIcon">☾</span>
-        <span id="themeLabel">Dunkel</span>
-      </button>
+      <span class="brand-kicker">
+        <span class="brand-dot"></span>
+        <span id="uiKicker">Aus der Küche · Erprobte Rezepte</span>
+      </span>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="randomBtn" style="display:none;" title="Zufälliges Rezept öffnen">
+          <span>🎲</span>
+          <span>Überrasch mich</span>
+        </button>
+        <button type="button" class="icon-btn" id="shareBtn">
+          <span id="shareLabel">Link teilen</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Darstellung wechseln">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel">Dunkel</span>
+        </button>
+      </div>
     </nav>
 
     <header class="hero">
-      <h1 class="hero-title">Alle Rezepte</h1>
-      <p class="hero-sub">
-        Alltagstaugliche Gerichte mit klaren Arbeitsschritten, Portionsrechner, Timern und direkter Bring!-Übergabe.
+      <h1 class="hero-title">
+        <span id="uiTitleMain">Gutes Essen,</span>
+        <em id="uiTitleAccent">klar gekocht.</em>
+      </h1>
+      <p class="hero-sub" id="uiSubtitle">
+        Eine kuratierte Sammlung liebgewonnener Alltags- und Schmorgerichte – ehrlich aufgeschrieben, ohne Werbebanner und direkt zum Mitkochen am Herd oder Smartphone gedacht.
       </p>
     </header>
 
-    <section class="controls-panel" aria-label="Suche und Filter">
+    <section class="controls-panel" aria-label="Rezepte durchsuchen">
       <div class="search-row">
         <div class="search-wrap">
-          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -380,29 +697,67 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Rezept, Zutat (z. B. Spitzkohl) oder Gerät suchen…"
+            placeholder="Worauf hast du Lust? (Gericht, Zutat wie Spitzkohl, Ofen…)"
           />
+          <button type="button" class="clear-btn" id="clearSearch" aria-label="Suche leeren">×</button>
         </div>
         <select id="sortSelect" class="sort-select" aria-label="Sortierung">
           <option value="date">Neueste zuerst</option>
-          <option value="az">Alphabetisch (A–Z)</option>
-          <option value="time">Kürzeste Zeit</option>
+          <option value="time">Schnellste zuerst</option>
           <option value="protein">Meistes Eiweiß</option>
+          <option value="az">Alphabetisch (A–Z)</option>
         </select>
       </div>
       <div class="filter-pills" id="filterPills"></div>
     </section>
 
-    <div class="meta-bar">
-      <span id="resultCount">Lade Rezepte…</span>
+    <div id="featuredZone"></div>
+
+    <div class="section-bar" id="gridHeader">
+      <span id="resultCount">Lade Sammlung…</span>
       <span id="activeFilterHint"></span>
     </div>
 
-    <main id="recipeContainer" class="recipe-grid"></main>
+    <main id="recipeContainer"></main>
+
+    <footer class="guest-footer">
+      <div class="guest-footer-kicker">Hinweise zum Mitkochen</div>
+      <div class="guest-features">
+        <div class="guest-feat">
+          <h3>Portionen live umrechnen</h3>
+          <p>Alle Mengenangaben – auch direkt innerhalb der einzelnen Zubereitungsschritte – passen sich sofort an deine Personenzahl an.</p>
+        </div>
+        <div class="guest-feat">
+          <h3>Entspannt am Herd</h3>
+          <p>Vorhandene Zutaten abhaken, Garzeiten per eingebautem Timer starten und das Display beim Kochen eingeschaltet lassen.</p>
+        </div>
+        <div class="guest-feat">
+          <h3>Einkaufsliste &amp; Druck</h3>
+          <p>Offene Zutaten lassen sich direkt an die Bring!-Einkaufsliste übergeben oder sauber auf eine DIN-A4-Seite ausdrucken.</p>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <script>
-    // Theme Toggle
+    // =========================================================================
+    // HIER KANNST DU JEDERZEIT DEINEN TITEL & BEGRÜSSUNGSTEXT ANPASSEN:
+    // =========================================================================
+    const COOKBOOK_INFO = {
+      pageTitle: "Küche & Rezepte",
+      kicker: "Aus der Küche · Erprobte Rezepte",
+      titleMain: "Gutes Essen,",
+      titleAccent: "klar gekocht.",
+      subtitle: "Eine kuratierte Sammlung liebgewonnener Alltags- und Schmorgerichte – ehrlich aufgeschrieben, ohne Werbebanner und direkt zum Mitkochen am Herd oder Smartphone gedacht."
+    };
+
+    document.title = COOKBOOK_INFO.pageTitle;
+    document.getElementById("uiKicker").textContent = COOKBOOK_INFO.kicker;
+    document.getElementById("uiTitleMain").textContent = COOKBOOK_INFO.titleMain;
+    document.getElementById("uiTitleAccent").textContent = COOKBOOK_INFO.titleAccent;
+    document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
+
+    // Theme Toggle (Hell = Standard, synchron mit allen Rezepten)
     const themeBtn = document.getElementById("themeToggle");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -415,17 +770,73 @@
       const curr = document.documentElement.getAttribute("data-theme");
       const next = curr === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("cookbook-theme-v2", next);
       localStorage.setItem("cookbook-theme", next);
       syncThemeUI();
     });
 
-    // Data & Filtering
+    // Teilen-Button
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href;
+      const lbl = document.getElementById("shareLabel");
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: COOKBOOK_INFO.pageTitle, url });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        lbl.textContent = "Link kopiert ✓";
+        setTimeout(() => (lbl.textContent = "Link teilen"), 2200);
+      } catch (_) {}
+    });
+
+    function esc(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function tagColorClass(tag = "") {
+      const t = tag.toLowerCase();
+      if (t.includes("protein") || t.includes("frisch") || t.includes("veggie") || t.includes("gemüse") || t.includes("glutenfrei")) {
+        return "t-sage";
+      }
+      if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) {
+        return "t-amber";
+      }
+      if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell") || t.includes("liebling")) {
+        return "t-warm";
+      }
+      return "";
+    }
+
+    const PANTRY_IGNORE = new Set([
+      "salz", "pfeffer", "schwarzer pfeffer", "wasser", "öl", "olivenöl",
+      "rapsöl", "pflanzenöl", "sonnenblumenöl", "zucker", "prise salz"
+    ]);
+
+    function getKeyIngredients(ings = [], max = 5) {
+      const clean = ings.filter((i) => !PANTRY_IGNORE.has(i.trim().toLowerCase()));
+      return {
+        shown: clean.slice(0, max),
+        rest: Math.max(0, clean.length - max)
+      };
+    }
+
     let allRecipes = [];
     let activeCategory = "Alle";
+    const QUICK_30 = "⚡ Bis 30 Min.";
 
     function buildFilterPills() {
       const counts = {};
+      let fastCount = 0;
+
       allRecipes.forEach((r) => {
+        if (r.totalMin > 0 && r.totalMin <= 30) fastCount++;
         (r.categories || []).forEach((c) => {
           counts[c] = (counts[c] || 0) + 1;
         });
@@ -435,33 +846,132 @@
       const pillsWrap = document.getElementById("filterPills");
       pillsWrap.innerHTML = "";
 
-      if (sortedCats.length === 0) {
+      if (sortedCats.length === 0 && fastCount === 0) {
         pillsWrap.style.display = "none";
         return;
       }
       pillsWrap.style.display = "flex";
 
-      ["Alle", ...sortedCats].forEach((cat) => {
+      const items = [{ key: "Alle", label: `Alle (${allRecipes.length})` }];
+      if (fastCount > 0) items.push({ key: QUICK_30, label: `${QUICK_30} (${fastCount})` });
+      sortedCats.forEach((c) => items.push({ key: c, label: `${c} (${counts[c]})` }));
+
+      items.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pill" + (activeCategory === cat ? " active" : "");
-        btn.textContent = cat === "Alle" ? `Alle (${allRecipes.length})` : `${cat} (${counts[cat]})`;
+        btn.className = "pill" + (activeCategory === item.key ? " active" : "");
+        btn.textContent = item.label;
         btn.addEventListener("click", () => {
-          activeCategory = cat;
+          activeCategory = item.key;
           buildFilterPills();
-          renderGrid();
+          renderView();
         });
         pillsWrap.appendChild(btn);
       });
     }
 
-    function renderGrid() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    function renderShowcaseHTML(r, eyebrowText) {
+      const tags = (r.categories || [])
+        .map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`)
+        .join("");
+
+      const { shown, rest } = getKeyIngredients(r.ingredients, 6);
+      const ingChips = shown
+        .map((i) => `<span class="ing-chip">${esc(i)}</span>`)
+        .concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : [])
+        .join("");
+
+      return `
+        <a class="showcase-card" href="${r.url}">
+          <div>
+            <div class="showcase-eyebrow">★ ${esc(eyebrowText)}</div>
+            <div class="card-tags">${tags}</div>
+            <h2 class="showcase-title">${esc(r.title)}</h2>
+            ${r.summary ? `<p class="showcase-desc">${esc(r.summary)}</p>` : ""}
+            <span class="cta-inline">Zum Rezept →</span>
+          </div>
+          <div class="showcase-side">
+            <div class="showcase-specs">
+              <div>
+                <span class="mini-spec-label">Gesamtzeit</span>
+                <span class="mini-spec-val">${r.totalMin ? r.totalMin + " Min." : "–"}</span>
+              </div>
+              <div>
+                <span class="mini-spec-label">Portionen</span>
+                <span class="mini-spec-val">${r.servings ? r.servings + " Port." : "Flexibel"}</span>
+              </div>
+              <div>
+                <span class="mini-spec-label">Eiweiß / Port.</span>
+                <span class="mini-spec-val">${r.protein ? r.protein + " g" : "–"}</span>
+              </div>
+              <div>
+                <span class="mini-spec-label">Energie / Port.</span>
+                <span class="mini-spec-val">${r.kcal ? r.kcal + " kcal" : "–"}</span>
+              </div>
+            </div>
+            ${
+              shown.length
+                ? `<div>
+                    <span class="ing-preview-label">Hauptzutaten</span>
+                    <div class="ing-chips">${ingChips}</div>
+                  </div>`
+                : ""
+            }
+          </div>
+        </a>
+      `;
+    }
+
+    function renderCardHTML(r, idx) {
+      const tags = (r.categories || [])
+        .slice(0, 3)
+        .map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`)
+        .join("");
+
+      const { shown, rest } = getKeyIngredients(r.ingredients, 4);
+      const ingChips = shown
+        .map((i) => `<span class="ing-chip">${esc(i)}</span>`)
+        .concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : [])
+        .join("");
+
+      const stats = [];
+      if (r.totalMin) stats.push(`<span><strong>${r.totalMin}</strong> Min.</span>`);
+      if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
+      if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
+
+      return `
+        <a class="card" href="${r.url}">
+          <div>
+            <div class="card-top">
+              <div class="card-tags">${tags}</div>
+              <span class="card-num">NR. ${String(idx).padStart(2, "0")}</span>
+            </div>
+            <h2 class="card-title">${esc(r.title)}</h2>
+            ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
+            ${shown.length ? `<div class="card-ings"><div class="ing-chips">${ingChips}</div></div>` : ""}
+          </div>
+          <div class="card-stats">
+            <div class="stat-group">${stats.join("") || "<span>Rezept öffnen</span>"}</div>
+            <span class="arrow-circle">→</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderView() {
+      const searchEl = document.getElementById("searchInput");
+      const query = searchEl.value.trim().toLowerCase();
+      document.getElementById("clearSearch").style.display = query ? "inline-flex" : "none";
+
       const sortBy = document.getElementById("sortSelect").value;
+      const featuredZone = document.getElementById("featuredZone");
+      const gridHeader = document.getElementById("gridHeader");
       const container = document.getElementById("recipeContainer");
 
       let filtered = allRecipes.filter((r) => {
-        if (activeCategory !== "Alle" && !(r.categories || []).includes(activeCategory)) {
+        if (activeCategory === QUICK_30) {
+          if (!(r.totalMin > 0 && r.totalMin <= 30)) return false;
+        } else if (activeCategory !== "Alle" && !(r.categories || []).includes(activeCategory)) {
           return false;
         }
         if (!query) return true;
@@ -484,76 +994,79 @@
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
-      document.getElementById("resultCount").textContent =
-        `${filtered.length} ${filtered.length === 1 ? "Rezept" : "Rezepte"}`;
       document.getElementById("activeFilterHint").textContent =
         activeCategory !== "Alle" ? `Filter: ${activeCategory}` : "";
 
       if (!filtered.length) {
+        featuredZone.innerHTML = "";
+        gridHeader.style.display = "flex";
+        document.getElementById("resultCount").textContent = "0 Treffer";
         container.className = "";
         container.innerHTML = `
           <div class="empty-state">
-            <p>Keine passenden Rezepte gefunden.</p>
+            <p>Kein passendes Gericht gefunden. Probier einen anderen Suchbegriff oder setze den Filter zurück.</p>
           </div>
         `;
         return;
       }
 
-      container.className = "recipe-grid";
-      container.innerHTML = filtered
-        .map((r) => {
-          const tags = (r.categories || [])
-            .slice(0, 3)
-            .map((t) => `<span class="tag">${t}</span>`)
-            .join("");
+      // Fall 1: Genau 1 Rezept -> Große Magazin-Karte über die volle Breite (kein leeres Raster!)
+      if (filtered.length === 1) {
+        const label = !query && activeCategory === "Alle" ? "Frisch aus der Küche" : "Passendes Rezept";
+        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], label);
+        gridHeader.style.display = "none";
+        container.className = "";
+        container.innerHTML = "";
+        return;
+      }
 
-          const timeLabel = r.totalMin ? `${r.totalMin} Min.` : "";
-          const macroParts = [];
-          if (r.protein) macroParts.push(`<strong>${r.protein} g</strong> Eiweiß`);
-          if (r.kcal) macroParts.push(`${r.kcal} kcal`);
-          const macroHtml = macroParts.length ? macroParts.join(" · ") : (r.equipment || "Rezept öffnen");
+      // Fall 2: Ab 3+ Rezepten auf der ungefilterten Startansicht -> Neuestes als Highlight oben + Raster darunter
+      const showSpotlight = !query && activeCategory === "Alle" && sortBy === "date" && filtered.length >= 3;
+      let gridItems = filtered;
 
-          return `
-            <a class="card" href="${r.url}">
-              <div>
-                <div class="card-top">
-                  <div class="card-tags">${tags}</div>
-                  ${timeLabel ? `<span class="card-time">${timeLabel}</span>` : ""}
-                </div>
-                <h2 class="card-title">${r.title}</h2>
-                ${r.summary ? `<p class="card-desc">${r.summary}</p>` : ""}
-              </div>
-              <div class="card-footer">
-                <span class="macros-inline">${macroHtml}</span>
-                <span class="card-arrow">→</span>
-              </div>
-            </a>
-          `;
-        })
-        .join("");
+      if (showSpotlight) {
+        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], "Neu in der Sammlung");
+        gridItems = filtered.slice(1);
+        document.getElementById("resultCount").textContent = `Weitere Gerichte (${gridItems.length})`;
+      } else {
+        featuredZone.innerHTML = "";
+        document.getElementById("resultCount").textContent = `${filtered.length} Gerichte`;
+      }
+
+      gridHeader.style.display = "flex";
+      container.className = gridItems.length === 2 ? "recipe-grid two-up" : "recipe-grid";
+      container.innerHTML = gridItems.map((r, i) => renderCardHTML(r, i + 1)).join("");
     }
 
     async function loadRecipes() {
       try {
         const res = await fetch(`./recipes.json?v=${Date.now()}`);
-        if (!res.ok) throw new Error("Noch kein Index vorhanden");
+        if (!res.ok) throw new Error("Kein Index");
         const data = await res.json();
         allRecipes = data.recipes || [];
+
+        const rndBtn = document.getElementById("randomBtn");
+        if (allRecipes.length > 1) {
+          rndBtn.style.display = "inline-flex";
+          rndBtn.addEventListener("click", () => {
+            const pick = allRecipes[Math.floor(Math.random() * allRecipes.length)];
+            if (pick) window.location.href = pick.url;
+          });
+        }
+
         buildFilterPills();
-        renderGrid();
+        renderView();
       } catch (_) {
-        document.getElementById("resultCount").textContent = "Bereit für den ersten Upload";
-        document.getElementById("recipeContainer").className = "";
-        document.getElementById("recipeContainer").innerHTML = `
-          <div class="empty-state">
-            <p>Sobald GitHub Pages aktiv ist, erscheinen hier automatisch alle HTML-Dateien aus deinem Ordner <strong>rezepte/</strong>.</p>
-          </div>
-        `;
+        document.getElementById("resultCount").textContent = "Sammlung wird vorbereitet";
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderGrid);
-    document.getElementById("sortSelect").addEventListener("change", renderGrid);
+    document.getElementById("searchInput").addEventListener("input", renderView);
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderView();
+    });
+    document.getElementById("sortSelect").addEventListener("change", renderView);
     loadRecipes();
   </script>
 </body>
