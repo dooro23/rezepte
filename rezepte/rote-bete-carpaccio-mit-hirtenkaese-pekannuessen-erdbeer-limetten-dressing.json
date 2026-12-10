@@ -1,0 +1,191 @@
+{
+  "title": "Rote-Bete-Carpaccio mit Hirtenkäse, Pekannüssen & Erdbeer-Limetten-Dressing",
+  "titleDisplay": "Rote-Bete-<em>Carpaccio</em> mit Hirtenkäse &amp; Pekannüssen",
+  "summary": "Dünne Scheiben eingelegter Roter Bete mit gerösteten Pekannüssen, zerbrochenem Hirtenkäse, frischer Minze, Basilikum und einer fruchtigen Erdbeer-Limetten-Senf-Vinaigrette.",
+  "categories": [
+    "Schnell",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 12,
+  "cookMin": 3,
+  "servings": 2,
+  "equipment": "Kleine Pfanne & große Servierplatte",
+  "date": "2026-09-12",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Röstzeit",
+      "value": "3 Min. (Pfanne)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Kleine Pfanne & Servierplatte"
+    }
+  ],
+  "macros": {
+    "kcal": 715,
+    "protein": 24,
+    "carbs": 24,
+    "fat": 58,
+    "fiber": 6
+  },
+  "ingredients": [
+    {
+      "id": "rote_bete",
+      "n": "Eingelegte Rote Bete (Scheiben)",
+      "bringName": "Rote Bete",
+      "qty": 430,
+      "unit": "g",
+      "bringNote": "1 großes Glas (Abtropfgewicht)",
+      "prep": "gut abgetropft und auf Küchenpapier trocken getupft"
+    },
+    {
+      "id": "hirtenkaese",
+      "n": "Hirtenkäse",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "grob mit den Händen zerbrochen"
+    },
+    {
+      "id": "pekannuesse",
+      "n": "Pekannüsse",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "minze",
+      "n": "Minze",
+      "qty": 4,
+      "unit": "Zweig|Zweige",
+      "bringNote": "frisch",
+      "prep": "Blätter abgezupft"
+    },
+    {
+      "id": "basilikum",
+      "n": "Basilikum",
+      "qty": 4,
+      "unit": "Zweig|Zweige",
+      "bringNote": "frisch",
+      "prep": "Blätter abgezupft"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 6,
+      "unit": "EL",
+      "bringNote": "nativ extra",
+      "prep": "für das Dressing"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "marmelade",
+      "n": "Erdbeer-Limetten-Marmelade",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "gehäuft",
+      "prep": "alternativ Erdbeer- oder Himbeerfruchtaufstrich"
+    },
+    {
+      "id": "senf",
+      "n": "Senf",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "mittelscharf",
+      "prep": "mittelscharf"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "grob gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Rote Bete anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Rote Bete",
+          "qty": 430,
+          "unit": "g"
+        }
+      ],
+      "text": "Die eingelegte Rote Bete in einem Sieb gründlich abtropfen lassen und mit Küchenpapier trocken tupfen, damit das Dressing später gut haftet. Die Scheiben flach und leicht überlappend auf einer großen Platte auslegen."
+    },
+    {
+      "num": 2,
+      "title": "Nüsse rösten",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "Pekannüsse",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "text": "Die grob gehackten Pekannüsse in einer fettfreien Pfanne bei mittlerer Hitze unter stetem Schwenken 2 bis 3 Minuten rösten, bis sie intensiv duften. Auf einem Teller vollständig abkühlen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Dressing & Finish",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 6,
+          "unit": "EL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 3,
+          "unit": "EL"
+        },
+        {
+          "label": "Erdbeer-Limetten-Marmelade",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Senf",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Hirtenkäse",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Minze",
+          "qty": 4,
+          "unit": "Zweig|Zweige"
+        },
+        {
+          "label": "Basilikum",
+          "qty": 4,
+          "unit": "Zweig|Zweige"
+        }
+      ],
+      "text": "Olivenöl, Zitronensaft, Marmelade und Senf mit einem kleinen Schneebesen cremig aufschlagen und kräftig mit Salz und grobem Pfeffer abschmecken. Gleichmäßig über die Rote Bete träufeln, den Hirtenkäse grob darüberbrechen und mit den gerösteten Pekannüssen sowie den gezupften Minz- und Basilikumblättern sofort servieren."
+    }
+  ]
+}

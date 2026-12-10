@@ -1,0 +1,264 @@
+{
+  "title": "Bohnen-Thunfisch-Salat mit Roter Bete & Röstkichererbsen",
+  "titleDisplay": "Bohnen-<em>Thunfisch-Salat</em> mit Roter Bete &amp; Kichererbsen",
+  "summary": "Kräftiger Salat aus weißen Riesenbohnen, Thunfisch, Roter Bete, Paprika, Mais und Feta in einem Senf-Tomaten-Soja-Dressing, getoppt mit im Airfryer gerösteten Kichererbsen.",
+  "categories": [
+    "Airfryer",
+    "High-Protein",
+    "Fisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 15,
+  "cookMin": 15,
+  "servings": 4,
+  "equipment": "Airfryer & große Salatschüssel",
+  "date": "2026-08-16",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Röstzeit",
+      "value": "15 Min. (Airfryer 190 °C)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Airfryer & große Schüssel"
+    }
+  ],
+  "macros": {
+    "kcal": 615,
+    "protein": 42,
+    "carbs": 46,
+    "fat": 28,
+    "fiber": 12
+  },
+  "ingredients": [
+    {
+      "id": "riesenbohnen",
+      "n": "Weiße Riesenbohnen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "abgespült und abgetropft"
+    },
+    {
+      "id": "thunfisch",
+      "n": "Thunfisch",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
+      "prep": "im eigenen Saft, gut abgetropft"
+    },
+    {
+      "id": "rote_bete",
+      "n": "Eingelegte Rote Bete",
+      "bringName": "Rote Bete",
+      "qty": 350,
+      "unit": "g",
+      "bringNote": "1 Glas (Abtropfgewicht)",
+      "prep": "abgetropft und fein gewürfelt"
+    },
+    {
+      "id": "mais",
+      "n": "Mais",
+      "qty": 285,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "abgetropft"
+    },
+    {
+      "id": "paprika",
+      "n": "Rote Paprika",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "kichererbsen",
+      "n": "Kichererbsen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "abgespült und gründlich trocken getupft"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "grob zerbröselt"
+    },
+    {
+      "id": "oel",
+      "n": "Olivenöl oder Rapsöl",
+      "bringName": "Olivenöl",
+      "qty": 7,
+      "unit": "EL",
+      "bringNote": "oder Rapsöl",
+      "prep": "aufgeteilt: {1:EL} Kichererbsen + {6:EL} Dressing"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "sojasauce",
+      "n": "Sojasauce",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "senf",
+      "n": "Senf",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "mittelscharf",
+      "prep": "mittelscharf"
+    },
+    {
+      "id": "kraeuter",
+      "n": "Italienische Kräuter",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "TK oder frisch gehackt",
+      "prep": "tiefgekühlt oder frisch gehackt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1.5,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst (alternativ {1:TL} TK-Knoblauch)"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Kichererbsen rösten",
+      "timerSec": 840,
+      "chimeAtSec": 420,
+      "chips": [
+        {
+          "label": "Kichererbsen",
+          "qty": 240,
+          "unit": "g"
+        },
+        {
+          "label": "Öl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die abgespülten Kichererbsen mit Küchenpapier sorgfältig trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und im Airfryer bei 190 °C für 12 bis 15 Minuten rösten (bei Halbzeit kräftig schütteln), bis sie rundum trocken und knusprig sind."
+    },
+    {
+      "num": 2,
+      "title": "Dressing & Gemüse",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Öl",
+          "qty": 6,
+          "unit": "EL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Senf",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Sojasauce",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1.5,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Kräuter",
+          "qty": 3,
+          "unit": "EL"
+        },
+        {
+          "label": "Rote Bete",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 2,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Das restliche Öl ({6:EL}), Zitronensaft, Senf, Tomatenmark, Sojasauce, Knoblauch, Kräuter, Salz und Pfeffer in einer großen Schüssel glatt verrühren. Die fein gewürfelte Rote Bete und Paprika direkt im Dressing wenden und 5 Minuten ziehen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Unterheben & Anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "weiße Riesenbohnen",
+          "qty": 240,
+          "unit": "g"
+        },
+        {
+          "label": "Mais",
+          "qty": 285,
+          "unit": "g"
+        },
+        {
+          "label": "Thunfisch",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Feta",
+          "qty": 250,
+          "unit": "g"
+        }
+      ],
+      "text": "Riesenbohnen, Mais und den zerpflückten Thunfisch vorsichtig unterheben. Den Feta grob darüberbröseln und die gerösteten Kichererbsen erst unmittelbar vor dem Essen aufstreuen, damit sie ihren Biss behalten."
+    }
+  ]
+}

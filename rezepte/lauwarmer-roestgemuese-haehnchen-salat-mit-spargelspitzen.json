@@ -1,0 +1,217 @@
+{
+  "title": "Lauwarmer Röstgemüse-Hähnchen-Salat mit Spargelspitzen",
+  "titleDisplay": "Lauwarmer <em>Röstgemüse-Hähnchen-Salat</em> mit Spargelspitzen",
+  "summary": "Scharf angebratene Hähnchenstreifen, grüne Spargelspitzen, Zucchini und Aubergine, kombiniert mit knackig-roher Paprika, gehobelten Radieschen, Feta und einem Zitronen-Fischsauce-Dressing.",
+  "categories": [
+    "Pfanne",
+    "Schnell",
+    "High-Protein",
+    "Geflügel",
+    "Glutenfrei"
+  ],
+  "prepMin": 12,
+  "cookMin": 13,
+  "servings": 2,
+  "equipment": "Große Pfanne & Salatschüssel",
+  "date": "2026-05-17",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Bratzeit",
+      "value": "13 Min."
+    },
+    {
+      "label": "Geschirr",
+      "value": "Große Pfanne & Schüssel"
+    }
+  ],
+  "macros": {
+    "kcal": 585,
+    "protein": 58,
+    "carbs": 16,
+    "fat": 31,
+    "fiber": 8
+  },
+  "ingredients": [
+    {
+      "id": "haehnchen",
+      "n": "Hähnchenbrust",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "in schmale Streifen geschnitten"
+    },
+    {
+      "id": "spargelspitzen",
+      "n": "Grüne Spargelspitzen",
+      "bringName": "Grüner Spargel",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Bund",
+      "prep": "gewaschen und trocken getupft"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 kleine",
+      "prep": "in mundgerechte Würfel geschnitten"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 220,
+      "unit": "g",
+      "bringNote": "1 kleine",
+      "prep": "in mundgerechte Würfel geschnitten"
+    },
+    {
+      "id": "paprika",
+      "n": "Rote Paprika",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "roh in sehr feine Streifen geschnitten"
+    },
+    {
+      "id": "radieschen",
+      "n": "Radieschen",
+      "qty": 1,
+      "unit": "Bund",
+      "bringNote": "",
+      "prep": "roh in hauchdünne Scheiben gehobelt"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob zerkrümelt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt: {1:EL} zum Braten + {2:EL} für das Dressing"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "von ca. 1 Zitrone",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "fischsauce",
+      "n": "Fischsauce",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "für das Dressing"
+    },
+    {
+      "id": "kraeuter",
+      "n": "Dill, Petersilie oder Koriander",
+      "bringName": "Petersilie",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "frisch (oder Dill / Koriander)",
+      "prep": "frisch grob gehackt"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Anbraten",
+      "timerSec": 600,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Hähnchenbrust",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Aubergine",
+          "qty": 220,
+          "unit": "g"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Spargelspitzen",
+          "qty": 250,
+          "unit": "g"
+        }
+      ],
+      "text": "1 EL Olivenöl in einer großen Pfanne stark erhitzen. Zuerst Hähnchenstreifen scharf rundherum anbraten und herausnehmen, dann im selben Bratfett Auberginen-, Zucchiniwürfel und Spargelspitzen kräftig rösten, bis sie gebräunt und noch leicht bissfest sind. Mit dem Fleisch vereinigen und 2 bis 3 Minuten auf lauwarm abkühlen lassen."
+    },
+    {
+      "num": 2,
+      "title": "Dressing & Salat",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 3,
+          "unit": "EL"
+        },
+        {
+          "label": "Fischsauce",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Radieschen",
+          "qty": 1,
+          "unit": "Bund"
+        },
+        {
+          "label": "Feta",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Kräuter",
+          "qty": 3,
+          "unit": "EL"
+        }
+      ],
+      "text": "Das restliche Olivenöl ({2:EL}), Zitronensaft, Fischsauce, Salz und Pfeffer kräftig zu einer Emulsion verschlagen. Das lauwarme Pfannengemüse und Hähnchen in einer großen Schüssel mit den knackig-rohen Paprikastreifen und Radieschenscheiben mischen, das Dressing unterheben und mit Feta sowie frischen Kräutern servieren."
+    }
+  ]
+}

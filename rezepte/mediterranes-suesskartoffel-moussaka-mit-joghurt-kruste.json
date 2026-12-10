@@ -1,0 +1,277 @@
+{
+  "title": "Mediterranes Süßkartoffel-Moussaka mit Joghurt-Kruste",
+  "titleDisplay": "Mediterranes <em>Süßkartoffel-Moussaka</em> mit Joghurt-Kruste",
+  "summary": "Geschichteter Ofenauflauf aus vorgerösteten Süßkartoffel-, Auberginen- und Zucchinischeiben mit würziger veganer Hack-Oliven-Sauce und einer Kräuter-Joghurt-Ei-Kruste.",
+  "categories": [
+    "Ofen",
+    "Airfryer",
+    "Vegetarisch"
+  ],
+  "prepMin": 20,
+  "cookMin": 30,
+  "servings": 4,
+  "equipment": "Airfryer, Pfanne & Auflaufform",
+  "date": "2026-08-25",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "20 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "30 Min. (200 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Airfryer, Pfanne & Auflaufform"
+    }
+  ],
+  "macros": {
+    "kcal": 485,
+    "protein": 29,
+    "carbs": 42,
+    "fat": 21,
+    "fiber": 10
+  },
+  "ingredients": [
+    {
+      "id": "suesskartoffeln",
+      "n": "Süßkartoffeln",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "1–2 Stück",
+      "prep": "geschält und in 0,5 cm dicke Scheiben geschnitten"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Stück",
+      "prep": "in 0,5 cm dicke Scheiben geschnitten"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "1 Stück",
+      "prep": "in 0,5 cm dicke Scheiben geschnitten, leicht gesalzen und abgetupft"
+    },
+    {
+      "id": "veganes_hack",
+      "n": "Veganes Hack",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "Jackfruit- oder Soja-Basis (1 Packung)",
+      "prep": ""
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "stueckige_tomaten",
+      "n": "Stückige Tomaten",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "1 Dose",
+      "prep": ""
+    },
+    {
+      "id": "oliven",
+      "n": "Kalamata-Oliven",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "entsteint",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "für die Kruste"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "für die Kruste"
+    },
+    {
+      "id": "reibekaese",
+      "n": "Reibekäse",
+      "bringName": "Gratinkäse",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "Gouda oder Mozzarella gerieben",
+      "prep": "für die Kruste"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": ""
+    },
+    {
+      "id": "kraeuter",
+      "n": "Petersilie & Minze",
+      "bringName": "Petersilie",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch, plus Minze",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "zum Bestreichen und Braten"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Oregano, Kreuzkümmel, Zimt & Muskat",
+      "bringName": "Oregano",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "{1:TL} Oregano, {0.5:TL} Kreuzkümmel, 1 Prise Zimt, etwas Muskat, Salz & Pfeffer"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse vorrösten",
+      "timerSec": 720,
+      "chips": [
+        {
+          "label": "Süßkartoffeln",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Aubergine",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen und im Airfryer (bei 190 bis 200 °C ca. 10 bis 12 Minuten) oder auf dem Backblech vorrösten, bis sie leicht weich und an den Rändern gebräunt sind."
+    },
+    {
+      "num": 2,
+      "title": "Hack-Oliven-Sauce",
+      "timerSec": 600,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehen"
+        },
+        {
+          "label": "veganes Hack",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "stückige Tomaten",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Kalamata-Oliven",
+          "qty": 50,
+          "unit": "g"
+        }
+      ],
+      "text": "Zwiebel und Knoblauch in {1:EL} Olivenöl glasig dünsten. Das vegane Hack zugeben und kräftig anbraten. Tomatenmark kurz mitrösten, stückige Tomaten angießen und gehackte Oliven, Oregano, Kreuzkümmel sowie eine Prise Zimt einrühren. 10 Minuten sanft einköcheln lassen und kräftig mit Salz und Pfeffer abschmecken."
+    },
+    {
+      "num": 3,
+      "title": "Schichten & Backen",
+      "timerSec": 1800,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Reibekäse",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Petersilie & Minze",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
+    }
+  ]
+}

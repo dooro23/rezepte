@@ -1,0 +1,229 @@
+{
+  "title": "Hüttenkäse-Bauernbrot-Pizza mit Thunfisch & Kapern",
+  "titleDisplay": "Hüttenkäse-Bauernbrot-<em>Pizza</em> mit Thunfisch &amp; Kapern",
+  "summary": "Stabiler, eiweißreicher Pizzaboden aus abgetropftem Hüttenkäse, Eiern, fein geschreddertem Bauernbrot und geröstetem Sesamrand – belegt mit Thunfisch, Mozzarella, roten Zwiebeln und Kapern.",
+  "categories": [
+    "Ofen",
+    "High-Protein",
+    "Fisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 28,
+  "servings": 2,
+  "equipment": "Mixer & Backblech mit Backpapier",
+  "date": "2026-11-26",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "ca. 26–28 Min."
+    },
+    {
+      "label": "Backofen",
+      "value": "200 °C O/U"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Backblech"
+    }
+  ],
+  "macros": {
+    "kcal": 540,
+    "protein": 52,
+    "carbs": 16,
+    "fat": 29,
+    "fiber": 3
+  },
+  "ingredients": [
+    {
+      "id": "huettenkaese",
+      "n": "Körniger Frischkäse",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Becher",
+      "prep": "kurz im feinen Sieb abgetropft"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": ""
+    },
+    {
+      "id": "reibekaese",
+      "n": "Reibekäse light",
+      "bringName": "Gratinkäse light",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "Mozzarella oder Gouda light",
+      "prep": "schnittfest gerieben, für den Boden"
+    },
+    {
+      "id": "bauernbrot",
+      "n": "Kräftiges Bauernbrot",
+      "bringName": "Bauernbrot",
+      "qty": 25,
+      "unit": "g",
+      "bringNote": "ca. 1 halbe Scheibe (gern altbacken)",
+      "prep": "trocken fein geschreddert, gibt dem Boden echten Brot-Biss"
+    },
+    {
+      "id": "backpulver",
+      "n": "Backpulver",
+      "qty": 0.75,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "sesam",
+      "n": "Sesam",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "geröstet",
+      "prep": "geröstet (halb in den Teig, halb für den Rand)"
+    },
+    {
+      "id": "tomatensauce",
+      "n": "Passierte Tomaten",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "dickflüssig",
+      "prep": "dickflüssig, dünn aufstreichen"
+    },
+    {
+      "id": "thunfisch",
+      "n": "Thunfisch",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "1 Dose im eigenen Saft (Abtropfgewicht)",
+      "prep": "im eigenen Saft, sehr gut ausgedrückt"
+    },
+    {
+      "id": "light_mozzarella",
+      "n": "Mozzarella light",
+      "qty": 125,
+      "unit": "g",
+      "bringNote": "1 Kugel",
+      "prep": "auf Küchenpapier trocken getupft und gezupft"
+    },
+    {
+      "id": "zwiebel",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "klein",
+      "prep": "klein, in hauchdünne Ringe geschnitten"
+    },
+    {
+      "id": "kapern",
+      "n": "Kapern",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "gut abgetropft"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Oregano, Knoblauchpulver, Salz & Pfeffer",
+      "bringName": "Oregano",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "1 TL Oregano, ½ TL Knoblauchpulver, sparsam Salz"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Boden anrühren",
+      "timerSec": 300,
+      "chips": [
+        {
+          "label": "Bauernbrot",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "label": "körniger Frischkäse",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Backpulver",
+          "qty": 0.75,
+          "unit": "TL"
+        },
+        {
+          "label": "Reibekäse",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Sesam",
+          "qty": 0.75,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Zuerst das Bauernbrot im Mixer fein zerkrümeln. Körnigen Frischkäse, Eier, Backpulver und Gewürze zugeben und 15 bis 20 Sekunden glatt pürieren. Zuletzt Reibekäse und die Hälfte des Sesams mit einem Löffel unterheben und 5 Minuten quellen lassen."
+    },
+    {
+      "num": 2,
+      "title": "Vorbacken",
+      "timerSec": 1080,
+      "chips": [
+        {
+          "label": "Sesam (Rand)",
+          "qty": 0.75,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Masse ca. 0,5 cm dünn auf ein mit Backpapier belegtes Blech streichen, den restlichen Sesam auf den äußeren Rand streuen und leicht andrücken. Auf mittlerer Schiene 16 bis 18 Minuten vorbacken, bis der Boden fest gestockt ist und die Ränder goldbraun sind. Herausnehmen und 2 Minuten ausdampfen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Belegen & Backen",
+      "timerSec": 540,
+      "chips": [
+        {
+          "label": "passierte Tomaten",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "label": "Thunfisch",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Mozzarella light",
+          "qty": 125,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Kapern",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den vorgebackenen Boden dünn mit passierten Tomaten bestreichen und mit Thunfisch, trocken getupftem Mozzarella, Zwiebelringen und Kapern belegen. Weitere 8 bis 10 Minuten bei 200 °C backen, bis der Mozzarella geschmolzen ist und erste hellbraune Stellen zeigt. Vor dem Schneiden 2 Minuten auf dem Blech ruhen lassen."
+    }
+  ]
+}

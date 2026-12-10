@@ -1,0 +1,258 @@
+{
+  "title": "One-Pan Pfifferling-Tagliatelle mit Trüffel-Steinpilz-Pesto",
+  "titleDisplay": "One-Pan <em>Pfifferling-Tagliatelle</em> mit Trüffelpesto",
+  "summary": "Im Ofen trocken geröstete Pfifferlinge mit Schalotten und Tagliatelle aus der Auflaufform, abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffel-Steinpilz-Pesto sowie Pflücksalat.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "Vegetarisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 33,
+  "servings": 4,
+  "equipment": "Große tiefe Auflaufform (mind. 3,5 L)",
+  "date": "2026-11-14",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "33 Min. (210 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Große, tiefe Auflaufform"
+    }
+  ],
+  "macros": {
+    "kcal": 665,
+    "protein": 24,
+    "carbs": 94,
+    "fat": 20,
+    "fiber": 6
+  },
+  "ingredients": [
+    {
+      "id": "tagliatelle",
+      "n": "Tagliatelle",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "ungekocht"
+    },
+    {
+      "id": "pfifferlinge",
+      "n": "Pfifferlinge (TK)",
+      "bringName": "TK-Pfifferlinge",
+      "qty": 350,
+      "unit": "g",
+      "bringNote": "tiefgekühlt",
+      "prep": "direkt gefroren verwenden"
+    },
+    {
+      "id": "schalotten",
+      "n": "Schalotte|Schalotten",
+      "bringName": "Schalotten",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "bruehe",
+      "n": "Gemüsebrühe",
+      "qty": 1150,
+      "unit": "ml",
+      "bringNote": "alternativ milde Hühnerbrühe",
+      "prep": "kochend heiß, eher mild abgeschmeckt (Brühpulver nur für ca. 850 ml dosieren)"
+    },
+    {
+      "id": "saure_sahne",
+      "n": "Saure Sahne",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Becher (10 % Fett)",
+      "prep": "zimmertemperiert"
+    },
+    {
+      "id": "pesto",
+      "n": "Trüffel-Steinpilz-Pesto",
+      "qty": 2.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 55,
+      "unit": "g",
+      "bringNote": "frisch gerieben",
+      "prep": "frisch fein gerieben"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 0.75,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "Stiele fein, Blätter grob gehackt"
+    },
+    {
+      "id": "pfluecksalat",
+      "n": "Mediterraner Pflücksalat",
+      "bringName": "Pflücksalat",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "als Beilage"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 4,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt: {2:EL} Pasta + {2:EL} Salatdressing"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "aufgeteilt: {1:TL} Pasta + Rest Salatdressing"
+    },
+    {
+      "id": "honig",
+      "n": "Flüssiger Honig",
+      "bringName": "Honig",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "für das Salatdressing"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "reichlich frisch gemahlener Pfeffer"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Pilze rösten",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "TK-Pfifferlinge",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "label": "Schalotte|Schalotten",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Gefrorene Pfifferlinge, Schalotten, Knoblauch und fein gehackte Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 15 Minuten auf mittlerer Schiene rösten, bis das Schmelzwasser der Pilze weitgehend verdampft ist. Währenddessen die Gemüsebrühe kochend heiß bereitstellen."
+    },
+    {
+      "num": 2,
+      "title": "Pasta dämpfen",
+      "timerSec": 600,
+      "chips": [
+        {
+          "label": "Tagliatelle",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Gemüsebrühe",
+          "qty": 1150,
+          "unit": "ml"
+        }
+      ],
+      "text": "Die Form aus dem Ofen holen. Die ungekochten Tagliatelle-Nester vorab leicht flach drücken, in die Form legen und mit der kochend heißen Brühe übergießen, sodass die Nudeln unter Flüssigkeit liegen. Die Form mit Alufolie oder einem Backblech dicht abdecken und 10 Minuten im Ofen dämpfen."
+    },
+    {
+      "num": 3,
+      "title": "Offen fertig garen",
+      "timerSec": 420,
+      "chips": [],
+      "text": "Die Abdeckung abnehmen und die angeweichten Tagliatelle mit zwei Gabeln gründlich auseinanderziehen und mit den Pilzen vermengen. Offen weitere 6 bis 8 Minuten backen, bis die Bandnudeln bissfest sind und am Formboden nur noch eine kleine Menge sämiger Sud steht."
+    },
+    {
+      "num": 4,
+      "title": "Binden & Salat",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "saure Sahne",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Trüffel-Steinpilz-Pesto",
+          "qty": 2.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 55,
+          "unit": "g"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.75,
+          "unit": "Bund"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Honig",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Pflücksalat",
+          "qty": 100,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Form aus dem Ofen nehmen. Sofort zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unter die heißen Nudeln rühren und 1 bis 2 Minuten ziehen lassen, bis eine glänzende Sauce entsteht. Für den Beilagensalat Honig mit dem restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
+    }
+  ]
+}

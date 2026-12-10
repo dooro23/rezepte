@@ -1,0 +1,174 @@
+{
+  "title": "Ofen-Baba-Ganoush mit Tahini & Kreuzkümmel",
+  "titleDisplay": "Ofen-<em>Baba-Ganoush</em> mit Tahini &amp; Kreuzkümmel",
+  "summary": "Im Ofen dunkel geröstete Auberginenhälften, grob mit der Gabel zerdrückt und kräftig abgeschmeckt mit Tahini, Knoblauch, Zitrone, Kreuzkümmel und geräuchertem Paprikapulver.",
+  "categories": [
+    "Ofen",
+    "Vegetarisch",
+    "Glutenfrei",
+    "Snack"
+  ],
+  "prepMin": 10,
+  "cookMin": 35,
+  "servings": 4,
+  "equipment": "Backblech mit Backpapier",
+  "date": "2026-07-18",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "30–35 Min. (220 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Backblech mit Backpapier"
+    }
+  ],
+  "macros": {
+    "kcal": 175,
+    "protein": 4,
+    "carbs": 9,
+    "fat": 14,
+    "fiber": 5
+  },
+  "ingredients": [
+    {
+      "id": "auberginen",
+      "n": "Aubergine|Auberginen",
+      "bringName": "Auberginen",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "ca. 600 g",
+      "prep": "längs halbiert, Fruchtfleisch rautenförmig eingeschnitten"
+    },
+    {
+      "id": "tahini",
+      "n": "Tahini (Sesammus)",
+      "bringName": "Tahini",
+      "qty": 2.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1.5,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch (ca. 1 Zitrone)",
+      "prep": "frisch gepresst, nach Geschmack"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "nativ extra",
+      "prep": "aufgeteilt: {1:EL} zum Bestreichen + {2:EL} für den Dip"
+    },
+    {
+      "id": "kreuzkuemmel",
+      "n": "Kreuzkümmel (Cumin)",
+      "bringName": "Kreuzkümmel",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "gemahlen",
+      "prep": "gemahlen"
+    },
+    {
+      "id": "rauchpaprika",
+      "n": "Geräuchertes Paprikapulver",
+      "qty": 0.25,
+      "unit": "TL",
+      "bringNote": "optional",
+      "prep": "optional, für leichte Rauchnote"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie & Sesam",
+      "bringName": "Petersilie",
+      "qty": null,
+      "unit": "",
+      "bringNote": "frisch, optional",
+      "prep": "zum Bestreuen"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "kräftig abschmecken"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Auberginen rösten",
+      "timerSec": 2100,
+      "chips": [
+        {
+          "label": "Aubergine|Auberginen",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze vorheizen. Das Fruchtfleisch der halbierten Auberginen kreuzweise tief einschneiden, ohne die Schale zu verletzen. Die Schnittflächen mit {1:EL} Olivenöl bestreichen, leicht salzen und mit der Schnittfläche nach unten auf Backpapier 30 bis 35 Minuten rösten, bis die Schale stark einfällt, die Schnittflächen dunkel karamellisieren und das Innere weich ist."
+    },
+    {
+      "num": 2,
+      "title": "Auskratzen & Würzen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Tahini",
+          "qty": 2.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1.5,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Kreuzkümmel",
+          "qty": 0.5,
+          "unit": "TL"
+        },
+        {
+          "label": "geräuchertes Paprikapulver",
+          "qty": 0.25,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Auberginen kurz abkühlen lassen, das weiche Fruchtfleisch mit einem Löffel aus der Schale schaben (falls viel Flüssigkeit austritt, kurz im Sieb abtropfen lassen) und in einer Schüssel mit einer Gabel grob zerdrücken. Tahini, Knoblauch, Zitronensaft, restliches Olivenöl, Kreuzkümmel und geräuchertes Paprikapulver unterrühren, kräftig mit Salz und Pfeffer abschmecken und nach Wunsch mit Petersilie und Sesam servieren."
+    }
+  ]
+}

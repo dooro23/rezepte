@@ -1,0 +1,210 @@
+{
+  "title": "Hähnchen-Moussaka mit Suppengemüse & Saure-Sahne-Feta-Haube",
+  "titleDisplay": "<em>Hähnchen-Moussaka</em> mit Saure-Sahne-Feta-Haube",
+  "summary": "Vorgeröstete Auberginenscheiben, geschichtet mit einem würzigen Hähnchenhack-Suppengemüse-Sugo mit feiner Zimtnote und überbacken unter einer cremigen Haube aus saurer Sahne und Feta.",
+  "categories": [
+    "Ofen",
+    "Airfryer",
+    "High-Protein",
+    "Geflügel"
+  ],
+  "prepMin": 15,
+  "cookMin": 35,
+  "servings": 3,
+  "equipment": "Airfryer, Pfanne & Auflaufform",
+  "date": "2026-07-02",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "35 Min."
+    },
+    {
+      "label": "Gerät",
+      "value": "Airfryer 180 °C & Ofen 200 °C O/U"
+    }
+  ],
+  "macros": {
+    "kcal": 445,
+    "protein": 44,
+    "carbs": 14,
+    "fat": 23,
+    "fiber": 6
+  },
+  "ingredients": [
+    {
+      "id": "haehnchenhack",
+      "n": "Hähnchenhackfleisch",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "alternativ Putenhack",
+      "prep": "alternativ Putenhackfleisch"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 375,
+      "unit": "g",
+      "bringNote": "1 große",
+      "prep": "in 1 cm dicke Scheiben geschnitten, leicht gesalzen und trocken getupft"
+    },
+    {
+      "id": "suppengemuese",
+      "n": "Suppengemüse",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "Karotte, Sellerie, Lauch",
+      "prep": "geschält und sehr fein gewürfelt"
+    },
+    {
+      "id": "passierte_tomaten",
+      "n": "Passierte Tomaten",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1.5,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1,
+      "unit": "Zehe",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "saure_sahne",
+      "n": "Saure Sahne",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Becher",
+      "prep": ""
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "aufgeteilt: {100:g} in die saure Sahne + {50:g} zum Bestreuen"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "frisch gehackt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "je zur Hälfte für Auberginen und Pfanne"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Oregano, Zimt, Salz & schwarzer Pfeffer",
+      "bringName": "Oregano",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "1 TL Oregano und 1 kleine Prise Zimt"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Aubergine vorrösten",
+      "timerSec": 660,
+      "chips": [
+        {
+          "label": "Aubergine",
+          "qty": 375,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier trocken tupfen, dünn mit Olivenöl bepinseln und im Airfryer bei 180 °C für 10 bis 12 Minuten goldbraun vorrösten."
+    },
+    {
+      "num": 2,
+      "title": "Hähnchen-Sugo",
+      "timerSec": 720,
+      "chips": [
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1.5,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Hähnchenhackfleisch",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Suppengemüse",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "passierte Tomaten",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.5,
+          "unit": "Bund"
+        }
+      ],
+      "text": "Zwiebeln und Knoblauch im restlichen Olivenöl glasig dünsten. Hähnchenhack krümelig durchbraten, das fein gewürfelte Suppengemüse 5 Minuten mitbraten und mit passierten Tomaten ablöschen. Mit Salz, Pfeffer, Oregano und einer Prise Zimt würzen, 10 bis 12 Minuten sämig einköcheln lassen und die gehackte Petersilie unterheben."
+    },
+    {
+      "num": 3,
+      "title": "Schichten & Backen",
+      "timerSec": 1200,
+      "chips": [
+        {
+          "label": "saure Sahne",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Feta",
+          "qty": 150,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Saure Sahne mit zwei Dritteln des zerbröselten Fetas ({100:g}) und Pfeffer glatt rühren. In einer Auflaufform abwechselnd Auberginenscheiben und Hack-Sugo schichten, die Saure-Sahne-Creme aufstreichen, den restlichen Feta ({50:g}) darüberbröseln und 18 bis 20 Minuten backen, bis die Haube goldbraun gebräunt ist."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "title": "Cremige Dinkel-Spaghetti-Pfanne mit Nürnberger & Champignons",
+  "titleDisplay": "Cremige <em>Dinkel-Spaghetti-Pfanne</em> mit Nürnberger &amp; Champignons",
+  "summary": "Im Airfryer kross geröstete Nürnberger Rostbratwürstchen mit braunen Champignons, Paprika und Kirschtomaten in einer sämigen Hüttenkäse-Parmesan-Sauce auf Dinkel-Spaghetti.",
+  "categories": [
+    "Pfanne",
+    "Airfryer",
+    "High-Protein",
+    "Fleisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 18,
+  "servings": 2,
+  "equipment": "Airfryer, Kochtopf & große Pfanne",
+  "date": "2026-08-05",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "18 Min."
+    },
+    {
+      "label": "Gerät",
+      "value": "Airfryer 180 °C & Pfanne"
+    }
+  ],
+  "macros": {
+    "kcal": 890,
+    "protein": 52,
+    "carbs": 74,
+    "fat": 42,
+    "fiber": 9
+  },
+  "ingredients": [
+    {
+      "id": "spaghetti",
+      "n": "Dinkel-Spaghetti",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "nuernberger",
+      "n": "Nürnberger Rostbratwürstchen",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "in 2–3 cm dicke Stücke geschnitten"
+    },
+    {
+      "id": "champignons",
+      "n": "Braune Champignons",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "geputzt und in Scheiben geschnitten"
+    },
+    {
+      "id": "paprika",
+      "n": "Rote Paprika",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "groß",
+      "prep": "in schmale Streifen geschnitten"
+    },
+    {
+      "id": "tomaten",
+      "n": "Kirschtomaten",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "halbiert"
+    },
+    {
+      "id": "frischkaese",
+      "n": "Körniger Frischkäse",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Becher",
+      "prep": "für die Sauce (wer es komplett glatt mag, vorab kurz pürieren)"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "frisch gerieben",
+      "prep": "frisch fein gerieben"
+    },
+    {
+      "id": "kraeuter",
+      "n": "Thymian & Basilikum",
+      "bringName": "Basilikum",
+      "qty": null,
+      "unit": "",
+      "bringNote": "frisch, und Thymian",
+      "prep": "Thymian zum Mitbraten, Basilikum zum Anrichten"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt: {1:EL} Würstchen + {1:EL} Pfanne"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Paprikapulver, Salz & schwarzer Pfeffer",
+      "bringName": "Paprikapulver",
+      "qty": null,
+      "unit": "",
+      "bringNote": "edelsüß",
+      "prep": "{0.5:TL} Paprikapulver für die Würstchen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Würstchen & Pasta",
+      "timerSec": 540,
+      "chips": [
+        {
+          "label": "Nürnberger",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Dinkel-Spaghetti",
+          "qty": 200,
+          "unit": "g"
+        }
+      ],
+      "text": "Die geschnittenen Nürnberger mit dem Olivenöl und {0.5:TL} Paprikapulver mischen und im Airfryer bei 180 °C für 8 bis 10 Minuten kross rösten. Parallel die Dinkel-Spaghetti in reichlich Salzwasser knapp bissfest garen und vor dem Abgießen eine kleine Tasse (ca. {150:ml}) stärkehaltiges Nudelwasser auffangen."
+    },
+    {
+      "num": 2,
+      "title": "Pilze & Gemüse",
+      "timerSec": 420,
+      "chips": [
+        {
+          "label": "Champignons",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Kirschtomaten",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Champignonscheiben in einer großen Pfanne im restlichen Olivenöl bei hoher Hitze 3 bis 4 Minuten kräftig braun anbraten. Paprikastreifen, halbierte Kirschtomaten und Thymian zugeben und weitere 3 bis 4 Minuten braten, bis die Tomaten weich werden und Saft ziehen."
+    },
+    {
+      "num": 3,
+      "title": "Sauce binden",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "körniger Frischkäse",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 50,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Pfanne vom Herd ziehen. Körnigen Frischkäse und einen kräftigen Schuss heißes Nudelwasser einrühren, bis sich eine sämige Sauce bildet (nicht mehr kochen lassen). Abgetropfte Spaghetti, geriebenen Parmesan und die krossen Nürnberger unterheben, mit Salz und schwarzem Pfeffer abschmecken und mit frischem Basilikum servieren."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "title": "Ofen-Kässpatzen mit Gruyère & Schmelzzwiebeln",
+  "titleDisplay": "Ofen-Kässpatzen mit <em>Gruyère &amp; Schmelzzwiebeln</em>",
+  "summary": "Im Bräter mit heißer Brühe gedämpfte Knöpfle, cremig gebunden mit Le Gruyère, leichtem Gratinkäse und 4-Käse-Mix unter einer goldbraunen Kruste und langsam geschmorten Zwiebeln.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "High-Protein",
+    "Vegetarisch"
+  ],
+  "prepMin": 25,
+  "cookMin": 22,
+  "servings": 4,
+  "equipment": "Bräter mit Deckel & Pfanne",
+  "date": "2026-11-22",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "25 Min."
+    },
+    {
+      "label": "Ofenzeit",
+      "value": "ca. 22 Min. (200 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Bräter mit Deckel & Pfanne"
+    }
+  ],
+  "macros": {
+    "kcal": 715,
+    "protein": 37,
+    "carbs": 74,
+    "fat": 29,
+    "fiber": 4
+  },
+  "ingredients": [
+    {
+      "id": "knoepfle",
+      "n": "Frische Knöpfle",
+      "bringName": "Knöpfle",
+      "qty": 1000,
+      "unit": "g",
+      "bringNote": "aus dem Kühlregal",
+      "prep": "aus dem Kühlregal"
+    },
+    {
+      "id": "gruyere",
+      "n": "Le Gruyère",
+      "qty": 85,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "frisch grob gerieben"
+    },
+    {
+      "id": "gratinkaese",
+      "n": "Gratinkäse light",
+      "qty": 175,
+      "unit": "g",
+      "bringNote": "30 % Fett i. Tr.",
+      "prep": "für die Bindung zwischen den Knöpfle"
+    },
+    {
+      "id": "vier_kaese",
+      "n": "4-Käse-Mix",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "gerieben (45 % Fett i. Tr.)",
+      "prep": "für die goldbraune Kruste"
+    },
+    {
+      "id": "bruehe",
+      "n": "Gemüse- oder Rinderbrühe",
+      "bringName": "Gemüsebrühe",
+      "qty": 150,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": "heiß (bei Bedarf {2:EL} zusätzlich zum Nachgießen)"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebeln",
+      "qty": 375,
+      "unit": "g",
+      "bringNote": "ca. 3 große Stück",
+      "prep": "in feine halbe Ringe geschnitten"
+    },
+    {
+      "id": "butter",
+      "n": "Butter",
+      "qty": 25,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "für die Schmelzzwiebeln und die Form"
+    },
+    {
+      "id": "oel",
+      "n": "Rapsöl",
+      "qty": 0.5,
+      "unit": "EL",
+      "bringNote": "neutral",
+      "prep": "verhindert das Verbrennen der Butter"
+    },
+    {
+      "id": "zucker",
+      "n": "Zucker",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "für die Zwiebeln"
+    },
+    {
+      "id": "schnittlauch",
+      "n": "Schnittlauch",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "in feine Röllchen geschnitten"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Muskatnuss, Salz & schwarzer Pfeffer",
+      "bringName": "Muskatnuss",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "frisch geriebene Muskatnuss und reichlich schwarzer Pfeffer"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Schmelzzwiebeln",
+      "timerSec": 1320,
+      "chips": [
+        {
+          "label": "Zwiebeln",
+          "qty": 375,
+          "unit": "g"
+        },
+        {
+          "label": "Butter",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "label": "Rapsöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Zucker",
+          "qty": 0.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Butter und Rapsöl in einer großen Pfanne bei mittlerer Hitze schmelzen (etwas Butter zum Ausstreichen des Bräters zurückbehalten). Die Zwiebelringe mit {0.5:TL} Salz zugeben und unter gelegentlichem Rühren 20 Minuten bei mittlerer bis niedriger Hitze weich und goldbraun schmoren. In den letzten 3 Minuten den Zucker einrühren, bis die Zwiebeln leicht karamellisieren."
+    },
+    {
+      "num": 2,
+      "title": "Knöpfle dämpfen",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "frische Knöpfle",
+          "qty": 1000,
+          "unit": "g"
+        },
+        {
+          "label": "Brühe",
+          "qty": 150,
+          "unit": "ml"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Die Knöpfle in einen leicht gebutterten Bräter geben, mit der heißen Brühe übergießen, mit dem Deckel (oder Alufolie) dicht verschließen und 15 Minuten im Ofen vollständig durcherhitzen."
+    },
+    {
+      "num": 3,
+      "title": "Käse & Überbacken",
+      "timerSec": 420,
+      "chips": [
+        {
+          "label": "Gratinkäse light",
+          "qty": 175,
+          "unit": "g"
+        },
+        {
+          "label": "Le Gruyère",
+          "qty": 85,
+          "unit": "g"
+        },
+        {
+          "label": "4-Käse-Mix",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Schnittlauch",
+          "qty": 0.5,
+          "unit": "Bund"
+        }
+      ],
+      "text": "Den Bräter aus dem Ofen holen. Die dampfenden Knöpfle mit frisch geriebener Muskatnuss und reichlich schwarzem Pfeffer würzen. Gratinkäse, den Großteil des geriebenen Gruyère und ein Drittel der Schmelzzwiebeln direkt unterrühren, bis der Käse cremig bindet (falls nötig {2:EL} heißes Wasser oder Brühe nachgießen). Den 4-Käse-Mix und den übrigen Gruyère obenauf streuen und ohne Deckel 5 bis 8 Minuten überbacken, bis die Oberfläche geschmolzen und leicht gebräunt ist. Mit den übrigen Schmelzzwiebeln und Schnittlauch servieren."
+    }
+  ]
+}

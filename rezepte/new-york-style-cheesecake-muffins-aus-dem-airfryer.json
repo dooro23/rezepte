@@ -1,0 +1,180 @@
+{
+  "title": "New York Style Cheesecake Muffins aus dem Airfryer",
+  "titleDisplay": "New York Style <em>Cheesecake Muffins</em>",
+  "summary": "Cremige Käsekuchen-Muffins aus griechischem Joghurt, Frischkäse und Vanillepuddingpulver, sanft im Airfryer gebacken – ganz ohne Eischnee.",
+  "categories": [
+    "Airfryer",
+    "Süß",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 10,
+  "cookMin": 20,
+  "servings": 8,
+  "unitSingular": "Muffin",
+  "unitPlural": "Muffins",
+  "unitShort": "Muffins",
+  "equipment": "Airfryer & große Silikon-Muffinformen",
+  "date": "2026-11-07",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "20 Min. (Airfryer 160 °C)"
+    },
+    {
+      "label": "Kühlzeit",
+      "value": "mind. 4 Std."
+    },
+    {
+      "label": "Ausbeute",
+      "value": "8 Muffins",
+      "scaleWithPortions": true
+    }
+  ],
+  "macros": {
+    "kcal": 185,
+    "protein": 11,
+    "carbs": 9,
+    "fat": 11,
+    "fiber": 0
+  },
+  "ingredients": [
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "10 % Fett, zimmertemperiert"
+    },
+    {
+      "id": "frischkaese",
+      "n": "Frischkäse light",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "oder Hüttenkäse",
+      "prep": "zimmertemperiert (Hüttenkäse vorab glatt pürieren)"
+    },
+    {
+      "id": "saure_sahne",
+      "n": "Saure Sahne",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "zimmertemperiert"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "zimmertemperiert"
+    },
+    {
+      "id": "puddingpulver",
+      "n": "Vanillepuddingpulver",
+      "qty": 37,
+      "unit": "g",
+      "bringNote": "1 Päckchen",
+      "prep": "zum Sieben"
+    },
+    {
+      "id": "suesse",
+      "n": "Puder-Erythrit oder Xylit",
+      "bringName": "Erythrit",
+      "qty": 135,
+      "unit": "g",
+      "bringNote": "alternativ Puderzucker oder Agavendicksaft",
+      "prep": "alternativ {100:g} Puderzucker oder Agavendicksaft"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "optional etwas Schalenabrieb"
+    },
+    {
+      "id": "salz",
+      "n": "Salz",
+      "qty": 1,
+      "unit": "Prise",
+      "bringNote": "",
+      "prep": "bei Verwendung von Hüttenkäse weglassen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Creme rühren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Frischkäse",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "saure Sahne",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Süße",
+          "qty": 135,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Große Silikon-Muffinformen dünn einfetten oder mit Backpapierstreifen auslegen. Griechischen Joghurt, Frischkäse, saure Sahne, Süße, Zitronensaft und Salz mit einem Schneebesen ruhig glatt rühren, ohne unnötig Luft einzuschlagen."
+    },
+    {
+      "num": 2,
+      "title": "Stärke & Eier",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Vanillepuddingpulver",
+          "qty": 37,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 4,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Das Vanillepuddingpulver auf die Creme sieben und klumpenfrei unterrühren. Die Eier nacheinander zugeben und jeweils nur so kurz verrühren, bis sie sich gerade verbunden haben. Die Masse zu drei Vierteln in die Förmchen füllen."
+    },
+    {
+      "num": 3,
+      "title": "Sanft backen",
+      "timerSec": 1200,
+      "chips": [],
+      "text": "Den Airfryer auf 160 °C vorheizen und die Muffins 18 bis 22 Minuten backen. Sie sind fertig, wenn die Ränder gestockt sind, die Mitte beim vorsichtigen Rütteln an der Schublade aber noch leicht wie Pudding nachschwingt."
+    },
+    {
+      "num": 4,
+      "title": "Durchkühlen",
+      "timerSec": 0,
+      "chips": [],
+      "text": "Die Muffins bei leicht geöffneter Airfryer-Schublade langsam auf Raumtemperatur abkühlen lassen, damit sie nicht einfallen. Danach mindestens 4 Stunden – besser über Nacht – im Kühlschrank vollständig fest werden lassen."
+    }
+  ]
+}

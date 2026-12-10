@@ -1,0 +1,245 @@
+{
+  "title": "Hohe Diner-Style Dinkel-Pancakes",
+  "titleDisplay": "Hohe Diner-Style <em>Dinkel-Pancakes</em>",
+  "summary": "Dicke, lockere Pfannkuchen aus Dinkelmehl Type 630 mit doppeltem Trieb aus Backpulver und Natron, 15 Minuten Teigruhe und schonendem Ausbacken unter dem Deckel – ganz ohne Eischnee.",
+  "categories": [
+    "Pfanne",
+    "Frühstück",
+    "High-Protein",
+    "Vegetarisch"
+  ],
+  "prepMin": 20,
+  "cookMin": 12,
+  "servings": 2,
+  "equipment": "Beschichtete Pfanne mit Deckel",
+  "date": "2026-11-14",
+  "modes": [
+    {
+      "id": "standard",
+      "label": "Mit Skyr"
+    },
+    {
+      "id": "alt",
+      "label": "Mit griech. Joghurt"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Vorbereitung & Ruhe",
+      "value": "20 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "12 Min."
+    },
+    {
+      "label": "Hitze",
+      "value": "Mittel (Stufe 4,5–5 / 9)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Pfanne mit Deckel"
+    }
+  ],
+  "macros": {
+    "kcal": 500,
+    "protein": 28,
+    "carbs": 74,
+    "fat": 15,
+    "fiber": 4
+  },
+  "ingredients": [
+    {
+      "id": "basis",
+      "n": "Skyr",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "",
+      "byMode": {
+        "alt": {
+          "n": "Griechischer Joghurt (10 % Fett)"
+        }
+      }
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": ""
+    },
+    {
+      "id": "milch",
+      "n": "Milch oder Hafermilch",
+      "bringName": "Hafermilch",
+      "qty": 60,
+      "unit": "ml",
+      "bringNote": "oder Mandel-/Kuhmilch",
+      "prep": "bei flüssiger Süße auf {50:ml} reduzieren"
+    },
+    {
+      "id": "rapsoel",
+      "n": "Rapsöl",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "neutral",
+      "prep": "für den Teig"
+    },
+    {
+      "id": "suesse",
+      "n": "Zucker oder Erythrit",
+      "bringName": "Zucker",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "alternativ Erythrit oder Agavendicksaft",
+      "prep": "alternativ {1.5:EL} Agavendicksaft"
+    },
+    {
+      "id": "dinkelmehl",
+      "n": "Dinkelmehl Type 630",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "backpulver",
+      "n": "Backpulver",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "gestrichen"
+    },
+    {
+      "id": "natron",
+      "n": "Natron",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "reagiert mit der Säure aus Skyr/Joghurt"
+    },
+    {
+      "id": "vanille_salz",
+      "n": "Bourbon-Vanille & Salz",
+      "bringName": "Vanille",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "1 Prise Salz und etwas gemahlene Vanille"
+    },
+    {
+      "id": "butter",
+      "n": "Butter",
+      "qty": 5,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "zum dünnen Auswischen der Pfanne"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Flüssige Basis",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Skyr",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Milch",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "label": "Rapsöl",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Zucker / Erythrit",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Skyr, Eier, Milch, Rapsöl und Süße in einer Schüssel mit dem Schneebesen kurz zu einer glatten Emulsion verrühren.",
+      "byMode": {
+        "alt": {
+          "chips": [
+            {
+              "label": "griechischer Joghurt",
+              "qty": 250,
+              "unit": "g"
+            },
+            {
+              "label": "Ei|Eier",
+              "qty": 2,
+              "unit": "Stück"
+            },
+            {
+              "label": "Milch",
+              "qty": 60,
+              "unit": "ml"
+            },
+            {
+              "label": "Rapsöl",
+              "qty": 1.5,
+              "unit": "EL"
+            },
+            {
+              "label": "Zucker / Erythrit",
+              "qty": 2,
+              "unit": "EL"
+            }
+          ],
+          "text": "Griechischen Joghurt, Eier, Milch, Rapsöl und Süße in einer Schüssel mit dem Schneebesen kurz zu einer glatten Emulsion verrühren."
+        }
+      }
+    },
+    {
+      "num": 2,
+      "title": "Unterheben & Teigruhe",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "Dinkelmehl 630",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Backpulver",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Natron",
+          "qty": 0.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Dinkelmehl, Backpulver, Natron, Vanille und 1 Prise Salz separat mischen. Zur flüssigen Basis geben und mit einem Teigschaber nur 10 bis 15 Sekunden locker unterheben – kleine Mehlklümpchen dürfen bleiben, damit das Gluten nicht zäh wird. Den Teig 15 Minuten ruhen lassen, bis sichtbare Luftbläschen entstehen."
+    },
+    {
+      "num": 3,
+      "title": "Unter Dampf backen",
+      "timerSec": 210,
+      "chips": [
+        {
+          "label": "Butter",
+          "qty": 5,
+          "unit": "g"
+        }
+      ],
+      "text": "Eine beschichtete Pfanne auf mittlere Hitze erwärmen und dünn mit Butter auswischen. Pro Pancake 2 große Löffel des dicklichen Teigs hoch aufsetzen, ohne ihn flachzustreichen. Sofort den Deckel auflegen und 3 bis 4 Minuten backen, bis Bläschen an der Oberfläche aufsteigen und die Ränder matt werden. Vorsichtig wenden und ohne Deckel weitere 2 Minuten goldbraun fertig backen."
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "title": "Gnocchi alla Ghiotta mit Thunfisch & Kapern aus dem Airfryer",
+  "titleDisplay": "Gnocchi alla <em>Ghiotta</em> mit Thunfisch &amp; Kapern",
+  "summary": "Im Airfryer knusprig geröstete Gnocchi, geschwenkt in einem kräftigen Rösttomaten-Sugo mit Thunfisch, Kalamata-Oliven, Kapern, Zitrone und frisch geriebenem Parmesan.",
+  "categories": [
+    "Airfryer",
+    "Schnell",
+    "High-Protein",
+    "Fisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 20,
+  "servings": 3,
+  "equipment": "Airfryer & hitzebeständige Form",
+  "date": "2026-06-03",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "ca. 20–24 Min."
+    },
+    {
+      "label": "Gerät",
+      "value": "Airfryer 200 °C"
+    }
+  ],
+  "macros": {
+    "kcal": 520,
+    "protein": 33,
+    "carbs": 69,
+    "fat": 11,
+    "fiber": 5
+  },
+  "ingredients": [
+    {
+      "id": "gnocchi",
+      "n": "Gnocchi",
+      "qty": 600,
+      "unit": "g",
+      "bringNote": "frisch aus dem Kühlregal",
+      "prep": "aus dem Kühlregal"
+    },
+    {
+      "id": "thunfisch",
+      "n": "Thunfisch",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
+      "prep": "im eigenen Saft, gut abgetropft"
+    },
+    {
+      "id": "cocktailtomaten",
+      "n": "Cocktailtomaten",
+      "qty": 450,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "im Ganzen"
+    },
+    {
+      "id": "kapern",
+      "n": "Kapern",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "abgetropft"
+    },
+    {
+      "id": "oliven",
+      "n": "Kalamata-Oliven",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "entsteint",
+      "prep": "entsteint und halbiert"
+    },
+    {
+      "id": "fischsauce",
+      "n": "Fischsauce",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "ersetzt Sardellenfilets im Sugo"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "rote_zwiebel",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "je zur Hälfte für Gnocchi und Tomaten"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 25,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "frisch gerieben"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch gehackt"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Schwarzer Pfeffer & Chiliflocken",
+      "bringName": "Chiliflocken",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "erst am Ende prüfen, ob überhaupt Salz nötig ist"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gnocchi rösten",
+      "timerSec": 660,
+      "chimeAtSec": 330,
+      "chips": [
+        {
+          "label": "Gnocchi",
+          "qty": 600,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 0.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Gnocchi mit der Hälfte des Olivenöls mischen und im Airfryer bei 200 °C für 10 bis 12 Minuten unter gelegentlichem Schütteln außen goldbraun und knusprig rösten. In eine große Servierschüssel umfüllen."
+    },
+    {
+      "num": 2,
+      "title": "Rösttomaten-Sugo",
+      "timerSec": 660,
+      "chips": [
+        {
+          "label": "Cocktailtomaten",
+          "qty": 450,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Fischsauce",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Kapern",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Kalamata-Oliven",
+          "qty": 50,
+          "unit": "g"
+        }
+      ],
+      "text": "Ganze Cocktailtomaten mit Zwiebelwürfeln, Knoblauch, Tomatenmark und dem übrigen Olivenöl in einer kleinen hitzebeständigen Form mischen und bei 200 °C für 10 bis 12 Minuten im Airfryer rösten, bis die Tomaten aufplatzen (bei einem Dual-Kammer-Airfryer parallel zu Schritt 1). Die heißen Tomaten mit einer Gabel grob zerdrücken und Fischsauce, Kapern, Oliven sowie Chiliflocken direkt in den heißen Sud rühren."
+    },
+    {
+      "num": 3,
+      "title": "Schwenken",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Thunfisch",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "text": "Den abgetropften Thunfisch locker unter den heißen Tomatensugo heben. Den Sugo zu den knusprigen Gnocchi in die Schüssel geben, Petersilie, Zitronensaft und frisch gemahlenen Pfeffer zufügen, kurz durchschwenken und mit geriebenem Parmesan servieren."
+    }
+  ]
+}

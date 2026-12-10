@@ -1,0 +1,231 @@
+{
+  "title": "Knusprige Putenhack-Reispapierschnecken im Börek-Style",
+  "titleDisplay": "Knusprige Putenhack-<em>Reispapierschnecken</em>",
+  "summary": "Im Airfryer gegartes Putenhack mit Schalotten, Salzgurken, Light-Käse und Knoblauch-Joghurt, in je drei Blättern Reispapier mit Ei-Bad und Sesam knusprig gebacken.",
+  "categories": [
+    "Airfryer",
+    "High-Protein",
+    "Glutenfrei",
+    "Geflügel"
+  ],
+  "prepMin": 15,
+  "cookMin": 22,
+  "servings": 4,
+  "unitSingular": "Schnecke",
+  "unitPlural": "Schnecken",
+  "unitShort": "Stück",
+  "equipment": "Airfryer & Backpapier",
+  "date": "2026-11-29",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "ca. 22 Min. (Airfryer 185–190 °C)"
+    },
+    {
+      "label": "Ausbeute",
+      "value": "4 Schnecken",
+      "scaleWithPortions": true
+    }
+  ],
+  "macros": {
+    "kcal": 453,
+    "protein": 34,
+    "carbs": 31,
+    "fat": 21,
+    "fiber": 2
+  },
+  "ingredients": [
+    {
+      "id": "putenhack",
+      "n": "Putenhackfleisch",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "schalotten",
+      "n": "Schalotte|Schalotten",
+      "bringName": "Schalotten",
+      "qty": 3,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "in dünne Halbringe oder 5-mm-Würfel geschnitten"
+    },
+    {
+      "id": "reispapier",
+      "n": "Reispapier",
+      "qty": 12,
+      "unit": "Blatt|Blätter",
+      "bringNote": "",
+      "prep": "3 Blätter pro Schnecke"
+    },
+    {
+      "id": "light_kaese",
+      "n": "Reibekäse light",
+      "bringName": "Gratinkäse light",
+      "qty": 90,
+      "unit": "g",
+      "bringNote": "ca. 30 % Fett i. Tr.",
+      "prep": "gerieben"
+    },
+    {
+      "id": "salzgurken",
+      "n": "Salzgurke|Salzgurken",
+      "bringName": "Salzgurken",
+      "qty": 3,
+      "unit": "Stück",
+      "bringNote": "mittelgroß, inkl. 1 TL Gurkenwasser",
+      "prep": "sehr fein gewürfelt und in Küchenpapier kräftig ausgedrückt"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 75,
+      "unit": "g",
+      "bringNote": "ca. 3 EL (10 % Fett)",
+      "prep": "ca. {3:EL}, für die Knoblauchsauce"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "frisch gehackt"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "verquirlt für das Ei-Bad"
+    },
+    {
+      "id": "oel",
+      "n": "Olivenöl oder Rapsöl",
+      "bringName": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt für Hack, Schalotten, Ei-Bad und Backpapier"
+    },
+    {
+      "id": "sesam",
+      "n": "Sesam",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "zum Bestreuen"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Paprikapulver, Oregano, Salz & Pfeffer",
+      "bringName": "Paprikapulver",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "{1:TL} Paprikapulver, {0.5:TL} Oregano, {0.5:TL} Pfeffer, {0.5:TL} Salz"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Putenhack angaren",
+      "timerSec": 240,
+      "chips": [
+        {
+          "label": "Putenhackfleisch",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "griechischer Joghurt",
+          "qty": 75,
+          "unit": "g"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehen"
+        }
+      ],
+      "text": "Eine Backpapierschale in den Airfryer-Korb setzen. Putenhack mit {1:TL} Öl, Paprikapulver, Oregano, Pfeffer und sparsam Salz locker verteilen und bei 185 °C 4 Minuten angaren. Währenddessen die Schalotten mit {0.5:TL} Öl mischen, die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren."
+    },
+    {
+      "num": 2,
+      "title": "Schalotten zugeben",
+      "timerSec": 360,
+      "chimeAtSec": 180,
+      "chips": [
+        {
+          "label": "Schalotte|Schalotten",
+          "qty": 3,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Das angegarte Putenhack mit einer Gabel gründlich zerkrümeln, die geölten Schalotten untermischen und weitere 5 bis 6 Minuten bei 185 °C garen (bei Halbzeit umrühren), bis das Fleisch durchgegart und die Schalotten weich sind. Die Masse in eine Schüssel umfüllen, überschüssige Flüssigkeit abgießen und 5 Minuten auf lauwarm abkühlen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Rollen & Binden",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Reibekäse light",
+          "qty": 90,
+          "unit": "g"
+        },
+        {
+          "label": "Salzgurke|Salzgurken",
+          "qty": 3,
+          "unit": "Stück"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.5,
+          "unit": "Bund"
+        },
+        {
+          "label": "Reispapier",
+          "qty": 12,
+          "unit": "Blatt|Blätter"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Reibekäse, ausgedrückte Salzgurken, gehackte Petersilie und die Knoblauch-Joghurtsauce unter das lauwarme Hack heben. Die Eier mit einem Schuss Wasser und {1:TL} Öl in einem flachen Teller verquirlen. Pro Schnecke 3 Reispapierblätter einzeln 3 bis 5 Sekunden durch das Ei-Bad ziehen und ca. 4 cm überlappend hintereinander zu einer langen Bahn auf ein feuchtes Brett legen. Ein Viertel der Füllung als schmalen Strang am unteren Rand verteilen, eng aufrollen und zur Schnecke eindrehen."
+    },
+    {
+      "num": 4,
+      "title": "Knusprig backen",
+      "timerSec": 720,
+      "chimeAtSec": 420,
+      "chips": [
+        {
+          "label": "Sesam",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Schnecken auf leicht geöltes Backpapier oder direkt auf das Gitter in den Korb legen, dünn mit Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten aufstreuen). Bei 185 bis 190 °C für 10 bis 12 Minuten backen, nach 6 bis 7 Minuten beim Signalton vorsichtig wenden, bis die Oberfläche rundum goldbraun und knusprig ist."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "title": "Knuspriger Panko-Sesam-Feta im Reispapier",
+  "titleDisplay": "Knuspriger <em>Panko-Sesam-Feta</em> im Reispapier",
+  "summary": "In angefeuchtetem Reispapier auslaufsicher versiegelter Feta mit vorgeölter Panko-Sesam-Panade, im Airfryer oder Backofen goldbraun gebacken und mit Honig und Chili serviert.",
+  "categories": [
+    "Airfryer",
+    "Ofen",
+    "Vegetarisch",
+    "Snack"
+  ],
+  "prepMin": 10,
+  "cookMin": 12,
+  "servings": 2,
+  "equipment": "Airfryer oder Backofen",
+  "date": "2026-11-30",
+  "modes": [
+    {
+      "id": "standard",
+      "label": "Airfryer"
+    },
+    {
+      "id": "alt",
+      "label": "Backofen"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "10–12 Min. (190 °C)",
+      "byMode": {
+        "alt": "15–18 Min. (200 °C Umluft)"
+      }
+    },
+    {
+      "label": "Geschirr",
+      "value": "Airfryer",
+      "byMode": {
+        "alt": "Backofen & Backpapier"
+      }
+    }
+  ],
+  "macros": {
+    "kcal": 585,
+    "protein": 24,
+    "carbs": 42,
+    "fat": 35,
+    "fiber": 2
+  },
+  "ingredients": [
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Block",
+      "prep": "gut trocken getupft, in 4 flache Rechtecke oder 6–8 Sticks geschnitten"
+    },
+    {
+      "id": "reispapier",
+      "n": "Reispapier",
+      "qty": 6,
+      "unit": "Blatt|Blätter",
+      "bringNote": "",
+      "prep": "1 Blatt pro Stick oder 2 Blätter für größere Rechtecke"
+    },
+    {
+      "id": "ei",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "verquirlt für das Ei-Bad"
+    },
+    {
+      "id": "sojasauce",
+      "n": "Sojasauce",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "mit {1:EL} Wasser ins Ei-Bad"
+    },
+    {
+      "id": "panko",
+      "n": "Panko-Paniermehl",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "sesam",
+      "n": "Sesam",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "weiß oder gemischt",
+      "prep": ""
+    },
+    {
+      "id": "oel",
+      "n": "Olivenöl oder Rapsöl",
+      "bringName": "Olivenöl",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "zum Vorölen der Panade"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Paprikapulver, Knoblauchpulver & Oregano",
+      "bringName": "Paprikapulver",
+      "qty": 0.5,
+      "unit": "TL",
+      "prefix": "je ",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "honig",
+      "n": "Honig oder Agavendicksaft",
+      "bringName": "Honig",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "zum Beträufeln"
+    },
+    {
+      "id": "chili",
+      "n": "Chiliflocken",
+      "qty": 1,
+      "unit": "Prise",
+      "bringNote": "",
+      "prep": "zum Bestreuen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Panade & Ei-Bad",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Panko",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "label": "Sesam",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Öl",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Sojasauce",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Panko, Sesam, Paprikapulver, Knoblauchpulver und Oregano auf einem tiefen Teller mischen. Das Öl mit einer Gabel gründlich einarbeiten, bis alle Brösel leicht glänzen. Auf einem zweiten Teller das Ei mit Sojasauce und {1:EL} Wasser verquirlen."
+    },
+    {
+      "num": 2,
+      "title": "Wickeln & Panieren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Feta",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Reispapier",
+          "qty": 6,
+          "unit": "Blatt|Blätter"
+        }
+      ],
+      "text": "Je ein Reispapierblatt 3 bis 5 Sekunden in lauwarmes Wasser tauchen und auf ein feuchtes Brett legen. Ein Stück trocken getupften Feta mittig platzieren, die Seiten fest einschlagen und eng aufrollen – die Reispapierhülle versiegelt den Käse gegen Auslaufen. Die Päckchen kurz durch das Ei-Sojasauce-Bad ziehen, abtropfen lassen und rundherum in der vorgeölten Panko-Sesam-Mischung panieren."
+    },
+    {
+      "num": 3,
+      "title": "Knusprig backen",
+      "timerSec": 660,
+      "chimeAtSec": 360,
+      "chips": [
+        {
+          "label": "Honig / Agavendicksaft",
+          "qty": 1.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Päckchen mit etwas Abstand direkt auf das Airfryer-Gitter legen und bei 190 °C für 10 bis 12 Minuten backen (nach 6 Minuten beim Signalton vorsichtig wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren.",
+      "byMode": {
+        "alt": {
+          "title": "Knusprig backen",
+          "timerSec": 960,
+          "chimeAtSec": 480,
+          "chips": [
+            {
+              "label": "Honig / Agavendicksaft",
+              "qty": 1.5,
+              "unit": "TL"
+            }
+          ],
+          "text": "Die Päckchen auf leicht geöltes Backpapier auf den Backofenrost legen und bei 200 °C Umluft (220 °C Ober-/Unterhitze) 15 bis 18 Minuten backen (nach der Hälfte der Zeit vorsichtig wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren."
+        }
+      }
+    }
+  ]
+}

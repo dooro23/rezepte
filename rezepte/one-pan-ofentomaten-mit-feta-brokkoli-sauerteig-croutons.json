@@ -1,0 +1,282 @@
+{
+  "title": "One-Pan-Ofentomaten mit Feta, Brokkoli & Sauerteig-Croutons",
+  "titleDisplay": "One-Pan-Ofentomaten mit <em>Feta &amp; Sauerteig-Croutons</em>",
+  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln, Knoblauch und Brokkoli in kräftiger Tomatensauce mit geschmolzenem Feta – serviert mit Reis und kross gerösteten Sauerteig-Croutons.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "Vegetarisch"
+  ],
+  "prepMin": 12,
+  "cookMin": 30,
+  "servings": 4,
+  "equipment": "Große Auflaufform & Pfanne",
+  "date": "2026-10-28",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "30 Min. (220 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Auflaufform, Pfanne & Topf"
+    }
+  ],
+  "macros": {
+    "kcal": 530,
+    "protein": 18,
+    "carbs": 62,
+    "fat": 22,
+    "fiber": 8
+  },
+  "ingredients": [
+    {
+      "id": "romatomaten",
+      "n": "Roma-Tomaten",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "halbiert"
+    },
+    {
+      "id": "passierte_tomaten",
+      "n": "Passierte Tomaten",
+      "qty": 450,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebeln",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "ca. 2 Stück",
+      "prep": "grob geviertelt"
+    },
+    {
+      "id": "brokkoli",
+      "n": "Brokkoli (TK)",
+      "bringName": "Brokkoli",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "TK-Röschen",
+      "prep": "kurz angetaut und auf Küchenpapier trocken getupft"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 3,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "leicht angedrückt oder in Scheiben"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 180,
+      "unit": "g",
+      "bringNote": "1 Block",
+      "prep": "am Stück"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "fischsauce",
+      "n": "Fischsauce",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "alternativ Sojasauce",
+      "prep": "alternativ Sojasauce"
+    },
+    {
+      "id": "kapern",
+      "n": "Kapern",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "abgetropft"
+    },
+    {
+      "id": "jalapenos",
+      "n": "Jalapeños",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "eingelegt oder frisch",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "sauerteigbrot",
+      "n": "Sauerteigbrot",
+      "qty": 120,
+      "unit": "g",
+      "bringNote": "helles Misch- oder Weizenbrot",
+      "prep": "in mundgerechte Würfel geschnitten oder gerissen"
+    },
+    {
+      "id": "reis",
+      "n": "Reis",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "z. B. Basmati",
+      "prep": "separat gekocht als Beilage"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt: {3:EL} für die Form + {2:EL} für die Croutons"
+    },
+    {
+      "id": "basilikum",
+      "n": "Basilikum",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz, Pfeffer & 1 Prise Zucker",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": ""
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse vorrösten",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "Reis",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Roma-Tomaten",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebeln",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Brokkoli",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 3,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 3,
+          "unit": "EL"
+        }
+      ],
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen und parallel den Reis nach Packungsanleitung garen. Halbierte Roma-Tomaten, geviertelte Zwiebeln, trocken getupften Brokkoli und Knoblauch in eine große Auflaufform geben. Tomatenmark in kleinen Klecksen dazwischensetzen, mit {3:EL} Olivenöl beträufeln und mit Salz, Pfeffer und 1 Prise Zucker würzen. 15 Minuten rösten, bis das Tomatenmark dunkelt und die Tomaten leicht schrumpeln."
+    },
+    {
+      "num": 2,
+      "title": "Sauce & Feta",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "passierte Tomaten",
+          "qty": 450,
+          "unit": "g"
+        },
+        {
+          "label": "Fischsauce",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Basilikum",
+          "qty": 0.5,
+          "unit": "Bund"
+        },
+        {
+          "label": "Kapern",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Jalapeños",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Feta",
+          "qty": 180,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Formboden lösen. Den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
+    },
+    {
+      "num": 3,
+      "title": "Croutons rösten",
+      "timerSec": 360,
+      "chips": [
+        {
+          "label": "Sauerteigbrot",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Während die Form im Ofen ist, das übrige Olivenöl ({2:EL}) in einer Pfanne bei mittlerer Hitze erwärmen und die Brotwürfel unter regelmäßigem Schwenken 5 bis 6 Minuten rundherum goldbraun und knusprig rösten. Kurz auf Küchenpapier abtropfen lassen."
+    },
+    {
+      "num": 4,
+      "title": "Anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die weichen Ofentomaten und den heißen Feta direkt in der Form grob mit der Gabel in die Sauce drücken und mit Zitronensaft abschmecken. Zusammen mit dem gekochten Reis auf tiefe Teller geben und die knusprigen Sauerteig-Croutons erst unmittelbar vor dem Essen aufstreuen."
+    }
+  ]
+}

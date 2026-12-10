@@ -1,0 +1,268 @@
+{
+  "title": "Knusprige Reispapier-Burger mit Double-Smash-Patties",
+  "titleDisplay": "Knusprige <em>Reispapier-Burger</em> mit Double-Smash-Patties",
+  "summary": "Im Airfryer knusprig gebackene Reispapier-Päckchen mit je zwei dünn angekrusteten Rind-Schwein-Patties, geschmolzenem Cheddar, Schmorzwiebeln und hausgemachter Burgersauce im Romana-Blatt.",
+  "categories": [
+    "Airfryer",
+    "Pfanne",
+    "High-Protein",
+    "Fleisch"
+  ],
+  "prepMin": 20,
+  "cookMin": 20,
+  "servings": 4,
+  "unitSingular": "Burger",
+  "unitPlural": "Burger",
+  "unitShort": "Burger",
+  "equipment": "Große Pfanne, kleine Schüssel & Airfryer",
+  "date": "2026-10-23",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "20 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "20 Min."
+    },
+    {
+      "label": "Ausbeute",
+      "value": "4 Burger",
+      "scaleWithPortions": true
+    },
+    {
+      "label": "Gerät",
+      "value": "Pfanne & Airfryer 190 °C"
+    }
+  ],
+  "macros": {
+    "kcal": 790,
+    "protein": 58,
+    "carbs": 29,
+    "fat": 48,
+    "fiber": 3
+  },
+  "ingredients": [
+    {
+      "id": "hackfleisch",
+      "n": "Hackfleisch",
+      "qty": 800,
+      "unit": "g",
+      "bringNote": "gemischt",
+      "prep": "ungewürzt locker in {8:Kugeln} geteilt"
+    },
+    {
+      "id": "cheddar",
+      "n": "Cheddar",
+      "qty": 8,
+      "unit": "Scheibe|Scheiben",
+      "bringNote": "in Scheiben (ca. 160 g)",
+      "prep": ""
+    },
+    {
+      "id": "reispapier",
+      "n": "Reispapier",
+      "qty": 8,
+      "unit": "Blatt|Blätter",
+      "bringNote": "groß (22 cm)",
+      "prep": "je 2 große Blätter pro Burger"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 3,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "für das Ei-Bad"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Gemüsezwiebel|Gemüsezwiebeln",
+      "bringName": "Gemüsezwiebeln",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "groß",
+      "prep": "in feine Halbringe geschnitten"
+    },
+    {
+      "id": "schalotte",
+      "n": "Schalotte|Schalotten",
+      "bringName": "Schalotten",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "klein",
+      "prep": "sehr fein gewürfelt (für die Sauce)"
+    },
+    {
+      "id": "cornichons",
+      "n": "Cornichons",
+      "qty": 8,
+      "unit": "Stück",
+      "bringNote": "inkl. etwas Gurkensud",
+      "prep": "5 fein gewürfelt (Sauce), 3 in Scheiben (Belag), plus {2:TL} Sud"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "ca. {3:EL}, für die Burgersauce"
+    },
+    {
+      "id": "mayo",
+      "n": "Mayonnaise oder Aioli",
+      "bringName": "Aioli",
+      "qty": 20,
+      "unit": "g",
+      "bringNote": "ca. 1 EL",
+      "prep": "ergänzt den Joghurt in der Burgersauce (optional mit 1 gepressten Knoblauchzehe)"
+    },
+    {
+      "id": "ketchup",
+      "n": "Tomatenketchup",
+      "qty": 2.5,
+      "unit": "EL",
+      "bringNote": "klassisch oder zuckerreduziert",
+      "prep": ""
+    },
+    {
+      "id": "senf",
+      "n": "Senf",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "mittelscharf",
+      "prep": "mittelscharf"
+    },
+    {
+      "id": "romana",
+      "n": "Romana-Salat",
+      "qty": 10,
+      "unit": "Blatt|Blätter",
+      "bringNote": "1-2 Herzen",
+      "prep": "gewaschen und trocken geschleudert, zum Umwickeln"
+    },
+    {
+      "id": "sesam",
+      "n": "Sesam",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "zum Bestreuen"
+    },
+    {
+      "id": "oel",
+      "n": "Bratöl",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "für die Schmorzwiebeln"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Paprikapulver, Salz & schwarzer Pfeffer",
+      "bringName": "Paprikapulver",
+      "qty": null,
+      "unit": "",
+      "bringNote": "edelsüß",
+      "prep": "{0.5:TL} Paprikapulver für die Sauce, Salz & Pfeffer für die Patties"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Sauce & Zwiebeln",
+      "timerSec": 420,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "label": "Mayo / Aioli",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "label": "Ketchup",
+          "qty": 2.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Senf",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Gemüsezwiebel|Gemüsezwiebeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Bratöl",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Joghurt, Mayonnaise (bzw. Aioli), Ketchup, Senf, die fein gewürfelten Cornichons samt {2:TL} Gurkensud, Schalotte, {0.5:TL} Paprikapulver, Salz und Pfeffer glatt rühren. Die Zwiebelringe im Bratöl mit einer Prise Salz bei mittlerer Hitze 6 bis 8 Minuten weich und goldbraun schmoren, dann beiseitestellen."
+    },
+    {
+      "num": 2,
+      "title": "Patties ankrusten",
+      "timerSec": 180,
+      "chimeAtSec": 95,
+      "chips": [
+        {
+          "label": "Hackfleisch",
+          "qty": 800,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Hackfleischkugeln flach drücken (etwas breiter als die Cheddar-Scheiben) und erst unmittelbar vor dem Braten auf der Oberseite salzen und pfeffern. In einer stark erhitzten, trockenen Pfanne mit der gewürzten Seite nach unten 90 Sekunden scharf ankrusten, Oberseite würzen, wenden und weitere 60 bis 90 Sekunden braten. Auf doppeltem Küchenpapier gründlich abtupfen, damit kein Bratfett das Reispapier aufweicht."
+    },
+    {
+      "num": 3,
+      "title": "Einschlagen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Ei|Eier",
+          "qty": 3,
+          "unit": "Stück"
+        },
+        {
+          "label": "Reispapier",
+          "qty": 8,
+          "unit": "Blatt|Blätter"
+        },
+        {
+          "label": "Cheddar",
+          "qty": 8,
+          "unit": "Scheibe|Scheiben"
+        }
+      ],
+      "text": "Die Eier mit {1:EL} Wasser und einer Prise Salz in einem tiefen Teller verquirlen. Pro Burger 2 Reispapierblätter einzeln durch das Ei-Bad ziehen und leicht versetzt in eine kleine Müslischüssel legen, sodass die Ränder überhängen. Nacheinander einschichten: 1 Scheibe Cheddar, erstes Patty, 1 EL Burgersauce, Schmorzwiebeln, Cornichon-Scheiben, zweites Patty und zweite Scheibe Cheddar. Überhängende Ränder oben straff verschließen."
+    },
+    {
+      "num": 4,
+      "title": "Knusprig backen",
+      "timerSec": 540,
+      "chimeAtSec": 300,
+      "chips": [
+        {
+          "label": "Sesam",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Romana-Salat",
+          "qty": 10,
+          "unit": "Blatt|Blätter"
+        }
+      ],
+      "text": "Die Päckchen aus der Schüssel stürzen, mit der Naht nach unten auf Backpapier in den Airfryer setzen, dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Bei 190 °C für 8 bis 10 Minuten backen (nach 5 Minuten beim Signalton vorsichtig wenden), bis die Hülle rundum goldbraun und kross ist. Zum Essen griffig in knackige Romana-Blätter einschlagen und übrige Sauce dazu reichen."
+    }
+  ]
+}

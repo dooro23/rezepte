@@ -1,0 +1,233 @@
+{
+  "title": "Große Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
+  "titleDisplay": "Große <em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
+  "summary": "Kross angebratene Protein-Maultaschen und Nürnberger Rostbratwürstchen mit braunen Champignons, Edamame und einer cremigen Joghurt-Tomaten-Rahmsauce.",
+  "categories": [
+    "Pfanne",
+    "One-Pot",
+    "High-Protein",
+    "Fleisch"
+  ],
+  "prepMin": 12,
+  "cookMin": 18,
+  "servings": 4,
+  "equipment": "Große Pfanne oder Wok",
+  "date": "2026-08-31",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "18 Min."
+    },
+    {
+      "label": "Geschirr",
+      "value": "Große Pfanne / Wok"
+    }
+  ],
+  "macros": {
+    "kcal": 670,
+    "protein": 44,
+    "carbs": 46,
+    "fat": 33,
+    "fiber": 7
+  },
+  "ingredients": [
+    {
+      "id": "maultaschen",
+      "n": "Protein-Maultaschen",
+      "bringName": "Maultaschen",
+      "qty": 600,
+      "unit": "g",
+      "bringNote": "2 Packungen (z. B. Bürger Protein)",
+      "prep": "in ca. 1,5 cm dicke Scheiben geschnitten"
+    },
+    {
+      "id": "nuernberger",
+      "n": "Nürnberger Rostbratwürstchen",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "in Scheiben geschnitten"
+    },
+    {
+      "id": "champignons",
+      "n": "Braune Champignons",
+      "qty": 275,
+      "unit": "g",
+      "bringNote": "1 Schale",
+      "prep": "geputzt und geviertelt"
+    },
+    {
+      "id": "edamame",
+      "n": "Edamame",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht) oder TK",
+      "prep": "abgegossen, kalt abgespült und abgetropft"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "gewürfelt"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "optional",
+      "prep": "optional, grob zerbröselt"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark mit Paprika",
+      "bringName": "Tomatenmark",
+      "qty": 4,
+      "unit": "EL",
+      "bringNote": "alternativ klassisches Tomatenmark",
+      "prep": ""
+    },
+    {
+      "id": "bruehe",
+      "n": "Gemüsebrühe",
+      "qty": 300,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": "warm angerührt"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 175,
+      "unit": "g",
+      "bringNote": "ca. 7 EL (10 % Fett)",
+      "prep": "zimmertemperiert"
+    },
+    {
+      "id": "fischsauce",
+      "n": "Fischsauce",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "alternativ Sojasauce",
+      "prep": "für würzige Tiefe"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": ""
+    },
+    {
+      "id": "oel",
+      "n": "Bratöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "gewuerze",
+      "n": "Paprikapulver & schwarzer Pfeffer",
+      "bringName": "Paprikapulver",
+      "qty": null,
+      "unit": "",
+      "bringNote": "edelsüß",
+      "prep": "Salz meist durch Würstchen, Brühe & Feta unnötig"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Anbraten",
+      "timerSec": 420,
+      "chips": [
+        {
+          "label": "Bratöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Nürnberger",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Protein-Maultaschen",
+          "qty": 600,
+          "unit": "g"
+        }
+      ],
+      "text": "Eine sehr große Pfanne oder einen Wok mit dem Bratöl stark erhitzen. Nürnberger- und Maultaschenscheiben darin (bei Bedarf in zwei Etappen) 6 bis 7 Minuten goldbraun und knusprig anbraten."
+    },
+    {
+      "num": 2,
+      "title": "Pilze & Sauce",
+      "timerSec": 360,
+      "chips": [
+        {
+          "label": "braune Champignons",
+          "qty": 275,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 4,
+          "unit": "EL"
+        },
+        {
+          "label": "Gemüsebrühe",
+          "qty": 300,
+          "unit": "ml"
+        },
+        {
+          "label": "Edamame",
+          "qty": 200,
+          "unit": "g"
+        }
+      ],
+      "text": "Champignons und gewürfelte Zwiebeln zugeben und 4 Minuten kräftig mitbraten, bis die Pilze Farbe annehmen. Tomatenmark einrühren und 1 bis 2 Minuten am Pfannenboden mitrösten. Mit Gemüsebrühe ablöschen, den Bratensatz lösen, abgetropfte Edamame unterheben und 3 bis 4 Minuten sanft einköcheln lassen."
+    },
+    {
+      "num": 3,
+      "title": "Joghurt & Feta",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 175,
+          "unit": "g"
+        },
+        {
+          "label": "Fischsauce",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Feta",
+          "qty": 150,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Pfanne vollständig vom Herd ziehen, damit der Joghurt nicht gerinnt. Zimmertemperierten griechischen Joghurt, Fischsauce und Zitronensaft zügig unterrühren, bis eine sämige Rahmsauce entsteht. Mit schwarzem Pfeffer und Paprikapulver abschmecken, optional Feta grob darüberbröseln und kurz in der Resthitze anziehen lassen."
+    }
+  ]
+}

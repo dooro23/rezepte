@@ -1,0 +1,293 @@
+{
+  "title": "Spitzkohl-Riesenbohnen-Auflauf mit Tofu Rosso & Aioli-Feta-Guss",
+  "titleDisplay": "Spitzkohl-Riesenbohnen-Auflauf mit <em>Aioli-Feta-Guss</em>",
+  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, Tofu Rosso und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 15,
+  "cookMin": 38,
+  "servings": 4,
+  "equipment": "Große Auflaufform",
+  "date": "2026-11-10",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "38 Min. (210 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Große Auflaufform"
+    }
+  ],
+  "macros": {
+    "kcal": 545,
+    "protein": 28,
+    "carbs": 31,
+    "fat": 33,
+    "fiber": 11
+  },
+  "ingredients": [
+    {
+      "id": "spitzkohl",
+      "n": "Spitzkohl",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "ca. 1 kleiner Kopf",
+      "prep": "geviertelt mit Strunk oder in 3 cm dicke Spalten geschnitten"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "1 mittelgroße",
+      "prep": "in grobe 3-cm-Würfel geschnitten"
+    },
+    {
+      "id": "paprika",
+      "n": "Paprika",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1–2 Stück",
+      "prep": "entkernt, in breite Streifen geschnitten"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebeln",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "1–2 Stück",
+      "prep": "geviertelt oder in dicke Spalten geschnitten"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "zum Vorrösten"
+    },
+    {
+      "id": "riesenbohnen",
+      "n": "Weiße Riesenbohnen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose in klarer Lake (Abtropfgewicht)",
+      "prep": "im Sieb abgespült und gut abgetropft"
+    },
+    {
+      "id": "strauchtomaten",
+      "n": "Strauchtomate|Strauchtomaten",
+      "bringName": "Strauchtomaten",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "grob geviertelt oder geachtelt"
+    },
+    {
+      "id": "tofu_rosso",
+      "n": "Tofu Rosso",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Packung",
+      "prep": "mit den Händen in grobe Brocken gerissen"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "für den Guss"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 180,
+      "unit": "g",
+      "bringNote": "1 Block",
+      "prep": "zu zwei Dritteln in den Guss zerdrückt, ein Drittel zum Bestreuen"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": "für den Guss"
+    },
+    {
+      "id": "aioli",
+      "n": "Aioli",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "für den Guss"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "aufgeteilt: {1:TL} für den Guss + Rest für das Gemüse"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "gehackt, halb für den Guss und halb zum Servieren"
+    },
+    {
+      "id": "basilikum",
+      "n": "Basilikum",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "Blätter grob gezupft"
+    },
+    {
+      "id": "oregano",
+      "n": "Oregano & Thymian",
+      "bringName": "Oregano",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "getrocknet",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "Salz im Guss sparsam dosieren"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse rösten",
+      "timerSec": 1200,
+      "chips": [
+        {
+          "label": "Spitzkohl",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Aubergine",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Paprika",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebeln",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 3,
+          "unit": "EL"
+        },
+        {
+          "label": "Oregano & Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Spitzkohl, Aubergine, Paprika und Zwiebeln in der Auflaufform mit Olivenöl, Salz, Pfeffer und den getrockneten Kräutern mischen. Auf mittlerer Schiene 20 Minuten trocken anrösten, bis die Ränder des Spitzkohls dunkelbraun bräunen."
+    },
+    {
+      "num": 2,
+      "title": "Aioli-Feta-Guss",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Aioli",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Feta",
+          "qty": 120,
+          "unit": "g"
+        }
+      ],
+      "text": "Während das Gemüse röstet, griechischen Joghurt, Eier, Aioli und {1:TL} vom Zitronensaft mit dem Schneebesen glatt rühren. Zwei Drittel des Fetas ({120:g}) mit einer Gabel direkt in die Masse zerdrücken, die Hälfte der gehackten Petersilie sowie reichlich schwarzen Pfeffer unterheben."
+    },
+    {
+      "num": 3,
+      "title": "Überbacken",
+      "timerSec": 1080,
+      "chips": [
+        {
+          "label": "weiße Riesenbohnen",
+          "qty": 240,
+          "unit": "g"
+        },
+        {
+          "label": "Strauchtomate|Strauchtomaten",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Tofu Rosso",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Feta",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Form aus dem Ofen nehmen. Die abgespülten Riesenbohnen, die geviertelten Strauchtomaten und die gerissenen Tofu-Rosso-Brocken zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
+    },
+    {
+      "num": 4,
+      "title": "Ruhe & Kräuter",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "Basilikum",
+          "qty": 0.5,
+          "unit": "Bund"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.25,
+          "unit": "Bund"
+        }
+      ],
+      "text": "Den Auflauf aus dem Ofen nehmen und 3 Minuten setzen lassen, damit der Guss sich sauber portionieren lässt. Erst jetzt das frisch gezupfte Basilikum und die übrige Petersilie über die heiße Oberfläche streuen."
+    }
+  ]
+}

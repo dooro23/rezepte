@@ -1,0 +1,164 @@
+{
+  "title": "Basilikum-Rucola-Pesto mit Nüssen & Parmesan",
+  "titleDisplay": "Basilikum-<em>Rucola-Pesto</em> mit Nüssen &amp; Parmesan",
+  "summary": "Kräftiges, leuchtend grünes Pesto im 1:1-Verhältnis aus frischem Basilikum und pfeffrigem Rucola, abgerundet mit gerösteten Nüssen, frisch geriebenem Parmesan und Zitronensaft.",
+  "categories": [
+    "Schnell",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 10,
+  "cookMin": 3,
+  "servings": 4,
+  "equipment": "Zerkleinerer oder Mörser & Schraubglas",
+  "date": "2026-12-05",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Röstzeit",
+      "value": "3 Min."
+    },
+    {
+      "label": "Ausbeute",
+      "value": "ca. {280:ml}"
+    }
+  ],
+  "macros": {
+    "kcal": 365,
+    "protein": 9,
+    "carbs": 4,
+    "fat": 35,
+    "fiber": 2
+  },
+  "ingredients": [
+    {
+      "id": "basilikum",
+      "n": "Basilikum",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "frisch",
+      "prep": "Blätter abgezupft, zarte Stiele mitverwenden"
+    },
+    {
+      "id": "rucola",
+      "n": "Rucola",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "frisch",
+      "prep": "gewaschen, grobe Stielenden entfernt"
+    },
+    {
+      "id": "nuesse",
+      "n": "Pinienkerne, Walnüsse oder Cashews",
+      "bringName": "Pinienkerne",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "oder Walnüsse / Cashews",
+      "prep": "nach Wahl"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 60,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "frisch fein gerieben"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 110,
+      "unit": "ml",
+      "bringNote": "nativ extra, mild",
+      "prep": "mild bis mittelfruchtig, plus etwas Öl zum Bedecken im Glas"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1.5,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "geschält, grünen Keim entfernt"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "ca. {0.5:TL} Salz, vorsichtig abschmecken"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Nüsse & Kräuter",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "Nüsse",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "label": "Basilikum",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "label": "Rucola",
+          "qty": 50,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Nüsse in einer trockenen Pfanne bei mittlerer Hitze 2 bis 3 Minuten anrösten, bis sie duften, dann auf einem Teller vollständig abkühlen lassen. Basilikum und Rucola waschen und gründlich trocken schleudern."
+    },
+    {
+      "num": 2,
+      "title": "Kalt pulsieren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Knoblauch",
+          "qty": 1.5,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 110,
+          "unit": "ml"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "text": "Kräuter, abgekühlte Nüsse, Knoblauch, Zitronensaft und zwei Drittel des Olivenöls im Zerkleinerer nur in kurzen Pulsen verarbeiten, bis eine leicht körnige Paste entsteht, ohne dass das Messer die Kräuter erwärmt. Erst danach den geriebenen Parmesan und das restliche Olivenöl von Hand unterrühren und mit Salz sowie Pfeffer abschmecken."
+    },
+    {
+      "num": 3,
+      "title": "Abfüllen & Verwendung",
+      "timerSec": 0,
+      "chips": [],
+      "text": "Für warme Pasta das Pesto erst abseits der Hitze mit 2 bis 3 EL stärkehaltigem Nudelwasser cremig unterheben. Zum Aufbewahren in ein sauberes Schraubglas füllen, glatt streichen und mit einer dünnen Schicht Olivenöl bedecken (hält gekühlt 1 bis 2 Wochen)."
+    }
+  ]
+}

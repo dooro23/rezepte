@@ -1,0 +1,285 @@
+{
+  "title": "Umami-Blech mit Hähnchen, Spargelspitzen & Riesenbohnen",
+  "titleDisplay": "<em>Umami-Blech</em> mit Hähnchen, Spargelspitzen &amp; Riesenbohnen",
+  "summary": "Im Ofen geröstetes Mittelmeergemüse mit weißen Riesenbohnen in Soja-Tomatenmark-Marinade, vollendet mit Hähnchen, grünen Spargelspitzen, Parmesan, Feta, Koriander und Zitrone.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "High-Protein",
+    "Geflügel"
+  ],
+  "prepMin": 20,
+  "cookMin": 27,
+  "servings": 3,
+  "equipment": "Großes Backblech mit Backpapier",
+  "date": "2026-05-17",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "20 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "27 Min. (200 °C O/U)"
+    },
+    {
+      "label": "Geschirr",
+      "value": "Großes Backblech"
+    }
+  ],
+  "macros": {
+    "kcal": 625,
+    "protein": 55,
+    "carbs": 31,
+    "fat": 30,
+    "fiber": 11
+  },
+  "ingredients": [
+    {
+      "id": "haehnchen",
+      "n": "Hähnchenbrust",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "in mundgerechte Stücke geschnitten"
+    },
+    {
+      "id": "spargelspitzen",
+      "n": "Grüne Spargelspitzen",
+      "bringName": "Grüner Spargel",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1 Bund",
+      "prep": "im Ganzen belassen"
+    },
+    {
+      "id": "spitzpaprika",
+      "n": "Roter Spitzpaprika",
+      "bringName": "Spitzpaprika",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "rot",
+      "prep": "entkernt und in breite Streifen geschnitten"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "in mundgerechte Würfel geschnitten"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "in mundgerechte Würfel geschnitten"
+    },
+    {
+      "id": "romatomaten",
+      "n": "Roma-Tomate|Roma-Tomaten",
+      "bringName": "Roma-Tomaten",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "in dicke Spalten geschnitten"
+    },
+    {
+      "id": "riesenbohnen",
+      "n": "Weiße Riesenbohnen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "im Sieb gründlich abgespült, bis das Wasser klar bleibt"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob zerkrümelt für das Finish"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 40,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "frisch gerieben"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "für die Marinade"
+    },
+    {
+      "id": "sojasauce",
+      "n": "Sojasauce",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "für die Marinade"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "für die Marinade"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "paprikapulver",
+      "n": "Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß"
+    },
+    {
+      "id": "koriander",
+      "n": "Koriander",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "pfeffer",
+      "n": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "frisch gemahlen (Salz meist durch Sojasauce & Feta unnötig)"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse vorrösten",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 5,
+          "unit": "EL"
+        },
+        {
+          "label": "Sojasauce",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehen"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Aubergine",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Spitzpaprika",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Roma-Tomate|Roma-Tomaten",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "weiße Riesenbohnen",
+          "qty": 240,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Olivenöl, Sojasauce, Tomatenmark, gehackten Knoblauch, Paprikapulver und Pfeffer glatt rühren. Aubergine, Zucchini, Spitzpaprika, Roma-Tomaten und abgespülte Riesenbohnen mit zwei Dritteln der Marinade mischen, auf einem mit Backpapier belegten Blech verteilen und 15 Minuten anrösten. Hähnchen und Spargelspitzen separat mit dem restlichen Drittel marinieren."
+    },
+    {
+      "num": 2,
+      "title": "Hähnchen & Parmesan",
+      "timerSec": 720,
+      "chimeAtSec": 360,
+      "chips": [
+        {
+          "label": "Hähnchenbrust",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Spargelspitzen",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 40,
+          "unit": "g"
+        }
+      ],
+      "text": "Das Blech kurz herausnehmen, marinierte Hähnchenstücke und Spargelspitzen unter das heiße Gemüse heben und 6 Minuten backen. Beim Signalton den geriebenen Parmesan darüberstreuen und weitere 6 Minuten fertig garen, bis das Hähnchen durchgegart und der Parmesan goldgelb gebräunt ist."
+    },
+    {
+      "num": 3,
+      "title": "Feta & Zitrone",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Feta",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Koriander",
+          "qty": 0.5,
+          "unit": "Bund"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Das Blech aus dem Ofen nehmen, Feta grob mit den Händen über das heiße Gericht bröseln, gehackten Koriander darüberstreuen und alles mit frischem Zitronensaft beträufeln."
+    }
+  ]
+}
