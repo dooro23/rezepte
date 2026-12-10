@@ -12,58 +12,29 @@
       document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #F6F3EC; --dot: rgba(25, 24, 23, 0.055); --surface: #FFFFFF;
-      --ink: #191817; --ink-secondary: #57534E; --ink-muted: #8A847B;
-      --line: #E4DFD6; --line-strong: #CCC5B8;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    }
-    [data-theme="dark"] {
-      --bg: #151413; --dot: rgba(255, 250, 240, 0.04); --surface: #1E1C1A;
-      --ink: #EDEAE4; --ink-secondary: #B5AFA6; --ink-muted: #807A72;
-      --line: #2E2B27; --line-strong: #423D37;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 20px 20px; color: var(--ink); font-family: var(--sans);
-      font-size: 15px; line-height: 1.65; padding: 24px 20px 80px;
-    }
-    .page { max-width: 780px; margin: 0 auto; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .back-link { font-family: var(--mono); font-size: 12px; color: var(--ink-secondary); text-decoration: none; }
-    .back-link:hover { color: var(--ink); }
-    .util-btn { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); border-radius: 6px; padding: 5px 10px; font-family: var(--mono); font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-    .util-btn:hover { border-color: var(--ink); color: var(--ink); }
-    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.08; margin-bottom: 28px; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; margin-bottom: 24px; }
-    h2 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    h3 { font-size: 14.5px; font-weight: 600; margin: 18px 0 6px; color: var(--ink); }
-    p { color: var(--ink-secondary); margin-bottom: 10px; font-size: 14.5px; }
-    p:last-child { margin-bottom: 0; }
-    .address-block { font-family: var(--mono); font-size: 13px; color: var(--ink); line-height: 1.7; background: var(--bg); padding: 14px 16px; border-radius: 8px; border: 1px solid var(--line); margin: 10px 0 14px; }
-    a { color: var(--ink); text-underline-offset: 3px; }
-  </style>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="page">
-    <nav class="topbar">
-      <a href="./index.html" class="back-link">← Comfort Kitchen Club</a>
-      <button type="button" class="util-btn" id="themeToggle">
-        <span id="themeIcon">☾</span>
-        <span id="themeLabel">Dunkel</span>
-      </button>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
+        <span class="back-pill" aria-hidden="true">←</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Comfort Kitchen <em>Club</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <h1>Impressum &amp; Datenschutz</h1>
+  <div class="page-narrow">
+    <h1 class="legal-h1">Impressum &amp; <em>Datenschutz</em></h1>
 
-    <section class="panel" aria-labelledby="imp-head">
+    <section class="legal-panel" aria-labelledby="imp-head">
       <h2 id="imp-head">Impressum</h2>
       <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</p>
       <div class="address-block" id="legalAddress"></div>
@@ -71,18 +42,18 @@
       <p>E-Mail: <a id="legalEmail" href="#"></a></p>
     </section>
 
-    <section class="panel" aria-labelledby="ds-head">
+    <section class="legal-panel" aria-labelledby="ds-head">
       <h2 id="ds-head">Datenschutzerklärung</h2>
 
       <h3>1. Grundsatz: Keine Cookies, kein Tracking</h3>
-      <p>Diese Webseite dient der privaten, werbefreien Bereitstellung von Kochrezepten. Es werden keinerlei Tracking-Cookies, Analyse-Werkzeuge oder Werbenetzwerke eingesetzt. Wenn Sie manuell zwischen heller und dunkler Darstellung wechseln, wird diese Auswahl ausschließlich lokal in Ihrem eigenen Browser (Local Storage) hinterlegt und zu keinem Zeitpunkt an einen Server übertragen.</p>
+      <p>Diese Webseite dient der werbefreien Bereitstellung von Kochrezepten. Es werden keinerlei Tracking-Cookies, Analyse-Werkzeuge oder Werbenetzwerke eingesetzt. Wenn Sie manuell zwischen heller und dunkler Darstellung wechseln, wird diese Auswahl ausschließlich lokal in Ihrem eigenen Browser (Local Storage) hinterlegt und zu keinem Zeitpunkt an einen Server übertragen.</p>
 
       <h3>2. Lokal eingebundene Schriftarten</h3>
       <p>Alle auf dieser Webseite genutzten Schriftarten sind lokal auf unserem Webspace hinterlegt. Beim Aufruf der Seiten wird keine Verbindung zu Servern von Google Fonts hergestellt.</p>
 
-      <h3>3. Hosting und Auslieferung (GitHub Pages &amp; Cloudflare)</h3>
-      <p>Die technische Bereitstellung dieser statischen Webseite erfolgt über GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA) sowie zur sicheren DNS-Auslieferung und Verschlüsselung über Cloudflare (Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107, USA). Beim Aufruf einer Webseite werden durch Ihren Browser technisch bedingt Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt des Abrufs, aufgerufene Datei und Browsertyp) in Server-Logfiles verarbeitet, um die Seite auszuliefern und vor Angriffen zu schützen.</p>
-      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, schnellen und zuverlässigen Bereitstellung des Online-Angebots). Sowohl GitHub als auch Cloudflare sind nach dem EU-US Data Privacy Framework (DPF) zertifiziert.</p>
+      <h3>3. Hosting und Auslieferung (Cloudflare &amp; GitHub)</h3>
+      <p>Die technische Bereitstellung, DNS-Auslieferung und Verschlüsselung dieser statischen Webseite erfolgt über Cloudflare Pages (Cloudflare Inc., 101 Townsend St, San Francisco, CA 94107, USA) auf Basis eines GitHub-Repositories (GitHub Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA). Beim Aufruf einer Webseite werden durch Ihren Browser technisch bedingt Verbindungsdaten (insbesondere IP-Adresse, Zeitpunkt des Abrufs, aufgerufene Datei und Browsertyp) in Server-Logfiles verarbeitet, um die Seite auszuliefern und vor Angriffen zu schützen.</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, schnellen und zuverlässigen Bereitstellung des Online-Angebots). Sowohl Cloudflare als auch GitHub sind nach dem EU-US Data Privacy Framework (DPF) zertifiziert.</p>
 
       <h3>4. Kontaktaufnahme per E-Mail</h3>
       <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und nicht an Dritte weitergegeben.</p>
@@ -93,9 +64,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // BITTE HIER DEINE ECHTE ANSCHRIFT & E-MAIL EINTRAGEN:
-    // =========================================================================
     const LEGAL_INFO = {
       name: "Peter Kawan",
       street: "Fürstenrieder Str. 89",
