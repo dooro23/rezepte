@@ -1,0 +1,133 @@
+{
+  "title": "Hongshao Shizitou – Geschmorte Löwenköpfe auf Spitzkohl",
+  "titleDisplay": "Hongshao Shizitou — <em>Geschmorte Löwenköpfe</em> auf Spitzkohl",
+  "summary": "Große, weich gebundene Hackbällchen nach Shanghaier Art, geschmort in einem Bett aus Spitzkohl und Soja-Hühnerbrühe, abgerundet mit geröstetem Sesam, Zitrone und Schnittlauch.",
+  "categories": ["One-Pot", "High-Protein", "Fleisch"],
+  "prepMin": 20,
+  "cookMin": 20,
+  "servings": 4,
+  "equipment": "1 Schmortopf mit Deckel",
+  "date": "2026-12-10",
+  "modes": [
+    { "id": "braised", "label": "Glasiert geschmort" },
+    { "id": "soup", "label": "Als Suppentopf" }
+  ],
+  "specs": [
+    { "label": "Vorbereitung", "value": "20 Min." },
+    { "label": "Schmorzeit", "value": "20 Min." },
+    { "label": "Geschirr", "value": "1 Schmortopf mit Deckel" }
+  ],
+  "macros": { "kcal": 525, "protein": 32, "carbs": 22, "fat": 34, "fiber": 7 },
+  "ingredients": [
+    { "id": "hack", "n": "Hackfleisch", "qty": 500, "unit": "g", "bringNote": "gemischt", "prep": "gemischt (Rind & Schwein)" },
+    { "id": "spitzkohl", "n": "Spitzkohl", "qty": 900, "unit": "g", "bringNote": "großer Kopf", "prep": "geviertelt, Strunk entfernt, in große 4–5 cm Stücke geschnitten" },
+    { "id": "zwiebeln", "n": "Zwiebeln", "qty": 2, "unit": "Stück", "bringNote": "mittelgroß", "prep": "Hälfte sehr fein gerieben (Bällchen), Hälfte in Streifen (Kohlbett)" },
+    { "id": "knoblauch", "n": "Knoblauch", "qty": 4, "unit": "Zehen", "bringNote": "", "prep": "Hälfte fein gepresst (Bällchen), Hälfte in Scheiben (Kohlbett)" },
+    { "id": "ei", "n": "Eier", "qty": 1, "unit": "Stück", "minOne": true, "bringNote": "Größe M", "prep": "Größe M, für die Fleischbindung" },
+    { "id": "schnittlauch", "n": "Schnittlauch", "qty": 1, "unit": "Bund", "bringNote": "frisch", "prep": "frisch, in feinen Röllchen" },
+    {
+      "id": "sojasauce", "n": "Sojasauce", "qty": 4.5, "unit": "EL", "bringNote": "",
+      "prep": "aufgeteilt: {1.5:EL} in die Bällchen + {3:EL} in den Sud",
+      "byMode": { "soup": { "qty": 5.5, "prep": "aufgeteilt: {1.5:EL} in die Bällchen + {4:EL} in den Sud" } }
+    },
+    {
+      "id": "huehnerbruehe", "n": "Hühnerbrühpulver", "qty": 2, "unit": "TL", "bringNote": "",
+      "prep": "{0.5:TL} in {3:EL} kaltem Wasser (Bällchen) + {1.5:TL} in {400:ml} heißem Wasser (Sud)",
+      "byMode": { "soup": { "qty": 3, "prep": "{0.5:TL} in {3:EL} kaltem Wasser (Bällchen) + {2.5:TL} in {650:ml} heißem Wasser (Sud)" } }
+    },
+    {
+      "id": "speisestaerke", "n": "Speisestärke", "qty": 2.5, "unit": "EL", "bringNote": "",
+      "prep": "{2:EL} in die Hackmasse + {1.5:TL} zum leichten Binden am Ende",
+      "byMode": { "soup": { "qty": 2, "prep": "für die Hackmasse" } }
+    },
+    { "id": "sesamoel", "n": "Sesamöl", "qty": 2.5, "unit": "TL", "bringNote": "geröstet", "prep": "geröstet ({1:TL} in die Bällchen, {1.5:TL} zum Abschmecken)" },
+    { "id": "sesam", "n": "Sesam", "qty": 2, "unit": "EL", "bringNote": "", "prep": "wird zu Beginn trocken im Topf angeröstet" },
+    { "id": "zitronensaft", "n": "Zitronensaft", "qty": 1.5, "unit": "TL", "bringNote": "frisch", "prep": "frisch gepresst (ca. ¼ Zitrone)" },
+    { "id": "zucker", "n": "Zucker", "qty": 1.5, "unit": "TL", "bringNote": "", "prep": "{0.5:TL} in die Bällchen + {1:TL} in den Sud" },
+    { "id": "rapsoel", "n": "Rapsöl", "qty": 2.5, "unit": "EL", "bringNote": "zum Anbraten", "prep": "neutrales Pflanzenöl zum Anbraten" },
+    { "id": "pfeffer", "n": "Schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "frisch gemahlen", "prep": "reichlich frisch gemahlen" }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse schneiden und Schmorsud vorrühren",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Spitzkohl", "qty": 900, "unit": "g" },
+        { "label": "Zwiebeln", "qty": 2, "unit": "Stück" },
+        { "label": "Knoblauch", "qty": 4, "unit": "Zehen" },
+        { "label": "heißes Wasser", "qty": 400, "unit": "ml" }
+      ],
+      "text": "Den Spitzkohl vierteln, den Strunk herausschneiden und die Blätter in große Stücke (4 bis 5 cm) teilen, damit sie beim Schmoren ihre Struktur behalten. Jeweils die Hälfte der Zwiebeln sehr fein reiben und die Hälfte des Knoblauchs pressen (für die Bällchen). Die restliche Zwiebel in Streifen, den übrigen Knoblauch in Scheiben und den Schnittlauch in Röllchen schneiden. Für den Schmorsud heißes Wasser mit Brühpulver, dem Sud-Anteil der Sojasauce und {1:TL} Zucker verrühren.",
+      "byMode": {
+        "soup": {
+          "chips": [
+            { "label": "Spitzkohl", "qty": 900, "unit": "g" },
+            { "label": "Zwiebeln", "qty": 2, "unit": "Stück" },
+            { "label": "Knoblauch", "qty": 4, "unit": "Zehen" },
+            { "label": "heißes Wasser", "qty": 650, "unit": "ml" }
+          ]
+        }
+      }
+    },
+    {
+      "num": 2,
+      "title": "Hackmasse in eine Richtung binden und formen",
+      "timerSec": 120,
+      "chips": [
+        { "label": "Hackfleisch", "qty": 500, "unit": "g" },
+        { "label": "Ei", "qty": 1, "unit": "Stück", "minOne": true },
+        { "label": "Sojasauce", "qty": 1.5, "unit": "EL" },
+        { "label": "Speisestärke", "qty": 2, "unit": "EL" },
+        { "label": "kaltes Wasser", "qty": 3, "unit": "EL" }
+      ],
+      "text": "Hackfleisch, fein geriebene Zwiebel, gepressten Knoblauch, Ei, {1.5:EL} Sojasauce, {1:TL} geröstetes Sesamöl, {3:EL} kaltes Wasser mit {0.5:TL} Brühpulver, {2:EL} Speisestärke, {0.5:TL} Zucker, schwarzen Pfeffer und etwas Schnittlauch in eine Schüssel geben. Die Masse 2 Minuten lang kräftig immer in dieselbe Richtung rühren, bis das Fleisch die Flüssigkeit aufnimmt und faserig-cremig bindet. Mit angefeuchteten Händen mandarinengroße Kugeln formen und jede Kugel 3 bis 4 Mal sanft von Hand zu Hand werfen, damit Lufteinschlüsse entweichen."
+    },
+    {
+      "num": 3,
+      "title": "Sesam anrösten und Bällchen bräunen",
+      "timerSec": 330,
+      "chips": [
+        { "label": "Sesam", "qty": 2, "unit": "EL" },
+        { "label": "Rapsöl", "qty": 2.5, "unit": "EL" },
+        { "label": "Mittlere bis hohe Hitze", "static": true }
+      ],
+      "text": "Einen großen Schmortopf trocken erhitzen, den Sesam darin ca. 2 Minuten goldbraun anrösten und sofort in ein Schälchen umfüllen. Das Rapsöl in denselben Topf geben, die geformten Bällchen einsetzen und rundherum 5 bis 6 Minuten kräftig braun anbraten (behutsam mit zwei Löffeln wenden, da die Masse weich ist). Die Bällchen kurz auf einen Teller herausnehmen – innen sind sie noch roh."
+    },
+    {
+      "num": 4,
+      "title": "Im Spitzkohlbett schichten und schmoren",
+      "timerSec": 1080,
+      "chimeAtSec": 540,
+      "chips": [
+        { "label": "Mit Deckel", "static": true },
+        { "label": "Sanftes Köcheln", "static": true },
+        { "label": "18 Min.", "static": true }
+      ],
+      "text": "Im verbliebenen Bratfett die Zwiebelstreifen und Knoblauchscheiben 1 Minute anschwitzen. Zwei Drittel des Spitzkohls als dichtes Bett in den Topf legen, die angebratenen Bällchen daraufsetzen und mit dem restlichen Drittel Spitzkohl abdecken. Den heißen Schmorsud angießen, den Deckel auflegen und bei sanfter Hitze 18 Minuten schmoren. Nach der Hälfte der Zeit (Signalton bei 9 Min.) die Bällchen vorsichtig etwas tiefer in den Kohl-Sud drücken."
+    },
+    {
+      "num": 5,
+      "title": "Sud leicht binden und frisch abschmecken",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Speisestärke", "qty": 1.5, "unit": "TL" },
+        { "label": "Sesamöl", "qty": 1.5, "unit": "TL" },
+        { "label": "Zitronensaft", "qty": 1.5, "unit": "TL" },
+        { "label": "Schnittlauch", "qty": 1, "unit": "Bund" }
+      ],
+      "text": "{1.5:TL} Speisestärke mit {2:EL} kaltem Wasser glatt rühren, die Bällchen im Topf kurz zur Seite schieben, die Stärkemischung in den köchelnden Sud einrühren und 30 Sekunden leicht sämig binden. Anschließend den Herd ausschalten, restliches Sesamöl und Zitronensaft zugeben und mit geröstetem Sesam sowie Schnittlauch bestreut servieren.",
+      "byMode": {
+        "soup": {
+          "title": "Suppentopf mit Sesamöl und Zitrone vollenden",
+          "chips": [
+            { "label": "Sesamöl", "qty": 1.5, "unit": "TL" },
+            { "label": "Zitronensaft", "qty": 1.5, "unit": "TL" },
+            { "label": "Schnittlauch", "qty": 1, "unit": "Bund" }
+          ],
+          "text": "Die aromatische Brühe bleibt für den Suppentopf klar und ungebunden. Den Herd ausschalten, das restliche geröstete Sesamöl sowie den frischen Zitronensaft darüberträufeln und abschmecken. Mit dem gerösteten Sesam und reichlich Schnittlauch bestreut in tiefen Schalen servieren."
+        }
+      }
+    }
+  ]
+}
