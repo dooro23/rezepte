@@ -1,0 +1,92 @@
+{
+  "title": "Cevapcici mit geschmolzenem Feta-Kern",
+  "titleDisplay": "Cevapcici <em>mit geschmolzenem Feta-Kern</em>",
+  "summary": "Würzige Hackfleischröllchen mit Skyr, Paprika, Knoblauch und glatter Petersilie, gefüllt mit einem Stift aus Schafskäse – saftig gegart im Airfryer oder in der Pfanne.",
+  "categories": ["Airfryer", "Pfanne", "Schnell", "High-Protein", "Fleisch"],
+  "prepMin": 15,
+  "cookMin": 11,
+  "servings": 2,
+  "equipment": "Airfryer (oder Pfanne)",
+  "date": "2026-12-10",
+  "modes": [
+    { "id": "airfryer", "label": "Im Airfryer" },
+    { "id": "pan", "label": "In der Pfanne" }
+  ],
+  "specs": [
+    { "label": "Vorbereitung", "value": "15 Min." },
+    { "label": "Garzeit", "value": "10–12 Min. (180 °C)", "byMode": { "pan": "8–10 Min. (mittlere Hitze)" } },
+    { "label": "Ausbeute", "value": "{6:Stück} (je 3 pro Portion)" }
+  ],
+  "macros": { "kcal": 465, "protein": 60, "carbs": 5, "fat": 22, "fiber": 1 },
+  "ingredients": [
+    { "id": "hack", "n": "Rinderhackfleisch", "qty": 400, "unit": "g", "bringNote": "fettreduziert", "prep": "fettreduziert (oder gemischtes Hackfleisch)" },
+    { "id": "feta", "n": "Feta", "qty": 150, "unit": "g", "bringNote": "light oder klassisch", "prep": "längs in {6:gleichmäßige Stifte} geschnitten" },
+    { "id": "zwiebel", "n": "Zwiebel", "qty": 1, "unit": "Stück", "bringNote": "klein", "prep": "klein, auf der Reibe gerieben oder extrem fein gewürfelt, damit die Hülle nicht bricht" },
+    { "id": "knoblauch", "n": "Knoblauch", "qty": 2, "unit": "Zehen", "bringNote": "", "prep": "fein gepresst" },
+    { "id": "skyr", "n": "Skyr", "qty": 45, "unit": "g", "bringNote": "ca. 1,5 EL (oder griechischer Joghurt)", "prep": "ca. {1.5:EL} (alternativ griechischer Joghurt), hält das magere Fleisch saftig" },
+    { "id": "tomatenmark", "n": "Tomatenmark", "qty": 1, "unit": "TL", "bringNote": "", "prep": "" },
+    { "id": "paprika", "n": "Paprikapulver", "qty": 1.5, "unit": "TL", "bringNote": "edelsüß", "prep": "edelsüß" },
+    { "id": "oregano", "n": "Oregano", "qty": 1, "unit": "TL", "bringNote": "getrocknet", "prep": "getrocknet" },
+    { "id": "natron", "n": "Natron", "qty": 0.25, "unit": "TL", "bringNote": "optional", "prep": "optional – sorgt nach Balkan-Art für lockere, pralle Konsistenz" },
+    { "id": "petersilie", "n": "Petersilie", "qty": 2, "unit": "EL", "bringNote": "frisch, glatt", "prep": "frisch, sehr fein gehackt" },
+    { "id": "zitronensaft", "n": "Zitronensaft", "qty": 1, "unit": "TL", "bringNote": "frisch", "prep": "frisch gepresst" },
+    { "id": "salz", "n": "Salz & schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "ca. {0.75:TL} Salz und reichlich schwarzer Pfeffer" }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Feta in Stifte schneiden und Aromaten fein vorbereiten",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Feta", "qty": 150, "unit": "g" },
+        { "label": "Zwiebel", "qty": 1, "unit": "Stück" },
+        { "label": "Petersilie", "qty": 2, "unit": "EL" }
+      ],
+      "text": "Den Feta in {6:längliche, stabile Stifte} schneiden. Die Petersilie und die Zwiebel extrem fein hacken (oder die Zwiebel grob reiben) – grobe Zwiebelstücke würden später beim Garen Schwachstellen bilden, an denen der geschmolzene Käse austritt."
+    },
+    {
+      "num": 2,
+      "title": "Fleischmasse bindig verkneten",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Rinderhackfleisch", "qty": 400, "unit": "g" },
+        { "label": "Skyr", "qty": 45, "unit": "g" },
+        { "label": "Knoblauch", "qty": 2, "unit": "Zehen" },
+        { "label": "Paprikapulver", "qty": 1.5, "unit": "TL" }
+      ],
+      "text": "Hackfleisch, feine Zwiebel, gepressten Knoblauch, Skyr, Tomatenmark, Paprikapulver, Oregano, Petersilie, Zitronensaft, Salz, schwarzen Pfeffer (und optional Natron) in eine Schüssel geben. Mit den Händen 1 bis 2 Minuten kräftig durchkneten, bis eine glatte, gut klebende Fleischmasse entsteht."
+    },
+    {
+      "num": 3,
+      "title": "Feta-Stifte nahtlos einhüllen",
+      "timerSec": 0,
+      "chips": [
+        { "label": "{6:Röllchen} formen", "static": true }
+      ],
+      "text": "Die Hackmasse in {6:gleich große Portionen} teilen. Jede Portion mit leicht angefeuchteten Händen flach in der Handfläche ausbreiten, einen Feta-Stift mittig auflegen und das Fleisch vollständig darum verschließen. Besonders die Naht und beide Enden fest zusammendrücken und glatt rollen, damit beim Backen kein Käse ausläuft."
+    },
+    {
+      "num": 4,
+      "title": "Im Airfryer rundherum bräunen",
+      "timerSec": 660,
+      "chimeAtSec": 330,
+      "chips": [
+        { "label": "Airfryer 180 °C", "static": true },
+        { "label": "10–12 Min.", "static": true }
+      ],
+      "text": "Die gefüllten Cevapcici mit etwas Abstand in den Korb des Airfryers legen und bei 180 °C für 10 bis 12 Minuten garen. Nach der Hälfte der Zeit (Signalton bei 5:30 Min.) einmal vorsichtig wenden, bis sie rundherum kräftig gebräunt sind und der Feta im Kern weich geschmolzen ist.",
+      "byMode": {
+        "pan": {
+          "title": "In der Pfanne rundherum ausbraten",
+          "timerSec": 540,
+          "chimeAtSec": 270,
+          "chips": [
+            { "label": "Pfanne · mittlere Hitze", "static": true },
+            { "label": "8–10 Min.", "static": true }
+          ],
+          "text": "Wenig neutrales Öl in einer beschichteten Pfanne auf mittlerer bis leicht erhöhter Stufe erhitzen. Die gefüllten Cevapcici darin 8 bis 10 Minuten unter gelegentlichem Wenden rundherum kräftig braun braten (nicht zu heiß starten, damit das Fleisch durchgart, ohne dass die Hülle reißt)."
+        }
+      }
+    }
+  ]
+}
