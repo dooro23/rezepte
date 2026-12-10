@@ -1,0 +1,110 @@
+{
+  "title": "Indischer Puten-Auflauf mit Pak-Choi & Curry-Guss",
+  "titleDisplay": "Indischer Puten-Auflauf <em>mit Pak-Choi &amp; Curry-Guss</em>",
+  "summary": "Vorgeröstete Auberginenwürfel, geschichtet mit würzigem Putenhack, Kidneybohnen und knackigem Pak-Choi unter einem goldbraun gebackenen Guss aus Curry-Frischkäse, Ei und Parmesan.",
+  "categories": ["Ofen", "Airfryer", "High-Protein", "Geflügel"],
+  "prepMin": 15,
+  "cookMin": 30,
+  "servings": 4,
+  "equipment": "Auflaufform + Pfanne (+ Airfryer)",
+  "date": "2026-12-10",
+  "modes": [
+    { "id": "airfryer", "label": "Aubergine: Airfryer" },
+    { "id": "pan", "label": "Aubergine: Pfanne" }
+  ],
+  "specs": [
+    { "label": "Vorbereitung", "value": "15 Min." },
+    { "label": "Backzeit", "value": "25–30 Min. (200 °C O/U)" },
+    { "label": "Geschirr", "value": "Auflaufform + Pfanne + Airfryer", "byMode": { "pan": "Auflaufform + Pfanne" } }
+  ],
+  "macros": { "kcal": 560, "protein": 44, "carbs": 21, "fat": 31, "fiber": 8 },
+  "ingredients": [
+    { "id": "putenhack", "n": "Putenhackfleisch", "qty": 400, "unit": "g", "bringNote": "", "prep": "" },
+    { "id": "aubergine", "n": "Aubergine", "qty": 300, "unit": "g", "bringNote": "1 mittelgroße", "prep": "in ca. 1,5 cm große Würfel geschnitten" },
+    { "id": "pakchoi", "n": "Pak-Choi", "qty": 320, "unit": "g", "bringNote": "2 Köpfe", "prep": "gewaschen; weiße Stiele fein gewürfelt, grüne Blätter grob geschnitten" },
+    { "id": "kidneybohnen", "n": "Kidneybohnen", "qty": 250, "unit": "g", "bringNote": "1 Dose (Abtropfgewicht)", "prep": "im Sieb kalt abgespült und gut abgetropft" },
+    { "id": "zwiebel", "n": "Zwiebel", "qty": 1, "unit": "Stück", "bringNote": "mittelgroß", "prep": "fein gewürfelt" },
+    { "id": "knoblauch", "n": "Knoblauch", "qty": 2, "unit": "Zehen", "bringNote": "", "prep": "fein gehackt oder gepresst" },
+    { "id": "tomatenmark", "n": "Tomatenmark", "qty": 2, "unit": "EL", "bringNote": "", "prep": "" },
+    { "id": "curryfrischkaese", "n": "Curry-Frischkäse", "qty": 300, "unit": "g", "bringNote": "z. B. Buko India", "prep": "zimmertemperiert (z. B. Buko India)" },
+    { "id": "koerniger", "n": "Körniger Frischkäse", "qty": 100, "unit": "g", "bringNote": "", "prep": "" },
+    { "id": "eier", "n": "Eier", "qty": 3, "unit": "Stück", "bringNote": "Größe M", "prep": "Größe M" },
+    { "id": "parmesan", "n": "Parmesan", "qty": 35, "unit": "g", "bringNote": "gerieben", "prep": "frisch gerieben, für die Kruste" },
+    { "id": "fischsauce", "n": "Fischsauce", "qty": 2, "unit": "TL", "bringNote": "alternativ Sojasauce", "prep": "für herzhafte Tiefe (alternativ Sojasauce)" },
+    { "id": "zitronensaft", "n": "Zitronensaft", "qty": 2, "unit": "TL", "bringNote": "frisch", "prep": "frisch gepresst (oder Limettensaft)" },
+    { "id": "petersilie", "n": "Petersilie", "qty": 2, "unit": "EL", "bringNote": "frisch", "prep": "frisch gehackt" },
+    { "id": "schnittlauch", "n": "Schnittlauch", "qty": 2, "unit": "EL", "bringNote": "frisch", "prep": "in feinen Röllchen, zum Bestreuen" },
+    { "id": "bratoel", "n": "Rapsöl", "qty": 1.5, "unit": "EL", "bringNote": "zum Anbraten", "prep": "neutrales Öl für Aubergine und Pfanne" },
+    { "id": "salzpfeffer", "n": "Salz & schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "frisch gemahlen" }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Ofen vorheizen und Aubergine entwässernd vorrösten",
+      "timerSec": 600,
+      "chips": [
+        { "label": "Aubergine", "qty": 300, "unit": "g" },
+        { "label": "Rapsöl", "qty": 0.5, "unit": "EL" },
+        { "label": "Airfryer 190 °C · 10 Min.", "static": true }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Die Auberginenwürfel mit {0.5:EL} Öl vermengen und im Airfryer bei 190 °C für 10 Minuten anrösten (zwischendurch einmal kräftig schütteln), bis sie leicht gebräunt sind und Feuchtigkeit verloren haben – so verwässert der Auflauf später nicht.",
+      "byMode": {
+        "pan": {
+          "title": "Ofen vorheizen und Aubergine in der Pfanne vorrösten",
+          "timerSec": 360,
+          "chips": [
+            { "label": "Aubergine", "qty": 300, "unit": "g" },
+            { "label": "Rapsöl", "qty": 1, "unit": "EL" },
+            { "label": "Pfanne · 6 Min.", "static": true }
+          ],
+          "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Die Auberginenwürfel in einer großen, stark erhitzten Pfanne mit {1:EL} Öl ungesalzen ca. 6 Minuten kräftig anbraten, bis sie gebräunt sind und Feuchtigkeit abgegeben haben. Direkt in die Auflaufform umfüllen."
+        }
+      }
+    },
+    {
+      "num": 2,
+      "title": "Putenhack, Zwiebeln und Tomatenmark anrösten",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Putenhackfleisch", "qty": 400, "unit": "g" },
+        { "label": "Zwiebel", "qty": 1, "unit": "Stück" },
+        { "label": "Knoblauch", "qty": 2, "unit": "Zehen" },
+        { "label": "Tomatenmark", "qty": 2, "unit": "EL" }
+      ],
+      "text": "In einer großen Pfanne {1:EL} Öl erhitzen und das Putenhackfleisch darin bei hoher Hitze krümelig braten. Zwiebelwürfel und Knoblauch zugeben und 2 Minuten glasig mitbraten. Anschließend das Tomatenmark einrühren und weitere 2 Minuten am Pfannenboden kräftig mitrösten, bis es dunkler wird und süßlich duftet."
+    },
+    {
+      "num": 3,
+      "title": "Pak-Choi und Kidneybohnen gestaffelt unterheben",
+      "timerSec": 180,
+      "chips": [
+        { "label": "Pak-Choi", "qty": 320, "unit": "g" },
+        { "label": "Kidneybohnen", "qty": 250, "unit": "g" },
+        { "label": "Fischsauce", "qty": 2, "unit": "TL" },
+        { "label": "Zitronensaft", "qty": 2, "unit": "TL" }
+      ],
+      "text": "Zuerst nur die gewürfelten weißen Pak-Choi-Stiele sowie die abgetropften Kidneybohnen in die Pfanne geben und 3 Minuten bissfest mitbraten. Die Pfanne vom Herd ziehen, erst jetzt die zarten grünen Pak-Choi-Blätter und die gehackte Petersilie unterheben und mit Fischsauce, Zitronensaft, Salz und schwarzem Pfeffer abschmecken."
+    },
+    {
+      "num": 4,
+      "title": "Curry-Guss anrühren, schichten und überbacken",
+      "timerSec": 1620,
+      "chips": [
+        { "label": "Curry-Frischkäse", "qty": 300, "unit": "g" },
+        { "label": "Körniger Frischkäse", "qty": 100, "unit": "g" },
+        { "label": "Eier", "qty": 3, "unit": "Stück" },
+        { "label": "Parmesan", "qty": 35, "unit": "g" }
+      ],
+      "text": "Curry-Frischkäse, körnigen Frischkäse und Eier in einer Schüssel mit einem Schneebesen glatt verrühren und mit schwarzem Pfeffer würzen. Die vorgerösteten Auberginenwürfel als saugfähige Bodenschicht in einer Auflaufform verteilen, die Puten-Gemüse-Mischung daraufgeben, den Curry-Guss gleichmäßig darübergießen und mit Parmesan bestreuen. Im heißen Ofen bei 200 °C Ober-/Unterhitze 25 bis 30 Minuten backen, bis der Guss gestockt und die Oberfläche goldbraun gebräunt ist."
+    },
+    {
+      "num": 5,
+      "title": "Kurz setzen lassen und servieren",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Schnittlauch", "qty": 2, "unit": "EL" }
+      ],
+      "text": "Den Auflauf aus dem Ofen nehmen und vor dem Anschneiden 3 bis 4 Minuten ruhen lassen, damit sich der Guss sauber setzt. Mit frischen Schnittlauchröllchen bestreut servieren."
+    }
+  ]
+}
