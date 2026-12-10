@@ -9,12 +9,10 @@ const OUT_RECIPES = path.join(OUT_DIR, "rezepte");
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 
-// index.html ins Zielverzeichnis kopieren
 if (fs.existsSync(path.join(ROOT, "index.html"))) {
   fs.copyFileSync(path.join(ROOT, "index.html"), path.join(OUT_DIR, "index.html"));
 }
 
-// Optionalen Bilder-/Assets-Ordner mitkopieren, falls später gewünscht
 if (fs.existsSync(path.join(ROOT, "assets"))) {
   fs.cpSync(path.join(ROOT, "assets"), path.join(OUT_DIR, "assets"), { recursive: true });
 }
@@ -28,6 +26,10 @@ function stripTags(str = "") {
     .replace(/&#39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function escAttr(str = "") {
+  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
 function matchFirst(html, regex) {
@@ -45,20 +47,34 @@ function extractIngredients(html) {
   return Array.from(names);
 }
 
+const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const recipes = [];
 
 if (fs.existsSync(RECIPES_DIR)) {
-  const files = fs
-    .readdirSync(RECIPES_DIR)
+  const allEntries = fs.readdirSync(RECIPES_DIR);
+
+  // 1. Alle optionalen Rezeptfotos erfassen & mitkopieren
+  const imageMap = new Map();
+  for (const entry of allEntries) {
+    const ext = path.extname(entry).toLowerCase();
+    if (IMAGE_EXTS.has(ext)) {
+      const baseSlug = entry.slice(0, -ext.length).toLowerCase();
+      imageMap.set(baseSlug, entry);
+      fs.copyFileSync(path.join(RECIPES_DIR, entry), path.join(OUT_RECIPES, entry));
+    }
+  }
+
+  // 2. Alle Rezept-HTMLs verarbeiten
+  const htmlFiles = allEntries
     .filter((f) => f.toLowerCase().endsWith(".html"))
     .sort((a, b) => a.localeCompare(b, "de"));
 
-  for (const file of files) {
+  for (const file of htmlFiles) {
     const fullPath = path.join(RECIPES_DIR, file);
     let html = fs.readFileSync(fullPath, "utf8");
     const stat = fs.statSync(fullPath);
+    const slug = file.replace(/\.html$/i, "");
 
-    // 1. Strukturierte Metadaten lesen (falls neues Standard-Template)
     let meta = {};
     const metaBlock = html.match(/<script[^>]*id=["']recipe-meta["'][^>]*>([\s\S]*?)<\/script>/i);
     if (metaBlock) {
@@ -67,12 +83,11 @@ if (fs.existsSync(RECIPES_DIR)) {
       } catch (_) {}
     }
 
-    // 2. Fallbacks für ältere Rezept-HTMLs
     const title =
       meta.title ||
       matchFirst(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i) ||
       matchFirst(html, /<title[^>]*>([\s\S]*?)<\/title>/i) ||
-      file.replace(/\.html$/i, "");
+      slug;
 
     const summary =
       meta.summary ||
@@ -93,10 +108,28 @@ if (fs.existsSync(RECIPES_DIR)) {
     const prepMin = Number(meta.prepMin ?? 0);
     const cookMin = Number(meta.cookMin ?? 0);
     const totalMin = Number(meta.totalMin || (prepMin + cookMin) || 0);
-
     const ingredients = extractIngredients(html);
 
-    // 3. Fallback-Zurück-Button injizieren, falls ein altes Rezept noch keine Topbar hat
+    // Optionales Foto zuordnen & automatisch in den Rezept-Kopf einbetten
+    const matchedImgFile = imageMap.get(slug.toLowerCase());
+    const cardImageUrl = matchedImgFile ? `rezepte/${encodeURIComponent(matchedImgFile)}` : (meta.image || "");
+    const localRecipeImgSrc = matchedImgFile ? `./${encodeURIComponent(matchedImgFile)}` : (meta.image || "");
+
+    if (localRecipeImgSrc && !html.includes("hero-photo")) {
+      const photoCss = `<style>
+        .header-split{display:grid;grid-template-columns:1.28fr 0.92fr;gap:28px;align-items:center;}
+        .hero-photo{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-subtle);aspect-ratio:4/3;}
+        .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+        @media(max-width:760px){.header-split{grid-template-columns:1fr;gap:18px;}.hero-photo{aspect-ratio:16/10;}}
+        @media print{.hero-photo{display:none!important;}.header-split{display:block!important;}}
+      </style>`;
+      html = html.replace(/<\/head>/i, `${photoCss}\n</head>`);
+      html = html.replace(
+        /<header class="header">([\s\S]*?)<div class="specs-bar">/i,
+        `<header class="header"><div class="header-split"><div class="header-copy">$1</div><figure class="hero-photo"><img src="${localRecipeImgSrc}" alt="${escAttr(title)}" loading="eager" /></figure></div><div class="specs-bar">`
+      );
+    }
+
     if (!html.includes("cookbook-back-link")) {
       const fallbackNav = `
       <style>
@@ -105,15 +138,16 @@ if (fs.existsSync(RECIPES_DIR)) {
         .auto-back-bar a:hover{opacity:1;}
         @media print{.auto-back-bar{display:none!important;}}
       </style>
-      <nav class="auto-back-bar cookbook-back-link"><a href="../index.html">← Alle Rezepte</a></nav>`;
+      <nav class="auto-back-bar cookbook-back-link"><a href="../index.html">← Comfort Kitchen Club</a></nav>`;
       html = html.replace(/<body([^>]*)>/i, `<body$1>${fallbackNav}`);
     }
 
     fs.writeFileSync(path.join(OUT_RECIPES, file), html, "utf8");
 
     recipes.push({
-      slug: file.replace(/\.html$/i, ""),
+      slug,
       url: `rezepte/${encodeURIComponent(file)}`,
+      image: cardImageUrl,
       title,
       summary,
       categories,
