@@ -160,27 +160,9 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function tagColorClass(tag = "") {
-      const t = tag.toLowerCase();
-      if (t.includes("protein") || t.includes("frisch") || t.includes("vegetarisch") || t.includes("gemüse") || t.includes("glutenfrei")) return "t-sage";
-      if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) return "t-amber";
-      if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell")) return "t-warm";
-      return "";
-    }
-
-    const PANTRY_IGNORE = new Set([
-      "salz", "pfeffer", "schwarzer pfeffer", "salz & schwarzer pfeffer", "wasser",
-      "öl", "olivenöl", "rapsöl", "bratöl", "pflanzenöl", "sonnenblumenöl", "zucker", "prise salz"
-    ]);
-
-    function getKeyIngredients(ings = [], max = 5) {
-      const clean = ings.filter((i) => !PANTRY_IGNORE.has(i.trim().toLowerCase()));
-      return { shown: clean.slice(0, max), rest: Math.max(0, clean.length - max) };
-    }
-
     let allRecipes = [];
     let activeCategory = "Alle";
-    const QUICK_30 = "⚡ Bis 30 Min.";
+    const QUICK_30 = "Bis 30 Min.";
 
     function buildFilterPills() {
       const counts = {};
@@ -211,46 +193,42 @@
     }
 
     function renderShowcaseHTML(r, eyebrowText) {
-      const tags = (r.categories || []).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
-      const { shown, rest } = getKeyIngredients(r.ingredients, 6);
-      const ingChips = shown.map((i) => `<span class="ing-chip">${esc(i)}</span>`).concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : []).join("");
+      const cats = (r.categories || []).slice(0, 3).map(esc).join('<span class="showcase-sep">·</span>');
       const titleHtml = r.titleDisplay || esc(r.title);
       const unitLbl = r.unitShort || "Port.";
 
-      const sideVisualOrIngs = r.image
-        ? `<div class="showcase-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="eager" /></div>`
-        : (shown.length ? `<div><span class="ing-preview-label">Hauptzutaten</span><div class="ing-chips">${ingChips}</div></div>` : "");
-
       return `
         <a class="showcase-card" href="${r.url}">
-          <div>
-            <div class="showcase-eyebrow">★ ${esc(eyebrowText)}</div>
-            <div class="card-tags">${tags}</div>
-            <h2 class="showcase-title">${titleHtml}</h2>
-            ${r.summary ? `<p class="showcase-desc">${esc(r.summary)}</p>` : ""}
+          <div class="showcase-left">
+            <div>
+              <div class="showcase-rubric">
+                <span class="showcase-badge">★ ${esc(eyebrowText)}</span>
+                ${cats ? `<span class="showcase-sep">·</span><span>${cats}</span>` : ""}
+              </div>
+              <h2 class="showcase-title">${titleHtml}</h2>
+              ${r.summary ? `<p class="showcase-desc">${esc(r.summary)}</p>` : ""}
+            </div>
             <span class="cta-inline">Zum Rezept →</span>
           </div>
           <div class="showcase-side">
-            ${r.image ? sideVisualOrIngs : ""}
+            ${r.image ? `<div class="showcase-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="eager" /></div>` : ""}
             <div class="showcase-specs">
               <div><span class="mini-spec-label">Gesamtzeit</span><span class="mini-spec-val">${r.totalMin ? r.totalMin + " Min." : "–"}</span></div>
               <div><span class="mini-spec-label">Ausbeute</span><span class="mini-spec-val">${r.servings ? r.servings + " " + esc(unitLbl) : "Flexibel"}</span></div>
               <div><span class="mini-spec-label">Eiweiß</span><span class="mini-spec-val">${r.protein ? r.protein + " g" : "–"}</span></div>
               <div><span class="mini-spec-label">Energie</span><span class="mini-spec-val">${r.kcal ? r.kcal + " kcal" : "–"}</span></div>
             </div>
-            ${!r.image ? sideVisualOrIngs : ""}
+            ${!r.image && r.equipment ? `<div class="showcase-equip">Geschirr: <strong>${esc(r.equipment)}</strong></div>` : ""}
           </div>
         </a>`;
     }
 
-    function renderCardHTML(r, idx) {
-      const tags = (r.categories || []).slice(0, 3).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
-      const { shown, rest } = getKeyIngredients(r.ingredients, 4);
-      const ingChips = shown.map((i) => `<span class="ing-chip">${esc(i)}</span>`).concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : []).join("");
+    function renderCardHTML(r) {
+      const tags = (r.categories || []).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
       const titleHtml = r.titleDisplay || esc(r.title);
 
       const stats = [];
-      if (r.totalMin) stats.push(`<span><strong>${r.totalMin}</strong> Min.</span>`);
+      if (r.totalMin) stats.push(`<span><strong>${r.totalMin} Min.</strong></span>`);
       if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
       if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
 
@@ -258,12 +236,14 @@
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
           <div>
             ${r.image ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" /></div>` : ""}
-            <div class="card-top"><div class="card-tags">${tags}</div><span class="card-num">NR. ${String(idx).padStart(2, "0")}</span></div>
+            ${tags ? `<div class="card-top"><div class="card-tags">${tags}</div></div>` : ""}
             <h2 class="card-title">${titleHtml}</h2>
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
-            ${!r.image && shown.length ? `<div class="card-ings"><div class="ing-chips">${ingChips}</div></div>` : ""}
           </div>
-          <div class="card-stats"><div class="stat-group">${stats.join("") || "<span>Rezept öffnen</span>"}</div><span class="arrow-circle">→</span></div>
+          <div class="card-stats">
+            <div class="stat-group">${stats.join('<span class="stat-dot">·</span>') || "<span>Rezept öffnen</span>"}</div>
+            <span class="arrow-circle">→</span>
+          </div>
         </a>`;
     }
 
@@ -322,7 +302,7 @@
 
       gridHeader.style.display = "flex";
       container.className = gridItems.length === 2 ? "recipe-grid two-up" : "recipe-grid";
-      container.innerHTML = gridItems.map((r, i) => renderCardHTML(r, i + 1)).join("");
+      container.innerHTML = gridItems.map((r) => renderCardHTML(r)).join("");
     }
 
     async function loadRecipes() {
