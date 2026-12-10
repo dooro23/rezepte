@@ -12,7 +12,6 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
-// Zentrale Feinkorrektur für knappe, 1-2-wortige Terrakotta-Highlights
 const TITLE_OVERRIDES = {
   "feta-cevapcici": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
   "feta-cevapcici-airfryer": "<em>Feta-Cevapcici</em> mit Skyr aus dem Airfryer",
@@ -28,8 +27,9 @@ const TITLE_OVERRIDES = {
   "ofentomaten-feta-brokkoli-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
 };
 
+// Klassische, warme Editorial-Schriften statt Standard-KI-Optik (lokal gespeichert)
 const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600&display=swap";
 
 let fontsReady = false;
 try {
@@ -156,6 +156,8 @@ if (fs.existsSync(RECIPES_DIR)) {
       totalMin,
       equipment: data.equipment || "",
       servings: Number(data.servings || 4),
+      unitSingular: data.unitSingular || "",
+      unitPlural: data.unitPlural || "",
       unitShort: data.unitShort || "Port.",
       kcal: Number(macros.kcal || 0),
       protein: Number(macros.protein || 0),
