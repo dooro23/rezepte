@@ -101,9 +101,8 @@ if (fs.existsSync(RECIPES_DIR)) {
     const cardImageUrl = matchedImg ? `rezepte/${encodeURIComponent(matchedImg)}` : (data.image || "");
     const localImgSrc = matchedImg ? `./${encodeURIComponent(matchedImg)}` : (data.image || "");
 
-    const tagsHtml = (data.categories || []).map((t) => `<span class="tag">${escHtml(t)}</span>`).join("");
     const titleHtml = data.titleDisplay || escHtml(data.title);
-    const copyHtml = `<div class="tag-row">${tagsHtml}</div><h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>`;
+    const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>`;
 
     const headerInner = localImgSrc
       ? `<div class="header-split"><div class="header-copy">${copyHtml}</div><figure class="hero-photo"><img src="${localImgSrc}" alt="${escHtml(data.title)}" loading="eager" /></figure></div>`
@@ -146,8 +145,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       protein: Number(macros.protein || 0),
       carbs: Number(macros.carbs || 0),
       fat: Number(macros.fat || 0),
-      ingredients: (data.ingredients || []).map((i) => i.n),
-      steps: (data.steps || []).map((s) => s.title),
+      ingredients: (data.ingredients || []).map((i) => i.n.replace("|", "/")),
       date: data.date || stat.mtime.toISOString().slice(0, 10)
     });
   }
