@@ -1,0 +1,121 @@
+{
+  "title": "Steinpilz-Trüffel-Gnocchi-Auflauf mit Rinderhack",
+  "titleDisplay": "Steinpilz-Trüffel-Gnocchi-Auflauf <em>mit Rinderhack</em>",
+  "summary": "Kurz in Rinderhack-Brühe vorgegarte Gnocchi mit gerösteten Zucchiniwürfeln, gebunden mit griechischem Joghurt und Steinpilz-Trüffelpesto, überbacken mit Parmesan-Käsekruste.",
+  "categories": ["Ofen", "Airfryer", "High-Protein", "Fleisch"],
+  "prepMin": 18,
+  "cookMin": 12,
+  "servings": 4,
+  "equipment": "Pfanne + Airfryer + Auflaufform",
+  "date": "2026-12-10",
+  "modes": [
+    { "id": "airfryer", "label": "Zucchini: Airfryer" },
+    { "id": "pan", "label": "Zucchini: Pfanne" }
+  ],
+  "specs": [
+    { "label": "Vorbereitung", "value": "18 Min." },
+    { "label": "Überbacken", "value": "12 Min. (220 °C O/U)" },
+    { "label": "Geschirr", "value": "Pfanne + Airfryer + Auflaufform", "byMode": { "pan": "Pfanne + Auflaufform" } }
+  ],
+  "macros": { "kcal": 995, "protein": 64, "carbs": 72, "fat": 48, "fiber": 6 },
+  "ingredients": [
+    { "id": "rinderhack", "n": "Rinderhackfleisch", "qty": 800, "unit": "g", "bringNote": "", "prep": "in 2 Etappen kräftig anbraten" },
+    { "id": "gnocchi", "n": "Gnocchi", "qty": 800, "unit": "g", "bringNote": "frisch aus dem Kühlregal", "prep": "aus dem Kühlregal, ungekocht" },
+    { "id": "zucchini", "n": "Zucchini", "qty": 300, "unit": "g", "bringNote": "ca. 1 mittelgroße", "prep": "ca. 1 Stück, in 1,5 cm große Würfel geschnitten" },
+    { "id": "schalotten", "n": "Schalotten", "qty": 4, "unit": "Stück", "bringNote": "", "prep": "fein gewürfelt" },
+    { "id": "pesto", "n": "Steinpilz-Trüffelpesto", "qty": 95, "unit": "g", "bringNote": "ca. 0,5 Glas", "prep": "ca. ½ Glas, erst ohne Hitze unterrühren" },
+    { "id": "joghurt", "n": "Griechischer Joghurt", "qty": 200, "unit": "g", "bringNote": "10 % Fett", "prep": "10 % Fett, zimmertemperiert" },
+    { "id": "bruehe", "n": "Hühnerbrühe", "qty": 350, "unit": "ml", "bringNote": "oder 1,5 TL Brühpulver", "prep": "heiß angerührt (ca. {1.5:TL} Brühpulver)" },
+    { "id": "gratinkaese", "n": "Gratinkäse light", "qty": 120, "unit": "g", "bringNote": "gerieben", "prep": "gerieben, zum Überbacken" },
+    { "id": "parmesan", "n": "Parmesan", "qty": 50, "unit": "g", "bringNote": "fein gerieben", "prep": "aufgeteilt: {30:g} in die Sauce + {20:g} für die Kruste" },
+    { "id": "senf", "n": "Senf", "qty": 1, "unit": "TL", "bringNote": "mittelscharf", "prep": "mittelscharf, stabilisiert die Emulsion" },
+    { "id": "zitronensaft", "n": "Zitronensaft", "qty": 1, "unit": "TL", "bringNote": "frisch", "prep": "frisch gepresst" },
+    { "id": "trueffeloel", "n": "Trüffelöl", "qty": 1.5, "unit": "TL", "bringNote": "", "prep": "erst nach dem Backen kalt darüberträufeln" },
+    { "id": "bratoel", "n": "Bratöl", "qty": 2, "unit": "EL", "bringNote": "neutral", "prep": "neutrales Pflanzenöl für Pfanne und Zucchini" },
+    { "id": "salzpfeffer", "n": "Salz & schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "frisch gemahlen" }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Backofen vorheizen und Gemüse schneiden",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Schalotten", "qty": 4, "unit": "Stück" },
+        { "label": "Zucchini", "qty": 300, "unit": "g" },
+        { "label": "Hühnerbrühe", "qty": 350, "unit": "ml" },
+        { "label": "220 °C O/U", "static": true }
+      ],
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen. Die Schalotten fein würfeln, die Zucchini in ca. 1,5 cm große Würfel schneiden und die heiße Hühnerbrühe bereitstellen."
+    },
+    {
+      "num": 2,
+      "title": "Zucchini im Airfryer vorrösten",
+      "timerSec": 540,
+      "chips": [
+        { "label": "Zucchini", "qty": 300, "unit": "g" },
+        { "label": "Airfryer 200 °C", "static": true },
+        { "label": "8–10 Min.", "static": true }
+      ],
+      "text": "Die Zucchiniwürfel mit 1 TL Bratöl mischen, aber noch nicht salzen, damit kein Zellwasser austritt. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen.",
+      "byMode": {
+        "pan": {
+          "title": "Zucchini in der Pfanne vorrösten",
+          "timerSec": 240,
+          "chips": [
+            { "label": "Zucchini", "qty": 300, "unit": "g" },
+            { "label": "Pfanne · hohe Hitze", "static": true },
+            { "label": "3–4 Min.", "static": true }
+          ],
+          "text": "Die Zucchiniwürfel ungesalzen in einer stark erhitzten Pfanne mit 1 EL Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Erst am Ende leicht salzen und auf einem Teller beiseitestellen."
+        }
+      }
+    },
+    {
+      "num": 3,
+      "title": "Rinderhack portionsweise anbraten",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Rinderhackfleisch", "qty": 800, "unit": "g" },
+        { "label": "Schalotten", "qty": 4, "unit": "Stück" },
+        { "label": "2 Etappen à {400:g}", "static": true }
+      ],
+      "text": "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (je ca. {400:g}) in etwas Bratöl krümelig und dunkelbraun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Anschließend das gesamte Fleisch mit den Schalottenwürfeln vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
+    },
+    {
+      "num": 4,
+      "title": "Ablöschen und Gnocchi kurz ziehen lassen",
+      "timerSec": 120,
+      "chips": [
+        { "label": "Senf", "qty": 1, "unit": "TL" },
+        { "label": "Hühnerbrühe", "qty": 350, "unit": "ml" },
+        { "label": "Gnocchi", "qty": 800, "unit": "g" }
+      ],
+      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie erwärmen sich vor und geben oberflächlich Stärke ab, welche die Sauce sämig bindet."
+    },
+    {
+      "num": 5,
+      "title": "Joghurt und Trüffelpesto ohne Hitze einrühren",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Griechischer Joghurt", "qty": 200, "unit": "g" },
+        { "label": "Steinpilz-Trüffelpesto", "qty": 95, "unit": "g" },
+        { "label": "Parmesan", "qty": 30, "unit": "g" },
+        { "label": "Zitronensaft", "qty": 1, "unit": "TL" },
+        { "label": "Herd aus", "static": true }
+      ],
+      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht ausflockt und die hitzeempfindlichen Trüffelaromen erhalten bleiben. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, {30:g} Parmesan und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+    },
+    {
+      "num": 6,
+      "title": "Überbacken und kaltes Trüffelöl auftragen",
+      "timerSec": 720,
+      "chips": [
+        { "label": "Gratinkäse light", "qty": 120, "unit": "g" },
+        { "label": "Parmesan", "qty": 20, "unit": "g" },
+        { "label": "Trüffelöl", "qty": 1.5, "unit": "TL" },
+        { "label": "220 °C · 10–12 Min.", "static": true }
+      ],
+      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan ({20:g}) mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst unmittelbar vor dem Servieren das kalte Trüffelöl darüberträufeln."
+    }
+  ]
+}
