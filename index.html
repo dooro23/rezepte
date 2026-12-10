@@ -22,8 +22,6 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#" class="brand-nav" id="homeTopLink">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-kicker-home" id="topKickerHome">Rezeptsammlung</span>
         <span class="brand-name" id="topBrandScroll" style="display:none;">Comfort Kitchen <em>Club.</em></span>
       </a>
       <div class="top-actions">
@@ -77,14 +75,7 @@
       <nav class="nav-tabs" id="filterTabs" aria-label="Kategorien"></nav>
     </section>
 
-    <div id="featuredZone"></div>
-
-    <div class="section-bar" id="gridHeader">
-      <span id="resultCount">Lade Sammlung…</span>
-      <span id="activeFilterHint"></span>
-    </div>
-
-    <main id="recipeContainer"></main>
+    <main id="recipeContainer" class="recipe-grid"></main>
 
     <footer class="guest-footer">
       <div class="guest-footer-kicker">Funktionen beim Mitkochen</div>
@@ -123,15 +114,11 @@
     document.getElementById("uiTitleAccent").textContent = COOKBOOK_INFO.titleAccent;
     document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
 
-    // Verhindert doppeltes Logo oben: Zeigt "Comfort Kitchen Club." in der Sticky-Leiste erst beim Runterscrollen
     const heroEl = document.getElementById("heroSection");
-    const topKicker = document.getElementById("topKickerHome");
     const topBrand = document.getElementById("topBrandScroll");
     if ("IntersectionObserver" in window && heroEl) {
       new IntersectionObserver(([entry]) => {
-        const scrolledPast = !entry.isIntersecting;
-        topKicker.style.display = scrolledPast ? "none" : "inline";
-        topBrand.style.display = scrolledPast ? "inline" : "none";
+        topBrand.style.display = !entry.isIntersecting ? "inline" : "none";
       }, { threshold: 0.15 }).observe(heroEl);
     }
 
@@ -180,10 +167,6 @@
     let activeCategory = "Alle";
     const QUICK_30 = "Unter 30 Min.";
 
-    function getCleanCardCategories(cats = []) {
-      return cats.filter((c) => c.toLowerCase() !== "high-protein" && c.toLowerCase() !== "schnell").slice(0, 3);
-    }
-
     function buildFilterTabs() {
       const counts = {};
       let fastCount = 0;
@@ -194,7 +177,6 @@
         });
       });
 
-      // Kategorien weglassen, die auf ALLE Rezepte zutreffen (filtern nichts!)
       const meaningfulCats = Object.keys(counts)
         .filter((c) => counts[c] < allRecipes.length)
         .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "de"));
@@ -216,56 +198,8 @@
       });
     }
 
-    function renderShowcaseHTML(r, eyebrowText) {
-      const cleanCats = getCleanCardCategories(r.categories);
-      const catsHtml = cleanCats.map(esc).join('<span class="showcase-sep">·</span>');
-      const titleHtml = r.titleDisplay || esc(r.title);
-
-      const stats = [];
-      if (r.totalMin) stats.push(`<span><strong>${r.totalMin} Min.</strong></span>`);
-      if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
-      if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
-
-      let rightCol = "";
-      if (r.image) {
-        rightCol = `<div class="showcase-right has-img"><div class="showcase-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="eager" /></div></div>`;
-      } else if (Array.isArray(r.steps) && r.steps.length) {
-        const stepItems = r.steps.slice(0, 5).map((st, i) => `
-          <li class="steps-preview-item">
-            <span class="steps-preview-num">${String(i + 1).padStart(2, "0")}</span>
-            <span class="steps-preview-txt">${esc(st)}</span>
-          </li>`).join("");
-        const more = r.steps.length > 5 ? `<li class="steps-preview-item"><span class="steps-preview-num">+</span><span class="steps-preview-txt">${r.steps.length - 5} ${r.steps.length - 5 === 1 ? "weiterer Schritt" : "weitere Schritte"}</span></li>` : "";
-        rightCol = `
-          <div class="showcase-right">
-            <div class="steps-preview-head">Der Ablauf in ${r.steps.length} Schritten</div>
-            <ol class="steps-preview-list">${stepItems}${more}</ol>
-          </div>`;
-      }
-
-      return `
-        <a class="showcase-card" href="${r.url}">
-          <div class="showcase-left">
-            <div class="showcase-rubric">
-              <span class="showcase-badge">${esc(eyebrowText)}</span>
-              ${catsHtml ? `<span class="showcase-sep">·</span>${catsHtml}` : ""}
-            </div>
-            <h2 class="showcase-title">${titleHtml}</h2>
-            ${r.summary ? `<p class="showcase-desc">${esc(r.summary)}</p>` : ""}
-            <div class="showcase-footer">
-              <div class="stat-group">${stats.join('<span class="stat-dot">·</span>')}</div>
-              <span class="cta-inline">Zum Rezept →</span>
-            </div>
-          </div>
-          ${rightCol}
-        </a>`;
-    }
-
     function renderCardHTML(r) {
-      const cleanCats = getCleanCardCategories(r.categories);
-      const tags = cleanCats.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
       const titleHtml = r.titleDisplay || esc(r.title);
-
       const stats = [];
       if (r.totalMin) stats.push(`<span><strong>${r.totalMin} Min.</strong></span>`);
       if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
@@ -275,7 +209,6 @@
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
           <div>
             ${r.image ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" /></div>` : ""}
-            ${tags ? `<div class="card-top"><div class="card-tags">${tags}</div></div>` : ""}
             <h2 class="card-title">${titleHtml}</h2>
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
           </div>
@@ -291,8 +224,6 @@
       document.getElementById("clearSearch").style.display = query ? "inline-flex" : "none";
 
       const sortBy = document.getElementById("sortSelect").value;
-      const featuredZone = document.getElementById("featuredZone");
-      const gridHeader = document.getElementById("gridHeader");
       const container = document.getElementById("recipeContainer");
 
       let filtered = allRecipes.filter((r) => {
@@ -313,35 +244,14 @@
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
-      document.getElementById("activeFilterHint").textContent = activeCategory !== "Alle" ? activeCategory : "";
-
       if (!filtered.length) {
-        featuredZone.innerHTML = ""; gridHeader.style.display = "flex";
-        document.getElementById("resultCount").textContent = "0 Treffer";
-        container.className = ""; container.innerHTML = `<div class="empty-state"><p>Kein passendes Gericht gefunden.</p></div>`;
+        container.className = "";
+        container.innerHTML = `<div class="empty-state"><p>Kein passendes Gericht gefunden.</p></div>`;
         return;
       }
 
-      if (filtered.length === 1) {
-        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], !query && activeCategory === "Alle" ? "Empfehlung" : "Treffer");
-        gridHeader.style.display = "none"; container.className = ""; container.innerHTML = "";
-        return;
-      }
-
-      const showSpotlight = !query && activeCategory === "Alle" && sortBy === "date" && filtered.length >= 3;
-      let gridItems = filtered;
-      if (showSpotlight) {
-        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], "Neu in der Sammlung");
-        gridItems = filtered.slice(1);
-        document.getElementById("resultCount").textContent = `Alle weiteren Gerichte (${gridItems.length})`;
-      } else {
-        featuredZone.innerHTML = "";
-        document.getElementById("resultCount").textContent = `${filtered.length} Gerichte`;
-      }
-
-      gridHeader.style.display = "flex";
-      container.className = gridItems.length === 2 ? "recipe-grid two-up" : "recipe-grid";
-      container.innerHTML = gridItems.map((r) => renderCardHTML(r)).join("");
+      container.className = "recipe-grid";
+      container.innerHTML = filtered.map((r) => renderCardHTML(r)).join("");
     }
 
     async function loadRecipes() {
@@ -350,7 +260,6 @@
         if (!res.ok) throw new Error("Kein Index");
         const data = await res.json();
         allRecipes = data.recipes || [];
-        topKicker.textContent = `Rezeptsammlung · ${allRecipes.length} Gerichte`;
 
         const rndBtn = document.getElementById("randomBtn");
         if (allRecipes.length > 1) {
@@ -361,9 +270,7 @@
           });
         }
         buildFilterTabs(); renderView();
-      } catch (_) {
-        document.getElementById("resultCount").textContent = "Sammlung wird vorbereitet";
-      }
+      } catch (_) {}
     }
 
     document.getElementById("searchInput").addEventListener("input", renderView);
