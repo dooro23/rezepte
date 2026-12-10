@@ -8,4 +8,348 @@
   <title>Comfort Kitchen Club</title>
   <script>
     (function () {
-      const
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
+      if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
+      const manual = localStorage.getItem("ckc-theme-manual");
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-nav">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Comfort Kitchen <em>Club</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn compact-m" id="randomBtn" style="display:none;" title="Zufälliges Rezept öffnen">
+          <span>🎲</span>
+          <span class="btn-text">Überrasch mich</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="shareBtn" title="Link zur Seite teilen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="btn-text" id="shareLabel">Teilen</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln" title="Hell / Dunkel wechseln">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <header class="hero">
+      <h1 class="hero-title">
+        <span id="uiTitleMain">Comfort Kitchen</span>
+        <em id="uiTitleAccent">Club.</em>
+      </h1>
+      <p class="hero-sub" id="uiSubtitle">
+        Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf.
+      </p>
+    </header>
+
+    <section class="controls-panel" aria-label="Rezepte durchsuchen">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Gericht, Zutat (z. B. Spitzkohl, Feta, Gnocchi) oder Gerät suchen…" />
+          <button type="button" class="clear-btn" id="clearSearch" aria-label="Suche leeren">×</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sortierung">
+          <option value="date">Neueste zuerst</option>
+          <option value="time">Schnellste zuerst</option>
+          <option value="protein">Meistes Eiweiß</option>
+          <option value="az">Alphabetisch (A–Z)</option>
+        </select>
+      </div>
+      <div class="filter-pills" id="filterPills"></div>
+    </section>
+
+    <div id="featuredZone"></div>
+
+    <div class="section-bar" id="gridHeader">
+      <span id="resultCount">Lade Sammlung…</span>
+      <span id="activeFilterHint"></span>
+    </div>
+
+    <main id="recipeContainer"></main>
+
+    <footer class="guest-footer">
+      <div class="guest-footer-kicker">Funktionen beim Mitkochen</div>
+      <div class="guest-features">
+        <div class="guest-feat">
+          <h3>Portionen live umrechnen</h3>
+          <p>Alle Mengenangaben – auch direkt innerhalb der einzelnen Zubereitungsschritte – passen sich sofort an deine Personenzahl an.</p>
+        </div>
+        <div class="guest-feat">
+          <h3>Entspannt am Herd</h3>
+          <p>Vorhandene Zutaten abhaken, Garzeiten per eingebautem Timer starten und das Display beim Kochen eingeschaltet lassen.</p>
+        </div>
+        <div class="guest-feat">
+          <h3>Einkaufsliste &amp; Ausdruck</h3>
+          <p>Fehlende Zutaten lassen sich mit einem Tipp als fertige Einkaufsliste kopieren (z.&nbsp;B. für WhatsApp oder Notizen) oder sauber auf DIN&nbsp;A4 drucken.</p>
+        </div>
+      </div>
+
+      <div class="legal-bar">
+        <span>Comfort Kitchen Club</span>
+        <a href="./impressum.html">Impressum &amp; Datenschutz</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const COOKBOOK_INFO = {
+      pageTitle: "Comfort Kitchen Club",
+      titleMain: "Comfort Kitchen",
+      titleAccent: "Club.",
+      subtitle: "Herzhafte Alltagsküche – von schnellen Gerichten aus Pfanne und Airfryer bis zu geschmorten Klassikern aus einem Topf."
+    };
+
+    document.title = COOKBOOK_INFO.pageTitle;
+    document.getElementById("uiTitleMain").textContent = COOKBOOK_INFO.titleMain;
+    document.getElementById("uiTitleAccent").textContent = COOKBOOK_INFO.titleAccent;
+    document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
+
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+
+    mqDark.addEventListener("change", (e) => {
+      if (!localStorage.getItem("ckc-theme-manual")) {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+        syncThemeUI();
+      }
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      const sysNow = mqDark.matches ? "dark" : "light";
+      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
+      else localStorage.setItem("ckc-theme-manual", next);
+      syncThemeUI();
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href.split("?")[0];
+      const lbl = document.getElementById("shareLabel");
+      if (navigator.share) {
+        try { await navigator.share({ title: COOKBOOK_INFO.pageTitle, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        lbl.textContent = "Kopiert ✓";
+        setTimeout(() => (lbl.textContent = "Teilen"), 2200);
+      } catch (_) {}
+    });
+
+    function esc(str = "") {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function tagColorClass(tag = "") {
+      const t = tag.toLowerCase();
+      if (t.includes("protein") || t.includes("frisch") || t.includes("vegetarisch") || t.includes("gemüse") || t.includes("glutenfrei")) return "t-sage";
+      if (t.includes("ofen") || t.includes("airfryer") || t.includes("pfanne") || t.includes("kruste") || t.includes("back")) return "t-amber";
+      if (t.includes("one-pot") || t.includes("schmor") || t.includes("schnell")) return "t-warm";
+      return "";
+    }
+
+    const PANTRY_IGNORE = new Set([
+      "salz", "pfeffer", "schwarzer pfeffer", "salz & schwarzer pfeffer", "wasser",
+      "öl", "olivenöl", "rapsöl", "bratöl", "pflanzenöl", "sonnenblumenöl", "zucker", "prise salz"
+    ]);
+
+    function getKeyIngredients(ings = [], max = 5) {
+      const clean = ings.filter((i) => !PANTRY_IGNORE.has(i.trim().toLowerCase()));
+      return { shown: clean.slice(0, max), rest: Math.max(0, clean.length - max) };
+    }
+
+    let allRecipes = [];
+    let activeCategory = "Alle";
+    const QUICK_30 = "⚡ Bis 30 Min.";
+
+    function buildFilterPills() {
+      const counts = {};
+      let fastCount = 0;
+      allRecipes.forEach((r) => {
+        if (r.totalMin > 0 && r.totalMin <= 30) fastCount++;
+        (r.categories || []).forEach((c) => { counts[c] = (counts[c] || 0) + 1; });
+      });
+
+      const sortedCats = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "de"));
+      const pillsWrap = document.getElementById("filterPills");
+      pillsWrap.innerHTML = "";
+      if (!sortedCats.length && !fastCount) { pillsWrap.style.display = "none"; return; }
+      pillsWrap.style.display = "flex";
+
+      const items = [{ key: "Alle", label: `Alle (${allRecipes.length})` }];
+      if (fastCount > 0) items.push({ key: QUICK_30, label: `${QUICK_30} (${fastCount})` });
+      sortedCats.forEach((c) => items.push({ key: c, label: `${c} (${counts[c]})` }));
+
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeCategory === item.key ? " active" : "");
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => { activeCategory = item.key; buildFilterPills(); renderView(); });
+        pillsWrap.appendChild(btn);
+      });
+    }
+
+    function renderShowcaseHTML(r, eyebrowText) {
+      const tags = (r.categories || []).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
+      const { shown, rest } = getKeyIngredients(r.ingredients, 6);
+      const ingChips = shown.map((i) => `<span class="ing-chip">${esc(i)}</span>`).concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : []).join("");
+      const titleHtml = r.titleDisplay || esc(r.title);
+      const unitLbl = r.unitShort || "Port.";
+
+      const sideVisualOrIngs = r.image
+        ? `<div class="showcase-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="eager" /></div>`
+        : (shown.length ? `<div><span class="ing-preview-label">Hauptzutaten</span><div class="ing-chips">${ingChips}</div></div>` : "");
+
+      return `
+        <a class="showcase-card" href="${r.url}">
+          <div>
+            <div class="showcase-eyebrow">★ ${esc(eyebrowText)}</div>
+            <div class="card-tags">${tags}</div>
+            <h2 class="showcase-title">${titleHtml}</h2>
+            ${r.summary ? `<p class="showcase-desc">${esc(r.summary)}</p>` : ""}
+            <span class="cta-inline">Zum Rezept →</span>
+          </div>
+          <div class="showcase-side">
+            ${r.image ? sideVisualOrIngs : ""}
+            <div class="showcase-specs">
+              <div><span class="mini-spec-label">Gesamtzeit</span><span class="mini-spec-val">${r.totalMin ? r.totalMin + " Min." : "–"}</span></div>
+              <div><span class="mini-spec-label">Ausbeute</span><span class="mini-spec-val">${r.servings ? r.servings + " " + esc(unitLbl) : "Flexibel"}</span></div>
+              <div><span class="mini-spec-label">Eiweiß</span><span class="mini-spec-val">${r.protein ? r.protein + " g" : "–"}</span></div>
+              <div><span class="mini-spec-label">Energie</span><span class="mini-spec-val">${r.kcal ? r.kcal + " kcal" : "–"}</span></div>
+            </div>
+            ${!r.image ? sideVisualOrIngs : ""}
+          </div>
+        </a>`;
+    }
+
+    function renderCardHTML(r, idx) {
+      const tags = (r.categories || []).slice(0, 3).map((t) => `<span class="tag ${tagColorClass(t)}">${esc(t)}</span>`).join("");
+      const { shown, rest } = getKeyIngredients(r.ingredients, 4);
+      const ingChips = shown.map((i) => `<span class="ing-chip">${esc(i)}</span>`).concat(rest > 0 ? [`<span class="ing-chip">+${rest}</span>`] : []).join("");
+      const titleHtml = r.titleDisplay || esc(r.title);
+
+      const stats = [];
+      if (r.totalMin) stats.push(`<span><strong>${r.totalMin}</strong> Min.</span>`);
+      if (r.protein) stats.push(`<span><strong>${r.protein} g</strong> Eiweiß</span>`);
+      if (r.kcal) stats.push(`<span>${r.kcal} kcal</span>`);
+
+      return `
+        <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
+          <div>
+            ${r.image ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" /></div>` : ""}
+            <div class="card-top"><div class="card-tags">${tags}</div><span class="card-num">NR. ${String(idx).padStart(2, "0")}</span></div>
+            <h2 class="card-title">${titleHtml}</h2>
+            ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
+            ${!r.image && shown.length ? `<div class="card-ings"><div class="ing-chips">${ingChips}</div></div>` : ""}
+          </div>
+          <div class="card-stats"><div class="stat-group">${stats.join("") || "<span>Rezept öffnen</span>"}</div><span class="arrow-circle">→</span></div>
+        </a>`;
+    }
+
+    function renderView() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      document.getElementById("clearSearch").style.display = query ? "inline-flex" : "none";
+
+      const sortBy = document.getElementById("sortSelect").value;
+      const featuredZone = document.getElementById("featuredZone");
+      const gridHeader = document.getElementById("gridHeader");
+      const container = document.getElementById("recipeContainer");
+
+      let filtered = allRecipes.filter((r) => {
+        if (activeCategory === QUICK_30) {
+          if (!(r.totalMin > 0 && r.totalMin <= 30)) return false;
+        } else if (activeCategory !== "Alle" && !(r.categories || []).includes(activeCategory)) {
+          return false;
+        }
+        if (!query) return true;
+        const haystack = [r.title, r.summary, r.equipment, ...(r.categories || []), ...(r.ingredients || [])].join(" ").toLowerCase();
+        return query.split(/\s+/).every((word) => haystack.includes(word));
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "az") return a.title.localeCompare(b.title, "de");
+        if (sortBy === "time") return (a.totalMin || 999) - (b.totalMin || 999);
+        if (sortBy === "protein") return (b.protein || 0) - (a.protein || 0);
+        return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
+      });
+
+      document.getElementById("activeFilterHint").textContent = activeCategory !== "Alle" ? `Filter: ${activeCategory}` : "";
+
+      if (!filtered.length) {
+        featuredZone.innerHTML = ""; gridHeader.style.display = "flex";
+        document.getElementById("resultCount").textContent = "0 Treffer";
+        container.className = ""; container.innerHTML = `<div class="empty-state"><p>Kein passendes Gericht gefunden.</p></div>`;
+        return;
+      }
+
+      if (filtered.length === 1) {
+        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], !query && activeCategory === "Alle" ? "Frisch aus der Küche" : "Passendes Rezept");
+        gridHeader.style.display = "none"; container.className = ""; container.innerHTML = "";
+        return;
+      }
+
+      const showSpotlight = !query && activeCategory === "Alle" && sortBy === "date" && filtered.length >= 3;
+      let gridItems = filtered;
+      if (showSpotlight) {
+        featuredZone.innerHTML = renderShowcaseHTML(filtered[0], "Neu in der Sammlung");
+        gridItems = filtered.slice(1);
+        document.getElementById("resultCount").textContent = `Weitere Gerichte (${gridItems.length})`;
+      } else {
+        featuredZone.innerHTML = "";
+        document.getElementById("resultCount").textContent = `${filtered.length} Gerichte`;
+      }
+
+      gridHeader.style.display = "flex";
+      container.className = gridItems.length === 2 ? "recipe-grid two-up" : "recipe-grid";
+      container.innerHTML = gridItems.map((r, i) => renderCardHTML(r, i + 1)).join("");
+    }
+
+    async function loadRecipes() {
+      try {
+        const res = await fetch(`./recipes.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error("Kein Index");
+        const data = await res.json();
+        allRecipes = data.recipes || [];
+
+        const rndBtn = document.getElementById("randomBtn");
+        if (allRecipes.length > 1) {
+          rndBtn.style.display = "inline-flex";
+          rndBtn.addEventListener("click", () => {
+            const pick = allRecipes[Math.floor(Math.random() * allRecipes.length)];
+            if (pick) window.location.href = pick.url;
+          });
+        }
+        buildFilterPills(); renderView();
+      } catch (_) {
+        document.getElementById("resultCount").textContent = "Sammlung wird vorbereitet";
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderView);
+    document.getElementById("clearSearch").addEventListener("click", () => { document.getElementById("searchInput").value = ""; renderView(); });
+    document.getElementById("sortSelect").addEventListener("change", renderView);
+    loadRecipes();
+  </script>
+</body>
+</html>
