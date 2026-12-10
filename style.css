@@ -27,32 +27,32 @@
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 
-/* Warmer Espresso-Dark-Mode mit Terrakotta-Schimmer UND hohem Schriftkontrast */
+/* Neutrales Anthrazit-Schwarz (null Braun in den Boxen) + warmer Terrakotta-Schimmer oben */
 [data-theme="dark"] {
-  --bg: #151210;
-  --bg-glow: rgba(232, 120, 74, 0.085);
-  --topbar-bg: rgba(21, 18, 16, 0.86);
-  --dot: rgba(255, 244, 232, 0.03);
-  --surface: #1E1A17;
-  --surface-subtle: #2E2824;
-  --surface-warm: #25201C;
-  --ink: #FAF7F2;
-  --ink-secondary: #CFC8BF;
-  --ink-muted: #9A9187;
-  --line: rgba(255, 244, 232, 0.10);
-  --line-strong: rgba(255, 244, 232, 0.19);
-  --btn-bg: #FAF7F2;
-  --btn-fg: #151210;
-  --btn-hover: #E2DDD5;
-  --accent: #EB7D52;
-  --accent-soft: rgba(235, 125, 82, 0.14);
-  --accent-border: rgba(235, 125, 82, 0.30);
-  --sage: #63C795;
-  --sage-soft: rgba(99, 199, 149, 0.14);
-  --sage-border: rgba(99, 199, 149, 0.30);
+  --bg: #111112;
+  --bg-glow: rgba(232, 122, 80, 0.07);
+  --topbar-bg: rgba(17, 17, 18, 0.86);
+  --dot: rgba(255, 255, 255, 0.024);
+  --surface: #18181A;
+  --surface-subtle: #27272A;
+  --surface-warm: #1F1F22;
+  --ink: #F5F4F1;
+  --ink-secondary: #C8C7C4;
+  --ink-muted: #8E8D8A;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --btn-bg: #F5F4F1;
+  --btn-fg: #111112;
+  --btn-hover: #DFDDD8;
+  --accent: #E87A50;
+  --accent-soft: rgba(232, 122, 80, 0.13);
+  --accent-border: rgba(232, 122, 80, 0.28);
+  --sage: #5CC48E;
+  --sage-soft: rgba(92, 196, 142, 0.13);
+  --sage-border: rgba(92, 196, 142, 0.28);
   --err: #E5737B;
   --err-soft: rgba(229, 115, 123, 0.15);
-  --shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -117,7 +117,7 @@ body {
 .nav-tab:hover { color: var(--ink); }
 .nav-tab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
 
-/* Gleichberechtigtes 2-Spalten-Magazin-Raster (ohne KI-Dachzeilen) */
+/* 2-Spalten-Magazin-Raster */
 .recipe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .card { display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.18s, transform 0.18s; }
 .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
