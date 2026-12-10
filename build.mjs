@@ -12,6 +12,22 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
+// Zentrale Feinkorrektur für knappe, 1-2-wortige Terrakotta-Highlights
+const TITLE_OVERRIDES = {
+  "feta-cevapcici": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
+  "feta-cevapcici-airfryer": "<em>Feta-Cevapcici</em> mit Skyr aus dem Airfryer",
+  "cottage-cheese-grilled-cheese": "Cottage Cheese <em>Grilled Cheese</em> „Pickle &amp; Crunch“",
+  "loewenkoepfe-spitzkohl": "Hongshao Shizitou — Geschmorte <em>Löwenköpfe</em> auf Spitzkohl",
+  "indischer-puten-auflauf": "Indischer <em>Puten-Auflauf</em> mit Pak-Choi &amp; Curry-Guss",
+  "spitzkohl-puten-braeter": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
+  "spitzkohl-puten-braeter-ingwer-limette": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
+  "ofengemuese-bifteki-feta": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
+  "zucchini-tuna-crunch-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
+  "zucchini-parmesan-tuna-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
+  "ofen-kaesspatzen-schmelzzwiebeln": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
+  "ofentomaten-feta-brokkoli-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
+};
+
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap";
 
@@ -101,7 +117,7 @@ if (fs.existsSync(RECIPES_DIR)) {
     const cardImageUrl = matchedImg ? `rezepte/${encodeURIComponent(matchedImg)}` : (data.image || "");
     const localImgSrc = matchedImg ? `./${encodeURIComponent(matchedImg)}` : (data.image || "");
 
-    const titleHtml = data.titleDisplay || escHtml(data.title);
+    const titleHtml = TITLE_OVERRIDES[slug.toLowerCase()] || data.titleDisplay || escHtml(data.title);
     const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>`;
 
     const headerInner = localImgSrc
