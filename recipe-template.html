@@ -319,7 +319,7 @@
         return `<div class="spec"><span class="spec-label">${esc(sp.label)}</span><span class="spec-val">${esc(val)}</span></div>`;
       });
       if (DATA.macros && DATA.macros.kcal) {
-        html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal · ${DATA.macros.protein} g Eiweiß</span></div>`);
+        html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal</span></div>`);
       }
       document.getElementById("specsBar").innerHTML = html.join("");
     }
@@ -455,7 +455,7 @@
 
         el.innerHTML = `
           <div class="step-top" id="s-top-${num}" role="button" tabindex="0" aria-pressed="${isDone}">
-            <div class="step-heading"><span class="step-index">${num}</span><h3 class="step-name">${esc(step.title)}</h3></div>
+            <div class="step-heading"><span class="step-index">${num}.</span><h3 class="step-name">${esc(step.title)}</h3></div>
             <span class="step-check" title="${isDone ? "Schritt wieder öffnen" : "Schritt erledigt"}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </span>
