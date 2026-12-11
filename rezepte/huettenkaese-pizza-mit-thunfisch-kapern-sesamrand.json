@@ -1,7 +1,7 @@
 {
-  "title": "Hüttenkäse-Bauernbrot-Pizza mit Thunfisch & Kapern",
-  "titleDisplay": "Hüttenkäse-Bauernbrot-<em>Pizza</em> mit Thunfisch &amp; Kapern",
-  "summary": "Stabiler, eiweißreicher Pizzaboden aus abgetropftem Hüttenkäse, Eiern, fein geschreddertem Bauernbrot und geröstetem Sesamrand – belegt mit Thunfisch, Mozzarella, roten Zwiebeln und Kapern.",
+  "title": "Hüttenkäse-Pizza mit Thunfisch, Kapern & Sesamrand",
+  "titleDisplay": "<em>Hüttenkäse-Pizza</em> mit Thunfisch, Kapern &amp; Sesamrand",
+  "summary": "Stabiler, eiweißreicher Pizzaboden aus abgetropftem Hüttenkäse, Eiern, fein zerkleinertem Bauernbrot und geröstetem Sesamrand – belegt mit Thunfisch, Mozzarella, roten Zwiebeln und Kapern.",
   "categories": [
     "Ofen",
     "High-Protein",
@@ -10,8 +10,8 @@
   "prepMin": 10,
   "cookMin": 28,
   "servings": 2,
-  "equipment": "Mixer & Backblech mit Backpapier",
-  "date": "2026-11-26",
+  "equipment": "Mixer (oder Pürierstab) & Backblech",
+  "date": "2026-12-11T12:15:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -19,24 +19,24 @@
     },
     {
       "label": "Backzeit",
-      "value": "ca. 26–28 Min."
+      "value": "ca. 26–28 Min. (200 °C O/U)"
     },
     {
-      "label": "Backofen",
-      "value": "200 °C O/U"
-    },
-    {
-      "label": "Geschirr",
-      "value": "Backblech"
+      "label": "Zubereitung",
+      "value": "Ofen · Backblech"
     }
   ],
   "macros": {
-    "kcal": 540,
-    "protein": 52,
+    "kcal": 600,
+    "protein": 67,
     "carbs": 16,
-    "fat": 29,
+    "fat": 28,
     "fiber": 3
   },
+  "clubNotes": [
+    "Kein Bauernbrot im Haus? {25:g} Paniermehl oder feine Haferflocken geben dem Boden genauso viel Halt – und sparen sogar das Zerkleinern.",
+    "Ohne Standmixer gelingt die Masse problemlos mit einem normalen Pürierstab in einem hohen Rührbecher."
+  ],
   "ingredients": [
     {
       "id": "huettenkaese",
@@ -66,12 +66,12 @@
     },
     {
       "id": "bauernbrot",
-      "n": "Kräftiges Bauernbrot",
+      "n": "Bauernbrot (oder Brot vom Vortag)",
       "bringName": "Bauernbrot",
       "qty": 25,
       "unit": "g",
-      "bringNote": "ca. 1 halbe Scheibe (gern altbacken)",
-      "prep": "trocken fein geschreddert, gibt dem Boden echten Brot-Biss"
+      "bringNote": "ca. 1 halbe Scheibe (oder Paniermehl)",
+      "prep": "trocken fein zerkleinert, gibt dem Boden echten Brot-Biss"
     },
     {
       "id": "backpulver",
@@ -177,7 +177,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Zuerst das Bauernbrot im Mixer fein zerkrümeln. Körnigen Frischkäse, Eier, Backpulver und Gewürze zugeben und 15 bis 20 Sekunden glatt pürieren. Zuletzt Reibekäse und die Hälfte des Sesams mit einem Löffel unterheben und 5 Minuten quellen lassen."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Zuerst das Bauernbrot im Zerkleinerer fein zerkrümeln. Körnigen Frischkäse, Eier, Backpulver und Gewürze zugeben und 15 bis 20 Sekunden glatt pürieren. Zuletzt Reibekäse und die Hälfte des Sesams mit einem Löffel unterheben und 5 Minuten quellen lassen."
     },
     {
       "num": 2,

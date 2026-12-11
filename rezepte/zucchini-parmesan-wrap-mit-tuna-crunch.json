@@ -1,0 +1,286 @@
+{
+  "title": "Zucchini-Parmesan-Wrap mit Tuna Crunch",
+  "titleDisplay": "<em>Zucchini-Parmesan-Wrap</em> mit Tuna Crunch",
+  "summary": "Im Ofen gebackener, biegsamer Fladen aus dünnen Zucchinibändern, Mozzarella und Parmesan – gefüllt mit Thunfisch, Staudensellerie, Cornichons, Zitrone, Kräutern und Knoblauch-Aioli.",
+  "categories": [
+    "Ofen",
+    "Schnell",
+    "High-Protein",
+    "Glutenfrei",
+    "Fisch"
+  ],
+  "prepMin": 12,
+  "cookMin": 19,
+  "servings": 2,
+  "unitSingular": "Wrap",
+  "unitPlural": "Wraps",
+  "unitShort": "Wraps",
+  "equipment": "Backblech & Sparschäler (oder Gemüsehobel)",
+  "date": "2026-12-11T12:24:00+01:00",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Back- & Ruhezeit",
+      "value": "19 Min. (190 °C Umluft)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Backblech"
+    },
+    {
+      "label": "Ausbeute",
+      "value": "2 Wraps",
+      "scaleWithPortions": true
+    }
+  ],
+  "macros": {
+    "kcal": 530,
+    "protein": 41,
+    "carbs": 7,
+    "fat": 36,
+    "fiber": 3
+  },
+  "clubNotes": [
+    "Keine fertige Aioli im Haus? Einfach {2:EL} Mayonnaise – oder für eine leichtere Füllung {2:EL} griechischen Joghurt bzw. Skyr – mit ½ fein gepressten Knoblauchzehe und einem extra Spritzer Zitronensaft verrühren.",
+    "Kein Gemüsehobel zur Hand? Mit einem normalen breiten Sparschäler lassen sich die dünnen Zucchinibänder sogar besonders sicher und gleichmäßig abziehen."
+  ],
+  "ingredients": [
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 350,
+      "unit": "g",
+      "bringNote": "gerade gewachsen",
+      "prep": "gerade gewachsen, längs in 1,5–2 mm dünne Bänder gehobelt oder geschält"
+    },
+    {
+      "id": "mozzarella",
+      "n": "Mozzarella",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "gerieben",
+      "prep": "schnittfester Reibekäse"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "fein gerieben",
+      "prep": "fein gerieben"
+    },
+    {
+      "id": "paprikapulver",
+      "n": "Paprikapulver",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß"
+    },
+    {
+      "id": "thunfisch",
+      "n": "Thunfisch",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "1 Dose in Olivenöl (Abtropfgewicht)",
+      "prep": "in Olivenöl, gut abgetropft gewogen"
+    },
+    {
+      "id": "sellerie",
+      "n": "Staudensellerie",
+      "qty": 1,
+      "unit": "Stange",
+      "bringNote": "",
+      "prep": "sehr fein gewürfelt"
+    },
+    {
+      "id": "cornichons",
+      "n": "Cornichons",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "inkl. etwas Sud",
+      "prep": "fein gewürfelt, plus {1:TL} Gurkensud"
+    },
+    {
+      "id": "zwiebel",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "sehr fein gewürfelt"
+    },
+    {
+      "id": "dill",
+      "n": "Dill",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch, fein geschnitten"
+    },
+    {
+      "id": "schnittlauch",
+      "n": "Schnittlauch",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch, in feinen Röllchen"
+    },
+    {
+      "id": "aioli",
+      "n": "Knoblauch-Aioli",
+      "bringName": "Aioli",
+      "qty": 30,
+      "unit": "g",
+      "bringNote": "ca. 2 EL",
+      "prep": "Alternativen siehe Hinweise unten"
+    },
+    {
+      "id": "senf",
+      "n": "Dijon-Senf",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zitrone",
+      "n": "Zitrone|Zitronen",
+      "bringName": "Zitrone",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "unbehandelt",
+      "prep": "unbehandelt, Schalenabrieb und ca. {2:TL} Saft"
+    },
+    {
+      "id": "rucola",
+      "n": "Rucola",
+      "qty": 40,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gewaschen und trocken geschleudert"
+    },
+    {
+      "id": "pfeffer",
+      "n": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "frisch gemahlen",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Zucchini hobeln",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Zucchini",
+          "qty": 350,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Backofen auf 190 °C Umluft (210 °C Ober-/Unterhitze) vorheizen. Die Zucchini waschen, die Enden abschneiden und mit einem breiten Sparschäler oder Gemüsehobel von beiden Längsseiten in 1,5 bis 2 mm dünne Bänder schneiden, bis das weiche Kerngehäuse sichtbar wird (den wasserreichen Kern nicht für den Fladen verwenden). Die Bänder zwischen doppeltem Küchenpapier kräftig trockenpressen und nicht salzen, damit kein Zellwasser austritt."
+    },
+    {
+      "num": 2,
+      "title": "Fladen backen",
+      "timerSec": 840,
+      "chips": [
+        {
+          "label": "Mozzarella",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 0.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Mozzarella und Parmesan mischen. Pro 2 Wraps ein mit Backpapier belegtes Backblech vorbereiten und ein Drittel der Käsemischung als geschlossenes Rechteck (ca. 36 × 26 cm; für 1 einzelnen Wrap die Hälfte, ca. 18 × 26 cm) ausstreuen. Die trockenen Zucchinibänder leicht überlappend darauf auslegen, mit Paprikapulver und schwarzem Pfeffer würzen und mit den restlichen zwei Dritteln Käse gleichmäßig bedecken. Auf mittlerer Schiene 13 bis 15 Minuten goldbraun backen."
+    },
+    {
+      "num": 3,
+      "title": "Ruhepause & Zuschnitt",
+      "timerSec": 300,
+      "chips": [],
+      "text": "Das Blech aus dem Ofen nehmen und den Fladen 5 Minuten auf dem Backpapier abkühlen lassen – erst beim leichten Abkühlen zieht der geschmolzene Käse zu einer zusammenhängenden, biegsamen Hülle an. Anschließend pro Blech mittig in Rechtecke à ca. 18 × 26 cm teilen."
+    },
+    {
+      "num": 4,
+      "title": "Füllung mischen",
+      "timerSec": 120,
+      "chips": [
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 0.5,
+          "unit": "Stück"
+        },
+        {
+          "label": "Zitrone|Zitronen",
+          "qty": 0.5,
+          "unit": "Stück"
+        },
+        {
+          "label": "Thunfisch",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Staudensellerie",
+          "qty": 1,
+          "unit": "Stange"
+        },
+        {
+          "label": "Cornichons",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch-Aioli",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "label": "Dijon-Senf",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Dill",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Schnittlauch",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die fein gewürfelte rote Zwiebel mit Zitronensaft und {1:TL} Cornichon-Sud verrühren und 2 Minuten ziehen lassen, um die rohe Schärfe zu mildern. Den abgetropften Thunfisch mit einer Gabel auflockern. Staudensellerie, gewürfelte Cornichons, Dill, Schnittlauch, Zitronenabrieb, Dijon-Senf, Aioli sowie die marinierten Zwiebeln samt Sud unterheben und mit schwarzem Pfeffer abschmecken."
+    },
+    {
+      "num": 5,
+      "title": "Aufrollen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Rucola",
+          "qty": 40,
+          "unit": "g"
+        }
+      ],
+      "text": "Die zugeschnittenen Fladen vorsichtig mit einer Palette vom Backpapier lösen, zum Rollen aber darauf liegen lassen. Den trockenen Rucola als Feuchtigkeitsschutz auf das untere Drittel entlang der schmalen 18-cm-Kante legen und die Thunfisch-Mischung kompakt darauf verteilen. Mithilfe des Backpapiers von der schmalen Seite her straff aufrollen, schräg halbieren und sofort servieren."
+    }
+  ]
+}

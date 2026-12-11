@@ -1,10 +1,11 @@
 {
-  "title": "Große Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
-  "titleDisplay": "Große <em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
+  "title": "Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
+  "titleDisplay": "<em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
   "summary": "Kross angebratene Maultaschen und Nürnberger Rostbratwürstchen mit braunen Champignons, Edamame und einer cremigen Joghurt-Tomaten-Rahmsauce.",
   "categories": [
     "Pfanne",
     "One-Pot",
+    "Schnell",
     "High-Protein",
     "Fleisch"
   ],
@@ -12,7 +13,7 @@
   "cookMin": 18,
   "servings": 4,
   "equipment": "Große Pfanne oder Wok",
-  "date": "2026-08-31",
+  "date": "2026-12-11T12:19:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,17 +24,21 @@
       "value": "18 Min."
     },
     {
-      "label": "Geschirr",
-      "value": "Große Pfanne / Wok"
+      "label": "Zubereitung",
+      "value": "Große Pfanne oder Wok"
     }
   ],
   "macros": {
-    "kcal": 670,
-    "protein": 44,
-    "carbs": 46,
-    "fat": 33,
+    "kcal": 700,
+    "protein": 41,
+    "carbs": 47,
+    "fat": 36,
     "fiber": 7
   },
+  "clubNotes": [
+    "Keine Fischsauce zur Hand? Zwei Teelöffel Sojasauce übernehmen die herzhafte Tiefe in der Tomaten-Rahmsauce problemlos.",
+    "Weil die Nürnberger beim Anbraten direkt genug eigenes Fett auslassen, braucht die Pfanne kein zusätzliches Bratöl."
+  ],
   "ingredients": [
     {
       "id": "maultaschen",
@@ -78,7 +83,8 @@
     },
     {
       "id": "feta",
-      "n": "Feta",
+      "n": "Feta light",
+      "bringName": "Feta light",
       "qty": 150,
       "unit": "g",
       "bringNote": "optional",
@@ -125,14 +131,6 @@
       "prep": ""
     },
     {
-      "id": "oel",
-      "n": "Bratöl",
-      "qty": 1,
-      "unit": "EL",
-      "bringNote": "",
-      "prep": ""
-    },
-    {
       "id": "gewuerze",
       "n": "Paprikapulver & schwarzer Pfeffer",
       "bringName": "Paprikapulver",
@@ -149,11 +147,6 @@
       "timerSec": 420,
       "chips": [
         {
-          "label": "Bratöl",
-          "qty": 1,
-          "unit": "EL"
-        },
-        {
           "label": "Nürnberger",
           "qty": 250,
           "unit": "g"
@@ -164,7 +157,7 @@
           "unit": "g"
         }
       ],
-      "text": "Eine sehr große Pfanne oder einen Wok mit dem Bratöl stark erhitzen. Nürnberger- und Maultaschenscheiben darin (bei Bedarf in zwei Etappen) 6 bis 7 Minuten goldbraun und knusprig anbraten."
+      "text": "Eine sehr große Pfanne oder einen Wok ohne zusätzliches Öl erhitzen. Zuerst die Nürnberger-Scheiben 1 bis 2 Minuten anbraten, bis etwas Fett austritt, dann die Maultaschenscheiben zugeben (bei Bedarf in zwei Etappen) und zusammen 5 bis 6 Minuten goldbraun und knusprig braten."
     },
     {
       "num": 2,
@@ -220,7 +213,7 @@
           "unit": "TL"
         },
         {
-          "label": "Feta",
+          "label": "Feta light",
           "qty": 150,
           "unit": "g"
         }

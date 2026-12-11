@@ -1,9 +1,10 @@
 {
-  "title": "Gnocchi alla Ghiotta mit Thunfisch & Kapern aus dem Airfryer",
+  "title": "Gnocchi alla Ghiotta mit Thunfisch & Kapern",
   "titleDisplay": "Gnocchi alla <em>Ghiotta</em> mit Thunfisch &amp; Kapern",
-  "summary": "Im Airfryer knusprig geröstete Gnocchi, geschwenkt in einem kräftigen Rösttomaten-Sugo mit Thunfisch, Kalamata-Oliven, Kapern, Zitrone und frisch geriebenem Parmesan.",
+  "summary": "Knusprig geröstete Gnocchi, geschwenkt in einem kräftigen Rösttomaten-Sugo mit Thunfisch, Kalamata-Oliven, Kapern, Zitrone und frisch geriebenem Parmesan.",
   "categories": [
     "Airfryer",
+    "Ofen",
     "Schnell",
     "High-Protein",
     "Fisch"
@@ -11,8 +12,18 @@
   "prepMin": 10,
   "cookMin": 20,
   "servings": 3,
-  "equipment": "Airfryer & hitzebeständige Form",
-  "date": "2026-06-03",
+  "equipment": "Airfryer (oder Backblech) & kleine ofenfeste Form",
+  "date": "2026-12-11T12:20:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Backofen"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
@@ -20,20 +31,30 @@
     },
     {
       "label": "Garzeit",
-      "value": "ca. 20–24 Min."
+      "value": "20–24 Min. (200 °C)",
+      "byMode": {
+        "oven": "20 Min. (210 °C Umluft)"
+      }
     },
     {
-      "label": "Gerät",
-      "value": "Airfryer 200 °C"
+      "label": "Zubereitung",
+      "value": "Airfryer",
+      "byMode": {
+        "oven": "Ofen · Backblech"
+      }
     }
   ],
   "macros": {
-    "kcal": 520,
-    "protein": 33,
-    "carbs": 69,
+    "kcal": 570,
+    "protein": 38,
+    "carbs": 74,
     "fat": 11,
     "fiber": 5
   },
+  "clubNotes": [
+    "Keine Fischsauce im Haus? Im klassischen sizilianischen Sugo übernehmen 2 bis 3 fein gehackte Sardellenfilets genau diese Rolle – alternativ bringt 1 EL Sojasauce plus ein Spritzer Zitrone ähnlich viel Tiefe.",
+    "Mit einem Dual-Kammer-Airfryer lassen sich Gnocchi und Rösttomaten gleichzeitig garen, dann halbiert sich die reine Garzeit auf rund 12 Minuten."
+  ],
   "ingredients": [
     {
       "id": "gnocchi",
@@ -168,7 +189,47 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Gnocchi mit der Hälfte des Olivenöls mischen und im Airfryer bei 200 °C für 10 bis 12 Minuten unter gelegentlichem Schütteln außen goldbraun und knusprig rösten. In eine große Servierschüssel umfüllen."
+      "text": "Die Gnocchi mit der Hälfte des Olivenöls mischen und im Airfryer bei 200 °C für 10 bis 12 Minuten unter gelegentlichem Schütteln außen goldbraun und knusprig rösten. In eine große Servierschüssel umfüllen.",
+      "byMode": {
+        "oven": {
+          "title": "Blech & Tomaten",
+          "timerSec": 1200,
+          "chimeAtSec": 600,
+          "chips": [
+            {
+              "label": "Gnocchi",
+              "qty": 600,
+              "unit": "g"
+            },
+            {
+              "label": "Cocktailtomaten",
+              "qty": 450,
+              "unit": "g"
+            },
+            {
+              "label": "rote Zwiebel|rote Zwiebeln",
+              "qty": 1,
+              "unit": "Stück"
+            },
+            {
+              "label": "Knoblauch",
+              "qty": 2,
+              "unit": "Zehen"
+            },
+            {
+              "label": "Tomatenmark",
+              "qty": 1.5,
+              "unit": "TL"
+            },
+            {
+              "label": "Olivenöl",
+              "qty": 1,
+              "unit": "EL"
+            }
+          ],
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die Gnocchi mit der Hälfte des Olivenöls auf eine Seite eines mit Backpapier belegten Blechs geben. Cocktailtomaten, Zwiebelwürfel, Knoblauch, Tomatenmark und das übrige Olivenöl in eine kleine ofenfeste Form mischen und daneben aufs Blech stellen (so weicht der Tomatensaft die Gnocchi nicht auf). Alles zusammen 18 bis 20 Minuten rösten, bis die Gnocchi goldbraun sind und die Tomaten aufplatzen (Gnocchi nach 10 Minuten beim Signalton einmal wenden)."
+        }
+      }
     },
     {
       "num": 2,
@@ -216,7 +277,31 @@
           "unit": "g"
         }
       ],
-      "text": "Ganze Cocktailtomaten mit Zwiebelwürfeln, Knoblauch, Tomatenmark und dem übrigen Olivenöl in einer kleinen hitzebeständigen Form mischen und bei 200 °C für 10 bis 12 Minuten im Airfryer rösten, bis die Tomaten aufplatzen (bei einem Dual-Kammer-Airfryer parallel zu Schritt 1). Die heißen Tomaten mit einer Gabel grob zerdrücken und Fischsauce, Kapern, Oliven sowie Chiliflocken direkt in den heißen Sud rühren."
+      "text": "Ganze Cocktailtomaten mit Zwiebelwürfeln, Knoblauch, Tomatenmark und dem übrigen Olivenöl in einer kleinen hitzebeständigen Form mischen und bei 200 °C für 10 bis 12 Minuten im Airfryer rösten, bis die Tomaten aufplatzen. Die heißen Tomaten mit einer Gabel grob zerdrücken und Fischsauce, Kapern, Oliven sowie Chiliflocken direkt in den heißen Sud rühren.",
+      "byMode": {
+        "oven": {
+          "title": "Sugo anrühren",
+          "timerSec": 0,
+          "chips": [
+            {
+              "label": "Fischsauce",
+              "qty": 2,
+              "unit": "TL"
+            },
+            {
+              "label": "Kapern",
+              "qty": 2,
+              "unit": "EL"
+            },
+            {
+              "label": "Kalamata-Oliven",
+              "qty": 50,
+              "unit": "g"
+            }
+          ],
+          "text": "Die heißen Rösttomaten direkt in ihrer Form mit einer Gabel grob zerdrücken und Fischsauce, Kapern, Oliven sowie Chiliflocken unter den heißen Sud rühren. Die knusprigen Gnocchi in eine große Servierschüssel umfüllen."
+        }
+      }
     },
     {
       "num": 3,

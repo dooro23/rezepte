@@ -1,7 +1,7 @@
 {
-  "title": "Spitzkohl-Riesenbohnen-Auflauf mit Tofu Rosso & Aioli-Feta-Guss",
-  "titleDisplay": "Spitzkohl-Riesenbohnen-Auflauf mit <em>Aioli-Feta-Guss</em>",
-  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, würzigem Tofu und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
+  "title": "Spitzkohl-Auflauf mit Riesenbohnen & Aioli-Feta",
+  "titleDisplay": "<em>Spitzkohl-Auflauf</em> mit Riesenbohnen &amp; Aioli-Feta",
+  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, gewürztem Räuchertofu und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -12,7 +12,7 @@
   "cookMin": 38,
   "servings": 4,
   "equipment": "Große Auflaufform",
-  "date": "2026-11-10",
+  "date": "2026-12-11T12:10:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,17 +23,21 @@
       "value": "38 Min. (210 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Große Auflaufform"
+      "label": "Zubereitung",
+      "value": "Ofen · Große Auflaufform"
     }
   ],
   "macros": {
-    "kcal": 545,
-    "protein": 28,
-    "carbs": 31,
-    "fat": 33,
+    "kcal": 575,
+    "protein": 30,
+    "carbs": 28,
+    "fat": 35,
     "fiber": 11
   },
+  "clubNotes": [
+    "Keine fertige Aioli im Haus? Einfach {2:EL} Mayonnaise – oder für eine leichtere Variante {2:EL} zusätzlichen griechischen Joghurt – mit 1 fein gepressten Knoblauchzehe und einem Spritzer Zitronensaft glatt rühren.",
+    "Die erste Runde entstand spontan mit einer Packung Tofu Rosso, die noch im Kühlschrank wegmusste – wer ihn da hat, spart sich das Tomatenmark und reißt ihn direkt in die Form. Alternativ passt auch gewürfelter Halloumi."
+  ],
   "ingredients": [
     {
       "id": "spitzkohl",
@@ -70,7 +74,7 @@
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 3,
+      "qty": 2,
       "unit": "EL",
       "bringNote": "",
       "prep": "zum Vorrösten"
@@ -93,13 +97,20 @@
       "prep": "grob geviertelt oder geachtelt"
     },
     {
-      "id": "tofu_rosso",
-      "n": "Tofu Rosso oder Räuchertofu",
-      "bringName": "Tofu Rosso",
+      "id": "tofu",
+      "n": "Räuchertofu",
       "qty": 200,
       "unit": "g",
-      "bringNote": "1 Packung (oder Räuchertofu / Halloumi)",
-      "prep": "mit den Händen in grobe Brocken gerissen (alternativ Räuchertofu oder gewürfelter Halloumi)"
+      "bringNote": "1 Packung (oder Halloumi)",
+      "prep": "mit den Händen in grobe Brocken gerissen"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "zum Würzen der Tofubrocken"
     },
     {
       "id": "joghurt",
@@ -132,7 +143,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "für den Guss"
+      "prep": "für den Guss (Alternativen siehe Hinweise unten)"
     },
     {
       "id": "zitronensaft",
@@ -205,7 +216,7 @@
         },
         {
           "label": "Olivenöl",
-          "qty": 3,
+          "qty": 2,
           "unit": "EL"
         },
         {
@@ -260,9 +271,14 @@
           "unit": "Stück"
         },
         {
-          "label": "Tofu",
+          "label": "Räuchertofu",
           "qty": 200,
           "unit": "g"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1,
+          "unit": "TL"
         },
         {
           "label": "Feta",
@@ -270,7 +286,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen. Die abgespülten Riesenbohnen, die geviertelten Strauchtomaten und die gerissenen Tofubrocken zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
+      "text": "Die Form aus dem Ofen nehmen. Die gerissenen Tofubrocken mit dem Tomatenmark und etwas schwarzem Pfeffer mischen. Zusammen mit den abgespülten Riesenbohnen und den geviertelten Strauchtomaten zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
     },
     {
       "num": 4,

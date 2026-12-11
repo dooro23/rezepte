@@ -1,0 +1,324 @@
+{
+  "title": "Gnocchi-Auflauf mit Rinderhack & Trüffel",
+  "titleDisplay": "<em>Gnocchi-Auflauf</em> mit Rinderhack &amp; Trüffel",
+  "summary": "Kurz in Rinderhack-Brühe vorgegarte Gnocchi mit gerösteten Zucchiniwürfeln, gebunden mit griechischem Joghurt und Steinpilz-Trüffelpesto, überbacken mit Parmesan-Käsekruste.",
+  "categories": [
+    "Ofen",
+    "Airfryer",
+    "Pfanne",
+    "High-Protein",
+    "Fleisch"
+  ],
+  "prepMin": 18,
+  "cookMin": 12,
+  "servings": 5,
+  "equipment": "Pfanne, Auflaufform (+ optional Airfryer)",
+  "date": "2026-12-11T12:26:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Zucchini: Airfryer"
+    },
+    {
+      "id": "pan",
+      "label": "Zucchini: Pfanne"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "18 Min."
+    },
+    {
+      "label": "Überbacken",
+      "value": "12 Min. (220 °C O/U)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Pfanne, Airfryer & Form",
+      "byMode": {
+        "pan": "Ofen · Pfanne & Auflaufform"
+      }
+    }
+  ],
+  "macros": {
+    "kcal": 720,
+    "protein": 56,
+    "carbs": 59,
+    "fat": 26,
+    "fiber": 4
+  },
+  "clubNotes": [
+    "Kein Steinpilz-Trüffelpesto im Haus? Einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (und wer hat, 1 TL eingeweichte, fein gehackte Trocken-Steinpilze) unterheben – ergibt eine genauso kräftige Pilz-Variante."
+  ],
+  "ingredients": [
+    {
+      "id": "rinderhack",
+      "n": "Rinderhackfleisch",
+      "qty": 800,
+      "unit": "g",
+      "bringNote": "fettreduziert (ca. 7 % Fett)",
+      "prep": "fettreduziert, in 2 Etappen kräftig anbraten"
+    },
+    {
+      "id": "gnocchi",
+      "n": "Gnocchi",
+      "qty": 800,
+      "unit": "g",
+      "bringNote": "frisch aus dem Kühlregal",
+      "prep": "aus dem Kühlregal, ungekocht"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "ca. 1 mittelgroße",
+      "prep": "in ca. 1,5 cm große Würfel geschnitten"
+    },
+    {
+      "id": "schalotten",
+      "n": "Schalotte|Schalotten",
+      "bringName": "Schalotten",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "pesto",
+      "n": "Steinpilz-Trüffelpesto",
+      "qty": 95,
+      "unit": "g",
+      "bringNote": "ca. 0,5 Glas",
+      "prep": "erst ohne Hitze unterrühren"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "2 % Fett",
+      "prep": "2 % Fett, zimmertemperiert"
+    },
+    {
+      "id": "bruehe",
+      "n": "Hühnerbrühe",
+      "qty": 350,
+      "unit": "ml",
+      "bringNote": "oder Brühpulver",
+      "prep": "heiß angerührt (ca. {1.5:TL} Brühpulver)"
+    },
+    {
+      "id": "gratinkaese",
+      "n": "Gratinkäse light",
+      "qty": 120,
+      "unit": "g",
+      "bringNote": "gerieben",
+      "prep": "gerieben, zum Überbacken"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 50,
+      "unit": "g",
+      "bringNote": "fein gerieben",
+      "prep": "aufgeteilt: {30:g} in die Sauce + {20:g} für die Kruste"
+    },
+    {
+      "id": "senf",
+      "n": "Senf",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "mittelscharf",
+      "prep": "mittelscharf"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "frisch",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "trueffeloel",
+      "n": "Trüffelöl",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "optional",
+      "prep": "erst nach dem Backen kalt darüberträufeln"
+    },
+    {
+      "id": "bratoel",
+      "n": "Bratöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "neutral",
+      "prep": "aufgeteilt für Zucchini und Pfanne"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Vorbereitung",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Schalotte|Schalotten",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 300,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen. Die Schalotten fein würfeln, die Zucchini in ca. 1,5 cm große Würfel schneiden und die heiße Hühnerbrühe bereitstellen."
+    },
+    {
+      "num": 2,
+      "title": "Zucchini vorrösten",
+      "timerSec": 540,
+      "chips": [
+        {
+          "label": "Zucchini",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Bratöl",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl mischen, aber noch nicht salzen, damit kein Zellwasser austritt. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen.",
+      "byMode": {
+        "pan": {
+          "title": "Zucchini anbraten",
+          "timerSec": 240,
+          "chips": [
+            {
+              "label": "Zucchini",
+              "qty": 300,
+              "unit": "g"
+            },
+            {
+              "label": "Bratöl",
+              "qty": 1,
+              "unit": "TL"
+            }
+          ],
+          "text": "Die Zucchiniwürfel ungesalzen in einer stark erhitzten Pfanne mit {1:TL} Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Erst am Ende leicht salzen und auf einem Teller beiseitestellen."
+        }
+      }
+    },
+    {
+      "num": 3,
+      "title": "Rinderhack bräunen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Rinderhackfleisch",
+          "qty": 800,
+          "unit": "g"
+        },
+        {
+          "label": "Schalotte|Schalotten",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Bratöl",
+          "qty": 2,
+          "unit": "TL"
+        }
+      ],
+      "text": "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (je ca. {400:g}) im restlichen Bratöl ({2:TL}) krümelig und dunkelbraun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Anschließend das gesamte Fleisch mit den Schalottenwürfeln vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
+    },
+    {
+      "num": 4,
+      "title": "Gnocchi vorgaren",
+      "timerSec": 120,
+      "chips": [
+        {
+          "label": "Senf",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Hühnerbrühe",
+          "qty": 350,
+          "unit": "ml"
+        },
+        {
+          "label": "Gnocchi",
+          "qty": 800,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie erwärmen sich vor und geben oberflächlich Stärke ab, welche die Sauce sämig bindet."
+    },
+    {
+      "num": 5,
+      "title": "Sauce binden",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Steinpilz-Trüffelpesto",
+          "qty": 95,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht ausflockt und die hitzeempfindlichen Trüffelaromen erhalten bleiben. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, {30:g} Parmesan und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+    },
+    {
+      "num": 6,
+      "title": "Überbacken",
+      "timerSec": 720,
+      "chips": [
+        {
+          "label": "Gratinkäse light",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "label": "Trüffelöl",
+          "qty": 1.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan ({20:g}) mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst unmittelbar vor dem Servieren das kalte Trüffelöl darüberträufeln."
+    }
+  ]
+}

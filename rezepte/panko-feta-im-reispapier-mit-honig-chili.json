@@ -1,10 +1,11 @@
 {
-  "title": "Knuspriger Panko-Sesam-Feta im Reispapier",
-  "titleDisplay": "Knuspriger <em>Panko-Sesam-Feta</em> im Reispapier",
+  "title": "Panko-Feta im Reispapier mit Honig & Chili",
+  "titleDisplay": "<em>Panko-Feta</em> im Reispapier mit Honig &amp; Chili",
   "summary": "In angefeuchtetem Reispapier auslaufsicher versiegelter Feta mit vorgeölter Panko-Sesam-Panade, im Airfryer oder Backofen goldbraun gebacken und mit Honig und Chili serviert.",
   "categories": [
     "Airfryer",
     "Ofen",
+    "Schnell",
     "Vegetarisch",
     "Snack"
   ],
@@ -12,7 +13,7 @@
   "cookMin": 12,
   "servings": 2,
   "equipment": "Airfryer oder Backofen",
-  "date": "2026-11-30",
+  "date": "2026-12-11T12:25:00+01:00",
   "modes": [
     {
       "id": "standard",
@@ -36,24 +37,29 @@
       }
     },
     {
-      "label": "Geschirr",
+      "label": "Zubereitung",
       "value": "Airfryer",
       "byMode": {
-        "alt": "Backofen & Backpapier"
+        "alt": "Ofen · Rost mit Backpapier"
       }
     }
   ],
   "macros": {
-    "kcal": 585,
-    "protein": 24,
-    "carbs": 42,
-    "fat": 35,
+    "kcal": 505,
+    "protein": 27,
+    "carbs": 48,
+    "fat": 22,
     "fiber": 2
   },
+  "clubNotes": [
+    "Feta light schmilzt beim Backen etwas formstabiler als klassischer Schafskäse – wer es besonders cremig mag, nimmt trotzdem Vollfett-Feta (ca. 90 kcal mehr pro Portion).",
+    "Schmeckt solo als warmer Snack oder direkt auf einem großen grünen Salat mit Zitronendressing als Hauptgericht."
+  ],
   "ingredients": [
     {
       "id": "feta",
-      "n": "Feta",
+      "n": "Feta light",
+      "bringName": "Feta light",
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Block",
@@ -64,7 +70,7 @@
       "n": "Reispapier",
       "qty": 6,
       "unit": "Blatt|Blätter",
-      "bringNote": "",
+      "bringNote": "Asia-Regal",
       "prep": "1 Blatt pro Stick oder 2 Blätter für größere Rechtecke"
     },
     {
@@ -104,7 +110,7 @@
       "id": "oel",
       "n": "Olivenöl oder Rapsöl",
       "bringName": "Olivenöl",
-      "qty": 1.5,
+      "qty": 1,
       "unit": "EL",
       "bringNote": "",
       "prep": "zum Vorölen der Panade"
@@ -155,7 +161,7 @@
         },
         {
           "label": "Öl",
-          "qty": 1.5,
+          "qty": 1,
           "unit": "EL"
         },
         {
@@ -177,7 +183,7 @@
       "timerSec": 0,
       "chips": [
         {
-          "label": "Feta",
+          "label": "Feta light",
           "qty": 200,
           "unit": "g"
         },

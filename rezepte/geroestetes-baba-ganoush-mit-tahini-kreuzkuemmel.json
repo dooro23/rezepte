@@ -1,6 +1,6 @@
 {
-  "title": "Ofen-Baba-Ganoush mit Tahini & Kreuzkümmel",
-  "titleDisplay": "Ofen-<em>Baba-Ganoush</em> mit Tahini &amp; Kreuzkümmel",
+  "title": "Geröstetes Baba Ganoush mit Tahini & Kreuzkümmel",
+  "titleDisplay": "Geröstetes <em>Baba Ganoush</em> mit Tahini &amp; Kreuzkümmel",
   "summary": "Im Ofen dunkel geröstete Auberginenhälften, grob mit der Gabel zerdrückt und kräftig abgeschmeckt mit Tahini, Knoblauch, Zitrone, Kreuzkümmel und geräuchertem Paprikapulver.",
   "categories": [
     "Ofen",
@@ -11,8 +11,11 @@
   "prepMin": 10,
   "cookMin": 35,
   "servings": 4,
+  "unitSingular": "Portion Dip",
+  "unitPlural": "Portionen Dip",
+  "unitShort": "Port.",
   "equipment": "Backblech mit Backpapier",
-  "date": "2026-07-18",
+  "date": "2026-12-11T12:02:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,17 +26,21 @@
       "value": "30–35 Min. (220 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Backblech mit Backpapier"
+      "label": "Zubereitung",
+      "value": "Ofen · Backblech"
     }
   ],
   "macros": {
-    "kcal": 175,
+    "kcal": 170,
     "protein": 4,
-    "carbs": 9,
-    "fat": 14,
+    "carbs": 6,
+    "fat": 13,
     "fiber": 5
   },
+  "macroNote": "Mit 1 warmen Fladenbrot- oder Pita-Viertel (ca. 80 g) oder 2 Scheiben geröstetem Sauerteigbrot: ca. 380 kcal · 11 g Eiweiß · 48 g KH · 14 g Fett (mit Gemüsesticks praktisch unverändert).",
+  "clubNotes": [
+    "Kein Tahini im Schrank? Helles, ungesüßtes Cashewmus – oder 1 bis 2 EL griechischer Joghurt mit etwas geröstetem Sesamöl – bringen eine ähnliche Cremigkeit."
+  ],
   "ingredients": [
     {
       "id": "auberginen",

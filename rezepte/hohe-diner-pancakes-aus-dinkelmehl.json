@@ -1,6 +1,6 @@
 {
-  "title": "Hohe Diner-Style Dinkel-Pancakes",
-  "titleDisplay": "Hohe Diner-Style <em>Dinkel-Pancakes</em>",
+  "title": "Hohe Diner-Pancakes aus Dinkelmehl",
+  "titleDisplay": "Hohe <em>Diner-Pancakes</em> aus Dinkelmehl",
   "summary": "Dicke, lockere Pfannkuchen aus Dinkelmehl Type 630 mit doppeltem Trieb aus Backpulver und Natron, 15 Minuten Teigruhe und schonendem Ausbacken unter dem Deckel – ganz ohne Eischnee.",
   "categories": [
     "Pfanne",
@@ -12,7 +12,7 @@
   "cookMin": 12,
   "servings": 2,
   "equipment": "Beschichtete Pfanne mit Deckel",
-  "date": "2026-11-14",
+  "date": "2026-12-11T12:23:00+01:00",
   "modes": [
     {
       "id": "standard",
@@ -33,21 +33,21 @@
       "value": "12 Min."
     },
     {
-      "label": "Hitze",
-      "value": "Mittel (Stufe 4,5–5 / 9)"
-    },
-    {
-      "label": "Geschirr",
+      "label": "Zubereitung",
       "value": "Pfanne mit Deckel"
     }
   ],
   "macros": {
-    "kcal": 505,
-    "protein": 28,
-    "carbs": 75,
-    "fat": 15,
+    "kcal": 660,
+    "protein": 35,
+    "carbs": 89,
+    "fat": 17,
     "fiber": 4
   },
+  "clubNotes": [
+    "Kein passender Pfannendeckel im Haus? Einfach einen großen Topfdeckel oder ein flaches Backblech locker auflegen – der leichte Dampf sorgt dafür, dass die Pancakes hoch aufgehen, ohne unten zu dunkel zu werden.",
+    "Mit Erythrit statt Zucker sinken die Werte um rund 50 kcal pro Portion."
+  ],
   "ingredients": [
     {
       "id": "basis",
@@ -245,7 +245,7 @@
           "unit": "g"
         }
       ],
-      "text": "Eine beschichtete Pfanne auf mittlere Hitze erwärmen und dünn mit Butter auswischen. Pro Pancake 2 große Löffel Teig hoch aufsetzen, ohne ihn glattzustreichen. Sofort den Deckel auflegen und 3 bis 4 Minuten backen, bis Blasen an der Oberfläche aufsteigen und die Ränder matt werden. Vorsichtig wenden und ohne Deckel weitere 2 Minuten goldbraun fertig backen."
+      "text": "Eine beschichtete Pfanne auf mittlere Hitze (ca. Stufe 4,5 bis 5 von 9) erwärmen und dünn mit Butter auswischen. Pro Pancake 2 große Löffel Teig hoch aufsetzen, ohne ihn glattzustreichen. Sofort den Deckel auflegen und 3 bis 4 Minuten backen, bis Blasen an der Oberfläche aufsteigen und die Ränder matt werden. Vorsichtig wenden und ohne Deckel weitere 2 Minuten goldbraun fertig backen."
     }
   ]
 }

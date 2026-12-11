@@ -1,6 +1,6 @@
 {
-  "title": "Mediterranes Ofengemüse mit Bifteki-Bällchen, Feta & Basmatireis",
-  "titleDisplay": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
+  "title": "Bifteki-Bällchen auf Kürbis-Ofengemüse mit Feta",
+  "titleDisplay": "<em>Bifteki-Bällchen</em> auf Kürbis-Ofengemüse mit Feta",
   "summary": "Im Backofen gerösteter Hokkaido-Kürbis, Spitzpaprika und rote Zwiebeln mit saftigen Joghurt-Bifteki-Bällchen, geschmolzenem Feta und Kirschtomaten – serviert mit lockerem Basmatireis.",
   "categories": [
     "Ofen",
@@ -12,7 +12,7 @@
   "cookMin": 35,
   "servings": 4,
   "equipment": "Große Auflaufform & Topf (oder Reiskocher)",
-  "date": "2026-12-10",
+  "date": "2026-12-11T12:09:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,8 +23,8 @@
       "value": "35 Min. (210 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Auflaufform & Topf / Reiskocher"
+      "label": "Zubereitung",
+      "value": "Ofen · Auflaufform & Topf"
     }
   ],
   "macros": {

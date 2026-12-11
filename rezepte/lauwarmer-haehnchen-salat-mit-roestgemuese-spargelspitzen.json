@@ -1,7 +1,7 @@
 {
   "title": "Lauwarmer Hähnchen-Salat mit Röstgemüse & Spargelspitzen",
   "titleDisplay": "Lauwarmer <em>Hähnchen-Salat</em> mit Röstgemüse &amp; Spargelspitzen",
-  "summary": "Scharf angebratene Hähnchenstreifen, grüne Spargelspitzen, Zucchini und Aubergine, kombiniert mit knackig-roher Paprika, gehobelten Radieschen, Feta und einem Zitronen-Fischsauce-Dressing.",
+  "summary": "Scharf angebratene Hähnchenstreifen, grüne Spargelspitzen, Zucchini und Aubergine, kombiniert mit knackig-roher Paprika, feinen Radieschenscheiben, Feta und einem Zitronen-Fischsauce-Dressing.",
   "categories": [
     "Pfanne",
     "Schnell",
@@ -13,7 +13,7 @@
   "cookMin": 13,
   "servings": 2,
   "equipment": "Große Pfanne & Salatschüssel",
-  "date": "2026-05-17",
+  "date": "2026-12-11T12:05:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -24,17 +24,21 @@
       "value": "13 Min."
     },
     {
-      "label": "Geschirr",
+      "label": "Zubereitung",
       "value": "Große Pfanne & Schüssel"
     }
   ],
   "macros": {
-    "kcal": 630,
-    "protein": 58,
+    "kcal": 640,
+    "protein": 61,
     "carbs": 16,
-    "fat": 36,
+    "fat": 33,
     "fiber": 8
   },
+  "clubNotes": [
+    "Keine Fischsauce im Schrank? Einfach 1:1 durch Sojasauce ersetzen – zusammen mit dem frischen Zitronensaft entsteht ein genauso ausgewogenes Dressing.",
+    "Für die Radieschen braucht es keinen Gemüsehobel – ein scharfes Messer reicht für feine Scheiben völlig aus."
+  ],
   "ingredients": [
     {
       "id": "haehnchen",
@@ -83,7 +87,7 @@
       "qty": 1,
       "unit": "Bund",
       "bringNote": "",
-      "prep": "roh in hauchdünne Scheiben gehobelt"
+      "prep": "roh in sehr dünne Scheiben geschnitten"
     },
     {
       "id": "feta",

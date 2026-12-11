@@ -1,6 +1,6 @@
 {
-  "title": "Umami-Blech mit Hähnchen, Spargelspitzen & Riesenbohnen",
-  "titleDisplay": "<em>Umami-Blech</em> mit Hähnchen, Spargelspitzen &amp; Riesenbohnen",
+  "title": "Umami-Blech mit Hähnchen, Spargel & Riesenbohnen",
+  "titleDisplay": "<em>Umami-Blech</em> mit Hähnchen, Spargel &amp; Riesenbohnen",
   "summary": "Im Ofen geröstetes Mittelmeergemüse mit weißen Riesenbohnen in Soja-Tomatenmark-Marinade, vollendet mit Hähnchen, grünen Spargelspitzen, Parmesan, Feta, Koriander und Zitrone.",
   "categories": [
     "Ofen",
@@ -12,7 +12,7 @@
   "cookMin": 30,
   "servings": 3,
   "equipment": "Großes Backblech mit Backpapier",
-  "date": "2026-05-17",
+  "date": "2026-12-11T12:14:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,8 +23,8 @@
       "value": "30 Min. (200 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Großes Backblech"
+      "label": "Zubereitung",
+      "value": "Ofen · Großes Backblech"
     }
   ],
   "macros": {
@@ -34,6 +34,9 @@
     "fat": 30,
     "fiber": 11
   },
+  "clubNotes": [
+    "Außerhalb der Spargelzeit lassen sich die grünen Spargelspitzen problemlos durch Brokkoli-Röschen oder kurz angetaute TK-Buschbohnen ersetzen."
+  ],
   "ingredients": [
     {
       "id": "haehnchen",

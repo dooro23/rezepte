@@ -1,6 +1,6 @@
 {
   "title": "Ofen-Kässpatzen mit Gruyère & Schmelzzwiebeln",
-  "titleDisplay": "Ofen-Kässpatzen mit <em>Gruyère &amp; Schmelzzwiebeln</em>",
+  "titleDisplay": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
   "summary": "Im Bräter mit heißer Brühe gedämpfte Knöpfle, cremig gebunden mit Le Gruyère, leichtem Gratinkäse und 4-Käse-Mix unter einer goldbraunen Kruste und langsam geschmorten Zwiebeln.",
   "categories": [
     "Ofen",
@@ -12,7 +12,7 @@
   "cookMin": 22,
   "servings": 4,
   "equipment": "Bräter mit Deckel & Pfanne",
-  "date": "2026-11-22",
+  "date": "2026-12-11T12:30:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,8 +23,8 @@
       "value": "ca. 22 Min. (200 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Bräter mit Deckel & Pfanne"
+      "label": "Zubereitung",
+      "value": "Ofen · Bräter mit Deckel & Pfanne"
     }
   ],
   "macros": {
@@ -34,6 +34,9 @@
     "fat": 29,
     "fiber": 4
   },
+  "clubNotes": [
+    "Kein Bräter mit Deckel im Schrank? Eine normale große Auflaufform funktioniert genauso – in Schritt 2 nur wirklich dicht mit Alufolie oder einem umgedrehten Backblech abdecken, damit die Knöpfle im eigenen Dampf weich und heiß werden."
+  ],
   "ingredients": [
     {
       "id": "knoepfle",

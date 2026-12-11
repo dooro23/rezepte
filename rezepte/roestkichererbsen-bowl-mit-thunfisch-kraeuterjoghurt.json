@@ -1,9 +1,10 @@
 {
-  "title": "Mediterrane Airfryer-Bowl mit Röstkichererbsen & Joghurt",
-  "titleDisplay": "Mediterrane Airfryer-Bowl mit <em>Röstkichererbsen</em> &amp; Joghurt",
-  "summary": "Im Airfryer trocken-knusprig geröstete Paprika-Kichererbsen und warme Zucchini-Halbmonde, angerichtet mit kalter Gurke, Kalamata-Oliven, Thunfisch und Zitronen-Kräuter-Joghurt.",
+  "title": "Röstkichererbsen-Bowl mit Thunfisch & Kräuterjoghurt",
+  "titleDisplay": "<em>Röstkichererbsen-Bowl</em> mit Thunfisch &amp; Kräuterjoghurt",
+  "summary": "Trocken-knusprig geröstete Paprika-Kichererbsen und warme Zucchini-Halbmonde, angerichtet mit kalter Gurke, Kalamata-Oliven, Thunfisch und Zitronen-Kräuter-Joghurt.",
   "categories": [
     "Airfryer",
+    "Ofen",
     "Schnell",
     "High-Protein",
     "Glutenfrei",
@@ -12,8 +13,18 @@
   "prepMin": 10,
   "cookMin": 20,
   "servings": 2,
-  "equipment": "Airfryer (1 oder 2 Kammern)",
-  "date": "2026-12-10",
+  "equipment": "Airfryer (oder Backblech)",
+  "date": "2026-12-11T12:06:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Backofen"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
@@ -21,20 +32,29 @@
     },
     {
       "label": "Röstzeit",
-      "value": "ca. 15–20 Min. (Airfryer)"
+      "value": "ca. 20 Min. (190–195 °C)",
+      "byMode": {
+        "oven": "ca. 20 Min. (210 °C Umluft)"
+      }
     },
     {
-      "label": "Charakter",
-      "value": "Warm-knusprig & kalt-cremig"
+      "label": "Zubereitung",
+      "value": "Airfryer",
+      "byMode": {
+        "oven": "Ofen · Backblech"
+      }
     }
   ],
   "macros": {
-    "kcal": 515,
-    "protein": 51,
-    "carbs": 29,
-    "fat": 22,
+    "kcal": 610,
+    "protein": 50,
+    "carbs": 33,
+    "fat": 27,
     "fiber": 10
   },
+  "clubNotes": [
+    "Entscheidend für wirklich knusprige Kichererbsen ist es, sie nach dem Abspülen zwischen Küchentüchern kräftig trocken zu rubbeln und getrennt von der feuchten Zucchini zu rösten. Mit einem Dual-Kammer-Airfryer laufen beide Kammern einfach parallel."
+  ],
   "ingredients": [
     {
       "id": "kichererbsen",
@@ -152,11 +172,35 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Zucchini-Halbmonde ungesalzen mit {1:EL} Olivenöl mischen und im Airfryer bei 190 °C für 8 bis 9 Minuten rösten, bis sie weich sind und leichte Röstkanten zeigen (bei einem Dual-Kammer-Airfryer parallel zu Schritt 2 in Kammer 2 garen). Erst nach dem Rösten leicht salzen und in tiefen Tellern bereitlegen."
+      "text": "Die Zucchini-Halbmonde ungesalzen mit {1:EL} Olivenöl mischen und im Airfryer bei 190 °C für 8 bis 9 Minuten rösten, bis sie weich sind und leichte Röstkanten zeigen. Erst nach dem Rösten leicht salzen und in tiefen Tellern bereitlegen.",
+      "byMode": {
+        "oven": {
+          "title": "Kichererbsen starten",
+          "timerSec": 480,
+          "chips": [
+            {
+              "label": "Kichererbsen",
+              "qty": 240,
+              "unit": "g"
+            },
+            {
+              "label": "Olivenöl",
+              "qty": 1,
+              "unit": "EL"
+            },
+            {
+              "label": "Paprikapulver",
+              "qty": 1,
+              "unit": "TL"
+            }
+          ],
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die sorgfältig trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver und Salz mischen, auf einer Hälfte eines mit Backpapier belegten Blechs ausbreiten und 8 Minuten vorrösten."
+        }
+      }
     },
     {
       "num": 2,
-      "title": "Kichererbsen knusprig rösten",
+      "title": "Kichererbsen rösten",
       "timerSec": 780,
       "chimeAtSec": 390,
       "chips": [
@@ -176,7 +220,26 @@
           "unit": "TL"
         }
       ],
-      "text": "Die abgespülten Kichererbsen auf Küchenpapier sorgfältig trocken rubbeln und separat ohne feuchtes Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach der Hälfte beim Signalton kräftig schütteln), bis sie beim Schütteln hörbar rascheln."
+      "text": "Die abgespülten Kichererbsen auf Küchenpapier sorgfältig trocken rubbeln und separat ohne feuchtes Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach der Hälfte beim Signalton kräftig schütteln), bis sie beim Schütteln hörbar rascheln.",
+      "byMode": {
+        "oven": {
+          "title": "Zucchini dazu",
+          "timerSec": 720,
+          "chips": [
+            {
+              "label": "Zucchini",
+              "qty": 400,
+              "unit": "g"
+            },
+            {
+              "label": "Olivenöl",
+              "qty": 1,
+              "unit": "EL"
+            }
+          ],
+          "text": "Die Zucchini-Halbmonde ungesalzen mit dem zweiten {1:EL} Olivenöl mischen. Das Blech kurz herausziehen, die Kichererbsen durchrütteln, die Zucchini auf die freie Blechhälfte setzen und alles zusammen weitere 12 Minuten rösten, bis die Kichererbsen kross rascheln und die Zucchini Röstkanten zeigen. Die Zucchini erst danach leicht salzen."
+        }
+      }
     },
     {
       "num": 3,
@@ -204,7 +267,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Während die Kichererbsen rösten, die kalte Salatgurke würfeln und die Oliven halbieren. Kalten griechischen Joghurt mit Zitronensaft, gepresstem Knoblauch, gehackten Kräutern, Salz, Pfeffer und 1 bis 2 EL kaltem Wasser zu einem glatten, löffelfähigen Dressing verrühren."
+      "text": "Während das Gemüse röstet, die kalte Salatgurke würfeln und die Oliven halbieren. Kalten griechischen Joghurt mit Zitronensaft, gepresstem Knoblauch, gehackten Kräutern, Salz, Pfeffer und 1 bis 2 EL kaltem Wasser zu einem glatten, löffelfähigen Dressing verrühren."
     },
     {
       "num": 4,

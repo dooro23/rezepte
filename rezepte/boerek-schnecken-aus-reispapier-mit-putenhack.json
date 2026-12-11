@@ -1,9 +1,11 @@
 {
-  "title": "Knusprige Putenhack-Reispapierschnecken im Börek-Style",
-  "titleDisplay": "Knusprige Putenhack-<em>Reispapierschnecken</em>",
-  "summary": "Im Airfryer gegartes Putenhack mit Schalotten, Salzgurken, Light-Käse und Knoblauch-Joghurt, in je drei Blättern Reispapier mit Ei-Bad und Sesam knusprig gebacken.",
+  "title": "Börek-Schnecken aus Reispapier mit Putenhack",
+  "titleDisplay": "<em>Börek-Schnecken</em> aus Reispapier mit Putenhack",
+  "summary": "Würziges Putenhack mit Schalotten, Salzgurken, Light-Käse und Knoblauch-Joghurt, in je drei Blättern Reispapier mit Ei-Bad und Sesam knusprig gebacken.",
   "categories": [
     "Airfryer",
+    "Ofen",
+    "Pfanne",
     "High-Protein",
     "Glutenfrei",
     "Geflügel"
@@ -14,8 +16,18 @@
   "unitSingular": "Schnecke",
   "unitPlural": "Schnecken",
   "unitShort": "Stück",
-  "equipment": "Airfryer & Backpapier",
-  "date": "2026-11-29",
+  "equipment": "Airfryer (oder Pfanne & Backofen)",
+  "date": "2026-12-11T12:22:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Pfanne & Backofen"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,7 +35,17 @@
     },
     {
       "label": "Garzeit",
-      "value": "ca. 22 Min. (Airfryer 185–190 °C)"
+      "value": "ca. 22 Min. (185–190 °C)",
+      "byMode": {
+        "oven": "ca. 25 Min. (Pfanne & 210 °C Umluft)"
+      }
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Airfryer",
+      "byMode": {
+        "oven": "Pfanne & Ofen (Rost)"
+      }
     },
     {
       "label": "Ausbeute",
@@ -32,12 +54,15 @@
     }
   ],
   "macros": {
-    "kcal": 453,
-    "protein": 34,
-    "carbs": 31,
-    "fat": 21,
+    "kcal": 450,
+    "protein": 33,
+    "carbs": 30,
+    "fat": 22,
     "fiber": 2
   },
+  "clubNotes": [
+    "Im Backofen-Modus das Backpapier am besten direkt auf das Ofengitter (nicht auf ein geschlossenes Blech) ziehen – so trocknet das Reispapier auch von unten sauber aus und wird genauso rösch wie im Airfryer."
+  ],
   "ingredients": [
     {
       "id": "putenhack",
@@ -61,7 +86,7 @@
       "n": "Reispapier",
       "qty": 12,
       "unit": "Blatt|Blätter",
-      "bringNote": "",
+      "bringNote": "Asia-Regal",
       "prep": "3 Blätter pro Schnecke"
     },
     {
@@ -122,7 +147,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt für Hack, Schalotten, Ei-Bad und Backpapier"
+      "prep": "aufgeteilt für Hack, Schalotten, Ei-Bad und zum Bestreichen"
     },
     {
       "id": "sesam",
@@ -164,7 +189,31 @@
           "unit": "Zehen"
         }
       ],
-      "text": "Eine Backpapierschale in den Airfryer-Korb setzen. Putenhack mit {1:TL} Öl, Paprikapulver, Oregano, Pfeffer und sparsam Salz locker verteilen und bei 185 °C 4 Minuten angaren. Währenddessen die Schalotten mit {0.5:TL} Öl mischen, die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren."
+      "text": "Eine Backpapierschale in den Airfryer-Korb setzen. Putenhack mit {1:TL} Öl, Paprikapulver, Oregano, Pfeffer und sparsam Salz locker verteilen und bei 185 °C 4 Minuten angaren. Währenddessen die Schalotten mit {0.5:TL} Öl mischen, die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren.",
+      "byMode": {
+        "oven": {
+          "title": "Putenhack braten",
+          "timerSec": 240,
+          "chips": [
+            {
+              "label": "Putenhackfleisch",
+              "qty": 400,
+              "unit": "g"
+            },
+            {
+              "label": "griechischer Joghurt",
+              "qty": 75,
+              "unit": "g"
+            },
+            {
+              "label": "Knoblauch",
+              "qty": 2,
+              "unit": "Zehen"
+            }
+          ],
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Das Putenhack in einer Pfanne mit {1:TL} Öl bei hoher Hitze 4 Minuten kräftig krümelig anbraten und mit Paprikapulver, Oregano, Pfeffer und sparsam Salz würzen. Parallel die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren."
+        }
+      }
     },
     {
       "num": 2,
@@ -178,7 +227,21 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das angegarte Putenhack mit einer Gabel gründlich zerkrümeln, die geölten Schalotten untermischen und weitere 5 bis 6 Minuten bei 185 °C garen (bei Halbzeit umrühren), bis das Fleisch durchgegart und die Schalotten weich sind. Die Masse in eine Schüssel umfüllen, überschüssige Flüssigkeit abgießen und 5 Minuten auf lauwarm abkühlen lassen."
+      "text": "Das angegarte Putenhack mit einer Gabel gründlich zerkrümeln, die geölten Schalotten untermischen und weitere 5 bis 6 Minuten bei 185 °C garen (bei Halbzeit umrühren), bis das Fleisch durchgegart und die Schalotten weich sind. Die Masse in eine Schüssel umfüllen, überschüssige Flüssigkeit abgießen und 5 Minuten auf lauwarm abkühlen lassen.",
+      "byMode": {
+        "oven": {
+          "title": "Schalotten zugeben",
+          "timerSec": 180,
+          "chips": [
+            {
+              "label": "Schalotte|Schalotten",
+              "qty": 3,
+              "unit": "Stück"
+            }
+          ],
+          "text": "Die Schalotten direkt in die Pfanne zum Putenhack geben und 3 Minuten bei mittlerer Hitze glasig und weich mitbraten. Die Masse in eine Schüssel umfüllen, eventuell ausgetretene Flüssigkeit abgießen und 5 Minuten auf lauwarm abkühlen lassen."
+        }
+      }
     },
     {
       "num": 3,
@@ -225,7 +288,22 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Schnecken auf leicht geöltes Backpapier oder direkt auf das Gitter in den Korb legen, dünn mit Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten aufstreuen). Bei 185 bis 190 °C für 10 bis 12 Minuten backen, nach 6 bis 7 Minuten beim Signalton vorsichtig wenden, bis die Oberfläche rundum goldbraun und knusprig ist."
+      "text": "Die Schnecken auf leicht geöltes Backpapier oder direkt auf das Gitter in den Korb legen, dünn mit Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten aufstreuen). Bei 185 bis 190 °C für 10 bis 12 Minuten backen, nach 6 bis 7 Minuten beim Signalton vorsichtig wenden, bis die Oberfläche rundum goldbraun und knusprig ist.",
+      "byMode": {
+        "oven": {
+          "title": "Knusprig backen",
+          "timerSec": 1020,
+          "chimeAtSec": 600,
+          "chips": [
+            {
+              "label": "Sesam",
+              "qty": 1.5,
+              "unit": "EL"
+            }
+          ],
+          "text": "Die Schnecken auf leicht geöltes Backpapier direkt auf das Ofengitter setzen, rundum dünn mit dem übrigen Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten zugeben). Auf mittlerer Schiene bei 210 °C Umluft 16 bis 18 Minuten backen (nach 10 Minuten beim Signalton vorsichtig wenden), bis das Reispapier rundum goldbraun und rösch ist."
+        }
+      }
     }
   ]
 }

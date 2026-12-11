@@ -1,7 +1,7 @@
 {
-  "title": "Knusprige Reispapier-Burger mit Double-Smash-Patties",
-  "titleDisplay": "Knusprige <em>Reispapier-Burger</em> mit Double-Smash-Patties",
-  "summary": "Im Airfryer knusprig gebackene Reispapier-Päckchen mit je zwei dünn angekrusteten Rind-Schwein-Patties, geschmolzenem Cheddar, Schmorzwiebeln und hausgemachter Burgersauce im Romana-Blatt.",
+  "title": "Double-Smash Reispapier-Burger",
+  "titleDisplay": "Double-Smash <em>Reispapier-Burger</em>",
+  "summary": "Knusprig gebackene Reispapier-Päckchen mit je zwei dünn angekrusteten Rindfleisch-Patties, geschmolzenem Cheddar, Schmorzwiebeln und frischer Joghurt-Burgersauce im Romana-Blatt.",
   "categories": [
     "Airfryer",
     "Pfanne",
@@ -14,8 +14,18 @@
   "unitSingular": "Burger",
   "unitPlural": "Burger",
   "unitShort": "Burger",
-  "equipment": "Große Pfanne, kleine Schüssel & Airfryer",
-  "date": "2026-10-23",
+  "equipment": "Große Pfanne, kleine Schüssel (+ optional Airfryer)",
+  "date": "2026-12-11T12:31:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Finish: Airfryer"
+    },
+    {
+      "id": "pan",
+      "label": "Finish: Pfanne"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
@@ -23,33 +33,43 @@
     },
     {
       "label": "Garzeit",
-      "value": "20 Min."
+      "value": "20 Min.",
+      "byMode": {
+        "pan": "16 Min."
+      }
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Pfanne & Airfryer",
+      "byMode": {
+        "pan": "Große Pfanne"
+      }
     },
     {
       "label": "Ausbeute",
       "value": "4 Burger",
       "scaleWithPortions": true
-    },
-    {
-      "label": "Gerät",
-      "value": "Pfanne & Airfryer 190 °C"
     }
   ],
   "macros": {
-    "kcal": 790,
-    "protein": 58,
-    "carbs": 29,
-    "fat": 48,
+    "kcal": 610,
+    "protein": 50,
+    "carbs": 30,
+    "fat": 32,
     "fiber": 3
   },
+  "clubNotes": [
+    "Wer die Burgersauce etwas reichhaltiger mag, rührt zusätzlich 1 EL Mayonnaise oder Aioli unter (ohne fertige Aioli einfach Mayonnaise mit ½ fein gepressten Knoblauchzehe und einem Spritzer Zitrone verrühren).",
+    "Im Pfannen-Modus die Pfanne nach den Patties kurz mit Küchenpapier auswischen – so bräunt das Reispapier sauber und gleichmäßig knusprig, ganz ohne drittes Gerät."
+  ],
   "ingredients": [
     {
       "id": "hackfleisch",
-      "n": "Hackfleisch",
-      "qty": 800,
+      "n": "Rinderhackfleisch",
+      "qty": 600,
       "unit": "g",
-      "bringNote": "gemischt",
-      "prep": "ungewürzt locker in {8:Kugeln} geteilt"
+      "bringNote": "fettreduziert (ca. 7–10 % Fett)",
+      "prep": "fettreduziert, ungewürzt locker in {8:Kugeln} geteilt"
     },
     {
       "id": "cheddar",
@@ -64,7 +84,7 @@
       "n": "Reispapier",
       "qty": 8,
       "unit": "Blatt|Blätter",
-      "bringNote": "groß (22 cm)",
+      "bringNote": "groß (22 cm, Asia-Regal)",
       "prep": "je 2 große Blätter pro Burger"
     },
     {
@@ -105,19 +125,10 @@
     {
       "id": "joghurt",
       "n": "Griechischer Joghurt",
-      "qty": 80,
+      "qty": 100,
       "unit": "g",
-      "bringNote": "10 % Fett",
-      "prep": "ca. {3:EL}, für die Burgersauce"
-    },
-    {
-      "id": "mayo",
-      "n": "Mayonnaise oder Aioli",
-      "bringName": "Aioli",
-      "qty": 20,
-      "unit": "g",
-      "bringNote": "ca. 1 EL",
-      "prep": "ergänzt den Joghurt in der Burgersauce (optional mit 1 gepressten Knoblauchzehe)"
+      "bringNote": "ca. 2–5 % Fett",
+      "prep": "für die Burgersauce"
     },
     {
       "id": "ketchup",
@@ -140,7 +151,7 @@
       "n": "Romana-Salat",
       "qty": 10,
       "unit": "Blatt|Blätter",
-      "bringNote": "1-2 Herzen",
+      "bringNote": "1–2 Herzen",
       "prep": "gewaschen und trocken geschleudert, zum Umwickeln"
     },
     {
@@ -157,7 +168,13 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "für die Schmorzwiebeln"
+      "prep": "für die Schmorzwiebeln (im Pfannen-Modus {1:TL} extra fürs Finish)",
+      "byMode": {
+        "pan": {
+          "qty": 2,
+          "prep": "aufgeteilt: {1:TL} Schmorzwiebeln + {1:TL} für die Burger-Päckchen"
+        }
+      }
     },
     {
       "id": "gewuerze",
@@ -177,12 +194,7 @@
       "chips": [
         {
           "label": "griechischer Joghurt",
-          "qty": 80,
-          "unit": "g"
-        },
-        {
-          "label": "Mayo / Aioli",
-          "qty": 20,
+          "qty": 100,
           "unit": "g"
         },
         {
@@ -206,7 +218,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Joghurt, Mayonnaise (bzw. Aioli), Ketchup, Senf, die fein gewürfelten Cornichons samt {2:TL} Gurkensud, Schalotte, {0.5:TL} Paprikapulver, Salz und Pfeffer glatt rühren. Die Zwiebelringe im Bratöl mit einer Prise Salz bei mittlerer Hitze 6 bis 8 Minuten weich und goldbraun schmoren, dann beiseitestellen."
+      "text": "Joghurt, Ketchup, Senf, die fein gewürfelten Cornichons samt {2:TL} Gurkensud, Schalotte, {0.5:TL} Paprikapulver, Salz und Pfeffer glatt rühren. Die Zwiebelringe in {1:TL} Bratöl mit einer Prise Salz bei mittlerer Hitze 6 bis 8 Minuten weich und goldbraun schmoren, dann beiseitestellen."
     },
     {
       "num": 2,
@@ -215,12 +227,12 @@
       "chimeAtSec": 95,
       "chips": [
         {
-          "label": "Hackfleisch",
-          "qty": 800,
+          "label": "Rinderhackfleisch",
+          "qty": 600,
           "unit": "g"
         }
       ],
-      "text": "Die Hackfleischkugeln flach drücken (etwas breiter als die Cheddar-Scheiben) und erst unmittelbar vor dem Braten auf der Oberseite salzen und pfeffern. In einer stark erhitzten, trockenen Pfanne mit der gewürzten Seite nach unten 90 Sekunden scharf ankrusten, Oberseite würzen, wenden und weitere 60 bis 90 Sekunden braten. Auf doppeltem Küchenpapier gründlich abtupfen, damit kein Bratfett das Reispapier aufweicht."
+      "text": "Die Hackfleischkugeln sehr dünn flach drücken (etwas breiter als die Cheddar-Scheiben) und erst unmittelbar vor dem Braten auf der Oberseite salzen und pfeffern. In einer stark erhitzten, trockenen Pfanne mit der gewürzten Seite nach unten 90 Sekunden scharf ankrusten, Oberseite würzen, wenden und weitere 60 bis 90 Sekunden braten. Auf doppeltem Küchenpapier gründlich abtupfen, damit kein Bratfett das Reispapier aufweicht."
     },
     {
       "num": 3,
@@ -262,7 +274,32 @@
           "unit": "Blatt|Blätter"
         }
       ],
-      "text": "Die Päckchen aus der Schüssel stürzen, mit der Naht nach unten auf Backpapier in den Airfryer setzen, dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Bei 190 °C für 8 bis 10 Minuten backen (nach 5 Minuten beim Signalton vorsichtig wenden), bis die Hülle rundum goldbraun und kross ist. Zum Essen griffig in knackige Romana-Blätter einschlagen und übrige Sauce dazu reichen."
+      "text": "Die Päckchen aus der Schüssel stürzen, mit der Naht nach unten auf Backpapier in den Airfryer setzen, dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Bei 190 °C für 8 bis 10 Minuten backen (nach 5 Minuten beim Signalton vorsichtig wenden), bis die Hülle rundum goldbraun und kross ist. Zum Essen griffig in knackige Romana-Blätter einschlagen und übrige Sauce dazu reichen.",
+      "byMode": {
+        "pan": {
+          "title": "Knusprig braten",
+          "timerSec": 360,
+          "chimeAtSec": 180,
+          "chips": [
+            {
+              "label": "Bratöl",
+              "qty": 1,
+              "unit": "TL"
+            },
+            {
+              "label": "Sesam",
+              "qty": 2,
+              "unit": "TL"
+            },
+            {
+              "label": "Romana-Salat",
+              "qty": 10,
+              "unit": "Blatt|Blätter"
+            }
+          ],
+          "text": "Die Pfanne kurz auswischen, mit {1:TL} Bratöl auf mittlere Hitze erwärmen und die Burger-Päckchen mit der Naht nach unten hineinsetzen. Die Oberseite dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Von der ersten Seite 3 Minuten goldbraun braten, dann beim Signalton vorsichtig wenden und weitere 2 bis 3 Minuten kross ausbacken, bis der Cheddar innen vollständig geschmolzen ist. In knackige Romana-Blätter einschlagen und mit der restlichen Sauce servieren."
+        }
+      }
     }
   ]
 }

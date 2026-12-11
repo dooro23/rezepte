@@ -1,6 +1,6 @@
 {
-  "title": "Basilikum-Rucola-Pesto mit Nüssen & Parmesan",
-  "titleDisplay": "Basilikum-<em>Rucola-Pesto</em> mit Nüssen &amp; Parmesan",
+  "title": "Basilikum-Rucola-Pesto mit gerösteten Nüssen",
+  "titleDisplay": "Basilikum-<em>Rucola-Pesto</em> mit gerösteten Nüssen",
   "summary": "Kräftiges, leuchtend grünes Pesto im 1:1-Verhältnis aus frischem Basilikum und pfeffrigem Rucola, abgerundet mit gerösteten Nüssen, frisch geriebenem Parmesan und Zitronensaft.",
   "categories": [
     "Schnell",
@@ -10,8 +10,11 @@
   "prepMin": 10,
   "cookMin": 3,
   "servings": 4,
+  "unitSingular": "Portion Sauce",
+  "unitPlural": "Portionen Sauce",
+  "unitShort": "Port.",
   "equipment": "Zerkleinerer oder Mörser & Schraubglas",
-  "date": "2026-12-05",
+  "date": "2026-12-11T12:01:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -22,17 +25,26 @@
       "value": "3 Min."
     },
     {
+      "label": "Zubereitung",
+      "value": "Zerkleinerer oder Mörser"
+    },
+    {
       "label": "Ausbeute",
-      "value": "ca. {280:ml}"
+      "value": "ca. {250:ml}"
     }
   ],
   "macros": {
-    "kcal": 365,
-    "protein": 9,
-    "carbs": 4,
-    "fat": 35,
-    "fiber": 2
+    "kcal": 330,
+    "protein": 8,
+    "carbs": 3,
+    "fat": 32,
+    "fiber": 1
   },
+  "macroNote": "Als Hauptgericht mit 100 g Dinkel- oder Hartweizen-Spaghetti (roh gewogen): ca. 680 kcal · 20 g Eiweiß · 73 g KH · 34 g Fett.",
+  "clubNotes": [
+    "Kein Zerkleinerer im Haus? Kräuter und abgekühlte Nüsse mit einem großen Kochmesser auf dem Brett sehr fein wiegen oder im Mörser zerstoßen – das Pesto wird etwas rustikaler, bleibt aber genauso aromatisch.",
+    "Wer das Pesto zu Pasta serviert, spart Öl und gewinnt Bindung, indem 2 bis 3 EL heißes, stärkehaltiges Nudelwasser abseits der Hitze untergerührt werden."
+  ],
   "ingredients": [
     {
       "id": "basilikum",
@@ -70,7 +82,7 @@
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 110,
+      "qty": 90,
       "unit": "ml",
       "bringNote": "nativ extra, mild",
       "prep": "mild bis mittelfruchtig, plus etwas Öl zum Bedecken im Glas"
@@ -142,7 +154,7 @@
         },
         {
           "label": "Olivenöl",
-          "qty": 110,
+          "qty": 90,
           "unit": "ml"
         },
         {
@@ -155,7 +167,7 @@
     },
     {
       "num": 3,
-      "title": "Abfüllen & Verwendung",
+      "title": "Abfüllen & Anrichten",
       "timerSec": 0,
       "chips": [],
       "text": "Für warme Pasta das Pesto erst abseits der Hitze mit 2 bis 3 EL stärkehaltigem Nudelwasser cremig unterheben. Zum Aufbewahren in ein sauberes Schraubglas füllen, glatt streichen und mit einer dünnen Schicht Olivenöl bedecken (hält gekühlt 1 bis 2 Wochen)."

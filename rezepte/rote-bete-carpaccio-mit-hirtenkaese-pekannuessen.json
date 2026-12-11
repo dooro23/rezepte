@@ -1,7 +1,7 @@
 {
-  "title": "Rote-Bete-Carpaccio mit Hirtenkäse, Pekannüssen & Erdbeer-Limetten-Dressing",
+  "title": "Rote-Bete-Carpaccio mit Hirtenkäse & Pekannüssen",
   "titleDisplay": "Rote-Bete-<em>Carpaccio</em> mit Hirtenkäse &amp; Pekannüssen",
-  "summary": "Dünne Scheiben eingelegter Roter Bete mit gerösteten Pekannüssen, zerbrochenem Hirtenkäse, frischer Minze, Basilikum und einer fruchtigen Erdbeer-Limetten-Senf-Vinaigrette.",
+  "summary": "Dünne Scheiben eingelegter Roter Bete mit gerösteten Pekannüssen, zerbrochenem Hirtenkäse, frischer Minze, Basilikum und einer fruchtigen Beeren-Senf-Vinaigrette.",
   "categories": [
     "Schnell",
     "Vegetarisch",
@@ -11,7 +11,7 @@
   "cookMin": 3,
   "servings": 2,
   "equipment": "Kleine Pfanne & große Servierplatte",
-  "date": "2026-09-12",
+  "date": "2026-12-11T12:17:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -19,20 +19,24 @@
     },
     {
       "label": "Röstzeit",
-      "value": "3 Min. (Pfanne)"
+      "value": "3 Min."
     },
     {
-      "label": "Geschirr",
+      "label": "Zubereitung",
       "value": "Kleine Pfanne & Servierplatte"
     }
   ],
   "macros": {
-    "kcal": 570,
-    "protein": 24,
-    "carbs": 22,
-    "fat": 43,
-    "fiber": 6
+    "kcal": 460,
+    "protein": 22,
+    "carbs": 25,
+    "fat": 30,
+    "fiber": 7
   },
+  "clubNotes": [
+    "Die allererste Version entstand spontan mit einem offenen Glas Erdbeer-Limetten-Marmelade, das im Kühlschrank wegmusste – wer eine fruchtig-säuerliche Konfitüre da hat, unbedingt damit testen.",
+    "Mit klassischem Vollfett-Hirtenkäse oder Feta wird das Carpaccio noch cremiger (ca. 90 kcal mehr pro Teller); statt Pekannüssen funktionieren geröstete Walnüsse genauso gut."
+  ],
   "ingredients": [
     {
       "id": "rote_bete",
@@ -41,22 +45,23 @@
       "qty": 430,
       "unit": "g",
       "bringNote": "1 großes Glas (Abtropfgewicht)",
-      "prep": "gut abgetropft und auf Küchenpapier trocken getupft"
+      "prep": "gut abgetropft ({2:EL} Sud fürs Dressing auffangen) und trocken getupft"
     },
     {
       "id": "hirtenkaese",
-      "n": "Hirtenkäse",
-      "qty": 250,
+      "n": "Hirtenkäse light",
+      "bringName": "Hirtenkäse light",
+      "qty": 180,
       "unit": "g",
-      "bringNote": "1 Packung",
+      "bringNote": "1 Packung (oder Feta light)",
       "prep": "grob mit den Händen zerbrochen"
     },
     {
       "id": "pekannuesse",
       "n": "Pekannüsse",
-      "qty": 80,
+      "qty": 40,
       "unit": "g",
-      "bringNote": "",
+      "bringNote": "oder Walnüsse",
       "prep": "grob gehackt"
     },
     {
@@ -78,7 +83,7 @@
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 3,
+      "qty": 1.5,
       "unit": "EL",
       "bringNote": "nativ extra",
       "prep": "für das Dressing"
@@ -93,11 +98,12 @@
     },
     {
       "id": "marmelade",
-      "n": "Erdbeer-Limetten-Marmelade",
+      "n": "Erdbeer- oder Himbeerkonfitüre",
+      "bringName": "Himbeerkonfitüre",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "alternativ Erdbeer- oder Himbeerkonfitüre",
-      "prep": ""
+      "bringNote": "oder Honig",
+      "prep": "alternativ {1.5:TL} flüssiger Honig"
     },
     {
       "id": "senf",
@@ -129,7 +135,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die eingelegte Rote Bete in einem Sieb gründlich abtropfen lassen und mit Küchenpapier trocken tupfen, damit das Dressing gut haftet. Die Scheiben flach und leicht überlappend auf einer großen Platte auslegen."
+      "text": "Die eingelegte Rote Bete über einer Schüssel abgießen ({2:EL} vom Sud fürs Dressing auffangen) und die Scheiben mit Küchenpapier trocken tupfen, damit das Dressing gut haftet. Flach und leicht überlappend auf einer großen Platte auslegen."
     },
     {
       "num": 2,
@@ -138,7 +144,7 @@
       "chips": [
         {
           "label": "Pekannüsse",
-          "qty": 80,
+          "qty": 40,
           "unit": "g"
         }
       ],
@@ -151,7 +157,7 @@
       "chips": [
         {
           "label": "Olivenöl",
-          "qty": 3,
+          "qty": 1.5,
           "unit": "EL"
         },
         {
@@ -160,7 +166,7 @@
           "unit": "EL"
         },
         {
-          "label": "Marmelade",
+          "label": "Konfitüre",
           "qty": 1.5,
           "unit": "TL"
         },
@@ -170,8 +176,8 @@
           "unit": "TL"
         },
         {
-          "label": "Hirtenkäse",
-          "qty": 250,
+          "label": "Hirtenkäse light",
+          "qty": 180,
           "unit": "g"
         },
         {
@@ -185,7 +191,7 @@
           "unit": "Zweig|Zweige"
         }
       ],
-      "text": "Olivenöl, Zitronensaft, Marmelade und Senf mit einem kleinen Schneebesen glatt aufschlagen und kräftig mit Salz und grobem Pfeffer abschmecken. Gleichmäßig über die Rote Bete träufeln, den Hirtenkäse grob darüberbrechen und mit den gerösteten Pekannüssen sowie den gezupften Minz- und Basilikumblättern sofort servieren."
+      "text": "Olivenöl, {2:EL} Rote-Bete-Sud, Zitronensaft, Konfitüre und Senf mit einem kleinen Schneebesen glatt aufschlagen und kräftig mit Salz sowie grobem Pfeffer abschmecken. Gleichmäßig über die Rote Bete träufeln, den Hirtenkäse grob darüberbrechen und mit den gerösteten Pekannüssen sowie gezupften Minz- und Basilikumblättern sofort servieren."
     }
   ]
 }

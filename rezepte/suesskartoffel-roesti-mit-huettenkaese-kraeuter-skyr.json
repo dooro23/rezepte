@@ -1,0 +1,283 @@
+{
+  "title": "Süßkartoffel-Rösti mit Hüttenkäse & Kräuter-Skyr",
+  "titleDisplay": "<em>Süßkartoffel-Rösti</em> mit Hüttenkäse &amp; Kräuter-Skyr",
+  "summary": "Knusprige Rösti aus kräftig ausgepressten Süßkartoffelraspeln, abgetropftem Hüttenkäse, Eiern und Mandelmehl – serviert mit einem frischen Zitronen-Kräuter-Skyr-Dip.",
+  "categories": [
+    "Airfryer",
+    "Ofen",
+    "High-Protein",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 20,
+  "cookMin": 18,
+  "servings": 4,
+  "equipment": "Reibe, Küchentuch & Airfryer (oder Backofen)",
+  "date": "2026-12-11T12:16:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Backofen"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "20 Min."
+    },
+    {
+      "label": "Backzeit",
+      "value": "15–18 Min. (180 °C)",
+      "byMode": {
+        "oven": "22–25 Min. (200 °C Umluft)"
+      }
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Airfryer",
+      "byMode": {
+        "oven": "Ofen · Backblech"
+      }
+    },
+    {
+      "label": "Ausbeute",
+      "value": "12–15 Rösti + Dip"
+    }
+  ],
+  "macros": {
+    "kcal": 435,
+    "protein": 28,
+    "carbs": 48,
+    "fat": 15,
+    "fiber": 7
+  },
+  "clubNotes": [
+    "Kein Mandelmehl da? 4 EL Speisestärke oder zarte Haferflocken binden die Masse ähnlich zuverlässig (für glutenfreie Küche entsprechend zertifizierte Haferflocken wählen).",
+    "In der Pfanne zerfallen die weichen Rösti beim Wenden schnell – im Airfryer oder auf dem Backblech ziehen sie erst rundum fest an und bleiben sauber in Form."
+  ],
+  "ingredients": [
+    {
+      "id": "suesskartoffeln",
+      "n": "Süßkartoffeln",
+      "qty": 750,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "geschält, grob geraspelt und im Küchentuch kräftig ausgepresst"
+    },
+    {
+      "id": "huettenkaese",
+      "n": "Körniger Frischkäse",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Becher",
+      "prep": "im feinen Sieb kurz abgetropft"
+    },
+    {
+      "id": "eier",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 3,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": ""
+    },
+    {
+      "id": "mandelmehl",
+      "n": "Mandelmehl",
+      "qty": 4.5,
+      "unit": "EL",
+      "bringNote": "alternativ Speisestärke oder zarte Haferflocken",
+      "prep": ""
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "groß",
+      "prep": "groß, sehr fein gewürfelt"
+    },
+    {
+      "id": "oel",
+      "n": "Rapsöl oder Olivenöl",
+      "bringName": "Olivenöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "zum Bestreichen",
+      "prep": "dünn auf die Rösti gepinselt für gleichmäßige Bräunung"
+    },
+    {
+      "id": "skyr",
+      "n": "Skyr",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "für den Kräuter-Dip",
+      "prep": "für den Dip"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "für den Dip"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1,
+      "unit": "Zehe",
+      "bringNote": "",
+      "prep": "fein gepresst, für den Dip"
+    },
+    {
+      "id": "kraeuter",
+      "n": "Schnittlauch & Petersilie",
+      "bringName": "Schnittlauch",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "frisch, und Petersilie",
+      "prep": "frisch fein gehackt, für den Dip"
+    },
+    {
+      "id": "salz",
+      "n": "Salz",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "für die Rösti, plus etwas Salz für den Dip"
+    },
+    {
+      "id": "paprika",
+      "n": "Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß"
+    },
+    {
+      "id": "gewuerze",
+      "n": "Schwarzer Pfeffer & Knoblauchpulver",
+      "bringName": "Knoblauchpulver",
+      "qty": null,
+      "unit": "",
+      "bringNote": "",
+      "prep": "nach Bedarf"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Raspeln & Pressen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Süßkartoffeln",
+          "qty": 750,
+          "unit": "g"
+        },
+        {
+          "label": "körniger Frischkäse",
+          "qty": 200,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Süßkartoffeln schälen, grob raspeln und portionsweise in einem sauberen Küchentuch über der Spüle so trocken wie möglich auspressen – je weniger Flüssigkeit bleibt, desto krosser werden die Rösti. Den körnigen Frischkäse in einem Sieb kurz abtropfen lassen."
+    },
+    {
+      "num": 2,
+      "title": "Masse & Formen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Ei|Eier",
+          "qty": 3,
+          "unit": "Stück"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Salz",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Mandelmehl",
+          "qty": 4.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die ausgepressten Raspeln mit körnigem Frischkäse, Eiern, fein gewürfelter Zwiebel, Salz, Paprikapulver, Pfeffer und Knoblauchpulver gründlich vermengen. Mandelmehl unterkneten, bis die Masse beim Zusammendrücken kompakt hält. Mit angefeuchteten Händen 12 bis 15 flache Rösti (ca. 1,5 bis 2 cm dick) formen."
+    },
+    {
+      "num": 3,
+      "title": "Knusprig backen",
+      "timerSec": 1020,
+      "chimeAtSec": 510,
+      "chips": [
+        {
+          "label": "Öl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Rösti mit etwas Abstand (bei Bedarf in zwei Durchgängen) auf leicht geöltes Backpapier oder das Gitter im Airfryer legen und die Oberseite dünn mit Öl bepinseln. Bei 180 °C für 15 bis 18 Minuten backen (nach der Hälfte beim Signalton vorsichtig wenden), bis beide Seiten goldbraun und knusprig sind.",
+      "byMode": {
+        "oven": {
+          "title": "Knusprig backen",
+          "timerSec": 1440,
+          "chimeAtSec": 900,
+          "chips": [
+            {
+              "label": "Öl",
+              "qty": 1,
+              "unit": "EL"
+            }
+          ],
+          "text": "Den Backofen auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Alle Rösti mit etwas Abstand auf ein mit leicht geöltem Backpapier belegtes Blech setzen und oben dünn mit Öl bepinseln. 22 bis 25 Minuten backen – erst nach ca. 15 Minuten (Signalton), wenn die Unterseite fest gebräunt ist, vorsichtig mit einem breiten Pfannenwender umdrehen und fertig knuspern."
+        }
+      }
+    },
+    {
+      "num": 4,
+      "title": "Kräuter-Skyr",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Skyr",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe"
+        },
+        {
+          "label": "Schnittlauch & Petersilie",
+          "qty": 3,
+          "unit": "EL"
+        }
+      ],
+      "text": "Während die Rösti backen, den Skyr mit Zitronensaft, 2 EL kaltem Wasser, gepresstem Knoblauch, frischen Kräutern, Salz und Pfeffer glatt rühren. Zusammen mit den heißen Rösti servieren."
+    }
+  ]
+}

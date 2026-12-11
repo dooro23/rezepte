@@ -1,6 +1,6 @@
 {
-  "title": "Mediterranes Süßkartoffel-Moussaka mit Joghurt-Kruste",
-  "titleDisplay": "Mediterranes <em>Süßkartoffel-Moussaka</em> mit Joghurt-Kruste",
+  "title": "Süßkartoffel-Moussaka mit Kräuter-Joghurt-Kruste",
+  "titleDisplay": "<em>Süßkartoffel-Moussaka</em> mit Kräuter-Joghurt-Kruste",
   "summary": "Geschichteter Ofenauflauf aus vorgerösteten Süßkartoffel-, Auberginen- und Zucchinischeiben mit würziger veganer Hack-Oliven-Sauce und einer Kräuter-Joghurt-Ei-Kruste.",
   "categories": [
     "Ofen",
@@ -10,29 +10,48 @@
   "prepMin": 20,
   "cookMin": 30,
   "servings": 4,
-  "equipment": "Airfryer, Pfanne & Auflaufform",
-  "date": "2026-08-25",
+  "equipment": "Pfanne, Auflaufform & Airfryer (oder Backblech)",
+  "date": "2026-12-11T12:07:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Gemüse: Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Gemüse: Backofen"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
       "value": "20 Min."
     },
     {
-      "label": "Backzeit",
-      "value": "30 Min. (200 °C O/U)"
+      "label": "Garzeit",
+      "value": "ca. 40 Min. gesamt",
+      "byMode": {
+        "oven": "ca. 45 Min. gesamt"
+      }
     },
     {
-      "label": "Geschirr",
-      "value": "Airfryer, Pfanne & Auflaufform"
+      "label": "Zubereitung",
+      "value": "Airfryer, Pfanne & Auflaufform",
+      "byMode": {
+        "oven": "Ofen · Blech, Pfanne & Form"
+      }
     }
   ],
   "macros": {
-    "kcal": 485,
-    "protein": 29,
-    "carbs": 42,
-    "fat": 21,
+    "kcal": 520,
+    "protein": 26,
+    "carbs": 43,
+    "fat": 25,
     "fiber": 10
   },
+  "clubNotes": [
+    "Im Backofen-Modus das Gemüse zuerst flach auf ein bis zwei Blechen bei 200 °C Umluft vorrösten – der Ofen ist dann für die geschichtete Auflaufform direkt auf Temperatur."
+  ],
   "ingredients": [
     {
       "id": "suesskartoffeln",
@@ -156,7 +175,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "zum Bestreichen und Braten"
+      "prep": "aufgeteilt: {1:EL} zum Bestreichen + {1:EL} für die Pfanne"
     },
     {
       "id": "gewuerze",
@@ -195,7 +214,36 @@
           "unit": "EL"
         }
       ],
-      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen und im Airfryer (bei 190 bis 200 °C ca. 10 bis 12 Minuten) oder auf dem Backblech vorrösten, bis sie leicht weich und an den Rändern gebräunt sind."
+      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen und im Airfryer bei 190 bis 200 °C ca. 10 bis 12 Minuten vorrösten (bei Bedarf in zwei Durchgängen), bis sie leicht weich und an den Rändern gebräunt sind.",
+      "byMode": {
+        "oven": {
+          "title": "Gemüse vorrösten",
+          "timerSec": 1020,
+          "chips": [
+            {
+              "label": "Süßkartoffeln",
+              "qty": 500,
+              "unit": "g"
+            },
+            {
+              "label": "Aubergine",
+              "qty": 300,
+              "unit": "g"
+            },
+            {
+              "label": "Zucchini",
+              "qty": 250,
+              "unit": "g"
+            },
+            {
+              "label": "Olivenöl",
+              "qty": 1,
+              "unit": "EL"
+            }
+          ],
+          "text": "Den Backofen auf 200 °C Umluft vorheizen. Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen, nebeneinander auf 1 bis 2 mit Backpapier belegte Bleche legen und 15 bis 18 Minuten vorrösten, bis sie leicht weich und an den Rändern gebräunt sind."
+        }
+      }
     },
     {
       "num": 2,
@@ -271,7 +319,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen (im Ofen-Modus einfach umstellen). Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
     }
   ]
 }

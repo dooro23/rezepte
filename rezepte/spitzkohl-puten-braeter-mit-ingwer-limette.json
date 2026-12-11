@@ -1,7 +1,7 @@
 {
   "title": "Spitzkohl-Puten-Bräter mit Ingwer & Limette",
   "titleDisplay": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "summary": "Im Ofen geröstete Spitzkohl-Spalten und milde Zwiebeln, geschmort in heißer Ingwer-Hühnerbrühe mit Putenhack, Brokkoli und frischer Limette.",
+  "summary": "Im Ofen geröstete Spitzkohl-Spalten und milde Zwiebeln, geschmort in heißer Ingwer-Hühnerbrühe mit würzig angebratenem Putenhack, Brokkoli und frischer Limette.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -12,8 +12,8 @@
   "prepMin": 10,
   "cookMin": 40,
   "servings": 4,
-  "equipment": "Bräter mit Deckel",
-  "date": "2026-12-10",
+  "equipment": "Bräter mit Deckel & Pfanne",
+  "date": "2026-12-11T12:04:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -21,24 +21,24 @@
     },
     {
       "label": "Garzeit",
-      "value": "ca. 40 Min."
+      "value": "ca. 40 Min. (200 °C Umluft)"
     },
     {
-      "label": "Backofen",
-      "value": "200 °C Umluft"
-    },
-    {
-      "label": "Geschirr",
-      "value": "Bräter mit Deckel"
+      "label": "Zubereitung",
+      "value": "Ofen · Bräter mit Deckel"
     }
   ],
   "macros": {
-    "kcal": 348,
-    "protein": 36,
-    "carbs": 18,
-    "fat": 12,
-    "fiber": 9
+    "kcal": 340,
+    "protein": 33,
+    "carbs": 20,
+    "fat": 13,
+    "fiber": 10
   },
+  "clubNotes": [
+    "Entstanden ist das Gericht ursprünglich an einem Feierabend mit wenig Zeit und einer Packung vorgegarter Putenhacksteaks aus dem Kühlschrank – mit frisch angebratenem Putenhack schmeckt der Sud aber spürbar runder.",
+    "Kein Bräter mit Deckel zur Hand? Eine große Auflaufform klappt genauso – in Schritt 3 nur wirklich dicht mit Alufolie oder einem umgedrehten Backblech abdecken, sonst verdampft die Brühe, bevor der Spitzkohl weich ist."
+  ],
   "ingredients": [
     {
       "id": "spitzkohl",
@@ -58,11 +58,11 @@
     },
     {
       "id": "putenhack",
-      "n": "Putenhacksteaks",
-      "qty": 560,
+      "n": "Putenhackfleisch",
+      "qty": 500,
       "unit": "g",
-      "bringNote": "vorgegart (oder frisches Putenhack)",
-      "prep": "vorgegart und in mundgerechte Stücke geteilt – alternativ frisches Putenhack oder gewürfelte Putenbrust mit Paprikapulver vorab kurz anbraten"
+      "bringNote": "frisch",
+      "prep": ""
     },
     {
       "id": "brokkoli",
@@ -99,26 +99,28 @@
     },
     {
       "id": "oel",
-      "n": "Olivenöl",
+      "n": "Olivenöl oder Rapsöl",
+      "bringName": "Olivenöl",
       "qty": 1.5,
       "unit": "EL",
-      "bringNote": "oder Rapsöl",
-      "prep": "oder neutrales Pflanzenöl"
+      "bringNote": "",
+      "prep": "aufgeteilt: {1:EL} für den Kohl + {0.5:EL} zum Anbraten"
     },
     {
-      "id": "salz",
-      "n": "Salz",
+      "id": "paprika",
+      "n": "Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß, für das Putenhack"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "nach Geschmack"
-    },
-    {
-      "id": "pfeffer",
-      "n": "Schwarzer Pfeffer",
-      "qty": null,
-      "unit": "",
-      "bringNote": "frisch gemahlen",
       "prep": "frisch gemahlen"
     }
   ],
@@ -139,30 +141,41 @@
           "unit": "g"
         },
         {
-          "label": "Olivenöl",
-          "qty": 1.5,
+          "label": "Öl",
+          "qty": 1,
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 8 Spalten schneiden, sodass die einzelnen Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit dem Öl, wenig Salz und schwarzem Pfeffer vermengen."
+      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 8 Spalten schneiden, sodass die Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit {1:EL} Öl, wenig Salz und schwarzem Pfeffer vermengen."
     },
     {
       "num": 2,
-      "title": "Anrösten",
+      "title": "Anrösten & Hack",
       "timerSec": 900,
-      "chips": [],
-      "text": "Die Spitzkohl-Spalten mit den Schnittflächen nach unten sowie die Zwiebelviertel in den heißen Bräter legen. Ohne Deckel auf mittlerer Schiene 15 Minuten rösten, bis die Ränder deutlich bräunen. In der Zwischenzeit die Putenhacksteaks in mundgerechte Stücke teilen (frisches Putenhack oder Putenwürfel kurz mit etwas Paprikapulver anbraten) und den Ingwer fein reiben."
+      "chips": [
+        {
+          "label": "Putenhackfleisch",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Öl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Spitzkohl-Spalten mit den Schnittflächen nach unten sowie die Zwiebelviertel in den heißen Bräter legen und offen auf mittlerer Schiene 15 Minuten rösten, bis die Ränder deutlich bräunen. Währenddessen das Putenhack in einer Pfanne im übrigen Öl ({0.5:EL}) 4 bis 5 Minuten kräftig krümelig anbraten, mit Paprikapulver, Salz und Pfeffer würzen und den Ingwer fein reiben."
     },
     {
       "num": 3,
       "title": "Schmoren",
       "timerSec": 900,
       "chips": [
-        {
-          "label": "Putenhacksteaks",
-          "qty": 560,
-          "unit": "g"
-        },
         {
           "label": "Ingwer",
           "qty": 30,
@@ -174,7 +187,7 @@
           "unit": "ml"
         }
       ],
-      "text": "Den geriebenen Ingwer in die heiße Hühnerbrühe einrühren. Die Putenstücke zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und den Deckel aufsetzen. Im geschlossenen Bräter 15 Minuten schmoren. Währenddessen die gefrorenen Brokkoli-Röschen in einem Sieb kurz unter warmem Wasser abspülen und gut abtropfen lassen."
+      "text": "Den geriebenen Ingwer in die heiße Hühnerbrühe einrühren. Das angebratene Putenhack zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und den Deckel aufsetzen. Im geschlossenen Bräter 15 Minuten schmoren. Währenddessen die gefrorenen Brokkoli-Röschen in einem Sieb kurz unter warmem Wasser abspülen und gut abtropfen lassen."
     },
     {
       "num": 4,

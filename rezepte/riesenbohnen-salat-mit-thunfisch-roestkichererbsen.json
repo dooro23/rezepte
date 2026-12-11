@@ -1,9 +1,11 @@
 {
-  "title": "Bohnen-Thunfisch-Salat mit Roter Bete & Röstkichererbsen",
-  "titleDisplay": "Bohnen-<em>Thunfisch-Salat</em> mit Roter Bete &amp; Kichererbsen",
-  "summary": "Kräftiger Salat aus weißen Riesenbohnen, Thunfisch, Roter Bete, Paprika, Mais und Feta in einem Senf-Tomaten-Soja-Dressing, getoppt mit im Airfryer gerösteten Kichererbsen.",
+  "title": "Riesenbohnen-Salat mit Thunfisch & Röstkichererbsen",
+  "titleDisplay": "<em>Riesenbohnen-Salat</em> mit Thunfisch &amp; Röstkichererbsen",
+  "summary": "Kräftiger Salat aus weißen Riesenbohnen, Thunfisch, Roter Bete, Paprika, Mais und Feta in einem Senf-Tomaten-Soja-Dressing, getoppt mit knusprig gerösteten Kichererbsen.",
   "categories": [
     "Airfryer",
+    "Ofen",
+    "Schnell",
     "High-Protein",
     "Fisch",
     "Glutenfrei"
@@ -11,8 +13,18 @@
   "prepMin": 15,
   "cookMin": 15,
   "servings": 4,
-  "equipment": "Airfryer & große Salatschüssel",
-  "date": "2026-08-16",
+  "equipment": "Airfryer (oder Backofen) & große Salatschüssel",
+  "date": "2026-12-11T12:03:00+01:00",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Kichererbsen: Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Kichererbsen: Backofen"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
@@ -20,20 +32,30 @@
     },
     {
       "label": "Röstzeit",
-      "value": "15 Min. (Airfryer 190 °C)"
+      "value": "15 Min. (190 °C)",
+      "byMode": {
+        "oven": "20 Min. (200 °C Umluft)"
+      }
     },
     {
-      "label": "Geschirr",
-      "value": "Airfryer & große Schüssel"
+      "label": "Zubereitung",
+      "value": "Airfryer & große Schüssel",
+      "byMode": {
+        "oven": "Ofen · Blech & Schüssel"
+      }
     }
   ],
   "macros": {
-    "kcal": 615,
-    "protein": 42,
-    "carbs": 46,
-    "fat": 28,
+    "kcal": 560,
+    "protein": 40,
+    "carbs": 45,
+    "fat": 24,
     "fiber": 12
   },
+  "clubNotes": [
+    "Falls weder Airfryer noch Backofen laufen sollen: Die trocken getupften Kichererbsen werden auch in einer beschichteten Pfanne mit 1 EL Öl bei mittlerer Hitze in 8 bis 10 Minuten kross.",
+    "Zwei Esslöffel vom eingelegten Rote-Bete-Sud direkt im Dressing sparen Öl und geben dem Salat eine runde, leicht süß-säuerliche Frische."
+  ],
   "ingredients": [
     {
       "id": "riesenbohnen",
@@ -58,7 +80,7 @@
       "qty": 350,
       "unit": "g",
       "bringNote": "1 Glas (Abtropfgewicht)",
-      "prep": "abgetropft und fein gewürfelt"
+      "prep": "abgetropft ({2:EL} Sud fürs Dressing auffangen) und fein gewürfelt"
     },
     {
       "id": "mais",
@@ -87,19 +109,19 @@
     {
       "id": "feta",
       "n": "Feta",
-      "qty": 250,
+      "qty": 200,
       "unit": "g",
-      "bringNote": "1 Packung",
+      "bringNote": "1 Block",
       "prep": "grob zerbröselt"
     },
     {
       "id": "oel",
       "n": "Olivenöl oder Rapsöl",
       "bringName": "Olivenöl",
-      "qty": 7,
+      "qty": 5,
       "unit": "EL",
       "bringNote": "oder Rapsöl",
-      "prep": "aufgeteilt: {1:EL} Kichererbsen + {6:EL} Dressing"
+      "prep": "aufgeteilt: {1:EL} Kichererbsen + {4:EL} Dressing"
     },
     {
       "id": "zitronensaft",
@@ -177,7 +199,27 @@
           "unit": "EL"
         }
       ],
-      "text": "Die abgespülten Kichererbsen mit Küchenpapier sorgfältig trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und im Airfryer bei 190 °C für 12 bis 15 Minuten rösten (bei Halbzeit kräftig schütteln), bis sie rundum trocken und knusprig sind."
+      "text": "Die abgespülten Kichererbsen mit Küchenpapier sorgfältig trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und im Airfryer bei 190 °C für 12 bis 15 Minuten rösten (bei Halbzeit kräftig schütteln), bis sie rundum trocken und knusprig sind.",
+      "byMode": {
+        "oven": {
+          "title": "Kichererbsen rösten",
+          "timerSec": 1200,
+          "chimeAtSec": 600,
+          "chips": [
+            {
+              "label": "Kichererbsen",
+              "qty": 240,
+              "unit": "g"
+            },
+            {
+              "label": "Öl",
+              "qty": 1,
+              "unit": "EL"
+            }
+          ],
+          "text": "Den Backofen auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Die abgespülten Kichererbsen mit Küchenpapier sehr gründlich trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und flach auf einem mit Backpapier belegten Blech ausbreiten. 18 bis 20 Minuten rösten (nach 10 Minuten beim Signalton einmal wenden), bis sie außen trocken und kross sind."
+        }
+      }
     },
     {
       "num": 2,
@@ -186,7 +228,7 @@
       "chips": [
         {
           "label": "Öl",
-          "qty": 6,
+          "qty": 4,
           "unit": "EL"
         },
         {
@@ -230,7 +272,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das restliche Öl ({6:EL}), Zitronensaft, Senf, Tomatenmark, Sojasauce, Knoblauch, Kräuter, Salz und Pfeffer in einer großen Schüssel glatt verrühren. Die fein gewürfelte Rote Bete und Paprika direkt im Dressing wenden und 5 Minuten ziehen lassen."
+      "text": "Das restliche Öl ({4:EL}), {2:EL} Rote-Bete-Sud, Zitronensaft, Senf, Tomatenmark, Sojasauce, Knoblauch, Kräuter, Salz und Pfeffer in einer großen Schüssel glatt verrühren. Die fein gewürfelte Rote Bete und Paprika direkt im Dressing wenden und 5 Minuten ziehen lassen."
     },
     {
       "num": 3,
@@ -254,7 +296,7 @@
         },
         {
           "label": "Feta",
-          "qty": 250,
+          "qty": 200,
           "unit": "g"
         }
       ],

@@ -1,38 +1,43 @@
 {
-  "title": "One-Pan Pfifferling-Tagliatelle mit Trüffel-Steinpilz-Pesto",
-  "titleDisplay": "One-Pan <em>Pfifferling-Tagliatelle</em> mit Trüffelpesto",
-  "summary": "Im Ofen trocken geröstete Pfifferlinge mit Schalotten und Tagliatelle aus der Auflaufform, abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffel-Steinpilz-Pesto sowie Pflücksalat.",
+  "title": "Pfifferling-Tagliatelle aus dem Ofen mit Trüffelpesto",
+  "titleDisplay": "<em>Pfifferling-Tagliatelle</em> aus dem Ofen mit Trüffelpesto",
+  "summary": "Im Ofen geröstete frische Pfifferlinge mit Schalotten und direkt in der Auflaufform gegarten Tagliatelle, abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffel-Steinpilz-Pesto samt Pflücksalat.",
   "categories": [
     "Ofen",
     "One-Pot",
     "Vegetarisch"
   ],
-  "prepMin": 10,
-  "cookMin": 33,
+  "prepMin": 12,
+  "cookMin": 27,
   "servings": 4,
   "equipment": "Große tiefe Auflaufform (mind. 3,5 L)",
-  "date": "2026-11-14",
+  "date": "2026-12-11T12:18:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
-      "value": "10 Min."
+      "value": "12 Min."
     },
     {
       "label": "Garzeit",
-      "value": "33 Min. (210 °C O/U)"
+      "value": "ca. 27 Min. (210 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Große, tiefe Auflaufform"
+      "label": "Zubereitung",
+      "value": "Ofen · Große, tiefe Auflaufform"
     }
   ],
   "macros": {
-    "kcal": 665,
+    "kcal": 705,
     "protein": 24,
-    "carbs": 94,
-    "fat": 20,
-    "fiber": 6
+    "carbs": 99,
+    "fat": 22,
+    "fiber": 7
   },
+  "clubNotes": [
+    "Mit tiefgekühlten Pfifferlingen direkt gefroren starten und Schritt 1 auf ca. 15 Minuten verlängern, bis das Schmelzwasser verdampft ist. Außerhalb der Saison funktionieren geviertelte braune Champignons oder Kräuterseitlinge (ca. 10 bis 12 Minuten in Schritt 1) genauso gut.",
+    "Kein Trüffel-Steinpilz-Pesto zur Hand? Zwei Teelöffel grünes Pesto – oder eine kleine Handvoll eingeweichter, fein gehackter Trocken-Steinpilze – bringen eine ähnliche Würze.",
+    "Keine sehr tiefe 3,5-Liter-Auflaufform im Haus? Die Tagliatelle einfach 4 Minuten im Topf vorkochen und anschließend mit den gerösteten Pilzen und nur etwa einem Drittel der Brühe in einer normalen Form fertig ziehen lassen."
+  ],
   "ingredients": [
     {
       "id": "tagliatelle",
@@ -44,12 +49,12 @@
     },
     {
       "id": "pfifferlinge",
-      "n": "Pfifferlinge (TK)",
-      "bringName": "TK-Pfifferlinge",
+      "n": "Frische Pfifferlinge",
+      "bringName": "Pfifferlinge",
       "qty": 350,
       "unit": "g",
-      "bringNote": "tiefgekühlt (alternativ braune Champignons)",
-      "prep": "direkt gefroren verwenden"
+      "bringNote": "frisch (alternativ TK oder braune Champignons)",
+      "prep": "trocken geputzt, größere Exemplare halbiert"
     },
     {
       "id": "schalotten",
@@ -156,10 +161,10 @@
     {
       "num": 1,
       "title": "Pilze rösten",
-      "timerSec": 900,
+      "timerSec": 540,
       "chips": [
         {
-          "label": "TK-Pfifferlinge",
+          "label": "Pfifferlinge",
           "qty": 350,
           "unit": "g"
         },
@@ -179,7 +184,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Gefrorene Pfifferlinge, Schalotten, Knoblauch und fein gehackte Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 15 Minuten auf mittlerer Schiene rösten, bis das Schmelzwasser der Pilze weitgehend verdampft ist. Währenddessen die Gemüsebrühe kochend heiß bereitstellen."
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Geputzte Pfifferlinge, Schalotten, Knoblauch und die fein gehackten Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 8 bis 10 Minuten auf mittlerer Schiene anrösten, bis die Pilze duften und leicht zusammenfallen. Währenddessen die Gemüsebrühe kochend heiß bereitstellen."
     },
     {
       "num": 2,
@@ -197,7 +202,7 @@
           "unit": "ml"
         }
       ],
-      "text": "Die Form aus dem Ofen holen. Die ungekochten Tagliatelle-Nester vorab leicht flach drücken, in die Form legen und mit der kochend heißen Brühe übergießen, sodass die Nudeln unter Flüssigkeit liegen. Die Form mit Alufolie oder einem Backblech dicht abdecken und 10 Minuten im Ofen dämpfen."
+      "text": "Die Form aus dem Ofen holen. Die ungekochten Tagliatelle-Nester vorab leicht flach drücken, in die Form legen und mit der kochend heißen Brühe übergießen, sodass die Nudeln unter Flüssigkeit liegen. Die Form mit Alufolie oder einem umgedrehten Backblech dicht abdecken und 10 Minuten im Ofen dämpfen."
     },
     {
       "num": 3,

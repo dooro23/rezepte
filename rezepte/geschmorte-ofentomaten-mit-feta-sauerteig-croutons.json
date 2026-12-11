@@ -1,7 +1,7 @@
 {
-  "title": "One-Pan-Ofentomaten mit Feta, Brokkoli & Sauerteig-Croutons",
-  "titleDisplay": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons",
-  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln und Knoblauch, geschmort mit Feta und bissfestem Brokkoli in würziger Tomatensauce – serviert mit Reis und krossen Sauerteig-Croutons.",
+  "title": "Geschmorte Ofentomaten mit Feta & Sauerteig-Croutons",
+  "titleDisplay": "Geschmorte <em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons",
+  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln und Knoblauch, geschmort mit weißen Bohnen, Feta und bissfestem Brokkoli – serviert mit Reis und krossen Sauerteig-Croutons.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -10,8 +10,8 @@
   "prepMin": 12,
   "cookMin": 30,
   "servings": 4,
-  "equipment": "Große Auflaufform & Pfanne",
-  "date": "2026-10-28",
+  "equipment": "Große Auflaufform, Pfanne & Topf",
+  "date": "2026-12-11T12:12:00+01:00",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -22,17 +22,21 @@
       "value": "30 Min. (220 °C O/U)"
     },
     {
-      "label": "Geschirr",
-      "value": "Auflaufform, Pfanne & Topf"
+      "label": "Zubereitung",
+      "value": "Ofen · Auflaufform & Pfanne"
     }
   ],
   "macros": {
-    "kcal": 530,
-    "protein": 18,
-    "carbs": 62,
-    "fat": 22,
-    "fiber": 8
+    "kcal": 515,
+    "protein": 24,
+    "carbs": 68,
+    "fat": 14,
+    "fiber": 12
   },
+  "clubNotes": [
+    "Keine Fischsauce im Schrank? Ein Teelöffel Sojasauce plus ein Spritzer Zitrone fängt die herzhafte Tiefe problemlos auf.",
+    "Wer es noch unkomplizierter mag, lässt den Reis weg und tunkt die sämige Tomaten-Bohnen-Sauce einfach mit extra geröstetem Sauerteigbrot auf."
+  ],
   "ingredients": [
     {
       "id": "romatomaten",
@@ -51,6 +55,14 @@
       "prep": ""
     },
     {
+      "id": "bohnen",
+      "n": "Weiße Bohnen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht), z. B. Cannellini oder Riesenbohnen",
+      "prep": "abgespült und gut abgetropft"
+    },
+    {
       "id": "zwiebeln",
       "n": "Zwiebeln",
       "qty": 200,
@@ -65,7 +77,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "TK-Röschen",
-      "prep": "kurz unter warmem Wasser angetaut und gut abgetropft (erst in Phase 2)"
+      "prep": "kurz unter warmem Wasser angetaut und gut abgetropft (erst in Schritt 2)"
     },
     {
       "id": "knoblauch",
@@ -77,7 +89,8 @@
     },
     {
       "id": "feta",
-      "n": "Feta",
+      "n": "Feta light",
+      "bringName": "Feta light",
       "qty": 180,
       "unit": "g",
       "bringNote": "1 Block",
@@ -118,7 +131,7 @@
     {
       "id": "sauerteigbrot",
       "n": "Sauerteigbrot",
-      "qty": 120,
+      "qty": 100,
       "unit": "g",
       "bringNote": "helles Misch- oder Weizenbrot",
       "prep": "in mundgerechte Würfel geschnitten oder gerissen"
@@ -126,7 +139,7 @@
     {
       "id": "reis",
       "n": "Reis",
-      "qty": 200,
+      "qty": 140,
       "unit": "g",
       "bringNote": "z. B. Basmati",
       "prep": "separat gekocht als Beilage"
@@ -134,10 +147,10 @@
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 5,
+      "qty": 3,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {3:EL} für die Form + {2:EL} für die Croutons"
+      "prep": "aufgeteilt: {2:EL} für die Form + {1:EL} für die Croutons"
     },
     {
       "id": "basilikum",
@@ -168,12 +181,12 @@
   "steps": [
     {
       "num": 1,
-      "title": "Tomaten & Zwiebeln rösten",
+      "title": "Tomaten vorrösten",
       "timerSec": 900,
       "chips": [
         {
           "label": "Reis",
-          "qty": 200,
+          "qty": 140,
           "unit": "g"
         },
         {
@@ -198,20 +211,25 @@
         },
         {
           "label": "Olivenöl",
-          "qty": 3,
+          "qty": 2,
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen und parallel den Reis nach Packungsanleitung garen. Halbierte Roma-Tomaten, geviertelte Zwiebeln und Knoblauch in eine große Auflaufform geben. Tomatenmark in kleinen Klecksen dazwischensetzen, mit {3:EL} Olivenöl beträufeln und mit Salz, Pfeffer und 1 Prise Zucker würzen. 15 Minuten rösten, bis das Tomatenmark dunkelt und die Tomaten leicht schrumpeln."
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen und parallel den Reis nach Packungsanleitung garen. Halbierte Roma-Tomaten, geviertelte Zwiebeln und Knoblauch in eine große Auflaufform geben. Tomatenmark in kleinen Klecksen dazwischensetzen, mit {2:EL} Olivenöl beträufeln und mit Salz, Pfeffer sowie 1 Prise Zucker würzen. 15 Minuten rösten, bis das Tomatenmark dunkelt und die Tomaten leicht schrumpeln."
     },
     {
       "num": 2,
-      "title": "Sauce, Brokkoli & Feta",
+      "title": "Bohnen & Feta",
       "timerSec": 900,
       "chips": [
         {
           "label": "passierte Tomaten",
           "qty": 450,
+          "unit": "g"
+        },
+        {
+          "label": "weiße Bohnen",
+          "qty": 240,
           "unit": "g"
         },
         {
@@ -240,12 +258,12 @@
           "unit": "EL"
         },
         {
-          "label": "Feta",
+          "label": "Feta light",
           "qty": 180,
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
+      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, abgespülte weiße Bohnen, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
     },
     {
       "num": 3,
@@ -254,16 +272,16 @@
       "chips": [
         {
           "label": "Sauerteigbrot",
-          "qty": 120,
+          "qty": 100,
           "unit": "g"
         },
         {
           "label": "Olivenöl",
-          "qty": 2,
+          "qty": 1,
           "unit": "EL"
         }
       ],
-      "text": "Während die Form im Ofen ist, das übrige Olivenöl ({2:EL}) in einer Pfanne bei mittlerer Hitze erwärmen und die Brotwürfel unter regelmäßigem Schwenken 5 bis 6 Minuten rundherum goldbraun und knusprig rösten. Kurz auf Küchenpapier abtropfen lassen."
+      "text": "Während die Form im Ofen ist, das restliche Olivenöl ({1:EL}) in einer Pfanne bei mittlerer Hitze erwärmen und die Brotwürfel unter regelmäßigem Schwenken 5 bis 6 Minuten rundherum goldbraun und knusprig rösten. Kurz auf Küchenpapier abtropfen lassen."
     },
     {
       "num": 4,
@@ -276,7 +294,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die weichen Ofentomaten und den heißen Feta direkt in der Form grob mit der Gabel in die Sauce drücken und mit Zitronensaft abschmecken. Zusammen mit dem gekochten Reis auf tiefe Teller geben und die knusprigen Sauerteig-Croutons erst unmittelbar vor dem Essen aufstreuen."
+      "text": "Die weichen Ofentomaten und den heißen Feta direkt in der Form grob mit der Gabel in die Bohnen-Sauce drücken und mit Zitronensaft abschmecken. Zusammen mit dem gekochten Reis auf tiefe Teller geben und die knusprigen Sauerteig-Croutons erst unmittelbar vor dem Essen aufstreuen."
     }
   ]
 }
