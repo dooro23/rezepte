@@ -49,7 +49,7 @@
         <em id="uiTitleAccent">Club.</em>
       </h1>
       <p class="hero-sub" id="uiSubtitle">
-        Rezepte, die man wirklich zweimal kocht.
+        Offene Küche – nimm dir mit, worauf du Hunger hast.
       </p>
     </header>
 
@@ -68,6 +68,7 @@
           <select id="sortSelect" class="sort-select" aria-label="Sortierung">
             <option value="date">Neueste zuerst</option>
             <option value="time">Schnellste zuerst</option>
+            <option value="protein">Meistes Eiweiß</option>
             <option value="az">Alphabetisch (A–Z)</option>
           </select>
         </div>
@@ -106,7 +107,7 @@
       pageTitle: "Comfort Kitchen Club",
       titleMain: "Comfort Kitchen",
       titleAccent: "Club.",
-      subtitle: "Rezepte, die man wirklich zweimal kocht."
+      subtitle: "Offene Küche – nimm dir mit, worauf du Hunger hast."
     };
 
     document.title = COOKBOOK_INFO.pageTitle;
@@ -170,22 +171,6 @@
       return Math.max(5, Math.round(mins / 5) * 5);
     }
 
-    function formatMethodLabel(r) {
-      const cats = new Set(r.categories || []);
-      const methods = [];
-      if (cats.has("One-Pot") && !cats.has("Ofen") && !cats.has("Pfanne")) methods.push("Ein Topf");
-      if (cats.has("Airfryer")) methods.push("Airfryer");
-      if (cats.has("Ofen")) methods.push("Ofen");
-      if (cats.has("Pfanne")) methods.push("Pfanne");
-
-      let main = methods.length ? methods.slice(0, 2).join(" & ") : "Kalte Küche";
-      if (cats.has("Süß")) main += " · Süß";
-      else if (cats.has("Frühstück")) main += " · Frühstück";
-      else if (cats.has("One-Pot") && methods.length === 1 && methods[0] !== "Ein Topf") main += " · One-Pot";
-      else if (cats.has("Vegetarisch") && methods.length <= 1) main += " · Vegetarisch";
-      return main;
-    }
-
     let allRecipes = [];
     let activeCategory = "Alle";
     const QUICK_30 = "Unter 30 Min.";
@@ -222,10 +207,16 @@
 
     function renderCardHTML(r) {
       const titleHtml = r.titleDisplay || esc(r.title);
-      const stats = [];
-      if (r.totalMin) stats.push(`<span><strong>ca. ${roundTo5(r.totalMin)} Min.</strong></span>`);
-      const methodTxt = formatMethodLabel(r);
-      if (methodTxt) stats.push(`<span>${esc(methodTxt)}</span>`);
+      const perUnit = r.unitSingular || "Portion";
+
+      const line1 = [];
+      if (r.totalMin) line1.push(`<strong>ca. ${roundTo5(r.totalMin)} Min.</strong>`);
+      if (r.kcal) line1.push(`<span>${r.kcal} kcal / ${esc(perUnit)}</span>`);
+
+      const line2 = [];
+      if (r.protein !== undefined && r.kcal) line2.push(`<span>${r.protein} g Eiweiß</span>`);
+      if (r.carbs !== undefined && r.kcal) line2.push(`<span>${r.carbs} g KH</span>`);
+      if (r.fat !== undefined && r.kcal) line2.push(`<span>${r.fat} g Fett</span>`);
 
       return `
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
@@ -235,7 +226,10 @@
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
           </div>
           <div class="card-stats">
-            <div class="stat-group">${stats.join('<span class="stat-dot">·</span>') || "<span>Rezept öffnen</span>"}</div>
+            <div class="stat-stack">
+              <div class="stat-main">${line1.join('<span class="stat-dot">·</span>') || "<span>Rezept öffnen</span>"}</div>
+              ${line2.length ? `<div class="stat-macros">${line2.join('<span class="stat-dot">·</span>')}</div>` : ""}
+            </div>
             <span class="arrow-circle">→</span>
           </div>
         </a>`;
@@ -262,6 +256,7 @@
       filtered.sort((a, b) => {
         if (sortBy === "az") return a.title.localeCompare(b.title, "de");
         if (sortBy === "time") return (a.totalMin || 999) - (b.totalMin || 999);
+        if (sortBy === "protein") return (b.protein || 0) - (a.protein || 0);
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
