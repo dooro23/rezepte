@@ -50,7 +50,7 @@
     "fiber": 10
   },
   "clubNotes": [
-    "Im Backofen-Modus das Gemüse zuerst flach auf ein bis zwei Blechen bei 200 °C Umluft vorrösten – der Ofen ist dann für die geschichtete Auflaufform direkt auf Temperatur."
+    "Wird das Gemüse direkt auf dem Blech im Backofen vorgeröstet, ist der Ofen für die geschichtete Auflaufform danach schon auf Temperatur."
   ],
   "ingredients": [
     {
@@ -319,7 +319,12 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen (im Ofen-Modus einfach umstellen). Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist.",
+      "byMode": {
+        "oven": {
+          "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
+        }
+      }
     }
   ]
 }
