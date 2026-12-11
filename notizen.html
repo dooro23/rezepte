@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Küchennotizen · Comfort Kitchen Club</title>
+  <title>Werkstatt: Notizen & Fotos · Comfort Kitchen Club</title>
   <script>
     (function () {
       const manual = localStorage.getItem("ckc-theme-manual");
@@ -14,17 +14,23 @@
   </script>
   <link rel="stylesheet" href="./style.css" />
   <style>
-    .notes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .notes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .notes-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; padding: 8px 14px; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .btn-save-solid:hover { background: var(--btn-hover); }
+    .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; padding: 7px 14px; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-save-solid:hover:not(:disabled) { background: var(--btn-hover); }
+    .btn-save-solid:disabled { opacity: 0.4; cursor: not-allowed; }
     .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 18px 20px; margin-bottom: 14px; }
-    .note-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
     .note-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--ink); }
-    .note-slug { font-size: 11.5px; color: var(--ink-muted); }
-    .note-input { width: 100%; min-height: 54px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface-warm); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; resize: vertical; outline: none; }
+    .note-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-ok { font-size: 11.5px; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-border); padding: 2px 8px; border-radius: 999px; }
+    .badge-wait { font-size: 11.5px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 999px; }
+    .photo-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink-secondary); border: 1px solid var(--line-strong); background: var(--surface-warm); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+    .photo-lbl:hover { border-color: var(--ink); color: var(--ink); }
+    .photo-lbl input { display: none; }
+    .note-input { width: 100%; min-height: 50px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface-warm); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; resize: vertical; outline: none; }
     .note-input:focus { border-color: var(--accent); background: var(--surface); }
-    .note-status { font-size: 12.5px; color: var(--sage); margin-bottom: 14px; min-height: 20px; }
+    .note-status { font-size: 13px; color: var(--sage); margin-bottom: 16px; min-height: 20px; }
   </style>
 </head>
 <body>
@@ -44,16 +50,17 @@
   </header>
 
   <div class="page-narrow">
-    <h1 class="legal-h1">Persönliche <em>Küchennotizen</em></h1>
+    <h1 class="legal-h1">Werkstatt: <em>Notizen &amp; Fotos</em></h1>
 
     <div class="notes-bar">
-      <div class="search-wrap" style="max-width:340px;">
+      <div class="search-wrap" style="max-width:300px;">
         <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <input type="search" id="noteSearch" class="search-input" placeholder="Rezept suchen…" />
       </div>
       <div class="notes-actions">
-        <button type="button" class="nav-btn" id="copyBtn">JSON kopieren</button>
-        <button type="button" class="btn-save-solid" id="dlBtn">notizen.json herunterladen</button>
+        <button type="button" class="nav-btn" id="copyBtn">Notizen kopieren</button>
+        <button type="button" class="btn-save-solid" id="dlBtn">notizen.json laden</button>
+        <button type="button" class="btn-save-solid" id="fotoZipBtn" disabled>Fotos als ZIP (0)</button>
       </div>
     </div>
 
@@ -79,6 +86,7 @@
 
     let recipes = [];
     let notes = {};
+    const photoQueue = new Map(); // filename.jpg -> Uint8Array
 
     function esc(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -93,6 +101,38 @@
       return JSON.stringify(out, null, 2) + "\n";
     }
 
+    function compressPhotoToJpg(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = async () => {
+          URL.revokeObjectURL(url);
+          const maxSide = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            const ratio = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          canvas.toBlob(async (blob) => {
+            if (!blob) return reject(new Error("Konvertierung fehlgeschlagen"));
+            resolve(new Uint8Array(await blob.arrayBuffer()));
+          }, "image/jpeg", 0.85);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Bildformat nicht lesbar")); };
+        img.src = url;
+      });
+    }
+
+    function updatePhotoBtn() {
+      const btn = document.getElementById("fotoZipBtn");
+      btn.disabled = photoQueue.size === 0;
+      btn.textContent = photoQueue.size === 1 ? "1 Foto herunterladen" : `Fotos als ZIP (${photoQueue.size})`;
+    }
+
     function renderList() {
       const q = document.getElementById("noteSearch").value.trim().toLowerCase();
       const wrap = document.getElementById("notesList");
@@ -101,22 +141,102 @@
 
       wrap.innerHTML = "";
       filtered.forEach((r) => {
+        const jpgName = `${r.slug}.jpg`;
+        const isQueued = photoQueue.has(jpgName);
         const card = document.createElement("div");
         card.className = "note-card";
-        card.innerHTML = `
-          <div class="note-card-head">
-            <span class="note-title">${esc(r.title)}</span>
-            <span class="note-slug">${esc(r.slug)}</span>
-          </div>`;
+
+        const head = document.createElement("div");
+        head.className = "note-card-head";
+        head.innerHTML = `<span class="note-title">${esc(r.title)}</span>`;
+
+        const tools = document.createElement("div");
+        tools.className = "note-tools";
+        if (isQueued) {
+          tools.innerHTML += `<span class="badge-wait">Bereit (${Math.round(photoQueue.get(jpgName).length / 1024)} KB)</span>`;
+        } else if (r.image) {
+          tools.innerHTML += `<span class="badge-ok">Foto online ✓</span>`;
+        }
+
+        const lbl = document.createElement("label");
+        lbl.className = "photo-lbl";
+        lbl.textContent = isQueued || r.image ? "📷 Foto tauschen" : "📷 Foto wählen";
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "image/*";
+        inp.addEventListener("change", async () => {
+          const f = inp.files && inp.files[0];
+          if (!f) return;
+          try {
+            const bytes = await compressPhotoToJpg(f);
+            photoQueue.set(jpgName, bytes);
+            updatePhotoBtn();
+            renderList();
+            document.getElementById("statusMsg").textContent = `✓ „${jpgName}“ fertig verkleinert (${Math.round(bytes.length / 1024)} KB) – oben herunterladen & in rezepte/ ziehen.`;
+          } catch (e) {
+            alert(e.message);
+          }
+        });
+        lbl.appendChild(inp);
+        tools.appendChild(lbl);
+        head.appendChild(tools);
+
         const ta = document.createElement("textarea");
         ta.className = "note-input";
-        ta.placeholder = "Persönliche Notiz ergänzen (leer lassen = auf Rezeptseite ausgeblendet)…";
+        ta.placeholder = "Persönliche Notiz ergänzen (leer = ausgeblendet)…";
         ta.value = notes[r.slug] || "";
         ta.addEventListener("input", () => { notes[r.slug] = ta.value; });
-        card.appendChild(ta);
+
+        card.append(head, ta);
         wrap.appendChild(card);
       });
     }
+
+    function makeBinaryZip(entries) {
+      const enc = new TextEncoder();
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c >>> 0;
+      }
+      const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = crcTable[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+      const chunks = [], central = [];
+      let offset = 0;
+      for (const [name, db] of entries) {
+        const nb = enc.encode(name), crc = crc32(db);
+        const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true); lv.setUint16(12, 0x5421, true); lv.setUint32(14, crc, true);
+        lv.setUint32(18, db.length, true); lv.setUint32(22, db.length, true); lv.setUint16(26, nb.length, true);
+        lh.set(nb, 30); chunks.push(lh, db);
+        const ch = new Uint8Array(46 + nb.length), cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true); cv.setUint16(14, 0x5421, true); cv.setUint32(16, crc, true);
+        cv.setUint32(20, db.length, true); cv.setUint32(24, db.length, true); cv.setUint16(28, nb.length, true);
+        cv.setUint32(42, offset, true); ch.set(nb, 46); central.push(ch);
+        offset += lh.length + db.length;
+      }
+      const cdSize = central.reduce((s, b) => s + b.length, 0);
+      const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true); ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+      return new Blob([...chunks, ...central, eocd], { type: "application/zip" });
+    }
+
+    document.getElementById("fotoZipBtn").addEventListener("click", () => {
+      if (!photoQueue.size) return;
+      const a = document.createElement("a");
+      if (photoQueue.size === 1) {
+        const [[name, bytes]] = [...photoQueue.entries()];
+        a.href = URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" }));
+        a.download = name;
+      } else {
+        a.href = URL.createObjectURL(makeBinaryZip([...photoQueue.entries()]));
+        a.download = "fotos.zip";
+      }
+      a.click();
+    });
 
     document.getElementById("dlBtn").addEventListener("click", () => {
       const a = document.createElement("a");
@@ -129,7 +249,7 @@
     document.getElementById("copyBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(buildJsonString());
-        document.getElementById("statusMsg").textContent = "In die Zwischenablage kopiert – einfach in notizen.json auf GitHub einfügen ✓";
+        document.getElementById("statusMsg").textContent = "Notizen in die Zwischenablage kopiert ✓";
       } catch (_) {}
     });
 
