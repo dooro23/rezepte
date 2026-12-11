@@ -125,9 +125,15 @@
 
         <div id="stepList"></div>
 
+        <section class="club-notes" id="clubNotesSection" style="display:none;" aria-labelledby="clubNotesHeading">
+          <h2 class="club-notes-title" id="clubNotesHeading">Aus dem <em>Club.</em></h2>
+          <ul class="club-notes-list" id="clubNotesList"></ul>
+        </section>
+
         <footer class="nutrition-footer">
           <div class="nutrition-title" id="nutritionHeading"></div>
           <div class="nutrition-row" id="nutritionRow"></div>
+          <p class="nutrition-note" id="nutritionNote" style="display:none;"></p>
         </footer>
       </main>
     </div>
@@ -306,7 +312,7 @@
               timers[num].left = st.timerSec;
             }
           });
-          renderModes(); renderSpecs(); renderIngredients(); renderSteps(); updateShoppingUI();
+          renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); updateShoppingUI();
         });
         wrap.appendChild(btn);
       });
@@ -505,6 +511,23 @@
 
     document.getElementById("btnStepsReset").addEventListener("click", () => { doneSteps.clear(); renderSteps(); });
 
+    function renderClubNotes() {
+      const section = document.getElementById("clubNotesSection");
+      const list = document.getElementById("clubNotesList");
+      const rawNotes = Array.isArray(DATA.clubNotes) ? DATA.clubNotes : [];
+      const items = rawNotes
+        .map((n) => (typeof n === "string" ? n : resolveMode(n).text || ""))
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (!items.length) {
+        section.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+      section.style.display = "block";
+      list.innerHTML = items.map((txt) => `<li>${esc(formatTokens(txt))}</li>`).join("");
+    }
+
     function renderNutrition() {
       const m = DATA.macros || {};
       const totalKcal = (m.kcal || 0) * portions;
@@ -518,6 +541,14 @@
       if (m.fat !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Fett</span><span class="nutri-val">${m.fat} g</span></div>`);
       if (m.fiber !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Ballaststoffe</span><span class="nutri-val">${m.fiber} g</span></div>`);
       document.getElementById("nutritionRow").innerHTML = cells.join("");
+
+      const noteEl = document.getElementById("nutritionNote");
+      if (DATA.macroNote && String(DATA.macroNote).trim()) {
+        noteEl.textContent = formatTokens(DATA.macroNote);
+        noteEl.style.display = "block";
+      } else {
+        noteEl.style.display = "none";
+      }
     }
 
     function encodeBase64Url(obj) {
@@ -631,13 +662,13 @@
 
     function updatePortions(next) {
       portions = Math.max(1, Math.min(12, next));
-      updatePortionLabel(); renderSpecs(); renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+      updatePortionLabel(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); renderNutrition(); updateShoppingUI();
     }
     document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
     document.getElementById("btnPlus").addEventListener("click", () => updatePortions(portions + 1));
     document.getElementById("btnReset").addEventListener("click", () => { checked.clear(); renderIngredients(); updateShoppingUI(); });
 
-    updatePortionLabel(); renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderNutrition(); updateShoppingUI();
+    updatePortionLabel(); renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); renderNutrition(); updateShoppingUI();
   </script>
 </body>
 </html>
