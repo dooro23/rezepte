@@ -94,7 +94,7 @@ body {
 
 .hero { margin-bottom: 30px; display: flex; flex-direction: column; gap: 10px; }
 .hero-title { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; font-size: clamp(2.45rem, 5.4vw, 3.8rem); line-height: 1.05; letter-spacing: -0.025em; color: var(--ink); }
-.hero-title em, .title em { font-style: italic; color: var(--accent); font-weight: 400; }
+.hero-title em, .title em { font-style: italic; color: var(--accent); font-weight: 400; padding-left: 0.03em; }
 .hero-sub { color: var(--ink-secondary); font-size: 16px; font-weight: 400; max-width: 580px; line-height: 1.55; letter-spacing: -0.005em; }
 
 .editorial-nav { margin-bottom: 30px; }
@@ -117,7 +117,6 @@ body {
 .nav-tab:hover { color: var(--ink); }
 .nav-tab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
 
-/* 2-Spalten-Raster mit exakt bündiger 5-Spalten-Makro-Leiste */
 .recipe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .card { display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.18s, transform 0.18s; }
 .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
@@ -125,7 +124,7 @@ body {
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
 .card:hover .card-img-wrap img { transform: scale(1.03); }
 .card-title { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; font-size: 1.48rem; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--ink); }
-.card-title em { font-style: italic; color: var(--accent); }
+.card-title em { font-style: italic; color: var(--accent); padding-left: 0.03em; }
 .card-desc { font-size: 13.8px; font-weight: 400; color: var(--ink-secondary); line-height: 1.62; letter-spacing: -0.005em; margin-bottom: 22px; }
 
 .card-stats { display: flex; align-items: center; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--line); gap: 14px; }
@@ -206,12 +205,13 @@ body {
 .mode-btn.mode-active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
 .steps-progress { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted); display: none; align-items: center; gap: 8px; }
 
+/* Gedrucktes Kochbuch-Layout: Alles fluchtet linksbündig unter 1., 2., 3. */
 .step { padding: 24px 0; border-bottom: 1px solid var(--line); transition: opacity 0.2s; }
 .step:last-child { border-bottom: none; }
 .step.completed { opacity: 0.42; }
 .step-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; cursor: pointer; user-select: none; }
-.step-heading { display: flex; align-items: baseline; gap: 12px; }
-.step-index { font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1; color: var(--accent); width: 28px; flex-shrink: 0; }
+.step-heading { display: flex; align-items: baseline; gap: 9px; }
+.step-index { font-family: var(--serif); font-style: italic; font-size: 1.32rem; font-weight: 500; line-height: 1.24; color: var(--accent); flex-shrink: 0; }
 .step.completed .step-index { color: var(--ink-muted); }
 .step-name { font-family: var(--serif); font-optical-sizing: auto; font-size: 1.32rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.24; color: var(--ink); transition: color 0.15s; }
 .step.completed .step-name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-secondary); }
@@ -223,15 +223,14 @@ body {
 .step.completed .step-check { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
 .step.completed .step-check svg { opacity: 1; }
 
-/* Exakt bündig mit Schritt-Überschrift & Text (28px + 12px = 40px) und sauberem Abstand zwischen Menge & Zutat */
-.chips { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; row-gap: 4px; margin: 0 0 12px 40px; overflow: clip; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; row-gap: 4px; margin: 0 0 12px 0; overflow: clip; line-height: 1.55; }
 .chip { position: relative; font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; word-spacing: 0.08em; color: var(--ink-muted); background: none; border: none; padding: 0; }
-.chip strong { font-weight: 600; color: var(--ink-secondary); margin-right: 4px; }
+.chip strong { font-weight: 600; color: var(--ink-secondary); margin-right: 5px; }
 .chip::before { content: "·"; position: absolute; left: -20px; top: 0; width: 20px; text-align: center; color: var(--line-strong); pointer-events: none; }
 
-.step-body { margin-left: 40px; font-size: 14.8px; color: var(--ink-secondary); line-height: 1.68; max-width: 620px; }
+.step-body { margin-left: 0; font-size: 14.8px; color: var(--ink-secondary); line-height: 1.68; max-width: 640px; }
 
-.timer-wrap { margin: 14px 0 0 40px; }
+.timer-wrap { margin: 14px 0 0 0; }
 .timer { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); background: var(--surface); padding: 5px 8px 5px 13px; border-radius: 8px; position: relative; overflow: hidden; box-shadow: var(--shadow); }
 .timer.running { border-color: var(--accent); background: var(--accent-soft); }
 .timer.ringing { border-color: var(--err); background: var(--err-soft); }
@@ -242,10 +241,9 @@ body {
 .timer-reset { border: none; background: transparent; color: var(--ink-muted); cursor: pointer; padding: 4px 6px; display: inline-flex; align-items: center; }
 .timer-reset:hover { color: var(--ink); }
 
-/* Nährwerte als sauberes 5-Spalten-Raster (wie auf der Startseite) */
-.nutrition-footer { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); margin-left: 40px; }
+.nutrition-footer { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); margin-left: 0; }
 .nutrition-title { font-size: 12px; font-weight: 500; color: var(--ink-muted); margin-bottom: 14px; user-select: none; }
-.nutrition-row { display: grid; grid-template-columns: repeat(5, minmax(0, max-content)); gap: 16px 32px; font-variant-numeric: tabular-nums; }
+.nutrition-row { display: grid; grid-template-columns: repeat(5, minmax(0, max-content)); gap: 16px 34px; font-variant-numeric: tabular-nums; }
 .nutri-cell { display: flex; flex-direction: column; gap: 2px; }
 .nutri-lbl { font-size: 11px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
 .nutri-val { font-size: 14px; font-weight: 600; word-spacing: 0.08em; color: var(--ink-secondary); white-space: nowrap; }
@@ -291,7 +289,6 @@ body {
   .nav-btn.compact-m { width: 34px; padding: 0; }
   .nav-btn.compact-m .btn-text { display: none; }
   .page, .page-narrow { padding: 18px 14px 52px; }
-  .chips, .step-body, .timer-wrap, .nutrition-footer { margin-left: 0; }
   .nutrition-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; }
 }
 
