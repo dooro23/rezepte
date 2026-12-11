@@ -1,0 +1,152 @@
+{
+  "title": "Cashew-Petersilien-Aufstrich mit Zitrone",
+  "titleDisplay": "Cashew-Petersilien-Aufstrich mit <em>Zitrone</em>",
+  "summary": "Samtiger Brotaufstrich aus gerösteten, eingeweichten Cashews, einem ganzen Bund glatter Petersilie, Parmesan, mildem Knoblauch und frischem Zitronensaft.",
+  "categories": ["Schnell", "Vegetarisch", "Glutenfrei", "Snack"],
+  "prepMin": 20,
+  "cookMin": 3,
+  "servings": 4,
+  "unitSingular": "Portion Dip",
+  "unitPlural": "Portionen Dip",
+  "unitShort": "Port.",
+  "equipment": "Zerkleinerer oder Pürierstab",
+  "date": "2026-12-11",
+  "specs": [
+    { "label": "Vorbereitung", "value": "20 Min. (inkl. Einweichen)" },
+    { "label": "Garzeit", "value": "3 Min. (Anrösten)" },
+    { "label": "Zubereitung", "value": "Zerkleinerer oder Pürierstab" }
+  ],
+  "macros": {
+    "kcal": 230,
+    "protein": 9,
+    "carbs": 8,
+    "fat": 18,
+    "fiber": 1
+  },
+  "macroNote": "Angaben gelten pro Portion Aufstrich (ca. 60 g). Mit 2 Scheiben Sauerteigbrot (ca. 100 g) liegen die Gesamtwerte bei ca. 465 kcal · 17 g Eiweiß · 53 g KH · 19 g Fett.",
+  "clubNotes": [
+    "Für eine frischere, etwas leichtere Creme {2:EL} vom Wasser durch griechischen Joghurt oder Frischkäse ersetzen.",
+    "Funktioniert im kleinen Zerkleinerer genauso gut wie im hohen Mixbecher mit dem Pürierstab – im Kühlschrank zieht der Aufstrich noch leicht an und hält sich luftdicht 3–4 Tage."
+  ],
+  "ingredients": [
+    {
+      "id": "cashews",
+      "n": "Cashews",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "ungesalzen, naturbelassen",
+      "prep": ""
+    },
+    {
+      "id": "petersilie",
+      "n": "Glatte Petersilie",
+      "bringName": "Petersilie",
+      "qty": 1,
+      "unit": "Bund",
+      "bringNote": "ca. 40 g, glatt",
+      "prep": "gewaschen, trocken geschüttelt, nur holzige Stielenden entfernt, grob gehackt"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 40,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "fein gerieben"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauchzehe|Knoblauchzehen",
+      "bringName": "Knoblauch",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "kleine Zehe",
+      "prep": "geschält"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "bringName": "Bio-Zitrone",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch gepresst",
+      "prep": "frisch gepresst, optional etwas feiner Schalenabrieb"
+    },
+    {
+      "id": "wasser",
+      "n": "Kaltes Wasser",
+      "qty": 4,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "möglichst kalt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "nativ extra",
+      "prep": "mild-fruchtig"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Cashews rösten",
+      "timerSec": 180,
+      "chips": [
+        { "label": "Cashews", "qty": 100, "unit": "g" }
+      ],
+      "text": "Die Cashews in einer trockenen Pfanne bei mittlerer Hitze unter gelegentlichem Schwenken 2 bis 3 Minuten anrösten, bis sie leicht duften und erste hellgoldene Stellen bekommen. Sofort aus der Pfanne nehmen, damit sie nicht nachbräunen."
+    },
+    {
+      "num": 2,
+      "title": "Einweichen",
+      "timerSec": 900,
+      "chimeAtSec": 600,
+      "chips": [
+        { "label": "Knoblauchzehe|Knoblauchzehen", "qty": 1, "unit": "Stück" }
+      ],
+      "text": "Die gerösteten Cashews in eine Schüssel geben, knapp mit kochendem Wasser bedecken und insgesamt 15 Minuten weich ziehen lassen. Nach 10 Minuten die geschälte Knoblauchzehe mit ins heiße Wasser legen, damit sie ihre rohe Schärfe verliert. Danach beides in einem Sieb gründlich abgießen und kurz abdampfen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Basis pürieren",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Parmesan", "qty": 40, "unit": "g" },
+        { "label": "Zitronensaft", "qty": 2, "unit": "EL" },
+        { "label": "Kaltes Wasser", "qty": 4, "unit": "EL" }
+      ],
+      "text": "Die abgetropften Cashews und die Knoblauchzehe zusammen mit Parmesan, Zitronensaft und zunächst {3:EL} vom kalten Wasser im Zerkleinerer oder mit dem Pürierstab sehr fein pürieren, bis eine glatte, dickcremige Basis ohne Stückchen entsteht. Das restliche kalte Wasser ({1:EL}) nach Bedarf ergänzen."
+    },
+    {
+      "num": 4,
+      "title": "Petersilie untermixen",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Glatte Petersilie", "qty": 1, "unit": "Bund" }
+      ],
+      "text": "Die grob gehackte Petersilie samt der zarten Stiele zugeben und nur kurz auf hoher Stufe oder pulsierend einarbeiten, bis der Aufstrich gleichmäßig sattgrün ist. Nicht zu lange mixen, damit sich die Masse nicht erwärmt."
+    },
+    {
+      "num": 5,
+      "title": "Öl unterheben",
+      "timerSec": 0,
+      "chips": [
+        { "label": "Olivenöl", "qty": 2, "unit": "EL" },
+        { "label": "Salz & schwarzer Pfeffer", "qty": null, "unit": "" }
+      ],
+      "text": "Den Aufstrich in eine Schüssel umfüllen und das Olivenöl von Hand mit einem Löffel unterheben – nicht mehr mixen, damit das Öl nicht bitter wird. Mit frisch gemahlenem schwarzem Pfeffer und erst ganz zum Schluss vorsichtig mit Salz abschmecken."
+    }
+  ]
+}
