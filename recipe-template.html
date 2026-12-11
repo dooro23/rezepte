@@ -427,13 +427,12 @@
         el.id = `step-el-${num}`;
         el.className = "step" + (isDone ? " completed" : "");
 
-        // Ausschließlich echte Zutaten unter der Schritt-Überschrift anzeigen
         const ingChips = (step.chips || []).filter((c) => !c.static && c.qty !== undefined && c.qty !== null);
         const chipsMarkup = ingChips.map((c) => {
           const scaled = getScaledValue(c.qty, c.minOne);
           const qStr = formatHumanQty(c.qty, c.unit, c.minOne, c.prefix || "");
           const lbl = pickLabelPlural(c.label, scaled);
-          return `<span class="chip"><strong>${esc(qStr)}</strong> ${esc(lbl)}</span>`;
+          return `<span class="chip"><strong>${esc(qStr)}</strong>${esc(lbl)}</span>`;
         }).join("");
 
         let timerMarkup = "";
@@ -512,13 +511,13 @@
       const uWord = portions === 1 ? U_SING : U_PLUR;
       document.getElementById("nutritionHeading").textContent =
         `Nährwerte pro ${U_SING} (Gesamtansatz für ${portions} ${uWord}: ca. ${totalKcal} kcal)`;
-      const parts = [];
-      if (m.kcal) parts.push(`<span>Energie <strong>${m.kcal} kcal</strong></span>`);
-      if (m.protein !== undefined) parts.push(`<span>Eiweiß <strong>${m.protein} g</strong></span>`);
-      if (m.carbs !== undefined) parts.push(`<span>Kohlenhydrate <strong>${m.carbs} g</strong></span>`);
-      if (m.fat !== undefined) parts.push(`<span>Fett <strong>${m.fat} g</strong></span>`);
-      if (m.fiber !== undefined) parts.push(`<span>Ballaststoffe <strong>${m.fiber} g</strong></span>`);
-      document.getElementById("nutritionRow").innerHTML = parts.join("");
+      const cells = [];
+      if (m.kcal) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Energie</span><span class="nutri-val">${m.kcal} kcal</span></div>`);
+      if (m.protein !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Eiweiß</span><span class="nutri-val">${m.protein} g</span></div>`);
+      if (m.carbs !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Kohlenhydrate</span><span class="nutri-val">${m.carbs} g</span></div>`);
+      if (m.fat !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Fett</span><span class="nutri-val">${m.fat} g</span></div>`);
+      if (m.fiber !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Ballaststoffe</span><span class="nutri-val">${m.fiber} g</span></div>`);
+      document.getElementById("nutritionRow").innerHTML = cells.join("");
     }
 
     function encodeBase64Url(obj) {
