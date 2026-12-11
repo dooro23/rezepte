@@ -455,7 +455,7 @@
 
         el.innerHTML = `
           <div class="step-top" id="s-top-${num}" role="button" tabindex="0" aria-pressed="${isDone}">
-            <div class="step-heading"><span class="step-index">${String(num).padStart(2, "0")}</span><h3 class="step-name">${esc(step.title)}</h3></div>
+            <div class="step-heading"><span class="step-index">${num}</span><h3 class="step-name">${esc(step.title)}</h3></div>
             <span class="step-check" title="${isDone ? "Schritt wieder öffnen" : "Schritt erledigt"}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </span>
