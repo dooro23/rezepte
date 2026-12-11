@@ -1,7 +1,7 @@
 {
   "title": "One-Pan-Ofentomaten mit Feta, Brokkoli & Sauerteig-Croutons",
-  "titleDisplay": "One-Pan-Ofentomaten mit <em>Feta &amp; Sauerteig-Croutons</em>",
-  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln, Knoblauch und Brokkoli in kräftiger Tomatensauce mit geschmolzenem Feta – serviert mit Reis und kross gerösteten Sauerteig-Croutons.",
+  "titleDisplay": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons",
+  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln und Knoblauch, geschmort mit Feta und bissfestem Brokkoli in würziger Tomatensauce – serviert mit Reis und krossen Sauerteig-Croutons.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -65,7 +65,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "TK-Röschen",
-      "prep": "kurz angetaut und auf Küchenpapier trocken getupft"
+      "prep": "kurz unter warmem Wasser angetaut und gut abgetropft (erst in Phase 2)"
     },
     {
       "id": "knoblauch",
@@ -168,7 +168,7 @@
   "steps": [
     {
       "num": 1,
-      "title": "Gemüse vorrösten",
+      "title": "Tomaten & Zwiebeln rösten",
       "timerSec": 900,
       "chips": [
         {
@@ -187,11 +187,6 @@
           "unit": "g"
         },
         {
-          "label": "Brokkoli",
-          "qty": 300,
-          "unit": "g"
-        },
-        {
           "label": "Knoblauch",
           "qty": 3,
           "unit": "Zehen"
@@ -207,16 +202,21 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen und parallel den Reis nach Packungsanleitung garen. Halbierte Roma-Tomaten, geviertelte Zwiebeln, trocken getupften Brokkoli und Knoblauch in eine große Auflaufform geben. Tomatenmark in kleinen Klecksen dazwischensetzen, mit {3:EL} Olivenöl beträufeln und mit Salz, Pfeffer und 1 Prise Zucker würzen. 15 Minuten rösten, bis das Tomatenmark dunkelt und die Tomaten leicht schrumpeln."
+      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen und parallel den Reis nach Packungsanleitung garen. Halbierte Roma-Tomaten, geviertelte Zwiebeln und Knoblauch in eine große Auflaufform geben. Tomatenmark in kleinen Klecksen dazwischensetzen, mit {3:EL} Olivenöl beträufeln und mit Salz, Pfeffer und 1 Prise Zucker würzen. 15 Minuten rösten, bis das Tomatenmark dunkelt und die Tomaten leicht schrumpeln."
     },
     {
       "num": 2,
-      "title": "Sauce & Feta",
+      "title": "Sauce, Brokkoli & Feta",
       "timerSec": 900,
       "chips": [
         {
           "label": "passierte Tomaten",
           "qty": 450,
+          "unit": "g"
+        },
+        {
+          "label": "Brokkoli",
+          "qty": 300,
           "unit": "g"
         },
         {
@@ -245,7 +245,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Formboden lösen. Den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
+      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
     },
     {
       "num": 3,

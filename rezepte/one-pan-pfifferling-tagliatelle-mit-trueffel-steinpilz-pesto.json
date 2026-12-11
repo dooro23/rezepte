@@ -48,7 +48,7 @@
       "bringName": "TK-Pfifferlinge",
       "qty": 350,
       "unit": "g",
-      "bringNote": "tiefgekühlt",
+      "bringNote": "tiefgekühlt (alternativ braune Champignons)",
       "prep": "direkt gefroren verwenden"
     },
     {
@@ -204,7 +204,7 @@
       "title": "Offen fertig garen",
       "timerSec": 420,
       "chips": [],
-      "text": "Die Abdeckung abnehmen und die angeweichten Tagliatelle mit zwei Gabeln gründlich auseinanderziehen und mit den Pilzen vermengen. Offen weitere 6 bis 8 Minuten backen, bis die Bandnudeln bissfest sind und am Formboden nur noch eine kleine Menge sämiger Sud steht."
+      "text": "Die Abdeckung abnehmen und die angeweichten Tagliatelle mit zwei Gabeln gründlich auseinanderziehen und mit den Pilzen vermengen. Offen weitere 6 bis 8 Minuten backen, bis die Bandnudeln bissfest sind und am Formboden noch ein wenig sämiger Sud steht (falls die Pasta zu trocken wirkt, schluckweise heißes Wasser nachgießen)."
     },
     {
       "num": 4,
@@ -252,7 +252,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen. Sofort zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unter die heißen Nudeln rühren und 1 bis 2 Minuten ziehen lassen, bis eine glänzende Sauce entsteht. Für den Beilagensalat Honig mit dem restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
+      "text": "Die Form aus dem Ofen nehmen und 2 Minuten leicht abkühlen lassen, damit die saure Sahne nicht ausflockt. Dann zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
     }
   ]
 }

@@ -9,7 +9,7 @@
     "Geflügel"
   ],
   "prepMin": 20,
-  "cookMin": 27,
+  "cookMin": 30,
   "servings": 3,
   "equipment": "Großes Backblech mit Backpapier",
   "date": "2026-05-17",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Backzeit",
-      "value": "27 Min. (200 °C O/U)"
+      "value": "30 Min. (200 °C O/U)"
     },
     {
       "label": "Geschirr",
@@ -41,7 +41,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "",
-      "prep": "in mundgerechte Stücke geschnitten"
+      "prep": "in kleine, flache Stücke (ca. 2 cm) geschnitten, damit sie im Ofen sicher durchgaren"
     },
     {
       "id": "spargelspitzen",
@@ -155,8 +155,8 @@
       "n": "Koriander",
       "qty": 0.5,
       "unit": "Bund",
-      "bringNote": "frisch",
-      "prep": "grob gehackt"
+      "bringNote": "frisch (oder Petersilie)",
+      "prep": "grob gehackt (alternativ glatte Petersilie)"
     },
     {
       "id": "zitronensaft",
@@ -237,8 +237,8 @@
     {
       "num": 2,
       "title": "Hähnchen & Parmesan",
-      "timerSec": 720,
-      "chimeAtSec": 360,
+      "timerSec": 900,
+      "chimeAtSec": 420,
       "chips": [
         {
           "label": "Hähnchenbrust",
@@ -256,7 +256,7 @@
           "unit": "g"
         }
       ],
-      "text": "Das Blech kurz herausnehmen, marinierte Hähnchenstücke und Spargelspitzen unter das heiße Gemüse heben und 6 Minuten backen. Beim Signalton den geriebenen Parmesan darüberstreuen und weitere 6 Minuten fertig garen, bis das Hähnchen durchgegart und der Parmesan goldgelb gebräunt ist."
+      "text": "Das Blech kurz herausnehmen, die kleinen Hähnchenstücke und Spargelspitzen flach und gut verteilt auf das heiße Gemüse legen und 8 Minuten backen. Beim Signalton den geriebenen Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern vollständig durchgegart ist und der Parmesan goldgelb bräunt."
     },
     {
       "num": 3,

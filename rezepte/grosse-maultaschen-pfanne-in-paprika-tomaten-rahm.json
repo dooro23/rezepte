@@ -1,7 +1,7 @@
 {
   "title": "Große Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
   "titleDisplay": "Große <em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
-  "summary": "Kross angebratene Protein-Maultaschen und Nürnberger Rostbratwürstchen mit braunen Champignons, Edamame und einer cremigen Joghurt-Tomaten-Rahmsauce.",
+  "summary": "Kross angebratene Maultaschen und Nürnberger Rostbratwürstchen mit braunen Champignons, Edamame und einer cremigen Joghurt-Tomaten-Rahmsauce.",
   "categories": [
     "Pfanne",
     "One-Pot",
@@ -37,12 +37,11 @@
   "ingredients": [
     {
       "id": "maultaschen",
-      "n": "Protein-Maultaschen",
-      "bringName": "Maultaschen",
+      "n": "Maultaschen",
       "qty": 600,
       "unit": "g",
-      "bringNote": "2 Packungen (z. B. Bürger Protein)",
-      "prep": "in ca. 1,5 cm dicke Scheiben geschnitten"
+      "bringNote": "2 Packungen (klassisch oder Protein)",
+      "prep": "klassisch oder Protein-Variante, in ca. 1,5 cm dicke Scheiben geschnitten"
     },
     {
       "id": "nuernberger",
@@ -87,12 +86,11 @@
     },
     {
       "id": "tomatenmark",
-      "n": "Tomatenmark mit Paprika",
-      "bringName": "Tomatenmark",
+      "n": "Tomatenmark",
       "qty": 4,
       "unit": "EL",
-      "bringNote": "alternativ klassisches Tomatenmark",
-      "prep": ""
+      "bringNote": "mit Paprika oder klassisch",
+      "prep": "gern mit Paprika – bei klassischem Tomatenmark {1:TL} Paprikapulver edelsüß ergänzen"
     },
     {
       "id": "bruehe",
@@ -161,7 +159,7 @@
           "unit": "g"
         },
         {
-          "label": "Protein-Maultaschen",
+          "label": "Maultaschen",
           "qty": 600,
           "unit": "g"
         }

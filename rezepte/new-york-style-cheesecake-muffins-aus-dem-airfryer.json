@@ -10,11 +10,11 @@
   ],
   "prepMin": 10,
   "cookMin": 20,
-  "servings": 8,
+  "servings": 10,
   "unitSingular": "Muffin",
   "unitPlural": "Muffins",
   "unitShort": "Muffins",
-  "equipment": "Airfryer & große Silikon-Muffinformen",
+  "equipment": "Airfryer & Silikon-Muffinformen",
   "date": "2026-11-07",
   "specs": [
     {
@@ -31,15 +31,15 @@
     },
     {
       "label": "Ausbeute",
-      "value": "8 Muffins",
+      "value": "10 Muffins",
       "scaleWithPortions": true
     }
   ],
   "macros": {
-    "kcal": 185,
-    "protein": 11,
-    "carbs": 9,
-    "fat": 11,
+    "kcal": 160,
+    "protein": 9,
+    "carbs": 7,
+    "fat": 9,
     "fiber": 0
   },
   "ingredients": [
@@ -142,7 +142,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Große Silikon-Muffinformen dünn einfetten oder mit Backpapierstreifen auslegen. Griechischen Joghurt, Frischkäse, saure Sahne, Süße, Zitronensaft und Salz mit einem Schneebesen ruhig glatt rühren, ohne unnötig Luft einzuschlagen."
+      "text": "10 bis 12 normale Silikon-Muffinförmchen (oder 8 große XL-Förmchen) dünn einfetten. Griechischen Joghurt, Frischkäse, saure Sahne, Süße, Zitronensaft und Salz mit einem Schneebesen ruhig glatt rühren, ohne unnötig Luft einzuschlagen."
     },
     {
       "num": 2,
@@ -160,14 +160,14 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das Vanillepuddingpulver auf die Creme sieben und klumpenfrei unterrühren. Die Eier nacheinander zugeben und jeweils nur so kurz verrühren, bis sie sich gerade verbunden haben. Die Masse zu drei Vierteln in die Förmchen füllen."
+      "text": "Das Vanillepuddingpulver auf die Creme sieben und klumpenfrei unterrühren. Die Eier nacheinander zugeben und jeweils nur so kurz verrühren, bis sie sich gerade verbunden haben. Die Förmchen maximal zu drei Vierteln füllen, damit beim Backen nichts überläuft."
     },
     {
       "num": 3,
       "title": "Sanft backen",
       "timerSec": 1200,
       "chips": [],
-      "text": "Den Airfryer auf 160 °C vorheizen und die Muffins 18 bis 22 Minuten backen. Sie sind fertig, wenn die Ränder gestockt sind, die Mitte beim vorsichtigen Rütteln an der Schublade aber noch leicht wie Pudding nachschwingt."
+      "text": "Den Airfryer auf 160 °C vorheizen und die Muffins (je nach Korbgröße in zwei Durchgängen) 18 bis 22 Minuten backen. Sie sind fertig, wenn die Ränder gestockt sind, die Mitte beim vorsichtigen Rütteln aber noch leicht wie Pudding nachschwingt."
     },
     {
       "num": 4,

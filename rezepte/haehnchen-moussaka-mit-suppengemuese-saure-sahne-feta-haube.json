@@ -1,7 +1,7 @@
 {
   "title": "Hähnchen-Moussaka mit Suppengemüse & Saure-Sahne-Feta-Haube",
   "titleDisplay": "<em>Hähnchen-Moussaka</em> mit Saure-Sahne-Feta-Haube",
-  "summary": "Vorgeröstete Auberginenscheiben, geschichtet mit einem würzigen Hähnchenhack-Suppengemüse-Sugo mit feiner Zimtnote und überbacken unter einer cremigen Haube aus saurer Sahne und Feta.",
+  "summary": "Vorgeröstete Auberginenscheiben, geschichtet mit einem würzigen Hähnchenhack-Suppengemüse-Sugo mit feiner Zimtnote und überbacken unter einer gebundenen Haube aus saurer Sahne, Ei und Feta.",
   "categories": [
     "Ofen",
     "Airfryer",
@@ -28,10 +28,10 @@
     }
   ],
   "macros": {
-    "kcal": 445,
-    "protein": 44,
+    "kcal": 470,
+    "protein": 46,
     "carbs": 14,
-    "fat": 23,
+    "fat": 25,
     "fiber": 6
   },
   "ingredients": [
@@ -90,7 +90,17 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Becher",
-      "prep": ""
+      "prep": "für die Haube"
+    },
+    {
+      "id": "ei",
+      "n": "Ei (Größe M)|Eier (Größe M)",
+      "bringName": "Eier",
+      "qty": 1,
+      "unit": "Stück",
+      "minOne": true,
+      "bringNote": "Größe M",
+      "prep": "bindet die saure Sahne beim Überbacken, damit nichts ausflockt"
     },
     {
       "id": "feta",
@@ -143,7 +153,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier trocken tupfen, dünn mit Olivenöl bepinseln und im Airfryer bei 180 °C für 10 bis 12 Minuten goldbraun vorrösten."
+      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier trocken tupfen, dünn mit Olivenöl bepinseln und im Airfryer bei 180 °C (oder auf dem Backblech bei 200 °C) für 10 bis 12 Minuten goldbraun vorrösten."
     },
     {
       "num": 2,
@@ -199,12 +209,18 @@
           "unit": "g"
         },
         {
+          "label": "Ei|Eier",
+          "qty": 1,
+          "unit": "Stück",
+          "minOne": true
+        },
+        {
           "label": "Feta",
           "qty": 150,
           "unit": "g"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Saure Sahne mit zwei Dritteln des zerbröselten Fetas ({100:g}) und Pfeffer glatt rühren. In einer Auflaufform abwechselnd Auberginenscheiben und Hack-Sugo schichten, die Saure-Sahne-Creme aufstreichen, den restlichen Feta ({50:g}) darüberbröseln und 18 bis 20 Minuten backen, bis die Haube goldbraun gebräunt ist."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Saure Sahne, Ei, zwei Drittel des zerbröselten Fetas ({100:g}) und Pfeffer mit dem Schneebesen glatt verrühren. In einer Auflaufform abwechselnd Auberginenscheiben und Hack-Sugo schichten, den Guss gleichmäßig aufstreichen, den restlichen Feta ({50:g}) darüberbröseln und 18 bis 20 Minuten backen, bis die Haube fest gestockt und goldbraun gebräunt ist."
     }
   ]
 }

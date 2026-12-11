@@ -1,0 +1,233 @@
+{
+  "title": "Mediterrane Airfryer-Bowl mit Röstkichererbsen & Joghurt",
+  "titleDisplay": "Mediterrane Airfryer-Bowl mit <em>Röstkichererbsen</em> &amp; Joghurt",
+  "summary": "Im Airfryer trocken-knusprig geröstete Paprika-Kichererbsen und warme Zucchini-Halbmonde, angerichtet mit kalter Gurke, Kalamata-Oliven, Thunfisch und Zitronen-Kräuter-Joghurt.",
+  "categories": [
+    "Airfryer",
+    "Schnell",
+    "High-Protein",
+    "Glutenfrei",
+    "Fisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 20,
+  "servings": 2,
+  "equipment": "Airfryer (1 oder 2 Kammern)",
+  "date": "2026-12-10",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Röstzeit",
+      "value": "ca. 15–20 Min. (Airfryer)"
+    },
+    {
+      "label": "Charakter",
+      "value": "Warm-knusprig & kalt-cremig"
+    }
+  ],
+  "macros": {
+    "kcal": 515,
+    "protein": 51,
+    "carbs": 29,
+    "fat": 22,
+    "fiber": 10
+  },
+  "ingredients": [
+    {
+      "id": "kichererbsen",
+      "n": "Kichererbsen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "abgespült und auf Küchenpapier sehr gründlich trocken gerubbelt"
+    },
+    {
+      "id": "thunfisch",
+      "n": "Thunfisch",
+      "qty": 280,
+      "unit": "g",
+      "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
+      "prep": "gut abgetropft und grob zerpflückt"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "ca. 2 kleine",
+      "prep": "längs halbiert und in ca. 1 cm dicke Halbmonde geschnitten"
+    },
+    {
+      "id": "gurke",
+      "n": "Salatgurke",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "ca. 0,5 bis 1 Stück",
+      "prep": "kalt, in mundgerechte Würfel geschnitten"
+    },
+    {
+      "id": "oliven",
+      "n": "Kalamata-Oliven",
+      "qty": 60,
+      "unit": "g",
+      "bringNote": "entsteint",
+      "prep": "entsteint und halbiert"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "kalt aus dem Kühlschrank"
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch gepresst",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 1,
+      "unit": "Zehe",
+      "bringNote": "",
+      "prep": "fein gepresst"
+    },
+    {
+      "id": "dill",
+      "n": "Dill oder Petersilie",
+      "bringName": "Dill",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "frisch gehackt"
+    },
+    {
+      "id": "paprika",
+      "n": "Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "geräuchert oder edelsüß",
+      "prep": "geräuchert oder edelsüß, optional 1 Prise Kreuzkümmel"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "aufgeteilt: {1:EL} Zucchini + {1:EL} Kichererbsen"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Zucchini rösten",
+      "timerSec": 540,
+      "chips": [
+        {
+          "label": "Zucchini",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Zucchini-Halbmonde ungesalzen mit {1:EL} Olivenöl mischen und im Airfryer bei 190 °C für 8 bis 9 Minuten rösten, bis sie weich sind und leichte Röstkanten zeigen (bei einem Dual-Kammer-Airfryer parallel zu Schritt 2 in Kammer 2 garen). Erst nach dem Rösten leicht salzen und in tiefen Tellern bereitlegen."
+    },
+    {
+      "num": 2,
+      "title": "Kichererbsen knusprig rösten",
+      "timerSec": 780,
+      "chimeAtSec": 390,
+      "chips": [
+        {
+          "label": "Kichererbsen",
+          "qty": 240,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die abgespülten Kichererbsen auf Küchenpapier sorgfältig trocken rubbeln und separat ohne feuchtes Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach der Hälfte beim Signalton kräftig schütteln), bis sie beim Schütteln hörbar rascheln."
+    },
+    {
+      "num": 3,
+      "title": "Joghurt-Dressing",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe"
+        },
+        {
+          "label": "Dill / Petersilie",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Während die Kichererbsen rösten, die kalte Salatgurke würfeln und die Oliven halbieren. Kalten griechischen Joghurt mit Zitronensaft, gepresstem Knoblauch, gehackten Kräutern, Salz, Pfeffer und 1 bis 2 EL kaltem Wasser zu einem glatten, löffelfähigen Dressing verrühren."
+    },
+    {
+      "num": 4,
+      "title": "Anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Thunfisch",
+          "qty": 280,
+          "unit": "g"
+        },
+        {
+          "label": "Salatgurke",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Kalamata-Oliven",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "text": "Kalte Gurkenwürfel, zerpflückten Thunfisch und Kalamata-Oliven neben die warmen Röstzucchini setzen. Mit dem kalten Joghurt-Dressing beträufeln und erst ganz zum Schluss die heißen, knusprigen Röstkichererbsen darüberstreuen."
+    }
+  ]
+}

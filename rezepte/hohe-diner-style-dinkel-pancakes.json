@@ -42,9 +42,9 @@
     }
   ],
   "macros": {
-    "kcal": 500,
+    "kcal": 505,
     "protein": 28,
-    "carbs": 74,
+    "carbs": 75,
     "fat": 15,
     "fiber": 4
   },
@@ -75,10 +75,16 @@
       "id": "milch",
       "n": "Milch oder Hafermilch",
       "bringName": "Hafermilch",
-      "qty": 60,
+      "qty": 90,
       "unit": "ml",
       "bringNote": "oder Mandel-/Kuhmilch",
-      "prep": "bei flüssiger Süße auf {50:ml} reduzieren"
+      "prep": "bei griechischem Joghurt oder flüssiger Süße auf {70:ml} reduzieren",
+      "byMode": {
+        "alt": {
+          "qty": 70,
+          "prep": "bei flüssiger Süße auf {60:ml} reduzieren"
+        }
+      }
     },
     {
       "id": "rapsoel",
@@ -157,7 +163,7 @@
         },
         {
           "label": "Milch",
-          "qty": 60,
+          "qty": 90,
           "unit": "ml"
         },
         {
@@ -187,7 +193,7 @@
             },
             {
               "label": "Milch",
-              "qty": 60,
+              "qty": 70,
               "unit": "ml"
             },
             {
@@ -226,7 +232,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Dinkelmehl, Backpulver, Natron, Vanille und 1 Prise Salz separat mischen. Zur flüssigen Basis geben und mit einem Teigschaber nur 10 bis 15 Sekunden locker unterheben – kleine Mehlklümpchen dürfen bleiben, damit das Gluten nicht zäh wird. Den Teig 15 Minuten ruhen lassen, bis sichtbare Luftbläschen entstehen."
+      "text": "Dinkelmehl, Backpulver, Natron, Vanille und 1 Prise Salz separat mischen. Zur flüssigen Basis geben und mit einem Teigschaber nur 10 bis 15 Sekunden locker unterheben – kleine Mehlklümpchen dürfen bleiben. Der Teig sollte schwer und dickflüssig vom Löffel reißen (bei sehr festem Skyr einfach 2 bis 3 EL Milch extra unterheben). 15 Minuten ruhen lassen, bis sichtbare Luftbläschen entstehen."
     },
     {
       "num": 3,
@@ -239,7 +245,7 @@
           "unit": "g"
         }
       ],
-      "text": "Eine beschichtete Pfanne auf mittlere Hitze erwärmen und dünn mit Butter auswischen. Pro Pancake 2 große Löffel des dicklichen Teigs hoch aufsetzen, ohne ihn flachzustreichen. Sofort den Deckel auflegen und 3 bis 4 Minuten backen, bis Bläschen an der Oberfläche aufsteigen und die Ränder matt werden. Vorsichtig wenden und ohne Deckel weitere 2 Minuten goldbraun fertig backen."
+      "text": "Eine beschichtete Pfanne auf mittlere Hitze erwärmen und dünn mit Butter auswischen. Pro Pancake 2 große Löffel Teig hoch aufsetzen, ohne ihn glattzustreichen. Sofort den Deckel auflegen und 3 bis 4 Minuten backen, bis Blasen an der Oberfläche aufsteigen und die Ränder matt werden. Vorsichtig wenden und ohne Deckel weitere 2 Minuten goldbraun fertig backen."
     }
   ]
 }

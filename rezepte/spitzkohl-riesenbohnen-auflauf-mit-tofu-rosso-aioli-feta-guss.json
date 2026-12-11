@@ -1,7 +1,7 @@
 {
   "title": "Spitzkohl-Riesenbohnen-Auflauf mit Tofu Rosso & Aioli-Feta-Guss",
   "titleDisplay": "Spitzkohl-Riesenbohnen-Auflauf mit <em>Aioli-Feta-Guss</em>",
-  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, Tofu Rosso und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
+  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, würzigem Tofu und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -94,11 +94,12 @@
     },
     {
       "id": "tofu_rosso",
-      "n": "Tofu Rosso",
+      "n": "Tofu Rosso oder Räuchertofu",
+      "bringName": "Tofu Rosso",
       "qty": 200,
       "unit": "g",
-      "bringNote": "1 Packung",
-      "prep": "mit den Händen in grobe Brocken gerissen"
+      "bringNote": "1 Packung (oder Räuchertofu / Halloumi)",
+      "prep": "mit den Händen in grobe Brocken gerissen (alternativ Räuchertofu oder gewürfelter Halloumi)"
     },
     {
       "id": "joghurt",
@@ -259,7 +260,7 @@
           "unit": "Stück"
         },
         {
-          "label": "Tofu Rosso",
+          "label": "Tofu",
           "qty": 200,
           "unit": "g"
         },
@@ -269,7 +270,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen. Die abgespülten Riesenbohnen, die geviertelten Strauchtomaten und die gerissenen Tofu-Rosso-Brocken zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
+      "text": "Die Form aus dem Ofen nehmen. Die abgespülten Riesenbohnen, die geviertelten Strauchtomaten und die gerissenen Tofubrocken zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
     },
     {
       "num": 4,
