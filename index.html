@@ -209,14 +209,16 @@
       const titleHtml = r.titleDisplay || esc(r.title);
       const perUnit = r.unitSingular || "Portion";
 
-      const line1 = [];
-      if (r.totalMin) line1.push(`<strong>ca. ${roundTo5(r.totalMin)} Min.</strong>`);
-      if (r.kcal) line1.push(`<span>${r.kcal} kcal / ${esc(perUnit)}</span>`);
-
-      const line2 = [];
-      if (r.protein !== undefined && r.kcal) line2.push(`<span>${r.protein} g Eiweiß</span>`);
-      if (r.carbs !== undefined && r.kcal) line2.push(`<span>${r.carbs} g KH</span>`);
-      if (r.fat !== undefined && r.kcal) line2.push(`<span>${r.fat} g Fett</span>`);
+      const cells = [];
+      if (r.totalMin) {
+        cells.push(`<div class="stat-cell"><span class="stat-lbl">Zeit</span><span class="stat-val is-primary">ca. ${roundTo5(r.totalMin)} Min.</span></div>`);
+      }
+      if (r.kcal) {
+        cells.push(`<div class="stat-cell"><span class="stat-lbl">Pro ${esc(perUnit)}</span><span class="stat-val">${r.kcal} kcal</span></div>`);
+        cells.push(`<div class="stat-cell"><span class="stat-lbl">Eiweiß</span><span class="stat-val">${r.protein} g</span></div>`);
+        cells.push(`<div class="stat-cell"><span class="stat-lbl">KH</span><span class="stat-val">${r.carbs} g</span></div>`);
+        cells.push(`<div class="stat-cell"><span class="stat-lbl">Fett</span><span class="stat-val">${r.fat} g</span></div>`);
+      }
 
       return `
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
@@ -226,10 +228,7 @@
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
           </div>
           <div class="card-stats">
-            <div class="stat-stack">
-              <div class="stat-main">${line1.join('<span class="stat-dot">·</span>') || "<span>Rezept öffnen</span>"}</div>
-              ${line2.length ? `<div class="stat-macros">${line2.join('<span class="stat-dot">·</span>')}</div>` : ""}
-            </div>
+            <div class="stat-grid">${cells.join("")}</div>
             <span class="arrow-circle">→</span>
           </div>
         </a>`;
