@@ -12,6 +12,8 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
+const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E" />`;
+
 const TITLE_OVERRIDES = {
   "feta-cevapcici": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
   "feta-cevapcici-airfryer": "<em>Feta-Cevapcici</em> mit Skyr aus dem Airfryer",
@@ -27,9 +29,9 @@ const TITLE_OVERRIDES = {
   "ofentomaten-feta-brokkoli-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
 };
 
-// Klassische, warme Editorial-Schriften statt Standard-KI-Optik (lokal gespeichert)
+// Fraunces (markante Kochbuch-Serife) + Plus Jakarta Sans (satt & scharf auf allen Bildschirmen)
 const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap";
 
 let fontsReady = false;
 try {
@@ -65,8 +67,8 @@ function finalizeHtmlAssets(html, fontsHref) {
     .replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, "")
     .replace(/<link[^>]*fonts\.gstatic\.com[^>]*>\s*/gi, "")
     .replace(/style\.css(?:\?v=\d+)?/g, `style.css?v=${BUILD_VER}`);
-  if (fontsReady) out = out.replace(/<\/head>/i, `  <link rel="stylesheet" href="${fontsHref}?v=${BUILD_VER}" />\n</head>`);
-  return out;
+  const inject = [FAVICON_TAG, fontsReady ? `  <link rel="stylesheet" href="${fontsHref}?v=${BUILD_VER}" />` : ""].filter(Boolean).join("\n");
+  return out.replace(/<\/head>/i, `${inject}\n</head>`);
 }
 
 if (fs.existsSync(path.join(ROOT, "style.css"))) {
