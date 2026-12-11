@@ -49,7 +49,7 @@
     "fiber": 9
   },
   "clubNotes": [
-    "Im Pfannen-Modus braten die Champignons direkt im würzigen Bratensatz der Nürnberger – das spart Abwasch und zusätzliches Öl.",
+    "Wer die Würstchen direkt in der Pfanne brät, röstet die Champignons anschließend einfach im selben Bratensatz – das spart Abwasch und zusätzliches Öl.",
     "Mit Geflügel-Rostbratwürstchen statt klassischer Nürnberger sinkt der Fettgehalt um rund 12 g pro Teller, ohne dass der herzhafte Charakter verloren geht."
   ],
   "ingredients": [
@@ -124,7 +124,12 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "für die Pfanne (im Pfannen-Modus reicht oft schon das Würstchenfett)"
+      "prep": "für die Pfanne",
+      "byMode": {
+        "pan": {
+          "prep": "bei Bedarf für die Pfanne (oft reicht schon das Würstchenfett)"
+        }
+      }
     },
     {
       "id": "gewuerze",
