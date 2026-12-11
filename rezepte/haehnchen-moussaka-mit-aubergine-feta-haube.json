@@ -51,7 +51,7 @@
     "fiber": 7
   },
   "clubNotes": [
-    "Da der Backofen fürs Überbacken ohnehin laufen muss, lohnt sich der Backofen-Modus: Einfach die Auberginen auf dem Blech vorrösten und den heißen Ofen danach direkt für die Form anlassen."
+    "Da der Backofen fürs Überbacken ohnehin laufen muss, lassen sich die Auberginen gut direkt auf dem Blech vorrösten – der Ofen bleibt danach einfach für die Form auf Temperatur."
   ],
   "ingredients": [
     {
@@ -262,26 +262,6 @@
       "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Saure Sahne, Ei, zwei Drittel des zerbröselten Fetas ({100:g}) und Pfeffer mit dem Schneebesen glatt verrühren. In einer Auflaufform abwechselnd Auberginenscheiben und Hack-Sugo schichten, den Guss gleichmäßig aufstreichen, den restlichen Feta ({50:g}) darüberbröseln und 18 bis 20 Minuten backen, bis die Haube fest gestockt und goldbraun gebräunt ist.",
       "byMode": {
         "oven": {
-          "title": "Schichten & Backen",
-          "timerSec": 1200,
-          "chips": [
-            {
-              "label": "saure Sahne",
-              "qty": 200,
-              "unit": "g"
-            },
-            {
-              "label": "Ei|Eier",
-              "qty": 1,
-              "unit": "Stück",
-              "minOne": true
-            },
-            {
-              "label": "Feta",
-              "qty": 150,
-              "unit": "g"
-            }
-          ],
           "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Saure Sahne, Ei, zwei Drittel des zerbröselten Fetas ({100:g}) und Pfeffer mit dem Schneebesen glatt verrühren. In einer Auflaufform abwechselnd Auberginenscheiben und Hack-Sugo schichten, den Guss gleichmäßig aufstreichen, den restlichen Feta ({50:g}) darüberbröseln und 18 bis 20 Minuten backen, bis die Haube fest gestockt und goldbraun gebräunt ist."
         }
       }
