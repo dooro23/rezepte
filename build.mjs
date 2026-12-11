@@ -13,24 +13,6 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
-const TITLE_OVERRIDES = {
-  "feta-cevapcici": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
-  "feta-cevapcici-airfryer": "<em>Feta-Cevapcici</em> mit Skyr aus dem Airfryer",
-  "cottage-cheese-grilled-cheese": "Cottage Cheese <em>Grilled Cheese</em> „Pickle &amp; Crunch“",
-  "loewenkoepfe-spitzkohl": "Hongshao Shizitou — Geschmorte <em>Löwenköpfe</em> auf Spitzkohl",
-  "gnocchi-auflauf-trueffel": "Steinpilz-Trüffel-<em>Gnocchi-Auflauf</em> mit Rinderhack",
-  "indischer-puten-auflauf": "Indischer <em>Puten-Auflauf</em> mit Pak-Choi &amp; Curry-Guss",
-  "indischer-puten-auflauf-mit-pak-choi-curry-guss": "Indischer <em>Puten-Auflauf</em> mit Pak-Choi &amp; Curry-Guss",
-  "spitzkohl-puten-braeter": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "spitzkohl-puten-braeter-mit-ingwer-limette": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "ofengemuese-bifteki-feta": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
-  "mediterranes-ofengemuese-mit-bifteki-baellchen-feta-basmatireis": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
-  "zucchini-tuna-crunch-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
-  "zucchini-parmesan-tuna-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
-  "ofen-kaesspatzen-mit-gruy-re-schmelzzwiebeln": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
-  "one-pan-ofentomaten-mit-feta-brokkoli-sauerteig-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
-};
-
 let centralNotes = {};
 const NOTES_PATH = path.join(ROOT, "notizen.json");
 if (fs.existsSync(NOTES_PATH)) {
@@ -157,7 +139,7 @@ if (fs.existsSync(RECIPES_DIR)) {
     const absImgUrl = matchedImg ? `${SITE_URL}/rezepte/${encodeURIComponent(matchedImg)}` : "";
     const pageUrl = `${SITE_URL}/rezepte/${encodeURIComponent(slug)}`;
 
-    const titleHtml = TITLE_OVERRIDES[slug.toLowerCase()] || data.titleDisplay || escHtml(data.title);
+    const titleHtml = data.titleDisplay || escHtml(data.title);
     const noteText = (typeof centralNotes[slug] === "string" && centralNotes[slug].trim()) || data.note || "";
     const noteHtml = noteText ? `<p class="kitchen-note">${escHtml(noteText)}</p>` : "";
     const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>${noteHtml}`;
@@ -186,7 +168,8 @@ if (fs.existsSync(RECIPES_DIR)) {
       recipeYield: `${data.servings || 4} ${data.unitPlural || "Portionen"}`,
       recipeIngredient: (data.ingredients || []).map((i) => {
         const nm = (i.n || "").includes("|") ? i.n.split("|")[1] : (i.n || "");
-        return i.qty != null ? `${i.qty} ${i.unit || ""} ${nm}`.replace(/\s+/g, " ").trim() : nm;
+        const u = (i.unit || "").includes("|") ? i.unit.split("|")[1] : (i.unit === "Stück" ? "" : (i.unit || ""));
+        return i.qty != null ? `${i.qty} ${u} ${nm}`.replace(/\s+/g, " ").trim() : nm;
       }),
       recipeInstructions: (data.steps || []).map((s) => ({
         "@type": "HowToStep",
