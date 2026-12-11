@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Küchennotizen · Comfort Kitchen Club</title>
+  <script>
+    (function () {
+      const manual = localStorage.getItem("ckc-theme-manual");
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .notes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .notes-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; padding: 8px 14px; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-save-solid:hover { background: var(--btn-hover); }
+    .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 18px 20px; margin-bottom: 14px; }
+    .note-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .note-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+    .note-slug { font-size: 11.5px; color: var(--ink-muted); }
+    .note-input { width: 100%; min-height: 54px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface-warm); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; resize: vertical; outline: none; }
+    .note-input:focus { border-color: var(--accent); background: var(--surface); }
+    .note-status { font-size: 12.5px; color: var(--sage); margin-bottom: 14px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-nav">
+        <span class="back-pill" aria-hidden="true">←</span>
+        <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn compact-m" id="themeToggle">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-narrow">
+    <h1 class="legal-h1">Persönliche <em>Küchennotizen</em></h1>
+
+    <div class="notes-bar">
+      <div class="search-wrap" style="max-width:340px;">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="noteSearch" class="search-input" placeholder="Rezept suchen…" />
+      </div>
+      <div class="notes-actions">
+        <button type="button" class="nav-btn" id="copyBtn">JSON kopieren</button>
+        <button type="button" class="btn-save-solid" id="dlBtn">notizen.json herunterladen</button>
+      </div>
+    </div>
+
+    <div class="note-status" id="statusMsg"></div>
+    <div id="notesList">Lade Rezepte…</div>
+  </div>
+
+  <script>
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
+      else localStorage.setItem("ckc-theme-manual", next);
+      syncThemeUI();
+    });
+
+    let recipes = [];
+    let notes = {};
+
+    function esc(s = "") {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function buildJsonString() {
+      const out = {};
+      const allSlugs = new Set([...recipes.map((r) => r.slug), ...Object.keys(notes)]);
+      [...allSlugs].sort((a, b) => a.localeCompare(b, "de")).forEach((slug) => {
+        out[slug] = (notes[slug] || "").trim();
+      });
+      return JSON.stringify(out, null, 2) + "\n";
+    }
+
+    function renderList() {
+      const q = document.getElementById("noteSearch").value.trim().toLowerCase();
+      const wrap = document.getElementById("notesList");
+      const filtered = recipes.filter((r) => !q || r.title.toLowerCase().includes(q) || r.slug.includes(q));
+      if (!filtered.length) { wrap.innerHTML = "<p>Keine Rezepte gefunden.</p>"; return; }
+
+      wrap.innerHTML = "";
+      filtered.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "note-card";
+        card.innerHTML = `
+          <div class="note-card-head">
+            <span class="note-title">${esc(r.title)}</span>
+            <span class="note-slug">${esc(r.slug)}</span>
+          </div>`;
+        const ta = document.createElement("textarea");
+        ta.className = "note-input";
+        ta.placeholder = "Persönliche Notiz ergänzen (leer lassen = auf Rezeptseite ausgeblendet)…";
+        ta.value = notes[r.slug] || "";
+        ta.addEventListener("input", () => { notes[r.slug] = ta.value; });
+        card.appendChild(ta);
+        wrap.appendChild(card);
+      });
+    }
+
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([buildJsonString()], { type: "application/json" }));
+      a.download = "notizen.json";
+      a.click();
+      document.getElementById("statusMsg").textContent = "notizen.json heruntergeladen – jetzt auf GitHub in den Hauptordner ziehen.";
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildJsonString());
+        document.getElementById("statusMsg").textContent = "In die Zwischenablage kopiert – einfach in notizen.json auf GitHub einfügen ✓";
+      } catch (_) {}
+    });
+
+    document.getElementById("noteSearch").addEventListener("input", renderList);
+
+    Promise.all([
+      fetch(`./recipes.json?v=${Date.now()}`).then((r) => r.json()).catch(() => ({ recipes: [] })),
+      fetch(`./notizen.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    ]).then(([rData, nData]) => {
+      recipes = (rData.recipes || []).sort((a, b) => a.title.localeCompare(b.title, "de"));
+      notes = nData || {};
+      renderList();
+    });
+  </script>
+</body>
+</html>
