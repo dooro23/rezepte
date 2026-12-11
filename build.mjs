@@ -13,22 +13,33 @@ fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_RECIPES, { recursive: true });
 fs.mkdirSync(FONTS_DIR, { recursive: true });
 
-const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E" />`;
-
 const TITLE_OVERRIDES = {
   "feta-cevapcici": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
   "feta-cevapcici-airfryer": "<em>Feta-Cevapcici</em> mit Skyr aus dem Airfryer",
   "cottage-cheese-grilled-cheese": "Cottage Cheese <em>Grilled Cheese</em> „Pickle &amp; Crunch“",
   "loewenkoepfe-spitzkohl": "Hongshao Shizitou — Geschmorte <em>Löwenköpfe</em> auf Spitzkohl",
+  "gnocchi-auflauf-trueffel": "Steinpilz-Trüffel-<em>Gnocchi-Auflauf</em> mit Rinderhack",
   "indischer-puten-auflauf": "Indischer <em>Puten-Auflauf</em> mit Pak-Choi &amp; Curry-Guss",
+  "indischer-puten-auflauf-mit-pak-choi-curry-guss": "Indischer <em>Puten-Auflauf</em> mit Pak-Choi &amp; Curry-Guss",
   "spitzkohl-puten-braeter": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "spitzkohl-puten-braeter-ingwer-limette": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
+  "spitzkohl-puten-braeter-mit-ingwer-limette": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
   "ofengemuese-bifteki-feta": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
+  "mediterranes-ofengemuese-mit-bifteki-baellchen-feta-basmatireis": "Mediterranes Ofengemüse mit <em>Bifteki</em>, Feta &amp; Basmatireis",
   "zucchini-tuna-crunch-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
   "zucchini-parmesan-tuna-wrap": "Zucchini-Parmesan <em>Tuna Crunch</em> Wrap",
-  "ofen-kaesspatzen-schmelzzwiebeln": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
-  "ofentomaten-feta-brokkoli-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
+  "ofen-kaesspatzen-mit-gruy-re-schmelzzwiebeln": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
+  "one-pan-ofentomaten-mit-feta-brokkoli-sauerteig-croutons": "One-Pan-<em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons"
 };
+
+let centralNotes = {};
+const NOTES_PATH = path.join(ROOT, "notizen.json");
+if (fs.existsSync(NOTES_PATH)) {
+  try {
+    centralNotes = JSON.parse(fs.readFileSync(NOTES_PATH, "utf8")) || {};
+  } catch (err) {
+    console.warn("Hinweis: notizen.json hat einen Syntaxfehler und wurde übersprungen:", err.message);
+  }
+}
 
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap";
@@ -66,6 +77,8 @@ function escHtml(str = "") {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E" />`;
+
 function finalizeHtmlAssets(html, fontsHref, extraHead = "") {
   let out = html
     .replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, "")
@@ -79,6 +92,10 @@ if (fs.existsSync(path.join(ROOT, "style.css"))) {
   fs.copyFileSync(path.join(ROOT, "style.css"), path.join(OUT_DIR, "style.css"));
 }
 
+if (fs.existsSync(NOTES_PATH)) {
+  fs.copyFileSync(NOTES_PATH, path.join(OUT_DIR, "notizen.json"));
+}
+
 const HOME_META = [
   `  <link rel="canonical" href="${SITE_URL}/" />`,
   `  <meta name="description" content="Comfort Kitchen Club – Offene Küche: erprobte Alltagsrezepte zum Nachkochen, Umrechnen und Teilen." />`,
@@ -89,7 +106,7 @@ const HOME_META = [
   `  <meta property="og:url" content="${SITE_URL}/" />`
 ].join("\n");
 
-for (const rootPage of ["index.html", "impressum.html"]) {
+for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
   const src = path.join(ROOT, rootPage);
   if (fs.existsSync(src)) {
     const extra = rootPage === "index.html" ? HOME_META : "";
@@ -124,7 +141,6 @@ if (fs.existsSync(RECIPES_DIR)) {
     const fullPath = path.join(RECIPES_DIR, file);
     const slug = file.replace(/\.json$/i, "");
 
-    // Absturzsicher: Ein Tippfehler in einer JSON bricht niemals den ganzen Build ab
     let data;
     try {
       data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
@@ -142,7 +158,8 @@ if (fs.existsSync(RECIPES_DIR)) {
     const pageUrl = `${SITE_URL}/rezepte/${encodeURIComponent(slug)}`;
 
     const titleHtml = TITLE_OVERRIDES[slug.toLowerCase()] || data.titleDisplay || escHtml(data.title);
-    const noteHtml = data.note ? `<p class="kitchen-note">${escHtml(data.note)}</p>` : "";
+    const noteText = (typeof centralNotes[slug] === "string" && centralNotes[slug].trim()) || data.note || "";
+    const noteHtml = noteText ? `<p class="kitchen-note">${escHtml(noteText)}</p>` : "";
     const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>${noteHtml}`;
 
     const headerInner = localImgSrc
@@ -159,7 +176,6 @@ if (fs.existsSync(RECIPES_DIR)) {
     const macros = data.macros || {};
     const pubDate = data.date || stat.mtime.toISOString().slice(0, 10);
 
-    // Google Recipe JSON-LD & WhatsApp Open-Graph Vorschaukarte
     const schemaObj = {
       "@context": "https://schema.org",
       "@type": "Recipe",
@@ -242,7 +258,6 @@ if (fs.existsSync(RECIPES_DIR)) {
 
 fs.writeFileSync(path.join(OUT_DIR, "recipes.json"), JSON.stringify({ updatedAt: new Date().toISOString(), count: recipes.length, recipes }, null, 2), "utf8");
 
-// Automatische Sitemap & robots.txt (ohne impressum.html)
 const sitemapUrls = [
   `  <url><loc>${SITE_URL}/</loc></url>`,
   ...recipes.map((r) => `  <url><loc>${SITE_URL}/rezepte/${encodeURIComponent(r.slug)}</loc><lastmod>${r.date}</lastmod></url>`)
