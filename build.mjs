@@ -42,7 +42,7 @@ try {
       idx++;
       const extMatch = remoteUrl.match(/\.(woff2|woff|ttf)(?:$|\?)/i);
       const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : ".woff2";
-      const localFile = `font-${idx}${ext}`;
+      const localFile = `font-${BUILD_VER}-${idx}${ext}`;
       const fontRes = await fetch(remoteUrl);
       if (!fontRes.ok) throw new Error(`Font-Download fehlgeschlagen: ${remoteUrl}`);
       fs.writeFileSync(path.join(FONTS_DIR, localFile), Buffer.from(await fontRes.arrayBuffer()));
