@@ -407,6 +407,50 @@
       return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => formatHumanQty(Number(q), u));
     }
 
+    /* Automatische 2-Absatz-Gliederung für lange Schritte (schützt deutsche Abkürzungen) */
+    function formatStepParagraphs(rawText = "") {
+      const formatted = formatTokens(rawText).trim();
+      if (!formatted) return "";
+      const explicit = formatted.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+      if (explicit.length > 1) {
+        return explicit.map((p) => `<p class="step-para">${esc(p)}</p>`).join("");
+      }
+      const text = explicit[0];
+      if (text.length < 260) return `<p class="step-para">${esc(text)}</p>`;
+
+      const ABBR = /(?:^|\s)(?:ca|z|B|bzw|Min|Std|Sek|max|mind|evtl|inkl|ggf|Nr|Stk|EL|TL|usw|vgl|Abs|\d+)\.$/i;
+      const sentences = [];
+      let start = 0;
+      const re = /[.!?]\s+(?=[A-ZÄÖÜ0-9„"'(])/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const end = m.index + 1;
+        const candidate = text.slice(start, end);
+        if (ABBR.test(candidate)) continue;
+        sentences.push(candidate.trim());
+        start = m.index + m[0].length;
+      }
+      const tail = text.slice(start).trim();
+      if (tail) sentences.push(tail);
+
+      if (sentences.length < 3) return `<p class="step-para">${esc(text)}</p>`;
+
+      const target = text.length / 2;
+      let bestIdx = -1, bestDiff = Infinity, acc = 0;
+      for (let i = 0; i < sentences.length - 1; i++) {
+        acc += sentences[i].length + 1;
+        const rest = text.length - acc;
+        if (acc < 90 || rest < 90) continue;
+        const diff = Math.abs(acc - target);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      }
+      if (bestIdx === -1) return `<p class="step-para">${esc(text)}</p>`;
+
+      const p1 = sentences.slice(0, bestIdx + 1).join(" ");
+      const p2 = sentences.slice(bestIdx + 1).join(" ");
+      return `<p class="step-para">${esc(p1)}</p><p class="step-para">${esc(p2)}</p>`;
+    }
+
     function renderModes() {
       const wrap = document.getElementById("modeGroup");
       if (!activeMode) { wrap.style.display = "none"; return; }
@@ -588,7 +632,7 @@
             </span>
           </div>
           ${chipsMarkup ? `<div class="chips">${chipsMarkup}</div>` : ""}
-          <p class="step-body">${esc(formatTokens(step.text))}</p>
+          <div class="step-body">${formatStepParagraphs(step.text)}</div>
           ${timerMarkup}
           ${stepPhotoMarkup}`;
         container.appendChild(el);
