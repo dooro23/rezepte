@@ -1,7 +1,7 @@
 {
   "title": "Spitzkohl-Puten-Bräter mit Ingwer & Limette",
   "titleDisplay": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "summary": "Im Ofen geröstete Spitzkohl-Spalten und milde Zwiebeln, geschmort in heißer Ingwer-Hühnerbrühe mit würzig angebratenem Putenhack, Brokkoli und frischer Limette.",
+  "summary": "Im Ofen geröstete Spitzkohl-Spalten und milde Zwiebeln, geschmort in heißer Ingwer-Hühnerbrühe mit würzig angebratenem Putenhack und Brokkoli – serviert mit frischer Limette, Koriander und griechischem Joghurt.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -10,7 +10,7 @@
     "Glutenfrei"
   ],
   "prepMin": 10,
-  "cookMin": 40,
+  "cookMin": 35,
   "servings": 4,
   "equipment": "Bräter mit Deckel & Pfanne",
   "date": "2026-12-11T12:04:00+01:00",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Garzeit",
-      "value": "ca. 40 Min. (200 °C Umluft)"
+      "value": "ca. 35 Min. (200 °C Umluft)"
     },
     {
       "label": "Zubereitung",
@@ -29,13 +29,14 @@
     }
   ],
   "macros": {
-    "kcal": 340,
-    "protein": 33,
-    "carbs": 20,
-    "fat": 13,
+    "kcal": 410,
+    "protein": 37,
+    "carbs": 22,
+    "fat": 18,
     "fiber": 10
   },
   "clubNotes": [
+    "Statt der Limetten passt auch unbehandelte Zitrone (1 Zitrone ersetzt 2 Limetten) für Schale und Saft – das schmeckt etwas milder und fruchtiger. Wer keinen Koriander mag, nimmt stattdessen frische glatte Petersilie.",
     "Entstanden ist das Gericht ursprünglich an einem Feierabend mit wenig Zeit und einer Packung vorgegarter Putenhacksteaks aus dem Kühlschrank – mit frisch angebratenem Putenhack schmeckt der Sud aber spürbar runder.",
     "Kein Bräter mit Deckel zur Hand? Eine große Auflaufform klappt genauso – in Schritt 3 nur wirklich dicht mit Alufolie oder einem umgedrehten Backblech abdecken, sonst verdampft die Brühe, bevor der Spitzkohl weich ist."
   ],
@@ -46,7 +47,7 @@
       "qty": 900,
       "unit": "g",
       "bringNote": "großer Kopf",
-      "prep": "längs durch den Strunk in 8 Spalten geschnitten"
+      "prep": "längs durch den Strunk in 4–6 Spalten geschnitten (je nach Größe)"
     },
     {
       "id": "zwiebeln",
@@ -70,7 +71,7 @@
       "qty": 350,
       "unit": "g",
       "bringNote": "TK-Röschen",
-      "prep": "tiefgekühlte Röschen"
+      "prep": "tiefgekühlte Röschen, unaufgetaut"
     },
     {
       "id": "ingwer",
@@ -83,10 +84,10 @@
     {
       "id": "huehnerbruehe",
       "n": "Hühnerbrühe",
-      "qty": 200,
+      "qty": 250,
       "unit": "ml",
       "bringNote": "",
-      "prep": "heiß"
+      "prep": "heiß und kräftig angerührt"
     },
     {
       "id": "limetten",
@@ -96,6 +97,24 @@
       "unit": "Stück",
       "bringNote": "unbehandelt",
       "prep": "unbehandelt, Schalenabrieb und Saft"
+    },
+    {
+      "id": "koriander",
+      "n": "Frischer Koriander",
+      "bringName": "Koriander",
+      "qty": 1,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "bringName": "Griechischer Joghurt",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": "zum Servieren"
     },
     {
       "id": "oel",
@@ -146,7 +165,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 8 Spalten schneiden, sodass die Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit {1:EL} Öl, wenig Salz und schwarzem Pfeffer vermengen."
+      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 4 bis 6 Spalten schneiden (je nach Größe), sodass die Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit {1:EL} Öl, wenig Salz und schwarzem Pfeffer vermengen."
     },
     {
       "num": 2,
@@ -174,7 +193,7 @@
     {
       "num": 3,
       "title": "Schmoren",
-      "timerSec": 900,
+      "timerSec": 960,
       "chips": [
         {
           "label": "Ingwer",
@@ -183,37 +202,44 @@
         },
         {
           "label": "Hühnerbrühe",
-          "qty": 200,
+          "qty": 250,
           "unit": "ml"
-        }
-      ],
-      "text": "Den geriebenen Ingwer in die heiße Hühnerbrühe einrühren. Das angebratene Putenhack zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und den Deckel aufsetzen. Im geschlossenen Bräter 15 Minuten schmoren. Währenddessen die gefrorenen Brokkoli-Röschen in einem Sieb kurz unter warmem Wasser abspülen und gut abtropfen lassen."
-    },
-    {
-      "num": 4,
-      "title": "Brokkoli mitgaren",
-      "timerSec": 660,
-      "chips": [
+        },
         {
           "label": "Brokkoli",
           "qty": 350,
           "unit": "g"
         }
       ],
-      "text": "Den Deckel abnehmen, die abgetropften Brokkoli-Röschen in die Zwischenräume setzen und mit etwas Sud vom Bräterboden beträufeln. Offen weitere 10 bis 12 Minuten garen, bis der Brokkoli bissfest ist und die Oberfläche leicht gebräunt ist."
+      "text": "Den geriebenen Ingwer in die heiße, kräftig angerührte Hühnerbrühe einrühren. Das angebratene Putenhack zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und die gefrorenen Brokkoli-Röschen unaufgetaut obenauf in die Zwischenräume setzen (nicht in den Sud drücken). Den Deckel aufsetzen und im geschlossenen Bräter 15 bis 18 Minuten schmoren, bis der Spitzkohl bis zum Strunk zart und der Brokkoli bissfest gegart ist. Währenddessen den Koriander grob hacken."
     },
     {
-      "num": 5,
-      "title": "Abschmecken",
+      "num": 4,
+      "title": "Abschmecken & Servieren",
       "timerSec": 0,
       "chips": [
         {
           "label": "Limette|Limetten",
           "qty": 2,
           "unit": "Stück"
+        },
+        {
+          "label": "Frischer Koriander",
+          "qty": 1,
+          "unit": "Bund"
+        },
+        {
+          "label": "Griechischer Joghurt",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Salz & schwarzer Pfeffer",
+          "qty": null,
+          "unit": ""
         }
       ],
-      "text": "Den Bräter aus dem Ofen nehmen. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Vor dem Servieren nach Bedarf mit Salz und Pfeffer abschmecken."
+      "text": "Den Bräter aus dem Ofen nehmen und den Deckel abheben. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Nach Bedarf mit Salz und Pfeffer abschmecken und den gehackten Koriander großzügig darüberstreuen. Den griechischen Joghurt ({200:g}) kalt als Klecks dazu servieren – auf dem Teller lässt er sich direkt mit dem heißen Sud zu einer sämigen Sauce verrühren."
     }
   ]
 }
