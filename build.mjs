@@ -23,47 +23,34 @@ if (fs.existsSync(NOTES_PATH)) {
   }
 }
 
-const UA_HEADER = {
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-};
-
-async function fetchFontCssWithFallback(primaryUrl, fallbackUrl) {
-  let res = await fetch(primaryUrl, { headers: UA_HEADER });
-  if (!res.ok && fallbackUrl) {
-    res = await fetch(fallbackUrl, { headers: UA_HEADER });
-  }
-  if (!res.ok) throw new Error(`CSS-Abruf fehlgeschlagen (${res.status}): ${primaryUrl}`);
-  return res.text();
-}
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap";
 
 let fontsReady = false;
 try {
-  const cssParts = await Promise.all([
-    fetchFontCssWithFallback(
-      "https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,slnt,wght@0..100,0..100,-12..0,300..700&display=swap",
-      "https://fonts.googleapis.com/css2?family=Commissioner:wght@300..700&display=swap"
-    ),
-    fetchFontCssWithFallback(
-      "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap"
-    )
-  ]);
-
-  let cssText = cssParts.join("\n");
-  const urlMatches = [...cssText.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)];
-  const uniqueUrls = [...new Set(urlMatches.map((m) => m[1].replace(/['"]/g, "")))];
-  let idx = 0;
-  for (const remoteUrl of uniqueUrls) {
-    idx++;
-    const extMatch = remoteUrl.match(/\.(woff2|woff|ttf)(?:$|\?)/i);
-    const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : ".woff2";
-    const localFile = `font-${BUILD_VER}-${idx}${ext}`;
-    const fontRes = await fetch(remoteUrl);
-    if (!fontRes.ok) throw new Error(`Font-Download fehlgeschlagen: ${remoteUrl}`);
-    fs.writeFileSync(path.join(FONTS_DIR, localFile), Buffer.from(await fontRes.arrayBuffer()));
-    cssText = cssText.split(remoteUrl).join(`./${localFile}`);
+  const cssRes = await fetch(GOOGLE_FONTS_URL, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    }
+  });
+  if (cssRes.ok) {
+    let cssText = await cssRes.text();
+    const urlMatches = [...cssText.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)];
+    const uniqueUrls = [...new Set(urlMatches.map((m) => m[1].replace(/['"]/g, "")))];
+    let idx = 0;
+    for (const remoteUrl of uniqueUrls) {
+      idx++;
+      const extMatch = remoteUrl.match(/\.(woff2|woff|ttf)(?:$|\?)/i);
+      const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : ".woff2";
+      const localFile = `font-${BUILD_VER}-${idx}${ext}`;
+      const fontRes = await fetch(remoteUrl);
+      if (!fontRes.ok) throw new Error(`Font-Download fehlgeschlagen: ${remoteUrl}`);
+      fs.writeFileSync(path.join(FONTS_DIR, localFile), Buffer.from(await fontRes.arrayBuffer()));
+      cssText = cssText.split(remoteUrl).join(`./${localFile}`);
+    }
+    fs.writeFileSync(path.join(FONTS_DIR, "fonts.css"), cssText, "utf8");
+    fontsReady = true;
   }
-  fs.writeFileSync(path.join(FONTS_DIR, "fonts.css"), cssText, "utf8");
-  fontsReady = true;
 } catch (err) {
   console.warn("Lokale Schriften übersprungen:", err.message);
 }
