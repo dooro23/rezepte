@@ -69,7 +69,7 @@
 
           <div class="ing-toolbar">
             <span id="openCounter"></span>
-            <button type="button" class="text-btn" id="btnReset">Auswahl aufheben</button>
+            <button type="button" class="text-btn" id="btnReset" style="display:none;">Auswahl aufheben</button>
           </div>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="ingProgress"></div>
@@ -144,6 +144,14 @@
     </footer>
   </div>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoansicht">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="Schließen">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Vorheriges Foto" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <img class="lightbox-img" id="lbImg" src="" alt="" />
+    <button type="button" class="lightbox-nav lightbox-next" id="lbNext" aria-label="Nächstes Foto" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    <span class="lightbox-count" id="lbCount" style="display:none;"></span>
+  </div>
+
   <script id="recipe-data" type="application/json">{{RECIPE_JSON}}</script>
   <script>
     const DATA = JSON.parse(document.getElementById("recipe-data").textContent);
@@ -164,6 +172,9 @@
     const doneSteps = new Set();
     const timers = {};
 
+    const GALLERY = Array.isArray(DATA._gallery) ? DATA._gallery : [];
+    const STEP_IMAGES = DATA._stepImages && typeof DATA._stepImages === "object" ? DATA._stepImages : {};
+
     function esc(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -172,6 +183,110 @@
       if (!activeMode || !obj || !obj.byMode || !obj.byMode[activeMode]) return obj;
       const ov = obj.byMode[activeMode];
       return typeof ov === "object" && !Array.isArray(ov) ? { ...obj, ...ov } : { ...obj, value: ov };
+    }
+
+    /* Galerie & Vollbild-Lightbox */
+    const lbEl = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    const lbCount = document.getElementById("lbCount");
+    let lbList = [], lbIdx = 0, lbAlt = "", heroIdx = 0;
+
+    function setHeroSlide(nextIdx) {
+      if (!GALLERY.length) return;
+      heroIdx = (nextIdx + GALLERY.length) % GALLERY.length;
+      const imgEl = document.getElementById("heroGalleryImg");
+      const cntEl = document.getElementById("galleryCount");
+      if (imgEl) imgEl.src = GALLERY[heroIdx];
+      if (cntEl) cntEl.textContent = `${heroIdx + 1} / ${GALLERY.length}`;
+    }
+
+    function updateLightboxView() {
+      if (!lbList.length) return;
+      lbImg.src = lbList[lbIdx];
+      lbImg.alt = lbAlt;
+      const multi = lbList.length > 1;
+      lbPrev.style.display = multi ? "inline-flex" : "none";
+      lbNext.style.display = multi ? "inline-flex" : "none";
+      lbCount.style.display = multi ? "inline-block" : "none";
+      if (multi) lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+      if (lbList === GALLERY) setHeroSlide(lbIdx);
+    }
+
+    function openLightbox(list, startIdx = 0, altText = DATA.title || "") {
+      if (!Array.isArray(list) || !list.length) return;
+      lbList = list;
+      lbIdx = Math.max(0, Math.min(list.length - 1, startIdx));
+      lbAlt = altText;
+      updateLightboxView();
+      lbEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lbEl.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      if (lbList.length <= 1) return;
+      lbIdx = (lbIdx + delta + lbList.length) % lbList.length;
+      updateLightboxView();
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
+    lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lbEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    function attachSwipe(el, onPrev, onNext, onTap) {
+      let sx = 0, sy = 0, swiped = false;
+      el.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        swiped = false;
+      }, { passive: true });
+      el.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          swiped = true;
+          if (dx < 0) onNext(); else onPrev();
+        }
+      }, { passive: true });
+      if (onTap) {
+        el.addEventListener("click", (e) => {
+          if (swiped) { swiped = false; return; }
+          if (e.target.closest("button")) return;
+          onTap();
+        });
+      }
+    }
+
+    attachSwipe(lbEl, () => stepLightbox(-1), () => stepLightbox(1));
+
+    const heroGalleryEl = document.getElementById("heroGallery");
+    if (heroGalleryEl && GALLERY.length) {
+      const gPrev = document.getElementById("galleryPrev");
+      const gNext = document.getElementById("galleryNext");
+      if (gPrev) gPrev.addEventListener("click", (e) => { e.stopPropagation(); setHeroSlide(heroIdx - 1); });
+      if (gNext) gNext.addEventListener("click", (e) => { e.stopPropagation(); setHeroSlide(heroIdx + 1); });
+      attachSwipe(
+        heroGalleryEl,
+        () => { if (GALLERY.length > 1) setHeroSlide(heroIdx - 1); },
+        () => { if (GALLERY.length > 1) setHeroSlide(heroIdx + 1); },
+        () => openLightbox(GALLERY, heroIdx, DATA.title || "")
+      );
     }
 
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -372,6 +487,7 @@
       });
       const openLen = items.length - checked.size;
       document.getElementById("openCounter").textContent = `${openLen} von ${items.length} offen`;
+      document.getElementById("btnReset").style.display = checked.size > 0 ? "inline-block" : "none";
       document.getElementById("ingProgress").style.width = `${items.length ? Math.round((checked.size / items.length) * 100) : 0}%`;
     }
 
@@ -459,6 +575,11 @@
             </div>`;
         }
 
+        const stepImgSrc = STEP_IMAGES[String(num)] || "";
+        const stepPhotoMarkup = stepImgSrc
+          ? `<figure class="step-photo" id="s-photo-${num}"><img src="${esc(stepImgSrc)}" alt="Schritt ${num}: ${esc(step.title)}" loading="lazy" /></figure>`
+          : "";
+
         el.innerHTML = `
           <div class="step-top" id="s-top-${num}" role="button" tabindex="0" aria-pressed="${isDone}">
             <div class="step-heading"><span class="step-index">${num}.</span><h3 class="step-name">${esc(step.title)}</h3></div>
@@ -468,8 +589,15 @@
           </div>
           ${chipsMarkup ? `<div class="chips">${chipsMarkup}</div>` : ""}
           <p class="step-body">${esc(formatTokens(step.text))}</p>
-          ${timerMarkup}`;
+          ${timerMarkup}
+          ${stepPhotoMarkup}`;
         container.appendChild(el);
+
+        if (stepImgSrc) {
+          document.getElementById(`s-photo-${num}`).addEventListener("click", () => {
+            openLightbox([stepImgSrc], 0, `Schritt ${num}: ${step.title}`);
+          });
+        }
 
         const topRow = document.getElementById(`s-top-${num}`);
         const toggleDone = () => {
