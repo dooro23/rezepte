@@ -24,7 +24,7 @@ if (fs.existsSync(NOTES_PATH)) {
 }
 
 const GOOGLE_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..125,300..700;1,62.5..125,300..700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&display=swap";
 
 let fontsReady = false;
 try {
@@ -139,10 +139,6 @@ if (fs.existsSync(RECIPES_DIR)) {
 
     const stat = fs.statSync(fullPath);
 
-    // Automatische Foto-Erkennung:
-    // slug.jpg            -> Titelbild (Karte + Bild 1 im Rezept)
-    // slug-2.jpg, -3.jpg  -> Zusätzliche Galerie-Fotos im Rezept-Header
-    // slug-schritt-2.jpg  -> Optionales Technik-Foto direkt in Schritt 2
     const galleryRe = new RegExp(`^${escRegex(slugLower)}-(\\d+)$`);
     const stepRe = new RegExp(`^${escRegex(slugLower)}-schritt-(\\d+)$`);
 
