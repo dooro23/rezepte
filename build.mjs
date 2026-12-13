@@ -4,6 +4,7 @@ import path from "node:path";
 const SITE_URL = "https://comfortkitchenclub.de";
 const ROOT = process.cwd();
 const RECIPES_DIR = path.join(ROOT, "rezepte");
+const IMAGES_DIR = path.join(RECIPES_DIR, "bilder");
 const OUT_DIR = path.join(ROOT, "_site");
 const OUT_RECIPES = path.join(OUT_DIR, "rezepte");
 const FONTS_DIR = path.join(OUT_DIR, "fonts");
@@ -108,23 +109,39 @@ const TEMPLATE_PATH = path.join(ROOT, "recipe-template.html");
 const recipeTemplate = fs.existsSync(TEMPLATE_PATH) ? fs.readFileSync(TEMPLATE_PATH, "utf8") : "";
 const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const recipes = [];
+let totalImages = 0;
 
 if (fs.existsSync(RECIPES_DIR)) {
   const allEntries = fs.readdirSync(RECIPES_DIR).sort((a, b) => a.localeCompare(b, "de"));
   const imageEntries = [];
+  const seenImageBases = new Set();
 
-  for (const entry of allEntries) {
-    const ext = path.extname(entry).toLowerCase();
-    if (IMAGE_EXTS.has(ext)) {
-      imageEntries.push({ file: entry, base: entry.slice(0, -ext.length).toLowerCase() });
-      fs.copyFileSync(path.join(RECIPES_DIR, entry), path.join(OUT_RECIPES, entry));
+  const collectImagesFromDir = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    const entries = fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, "de"));
+    for (const entry of entries) {
+      const srcPath = path.join(dir, entry);
+      if (!fs.statSync(srcPath).isFile()) continue;
+      const ext = path.extname(entry).toLowerCase();
+      if (!IMAGE_EXTS.has(ext)) continue;
+      const base = entry.slice(0, -ext.length).toLowerCase();
+      if (seenImageBases.has(base)) continue;
+      seenImageBases.add(base);
+      imageEntries.push({ file: entry, base });
+      fs.copyFileSync(srcPath, path.join(OUT_RECIPES, entry));
     }
-  }
+  };
+
+  // Primär aus rezepte/bilder/, Fallback auf rezepte/
+  collectImagesFromDir(IMAGES_DIR);
+  collectImagesFromDir(RECIPES_DIR);
+  totalImages = imageEntries.length;
 
   const jsonFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".json"));
 
   for (const file of jsonFiles) {
     const fullPath = path.join(RECIPES_DIR, file);
+    if (!fs.statSync(fullPath).isFile()) continue;
     const slug = file.replace(/\.json$/i, "");
     const slugLower = slug.toLowerCase();
 
@@ -302,4 +319,4 @@ fs.writeFileSync(
 );
 fs.writeFileSync(path.join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`, "utf8");
 
-console.log(`Fertig: ${recipes.length} Rezept(e) gebaut.`);
+console.log(`Fertig: ${recipes.length} Rezept(e) und ${totalImages} Foto(s) gebaut.`);
