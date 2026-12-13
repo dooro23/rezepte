@@ -59,6 +59,10 @@ function escHtml(str = "") {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function escRegex(str = "") {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E" />`;
 
 function finalizeHtmlAssets(html, fontsHref, extraHead = "") {
@@ -106,22 +110,23 @@ const IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const recipes = [];
 
 if (fs.existsSync(RECIPES_DIR)) {
-  const allEntries = fs.readdirSync(RECIPES_DIR);
-  const imageMap = new Map();
+  const allEntries = fs.readdirSync(RECIPES_DIR).sort((a, b) => a.localeCompare(b, "de"));
+  const imageEntries = [];
 
   for (const entry of allEntries) {
     const ext = path.extname(entry).toLowerCase();
     if (IMAGE_EXTS.has(ext)) {
-      imageMap.set(entry.slice(0, -ext.length).toLowerCase(), entry);
+      imageEntries.push({ file: entry, base: entry.slice(0, -ext.length).toLowerCase() });
       fs.copyFileSync(path.join(RECIPES_DIR, entry), path.join(OUT_RECIPES, entry));
     }
   }
 
-  const jsonFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".json")).sort((a, b) => a.localeCompare(b, "de"));
+  const jsonFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".json"));
 
   for (const file of jsonFiles) {
     const fullPath = path.join(RECIPES_DIR, file);
     const slug = file.replace(/\.json$/i, "");
+    const slugLower = slug.toLowerCase();
 
     let data;
     try {
@@ -133,10 +138,47 @@ if (fs.existsSync(RECIPES_DIR)) {
     }
 
     const stat = fs.statSync(fullPath);
-    const matchedImg = imageMap.get(slug.toLowerCase());
-    const cardImageUrl = matchedImg ? `rezepte/${encodeURIComponent(matchedImg)}` : (data.image || "");
-    const localImgSrc = matchedImg ? `./${encodeURIComponent(matchedImg)}` : (data.image || "");
-    const absImgUrl = matchedImg ? `${SITE_URL}/rezepte/${encodeURIComponent(matchedImg)}` : "";
+
+    // Automatische Foto-Erkennung:
+    // slug.jpg            -> Titelbild (Karte + Bild 1 im Rezept)
+    // slug-2.jpg, -3.jpg  -> Zusätzliche Galerie-Fotos im Rezept-Header
+    // slug-schritt-2.jpg  -> Optionales Technik-Foto direkt in Schritt 2
+    const galleryRe = new RegExp(`^${escRegex(slugLower)}-(\\d+)$`);
+    const stepRe = new RegExp(`^${escRegex(slugLower)}-schritt-(\\d+)$`);
+
+    let primaryFile = "";
+    const extraGalleryMap = new Map();
+    const stepImages = {};
+
+    for (const img of imageEntries) {
+      if (img.base === slugLower && !primaryFile) {
+        primaryFile = img.file;
+        continue;
+      }
+      const gMatch = img.base.match(galleryRe);
+      if (gMatch) {
+        const idx = Number(gMatch[1]);
+        if (idx >= 2 && !extraGalleryMap.has(idx)) extraGalleryMap.set(idx, img.file);
+        continue;
+      }
+      const sMatch = img.base.match(stepRe);
+      if (sMatch) {
+        const stepNum = String(Number(sMatch[1]));
+        if (!stepImages[stepNum]) stepImages[stepNum] = `./${encodeURIComponent(img.file)}`;
+      }
+    }
+
+    const extraFiles = [...extraGalleryMap.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([, f]) => f);
+
+    const heroFiles = [primaryFile, ...extraFiles].filter(Boolean);
+    const heroLocalSrcs = heroFiles.map((f) => `./${encodeURIComponent(f)}`);
+    if (!heroLocalSrcs.length && data.image) heroLocalSrcs.push(data.image);
+
+    const cardImageUrl = primaryFile ? `rezepte/${encodeURIComponent(primaryFile)}` : (data.image || "");
+    const absImgUrls = heroFiles.map((f) => `${SITE_URL}/rezepte/${encodeURIComponent(f)}`);
+    const primaryAbsImg = absImgUrls[0] || "";
     const pageUrl = `${SITE_URL}/rezepte/${encodeURIComponent(slug)}`;
 
     const titleHtml = data.titleDisplay || escHtml(data.title);
@@ -144,8 +186,15 @@ if (fs.existsSync(RECIPES_DIR)) {
     const noteHtml = noteText ? `<p class="kitchen-note">${escHtml(noteText)}</p>` : "";
     const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>${noteHtml}`;
 
-    const headerInner = localImgSrc
-      ? `<div class="header-split"><div class="header-copy">${copyHtml}</div><figure class="hero-photo"><img src="${localImgSrc}" alt="${escHtml(data.title)}" loading="eager" /></figure></div>`
+    let heroFigureHtml = "";
+    if (heroLocalSrcs.length === 1) {
+      heroFigureHtml = `<figure class="hero-photo" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" loading="eager" /></figure>`;
+    } else if (heroLocalSrcs.length > 1) {
+      heroFigureHtml = `<figure class="hero-photo has-gallery" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" loading="eager" /><button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button><button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button><span class="gallery-count" id="galleryCount">1 / ${heroLocalSrcs.length}</span></figure>`;
+    }
+
+    const headerInner = heroFigureHtml
+      ? `<div class="header-split"><div class="header-copy">${copyHtml}</div>${heroFigureHtml}</div>`
       : copyHtml;
 
     const specsHtml = (data.specs || [])
@@ -180,7 +229,7 @@ if (fs.existsSync(RECIPES_DIR)) {
     if (prepMin > 0) schemaObj.prepTime = `PT${prepMin}M`;
     if (cookMin > 0) schemaObj.cookTime = `PT${cookMin}M`;
     if (totalMin > 0) schemaObj.totalTime = `PT${totalMin}M`;
-    if (absImgUrl) schemaObj.image = [absImgUrl];
+    if (absImgUrls.length) schemaObj.image = absImgUrls;
     if (macros.kcal) {
       schemaObj.nutrition = {
         "@type": "NutritionInformation",
@@ -198,17 +247,21 @@ if (fs.existsSync(RECIPES_DIR)) {
       `  <meta property="og:title" content="${escHtml(data.title)}" />`,
       `  <meta property="og:description" content="${escHtml(data.summary || "")}" />`,
       `  <meta property="og:url" content="${pageUrl}" />`,
-      absImgUrl ? `  <meta property="og:image" content="${absImgUrl}" />` : "",
-      `  <meta name="twitter:card" content="${absImgUrl ? "summary_large_image" : "summary"}" />`,
+      primaryAbsImg ? `  <meta property="og:image" content="${primaryAbsImg}" />` : "",
+      `  <meta name="twitter:card" content="${primaryAbsImg ? "summary_large_image" : "summary"}" />`,
       `  <script type="application/ld+json">${JSON.stringify(schemaObj).replace(/<\/script>/gi, "<\\/script>")}</script>`
     ].filter(Boolean).join("\n");
+
+    const pageData = { ...data };
+    if (heroLocalSrcs.length) pageData._gallery = heroLocalSrcs;
+    if (Object.keys(stepImages).length) pageData._stepImages = stepImages;
 
     let pageHtml = recipeTemplate
       .replace("{{PAGE_TITLE}}", escHtml(`${data.title} · Comfort Kitchen Club`))
       .replace("{{META_DESC}}", escHtml(data.summary || ""))
       .replace("{{HEADER_INNER_HTML}}", headerInner)
       .replace("{{SPECS_HTML}}", specsHtml)
-      .replace("{{RECIPE_JSON}}", JSON.stringify(data).replace(/<\/script>/gi, "<\\/script>"));
+      .replace("{{RECIPE_JSON}}", JSON.stringify(pageData).replace(/<\/script>/gi, "<\\/script>"));
 
     pageHtml = finalizeHtmlAssets(pageHtml, "../fonts/fonts.css", socialAndSeo);
     fs.writeFileSync(path.join(OUT_RECIPES, `${slug}.html`), pageHtml, "utf8");
@@ -217,6 +270,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       slug,
       url: `rezepte/${encodeURIComponent(slug + ".html")}`,
       image: cardImageUrl,
+      photoCount: heroLocalSrcs.length,
       title: data.title,
       titleDisplay: titleHtml,
       summary: data.summary || "",
