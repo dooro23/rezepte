@@ -1,0 +1,289 @@
+{
+  "title": "Gefüllte Ofen-Paprika mit Rinderhack & Feta",
+  "titleDisplay": "Gefüllte <em>Ofen-Paprika</em> mit Rinderhack &amp; Feta",
+  "summary": "Längs halbierte Paprika schmoren abgedeckt in einem würzigen Tomatenbett weich und bekommen unter der goldenen Feta-Kruste eine saftige Rinderhack-Basmati-Füllung.",
+  "categories": [
+    "Ofen",
+    "High-Protein",
+    "Glutenfrei",
+    "Fleisch"
+  ],
+  "prepMin": 15,
+  "cookMin": 30,
+  "servings": 2,
+  "equipment": "Ofen · Auflaufform · Pfanne",
+  "date": "2026-12-14",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "30 Min. (200 °C O/U)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Auflaufform · Pfanne"
+    }
+  ],
+  "macros": {
+    "kcal": 690,
+    "protein": 42,
+    "carbs": 58,
+    "fat": 31,
+    "fiber": 7
+  },
+  "clubNotes": [
+    "Durch das Längshalbieren garen die Schoten schneller als mit abgeschnittenem Deckel und bieten doppelt so viel Fläche für den gebackenen Feta.",
+    "Mit fettreduziertem Rinderhack sinken die Kalorien um rund 80 kcal pro Portion, ohne dass die Füllung im Tomatenbett trocken wird.",
+    "Statt Alufolie tut es zum Abdecken genauso ein passendes Backblech oder ein ofenfester Topfdeckel über der Form."
+  ],
+  "ingredients": [
+    {
+      "id": "paprika",
+      "n": "rote Paprika",
+      "bringName": "Rote Paprika (groß)",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "große, bauchige Schoten",
+      "prep": "längs halbiert und entkernt"
+    },
+    {
+      "id": "rinderhack",
+      "n": "Rinderhackfleisch",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "basmati",
+      "n": "Basmati-Reis",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gründlich gewaschen"
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "tomaten",
+      "n": "passierte Tomaten",
+      "bringName": "Passierte Tomaten",
+      "qty": 400,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob zerbröselt"
+    },
+    {
+      "id": "oregano",
+      "n": "getrockneter Oregano",
+      "bringName": "Oregano (getrocknet)",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "paprikapulver",
+      "n": "Paprikapulver edelsüß",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zucker",
+      "n": "Zucker",
+      "qty": 1,
+      "unit": "Prise|Prisen",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "petersilie",
+      "n": "glatte Petersilie",
+      "bringName": "Glatte Petersilie",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "oel",
+      "n": "neutrales Speiseöl",
+      "bringName": "Speiseöl",
+      "qty": 0.5,
+      "unit": "EL",
+      "bringNote": "z. B. Rapsöl",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Ofen & Reis",
+      "timerSec": 600,
+      "chips": [
+        {
+          "label": "Basmati-Reis",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 2,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 10 Minuten auf kleinster Stufe vorgaren – er zieht später im Ofen fertig. Währenddessen die Paprikaschoten längs halbieren und Kerne sowie weiße Trennhäute entfernen."
+    },
+    {
+      "num": 2,
+      "title": "Tomatenbett anrühren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "passierte Tomaten",
+          "qty": 280,
+          "unit": "ml"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "getrockneter Oregano",
+          "qty": 0.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Zucker",
+          "qty": 1,
+          "unit": "Prise|Prisen"
+        }
+      ],
+      "text": "{280:ml} der passierten Tomaten direkt in einer mittelgroßen Auflaufform mit {4:EL} Wasser, {1:Zehe|Zehen} Knoblauch, {0.5:TL} Oregano, {1:Prise|Prisen} Zucker sowie Salz und Pfeffer glattrühren."
+    },
+    {
+      "num": 3,
+      "title": "Füllung braten",
+      "timerSec": 360,
+      "chips": [
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Rinderhackfleisch",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver edelsüß",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "getrockneter Oregano",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "passierte Tomaten",
+          "qty": 120,
+          "unit": "ml"
+        },
+        {
+          "label": "Feta",
+          "qty": 40,
+          "unit": "g"
+        }
+      ],
+      "text": "Das Öl in einer Pfanne erhitzen und das Rinderhackfleisch krümelig braun anbraten. Zwiebeln und die zweite Knoblauchzehe 2 Minuten mitbraten, dann Tomatenmark, Paprikapulver und {1:TL} Oregano kurz anrösten. Die restlichen {120:ml} passierten Tomaten, den vorgegarten Reis und {40:g} Feta unterheben und herzhaft mit Salz und Pfeffer abschmecken."
+    },
+    {
+      "num": 4,
+      "title": "Füllen & Schmoren",
+      "timerSec": 900,
+      "chips": [],
+      "text": "Die Paprika-Hälften mit der Schnittfläche nach oben ins Tomatenbett setzen und die Hack-Reis-Masse großzügig hineinhäufen. Die Form dicht abdecken und 15 Minuten auf der mittleren Schiene garen, damit die Paprikawände weich werden."
+    },
+    {
+      "num": 5,
+      "title": "Überbacken",
+      "timerSec": 900,
+      "chips": [
+        {
+          "label": "Feta",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "label": "glatte Petersilie",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Abdeckung abnehmen, die übrigen {60:g} Feta über die gefüllten Paprika bröseln und weitere 15 Minuten offen backen, bis der Käse an den Spitzen leicht bräunt und die Sauce rundherum blubbert. Kurz ruhen lassen, mit Petersilie bestreuen und samt reichlich Tomatensauce servieren."
+    }
+  ]
+}

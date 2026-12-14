@@ -1,0 +1,372 @@
+{
+  "title": "Putenhack-Pfanne mit Riesenbohnen & Feta",
+  "titleDisplay": "<em>Putenhack-Pfanne</em> mit Riesenbohnen &amp; Feta",
+  "summary": "Scharf angebratenes Putenhack und buttrige weiße Riesenbohnen verbinden sich in einer rauchigen Tomatensauce, die mit Saurer Sahne und Feta direkt aus der Pfanne auf den Tisch kommt.",
+  "categories": [
+    "Pfanne",
+    "One-Pot",
+    "Schnell",
+    "High-Protein",
+    "Geflügel"
+  ],
+  "prepMin": 12,
+  "cookMin": 18,
+  "servings": 4,
+  "equipment": "Große tiefe Pfanne",
+  "date": "2026-12-14",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "18 Min."
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Große tiefe Pfanne"
+    }
+  ],
+  "macros": {
+    "kcal": 560,
+    "protein": 51,
+    "carbs": 30,
+    "fat": 26,
+    "fiber": 8
+  },
+  "clubNotes": [
+    "Statt Hoisin-Sauce runden 1 TL Honig oder Ahornsirup und ein Spritzer dunkler Balsamico die Säure der Tomaten genauso ab.",
+    "Wer geräuchertes Paprikapulver nicht vorrätig hat, nimmt einfach die gesamte Menge edelsüßes Paprikapulver – das Gericht wird dann etwas milder.",
+    "Die Riesenbohnen machen die Pfanne schon allein satt; mit etwas Basmati-Reis oder geröstetem Fladenbrot lässt sie sich mühelos strecken."
+  ],
+  "ingredients": [
+    {
+      "id": "putenhack",
+      "n": "Putenhackfleisch",
+      "qty": 600,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "riesenbohnen",
+      "n": "weiße Riesenbohnen",
+      "bringName": "Weiße Riesenbohnen (Dose)",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose, Abtropfgewicht",
+      "prep": "kalt abgespült und abgetropft"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "gewürfelt"
+    },
+    {
+      "id": "paprika",
+      "n": "rote Paprika",
+      "bringName": "Rote Paprika",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "gewürfelt"
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "groß",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 3,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "tomaten",
+      "n": "passierte Tomaten",
+      "bringName": "Passierte Tomaten",
+      "qty": 400,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "sojasauce",
+      "n": "helle Sojasauce",
+      "bringName": "Helle Sojasauce",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "hoisin",
+      "n": "Hoisin-Sauce",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "bringName": "Zitrone",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "½ Zitrone",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 180,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob zerbröselt"
+    },
+    {
+      "id": "sauresahne",
+      "n": "Saure Sahne",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "10 % Fett",
+      "prep": ""
+    },
+    {
+      "id": "paprikaedelsuess",
+      "n": "Paprikapulver edelsüß",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "paprikager",
+      "n": "geräuchertes Paprikapulver",
+      "bringName": "Geräuchertes Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "oregano",
+      "n": "getrockneter Oregano",
+      "bringName": "Oregano (getrocknet)",
+      "qty": 1.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "cumin",
+      "n": "gemahlener Kreuzkümmel",
+      "bringName": "Kreuzkümmel (gemahlen)",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "chili",
+      "n": "Chiliflocken",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "petersilie",
+      "n": "glatte Petersilie",
+      "bringName": "Glatte Petersilie",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "oel",
+      "n": "neutrales Speiseöl",
+      "bringName": "Speiseöl",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "z. B. Rapsöl",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Hack anbraten",
+      "timerSec": 360,
+      "chips": [
+        {
+          "label": "Putenhackfleisch",
+          "qty": 600,
+          "unit": "g"
+        },
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Eine große, tiefe Pfanne stark erhitzen. Die Hälfte des Putenhacks in der Hälfte des Öls krümelig und kräftig braun braten – in zwei Durchgängen brät das Fleisch wirklich an, statt im eigenen Saft zu kochen. Herausnehmen und die zweite Hälfte im restlichen Öl genauso braten."
+    },
+    {
+      "num": 2,
+      "title": "Zwiebeln & Würzen",
+      "timerSec": 210,
+      "chips": [
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 3,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver edelsüß",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "geräuchertes Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "getrockneter Oregano",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "gemahlener Kreuzkümmel",
+          "qty": 0.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Chiliflocken",
+          "qty": 0.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Hoisin-Sauce",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Das gesamte Hackfleisch wieder in der Pfanne sammeln. Zwiebeln und Knoblauch 2–3 Minuten mitbraten, bis die Zwiebeln glasig werden. Tomatenmark, beide Paprikapulver, Oregano, Kreuzkümmel, Chiliflocken und Hoisin-Sauce 1 Minute am Pfannenboden mitrösten, bis es aromatisch duftet."
+    },
+    {
+      "num": 3,
+      "title": "Gemüse & Bohnen",
+      "timerSec": 270,
+      "chips": [
+        {
+          "label": "Zucchini",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "weiße Riesenbohnen",
+          "qty": 240,
+          "unit": "g"
+        }
+      ],
+      "text": "Zucchini, Paprika und die abgetropften Riesenbohnen dazugeben und bei hoher Hitze 4–5 Minuten mitbraten, sodass das Gemüse leichte Röststellen bekommt, aber Biss behält."
+    },
+    {
+      "num": 4,
+      "title": "Sauce binden",
+      "timerSec": 240,
+      "chips": [
+        {
+          "label": "passierte Tomaten",
+          "qty": 400,
+          "unit": "ml"
+        },
+        {
+          "label": "helle Sojasauce",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Saure Sahne",
+          "qty": 75,
+          "unit": "g"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Mit passierten Tomaten und Sojasauce ablöschen und 3–4 Minuten leicht sämig einköcheln lassen. Die Hitze stark herunterdrehen, die Hälfte der Sauren Sahne ({75:g}) und den Zitronensaft einrühren, damit die Sauce samtig bleibt und nicht ausflockt. Mit Salz und Pfeffer abschmecken."
+    },
+    {
+      "num": 5,
+      "title": "Anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Feta",
+          "qty": 180,
+          "unit": "g"
+        },
+        {
+          "label": "Saure Sahne",
+          "qty": 75,
+          "unit": "g"
+        },
+        {
+          "label": "glatte Petersilie",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Pfanne auf Teller verteilen, mit dem zerbröselten Feta bestreuen und die übrigen {75:g} Saure Sahne als kühle Kleckse daraufsetzen. Mit frischer Petersilie bestreuen und sofort servieren."
+    }
+  ]
+}

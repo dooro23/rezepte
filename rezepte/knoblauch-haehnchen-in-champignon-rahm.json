@@ -1,0 +1,276 @@
+{
+  "title": "Knoblauch-Hähnchen in Champignon-Rahm",
+  "titleDisplay": "<em>Knoblauch-Hähnchen</em> in Champignon-Rahm",
+  "summary": "Goldbraune Hähnchenmedaillons ziehen in einer samtigen Frischkäse-Parmesan-Sauce mit dunkel gerösteten Champignons, Thymian und einem Spritzer Zitrone.",
+  "categories": [
+    "Pfanne",
+    "Schnell",
+    "High-Protein",
+    "Glutenfrei",
+    "Geflügel"
+  ],
+  "prepMin": 10,
+  "cookMin": 18,
+  "servings": 2,
+  "equipment": "Große Pfanne · Topf",
+  "date": "2026-12-14",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "18 Min."
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Große Pfanne · Topf"
+    }
+  ],
+  "macros": {
+    "kcal": 630,
+    "protein": 51,
+    "carbs": 55,
+    "fat": 21,
+    "fiber": 4
+  },
+  "clubNotes": [
+    "Statt Dijon-Senf passt jeder mittelscharfe Senf – er rundet die Sauce im Hintergrund ab, ohne selbst nach Senf zu schmecken.",
+    "Ohne Thymian im Gewürzregal funktionieren Oregano oder Majoran genauso gut zu den Pilzen; statt Basmati nimmt die Sauce auch Tagliatelle oder geröstetes Sauerteigbrot bestens auf."
+  ],
+  "ingredients": [
+    {
+      "id": "basmati",
+      "n": "Basmati-Reis",
+      "qty": 120,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gründlich gewaschen"
+    },
+    {
+      "id": "haehnchen",
+      "n": "Hähnchenbrustfilet",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "in etwa 2 cm dicke Medaillons geschnitten"
+    },
+    {
+      "id": "champignons",
+      "n": "braune Champignons",
+      "bringName": "Braune Champignons",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "geputzt und in Scheiben"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "in halbe Scheiben"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 3,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "frischkaese",
+      "n": "Frischkäse natur",
+      "bringName": "Frischkäse natur (Rahmstufe)",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "ca. 16–20 % Fett, kein Light",
+      "prep": ""
+    },
+    {
+      "id": "bruehe",
+      "n": "Gemüsebrühe",
+      "qty": 150,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 20,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "fein gerieben"
+    },
+    {
+      "id": "senf",
+      "n": "Dijon-Senf",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "bringName": "Zitrone",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "½ Zitrone",
+      "prep": "frisch gepresst"
+    },
+    {
+      "id": "thymian",
+      "n": "getrockneter Thymian",
+      "bringName": "Thymian (getrocknet)",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "petersilie",
+      "n": "glatte Petersilie",
+      "bringName": "Glatte Petersilie",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "oel",
+      "n": "neutrales Speiseöl",
+      "bringName": "Speiseöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "z. B. Rapsöl",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Reis aufsetzen",
+      "timerSec": 720,
+      "chips": [
+        {
+          "label": "Basmati-Reis",
+          "qty": 120,
+          "unit": "g"
+        }
+      ],
+      "text": "Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen, anschließend vom Herd ziehen und kurz ausdampfen lassen."
+    },
+    {
+      "num": 2,
+      "title": "Hähnchen braten",
+      "timerSec": 300,
+      "chimeAtSec": 150,
+      "chips": [
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Hähnchenbrustfilet",
+          "qty": 300,
+          "unit": "g"
+        }
+      ],
+      "text": "{0.5:EL} Öl in einer großen Pfanne auf mittelhoher Stufe erhitzen. Die Hähnchenmedaillons salzen, pfeffern und von jeder Seite etwa 2,5 Minuten goldbraun braten – sie dürfen innen noch leicht glasig sein, da sie später in der Sauce gar ziehen. Aus der Pfanne nehmen und auf einem Teller ruhen lassen."
+    },
+    {
+      "num": 3,
+      "title": "Pilze & Zucchini",
+      "timerSec": 360,
+      "chips": [
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "braune Champignons",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 3,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "getrockneter Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Das übrige {0.5:EL} Öl in dieselbe Pfanne geben und die Champignons bei hoher Hitze 3–4 Minuten ohne Salz anbraten, bis sie dunkel gebräunt sind – erst dann ziehen sie kein Wasser. Zucchini dazugeben und 2 Minuten mitbraten, dann Knoblauch und Thymian 30 Sekunden mitrösten."
+    },
+    {
+      "num": 4,
+      "title": "Sauce binden",
+      "timerSec": 120,
+      "chips": [
+        {
+          "label": "Gemüsebrühe",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "label": "Frischkäse natur",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 20,
+          "unit": "g"
+        },
+        {
+          "label": "Dijon-Senf",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Mit Gemüsebrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die Hitze auf kleine Stufe herunterdrehen, Frischkäse, Parmesan und Dijon-Senf einrühren und 1–2 Minuten sanft rühren, bis eine glatte, sämige Sauce entsteht – nicht sprudelnd kochen, damit nichts gerinnt. Mit Zitronensaft, Salz und reichlich schwarzem Pfeffer abschmecken."
+    },
+    {
+      "num": 5,
+      "title": "Ziehen lassen",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "glatte Petersilie",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die Hähnchenmedaillons samt ausgetretenem Bratensaft zurück in die Pfanne legen und 2–3 Minuten bei milder Hitze durchziehen lassen, bis das Fleisch gar und saftig ist. Mit Petersilie bestreuen und direkt zum Basmati-Reis servieren."
+    }
+  ]
+}

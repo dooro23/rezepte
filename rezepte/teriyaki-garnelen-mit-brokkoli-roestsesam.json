@@ -1,0 +1,278 @@
+{
+  "title": "Teriyaki-Garnelen mit Brokkoli & Röstsesam",
+  "titleDisplay": "Teriyaki-<em>Garnelen</em> mit Brokkoli &amp; Röstsesam",
+  "summary": "Scharf angebratene Garnelen und kurz gedämpfter Brokkoli treffen auf eine klebrige Teriyaki-Ingwer-Glasur, frische Limette und warm gerösteten Sesam.",
+  "categories": [
+    "Pfanne",
+    "Schnell",
+    "High-Protein",
+    "Fisch"
+  ],
+  "prepMin": 12,
+  "cookMin": 15,
+  "servings": 2,
+  "equipment": "Große Pfanne · Topf",
+  "date": "2026-12-14",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "12 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "15 Min."
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Große Pfanne · Topf"
+    }
+  ],
+  "macros": {
+    "kcal": 550,
+    "protein": 39,
+    "carbs": 71,
+    "fat": 12,
+    "fiber": 8
+  },
+  "clubNotes": [
+    "Mit zuckerarmer Teriyaki-Sauce bleiben die Kohlenhydrate etwas schlanker; normale Teriyaki-Sauce funktioniert genauso und macht die Glasur einen Tick süßer.",
+    "Statt Basmati passt auch Jasminreis oder eine schnelle Portion Udon-Nudeln direkt aus der Pfanne."
+  ],
+  "ingredients": [
+    {
+      "id": "basmati",
+      "n": "Basmati-Reis",
+      "qty": 120,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gründlich gewaschen"
+    },
+    {
+      "id": "garnelen",
+      "n": "geschälte Riesengarnelen",
+      "bringName": "Riesengarnelen (geschält)",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "frisch oder aufgetaut",
+      "prep": "trocken getupft"
+    },
+    {
+      "id": "brokkoli",
+      "n": "Brokkoli",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "ca. ½ Kopf",
+      "prep": "in kleine Röschen geteilt"
+    },
+    {
+      "id": "paprika",
+      "n": "rote Paprika",
+      "bringName": "Rote Paprika",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "in Streifen"
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "in halbe Scheiben"
+    },
+    {
+      "id": "zwiebel",
+      "n": "Zwiebel|Zwiebeln",
+      "bringName": "Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "klein",
+      "prep": "in feine Spalten"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "ingwer",
+      "n": "frischer Ingwer",
+      "bringName": "Frischer Ingwer",
+      "qty": 15,
+      "unit": "g",
+      "bringNote": "ca. daumengroß",
+      "prep": "fein gerieben"
+    },
+    {
+      "id": "teriyaki",
+      "n": "zuckerarme Teriyaki-Sauce",
+      "bringName": "Teriyaki-Sauce (zuckerarm)",
+      "qty": 3,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "sojasauce",
+      "n": "helle Sojasauce",
+      "bringName": "Helle Sojasauce",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "limette",
+      "n": "Limette|Limetten",
+      "bringName": "Limetten",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "Saft ausgepresst"
+    },
+    {
+      "id": "sesam",
+      "n": "ungeschälter Sesam",
+      "bringName": "Sesam (ungeschält)",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "oel",
+      "n": "neutrales Speiseöl",
+      "bringName": "Speiseöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "z. B. Rapsöl",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Reis aufsetzen",
+      "timerSec": 720,
+      "chips": [
+        {
+          "label": "Basmati-Reis",
+          "qty": 120,
+          "unit": "g"
+        }
+      ],
+      "text": "Den gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen. Hitze ganz herunterdrehen und zugedeckt 12 Minuten sanft quellen lassen, dann vom Herd nehmen und kurz ausdampfen lassen."
+    },
+    {
+      "num": 2,
+      "title": "Sesam rösten",
+      "timerSec": 120,
+      "chips": [
+        {
+          "label": "ungeschälter Sesam",
+          "qty": 1.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "Eine große Pfanne oder einen Wok ohne Fett erhitzen und den Sesam 1–2 Minuten rösten, bis er nussig duftet und erste Körner leicht springen. Sofort in ein kleines Schälchen umfüllen, damit er nicht nachdunkelt."
+    },
+    {
+      "num": 3,
+      "title": "Garnelen anbraten",
+      "timerSec": 120,
+      "chimeAtSec": 60,
+      "chips": [
+        {
+          "label": "geschälte Riesengarnelen",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 0.5,
+          "unit": "EL"
+        }
+      ],
+      "text": "{0.5:EL} Öl in derselben Pfanne stark erhitzen. Die trocken getupften Garnelen leicht salzen und pro Seite nur etwa 1 Minute scharf braten, bis sie sich rosa färben und leicht einrollen. Sofort auf einen Teller geben, damit sie zart bleiben."
+    },
+    {
+      "num": 4,
+      "title": "Gemüse garen",
+      "timerSec": 300,
+      "chips": [
+        {
+          "label": "neutrales Speiseöl",
+          "qty": 0.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Brokkoli",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "rote Paprika",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "frischer Ingwer",
+          "qty": 15,
+          "unit": "g"
+        }
+      ],
+      "text": "Das übrige {0.5:EL} Öl in die Pfanne geben. Brokkoliröschen und Zwiebelspalten 2 Minuten scharf anrösten, dann mit {3:EL} Wasser ablöschen und zugedeckt 2 Minuten dampfgaren, bis der Brokkoli sattgrün ist. Deckel abnehmen, Paprika und Zucchini dazugeben und 2–3 Minuten knackig mitbraten. In den letzten 30 Sekunden Knoblauch und Ingwer kurz mitrösten."
+    },
+    {
+      "num": 5,
+      "title": "Glasieren & Servieren",
+      "timerSec": 90,
+      "chips": [
+        {
+          "label": "zuckerarme Teriyaki-Sauce",
+          "qty": 3,
+          "unit": "EL"
+        },
+        {
+          "label": "helle Sojasauce",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Limette|Limetten",
+          "qty": 0.5,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Teriyaki-Sauce und Sojasauce zum Gemüse gießen und etwa 1 Minute sprudelnd einkochen lassen, bis die Sauce glänzt und am Gemüse haftet. Die Garnelen samt Bratensaft zurück in die Pfanne geben, 30 Sekunden durchschwenken und mit Limettensaft sowie schwarzem Pfeffer abschmecken. Mit dem gerösteten Sesam bestreuen und direkt zum Basmati-Reis servieren."
+    }
+  ]
+}
