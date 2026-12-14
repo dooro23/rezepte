@@ -7,9 +7,9 @@
   <title>Impressum & Datenschutz · Comfort Kitchen Club</title>
   <script>
     (function () {
-      const manual = localStorage.getItem("ckc-theme-manual");
-      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+      const m = localStorage.getItem("ckc-theme-manual");
+      const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (m ? m === "dark" : d) ? "dark" : "light");
     })();
   </script>
   <link rel="stylesheet" href="./style.css" />
@@ -36,16 +36,21 @@
     <section class="legal-panel" aria-labelledby="imp-head">
       <h2 id="imp-head">Impressum</h2>
       <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</p>
-      <div class="address-block" id="legalAddress"></div>
+      <div class="address-block">
+        Peter Kawan<br />
+        Fürstenrieder Str. 89<br />
+        80686 München<br />
+        Deutschland
+      </div>
       <h3>Kontakt</h3>
-      <p>E-Mail: <a id="legalEmail" href="#"></a></p>
+      <p>E-Mail: <a href="mailto:kontakt@comfortkitchenclub.de">kontakt@comfortkitchenclub.de</a></p>
     </section>
 
     <section class="legal-panel" aria-labelledby="ds-head">
       <h2 id="ds-head">Datenschutzerklärung</h2>
 
       <h3>1. Grundsatz: Keine Cookies, kein Tracking</h3>
-      <p>Diese Webseite dient der werbefreien Bereitstellung von Kochrezepten. Es werden keinerlei Tracking-Cookies, Analyse-Werkzeuge oder Werbenetzwerke eingesetzt. Wenn Sie manuell zwischen heller und dunkler Darstellung wechseln, wird diese Auswahl ausschließlich lokal in Ihrem eigenen Browser (Local Storage) hinterlegt und zu keinem Zeitpunkt an einen Server übertragen.</p>
+      <p>Diese Webseite dient der werbefreien Bereitstellung von Kochrezepten. Es werden keinerlei Tracking-Cookies, Analyse-Werkzeuge oder Werbenetzwerke eingesetzt. Komfortfunktionen wie Ihre gewählte Hell-/Dunkel-Darstellung, gemerkte Rezepte oder abgehakte Zutaten während einer Kochsitzung werden ausschließlich lokal in Ihrem eigenen Browser (Local Storage bzw. Session Storage) abgelegt und zu keinem Zeitpunkt an einen Server übertragen.</p>
 
       <h3>2. Lokal eingebundene Schriftarten</h3>
       <p>Alle auf dieser Webseite genutzten Schriftarten sind lokal auf unserem Webspace hinterlegt. Beim Aufruf der Seiten wird keine Verbindung zu Servern von Google Fonts hergestellt.</p>
@@ -63,21 +68,6 @@
   </div>
 
   <script>
-    const LEGAL_INFO = {
-      name: "Peter Kawan",
-      street: "Fürstenrieder Str. 89",
-      city: "80686 München",
-      country: "Deutschland",
-      email: "kontakt@comfortkitchenclub.de"
-    };
-
-    document.getElementById("legalAddress").innerHTML =
-      `${LEGAL_INFO.name}<br>${LEGAL_INFO.street}<br>${LEGAL_INFO.city}<br>${LEGAL_INFO.country}`;
-
-    const mailEl = document.getElementById("legalEmail");
-    mailEl.textContent = LEGAL_INFO.email;
-    mailEl.href = `mailto:${LEGAL_INFO.email}`;
-
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -85,19 +75,16 @@
       document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
     }
     syncThemeUI();
-
     mqDark.addEventListener("change", (e) => {
       if (!localStorage.getItem("ckc-theme-manual")) {
         document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
         syncThemeUI();
       }
     });
-
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      const sysNow = mqDark.matches ? "dark" : "light";
-      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
       else localStorage.setItem("ckc-theme-manual", next);
       syncThemeUI();
     });
