@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /notizen
+Disallow: /notizen.html
+Disallow: /rezept-export.html
+
+Sitemap: https://comfortkitchenclub.de/sitemap.xml
