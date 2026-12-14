@@ -46,7 +46,7 @@
       "qty": 120,
       "unit": "g",
       "bringNote": "",
-      "prep": "gründlich gewaschen"
+      "prep": ""
     },
     {
       "id": "haehnchen",
@@ -54,16 +54,16 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "",
-      "prep": "in etwa 2 cm dicke Medaillons geschnitten"
+      "prep": "in 2-cm-Medaillons"
     },
     {
       "id": "champignons",
-      "n": "braune Champignons",
+      "n": "Braune Champignons",
       "bringName": "Braune Champignons",
       "qty": 200,
       "unit": "g",
       "bringNote": "",
-      "prep": "geputzt und in Scheiben"
+      "prep": "in Scheiben"
     },
     {
       "id": "zucchini",
@@ -71,7 +71,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "in halbe Scheiben"
+      "prep": "in halben Scheiben"
     },
     {
       "id": "knoblauch",
@@ -88,7 +88,7 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "ca. 16–20 % Fett, kein Light",
-      "prep": ""
+      "prep": "Rahmstufe (kein Light)"
     },
     {
       "id": "bruehe",
@@ -103,7 +103,7 @@
       "n": "Parmesan",
       "qty": 20,
       "unit": "g",
-      "bringNote": "",
+      "bringNote": "am Stück",
       "prep": "fein gerieben"
     },
     {
@@ -121,34 +121,34 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "½ Zitrone",
-      "prep": "frisch gepresst"
-    },
-    {
-      "id": "thymian",
-      "n": "getrockneter Thymian",
-      "bringName": "Thymian (getrocknet)",
-      "qty": 1,
-      "unit": "TL",
-      "bringNote": "",
       "prep": ""
     },
     {
+      "id": "thymian",
+      "n": "Thymian",
+      "bringName": "Thymian (getrocknet)",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "getrocknet",
+      "prep": "getrocknet"
+    },
+    {
       "id": "petersilie",
-      "n": "glatte Petersilie",
+      "n": "Glatte Petersilie",
       "bringName": "Glatte Petersilie",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "",
+      "bringNote": "frisch",
       "prep": "grob gehackt"
     },
     {
       "id": "oel",
-      "n": "neutrales Speiseöl",
+      "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
       "qty": 1,
       "unit": "EL",
       "bringNote": "z. B. Rapsöl",
-      "prep": ""
+      "prep": "geteilt"
     },
     {
       "id": "salzpfeffer",
@@ -157,7 +157,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -172,7 +172,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen, anschließend vom Herd ziehen und kurz ausdampfen lassen."
+      "text": "Den gründlich gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen, anschließend vom Herd ziehen und kurz ausdampfen lassen."
     },
     {
       "num": 2,
@@ -219,12 +219,12 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "getrockneter Thymian",
+          "label": "Thymian",
           "qty": 1,
           "unit": "TL"
         }
       ],
-      "text": "Das übrige {0.5:EL} Öl in dieselbe Pfanne geben und die Champignons bei hoher Hitze 3–4 Minuten ohne Salz anbraten, bis sie dunkel gebräunt sind – erst dann ziehen sie kein Wasser. Zucchini dazugeben und 2 Minuten mitbraten, dann Knoblauch und Thymian 30 Sekunden mitrösten."
+      "text": "Das übrige {0.5:EL} Öl in dieselbe Pfanne geben und die Champignons bei hoher Hitze 3 bis 4 Minuten dunkel anbraten. Zucchini dazugeben und 2 Minuten mitbraten, dann Knoblauch und Thymian 30 Sekunden mitrösten."
     },
     {
       "num": 4,
@@ -257,7 +257,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Mit Gemüsebrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die Hitze auf kleine Stufe herunterdrehen, Frischkäse, Parmesan und Dijon-Senf einrühren und 1–2 Minuten sanft rühren, bis eine glatte, sämige Sauce entsteht – nicht sprudelnd kochen, damit nichts gerinnt. Mit Zitronensaft, Salz und reichlich schwarzem Pfeffer abschmecken."
+      "text": "Mit Gemüsebrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die Hitze auf kleine Stufe herunterdrehen, Frischkäse, Parmesan und Dijon-Senf einrühren und 1 bis 2 Minuten sanft rühren, bis eine glatte, sämige Sauce entsteht – nicht sprudelnd kochen, damit nichts gerinnt. Mit Zitronensaft, Salz und reichlich schwarzem Pfeffer abschmecken."
     },
     {
       "num": 5,
@@ -270,7 +270,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Hähnchenmedaillons samt ausgetretenem Bratensaft zurück in die Pfanne legen und 2–3 Minuten bei milder Hitze durchziehen lassen, bis das Fleisch gar und saftig ist. Mit Petersilie bestreuen und direkt zum Basmati-Reis servieren."
+      "text": "Die Hähnchenmedaillons samt ausgetretenem Bratensaft zurück in die Pfanne legen und 2 bis 3 Minuten bei milder Hitze durchziehen lassen, bis das Fleisch gar und saftig ist. Mit Petersilie bestreuen und direkt zum Basmati-Reis servieren."
     }
   ]
 }

@@ -74,7 +74,7 @@
       "qty": 500,
       "unit": "g",
       "bringNote": "10 % Fett",
-      "prep": "10 % Fett, zimmertemperiert"
+      "prep": "10 % Fett"
     },
     {
       "id": "frischkaese",
@@ -82,7 +82,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "oder Hüttenkäse",
-      "prep": "zimmertemperiert (Hüttenkäse vorab glatt pürieren)"
+      "prep": ""
     },
     {
       "id": "saure_sahne",
@@ -90,7 +90,7 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "",
-      "prep": "zimmertemperiert"
+      "prep": ""
     },
     {
       "id": "eier",
@@ -99,7 +99,7 @@
       "qty": 4,
       "unit": "Stück",
       "bringNote": "Größe M",
-      "prep": "zimmertemperiert"
+      "prep": ""
     },
     {
       "id": "puddingpulver",
@@ -107,7 +107,7 @@
       "qty": 37,
       "unit": "g",
       "bringNote": "1 Päckchen",
-      "prep": "zum Sieben"
+      "prep": ""
     },
     {
       "id": "suesse",
@@ -123,8 +123,8 @@
       "n": "Zitronensaft",
       "qty": 1.5,
       "unit": "EL",
-      "bringNote": "frisch",
-      "prep": "optional etwas Schalenabrieb"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "salz",
@@ -132,7 +132,7 @@
       "qty": 1,
       "unit": "Prise|Prisen",
       "bringNote": "",
-      "prep": "bei Verwendung von Hüttenkäse weglassen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -147,7 +147,7 @@
           "unit": "g"
         },
         {
-          "label": "Frischkäse",
+          "label": "Frischkäse light",
           "qty": 300,
           "unit": "g"
         },
@@ -165,9 +165,14 @@
           "label": "Zitronensaft",
           "qty": 1.5,
           "unit": "EL"
+        },
+        {
+          "label": "Salz",
+          "qty": 1,
+          "unit": "Prise|Prisen"
         }
       ],
-      "text": "10 bis 12 normale Silikon-Muffinförmchen (oder 8 große XL-Förmchen) dünn einfetten. Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glatt rühren, ohne unnötig Luft einzuschlagen.",
+      "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme beim Backen glatt bleibt und nicht reißt. 10 bis 12 normale Silikon-Muffinförmchen (oder 8 große XL-Förmchen) dünn einfetten. Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne unnötig Luft einzuschlagen.",
       "byMode": {
         "oven": {
           "title": "Creme rühren",
@@ -179,7 +184,7 @@
               "unit": "g"
             },
             {
-              "label": "Frischkäse",
+              "label": "Frischkäse light",
               "qty": 300,
               "unit": "g"
             },
@@ -197,9 +202,14 @@
               "label": "Zitronensaft",
               "qty": 1.5,
               "unit": "EL"
+            },
+            {
+              "label": "Salz",
+              "qty": 1,
+              "unit": "Prise|Prisen"
             }
           ],
-          "text": "Den Backofen auf 160 °C Ober-/Unterhitze vorheizen und ein 12er-Muffinblech mit Papierförmchen auslegen (oder Silikonförmchen dünn einfetten). Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glatt rühren, ohne unnötig Luft einzuschlagen."
+          "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme glatt bleibt. Den Backofen auf 160 °C Ober-/Unterhitze vorheizen und ein 12er-Muffinblech mit Papierförmchen auslegen (oder Silikonförmchen dünn einfetten). Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne Luft einzuschlagen."
         }
       }
     },

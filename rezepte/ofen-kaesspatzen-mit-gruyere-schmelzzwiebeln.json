@@ -1,7 +1,7 @@
 {
   "title": "Ofen-Kässpatzen mit Gruyère & Schmelzzwiebeln",
   "titleDisplay": "Ofen-<em>Kässpatzen</em> mit Gruyère &amp; Schmelzzwiebeln",
-  "summary": "Die Knöpfle dämpfen direkt im geschlossenen Bräter mit heißer Brühe weich, verbinden sich mit Le Gruyère und leichtem Gratinkäse zu einer cremigen Basis und bekommen im Ofen eine goldbraune Kruste samt langsam geschmorten Zwiebeln.",
+  "summary": "Im geschlossenen Bräter dämpfen gekühlte Knöpfle in etwas Brühe so saftig und schlotzig wie frisch gemachte Spätzle – gebunden mit kräftigem Gruyère und leichtem Gratinkäse ganz ohne Sahnesauce.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -28,14 +28,16 @@
     }
   ],
   "macros": {
-    "kcal": 715,
-    "protein": 37,
-    "carbs": 74,
-    "fat": 29,
+    "kcal": 705,
+    "protein": 36,
+    "carbs": 77,
+    "fat": 28,
     "fiber": 4
   },
   "clubNotes": [
-    "Ohne Bräter mit Deckel reicht eine große Auflaufform – in Schritt 2 einfach dicht mit Alufolie oder einem umgedrehten Backblech verschließen, damit die Knöpfle im eigenen Dampf heiß und zart werden."
+    "Durch das kurze Dämpfen im geschlossenen Bräter nehmen gekühlte Knöpfle genau so viel Feuchtigkeit auf, dass der Käse geschmeidig schmilzt statt trocken auszubacken – ohne daraus eine Saucen-Kässpatzen-Pfanne zu machen.",
+    "Als Partner zum würzigen Gruyère passt jeder milde Gratinkäse light (Emmentaler- oder Gouda-Basis, 30 % i. Tr.) gut unter die Knöpfle; oben auf die Kruste gehört vor allem der Gruyère, weil Light-Käse allein schnell zäh wird.",
+    "Ohne Bräter mit Deckel klappt auch eine große Auflaufform, in Schritt 2 einfach dicht mit Alufolie oder einem umgedrehten Backblech abgedeckt."
   ],
   "ingredients": [
     {
@@ -50,26 +52,18 @@
     {
       "id": "gruyere",
       "n": "Le Gruyère",
-      "qty": 85,
+      "qty": 150,
       "unit": "g",
       "bringNote": "am Stück",
-      "prep": "frisch grob gerieben"
+      "prep": "grob gerieben, geteilt"
     },
     {
       "id": "gratinkaese",
       "n": "Gratinkäse light",
-      "qty": 175,
+      "qty": 150,
       "unit": "g",
-      "bringNote": "30 % Fett i. Tr.",
-      "prep": "für die Bindung zwischen den Knöpfle"
-    },
-    {
-      "id": "vier_kaese",
-      "n": "4-Käse-Mix",
-      "qty": 100,
-      "unit": "g",
-      "bringNote": "gerieben (45 % Fett i. Tr.)",
-      "prep": "für die goldbraune Kruste"
+      "bringNote": "1 Packung, Emmentaler/Gouda (30 % i. Tr.)",
+      "prep": "Emmentaler- oder Gouda-Basis"
     },
     {
       "id": "bruehe",
@@ -78,7 +72,7 @@
       "qty": 150,
       "unit": "ml",
       "bringNote": "",
-      "prep": "heiß (bei Bedarf {2:EL} zusätzlich zum Nachgießen)"
+      "prep": "heiß"
     },
     {
       "id": "zwiebeln",
@@ -86,15 +80,15 @@
       "qty": 375,
       "unit": "g",
       "bringNote": "ca. 3 große Stück",
-      "prep": "in feine halbe Ringe geschnitten"
+      "prep": "in feinen Halbringen"
     },
     {
       "id": "butter",
       "n": "Butter",
-      "qty": 25,
+      "qty": 20,
       "unit": "g",
       "bringNote": "",
-      "prep": "für die Schmelzzwiebeln und die Form"
+      "prep": ""
     },
     {
       "id": "oel",
@@ -102,7 +96,7 @@
       "qty": 0.5,
       "unit": "EL",
       "bringNote": "neutral",
-      "prep": "verhindert das Verbrennen der Butter"
+      "prep": ""
     },
     {
       "id": "zucker",
@@ -110,15 +104,15 @@
       "qty": 0.5,
       "unit": "TL",
       "bringNote": "",
-      "prep": "für die Zwiebeln"
+      "prep": ""
     },
     {
       "id": "schnittlauch",
       "n": "Schnittlauch",
       "qty": 0.5,
       "unit": "Bund",
-      "bringNote": "frisch",
-      "prep": "in feine Röllchen geschnitten"
+      "bringNote": "",
+      "prep": "in feinen Röllchen"
     },
     {
       "id": "gewuerze",
@@ -127,7 +121,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "frisch geriebene Muskatnuss und reichlich schwarzer Pfeffer"
+      "prep": ""
     }
   ],
   "steps": [
@@ -143,7 +137,7 @@
         },
         {
           "label": "Butter",
-          "qty": 25,
+          "qty": 20,
           "unit": "g"
         },
         {
@@ -157,7 +151,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Butter und Rapsöl in einer großen Pfanne bei mittlerer Hitze schmelzen (etwas Butter zum Ausstreichen des Bräters zurückbehalten). Die Zwiebelringe mit {0.5:TL} Salz zugeben und unter gelegentlichem Rühren 20 Minuten bei mittlerer bis niedriger Hitze weich und goldbraun schmoren. In den letzten 3 Minuten den Zucker einrühren, bis die Zwiebeln leicht karamellisieren."
+      "text": "Butter und Rapsöl in einer großen Pfanne bei mittlerer Hitze schmelzen – das Öl verhindert, dass die Butter verbrennt. Die Zwiebelringe mit {0.5:TL} Salz zugeben und unter gelegentlichem Rühren 20 Minuten bei mittlerer bis niedriger Hitze weich und goldbraun schmoren. In den letzten 3 Minuten den Zucker einrühren, bis die Zwiebeln leicht karamellisieren."
     },
     {
       "num": 2,
@@ -170,12 +164,12 @@
           "unit": "g"
         },
         {
-          "label": "Brühe",
+          "label": "Gemüse- oder Rinderbrühe",
           "qty": 150,
           "unit": "ml"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Die Knöpfle in einen leicht gebutterten Bräter geben, mit der heißen Brühe übergießen, mit dem Deckel (oder Alufolie) dicht verschließen und 15 Minuten im Ofen durcherhitzen."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Die Knöpfle direkt in den ungefetteten Bräter geben, mit der heißen Brühe übergießen, mit dem Deckel dicht verschließen und 15 Minuten im Ofen durchdämpfen."
     },
     {
       "num": 3,
@@ -184,17 +178,12 @@
       "chips": [
         {
           "label": "Gratinkäse light",
-          "qty": 175,
+          "qty": 150,
           "unit": "g"
         },
         {
           "label": "Le Gruyère",
-          "qty": 85,
-          "unit": "g"
-        },
-        {
-          "label": "4-Käse-Mix",
-          "qty": 100,
+          "qty": 150,
           "unit": "g"
         },
         {
@@ -203,7 +192,7 @@
           "unit": "Bund"
         }
       ],
-      "text": "Den Bräter aus dem Ofen holen. Die dampfenden Knöpfle mit frisch geriebener Muskatnuss und reichlich schwarzem Pfeffer würzen. Gratinkäse, den Großteil des geriebenen Gruyère und ein Drittel der Schmelzzwiebeln direkt unterrühren, bis der Käse cremig bindet (falls nötig {2:EL} heißes Wasser oder Brühe nachgießen). Den 4-Käse-Mix und den übrigen Gruyère obenauf streuen und ohne Deckel 5 bis 8 Minuten überbacken, bis die Oberfläche geschmolzen und leicht gebräunt ist. Mit den übrigen Schmelzzwiebeln und Schnittlauch servieren."
+      "text": "Den Bräter aus dem Ofen holen. Die dampfenden Knöpfle mit geriebener Muskatnuss und reichlich schwarzem Pfeffer würzen. Den Gratinkäse light, {100:g} vom Gruyère und ein Drittel der Schmelzzwiebeln direkt unterrühren, bis der Käse schlotzig bindet – falls nötig {2:EL} heißes Wasser oder Brühe nachgießen. Die übrigen {50:g} Gruyère obenauf streuen und offen 5 bis 8 Minuten überbacken, bis die Oberfläche goldbraun blubbert. Mit den restlichen Schmelzzwiebeln und Schnittlauch servieren."
     }
   ]
 }

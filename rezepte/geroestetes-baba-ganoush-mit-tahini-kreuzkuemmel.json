@@ -39,7 +39,8 @@
   },
   "macroNote": "Mit 1 warmen Fladenbrot- oder Pita-Viertel (ca. 80 g) oder 2 Scheiben geröstetem Sauerteigbrot: ca. 380 kcal · 11 g Eiweiß · 48 g KH · 14 g Fett (mit Gemüsesticks praktisch unverändert).",
   "clubNotes": [
-    "Statt Tahini sorgen helles, ungesüßtes Cashewmus – oder 1 bis 2 EL griechischer Joghurt mit ein paar Tropfen geröstetem Sesamöl – für eine ähnliche Cremigkeit."
+    "Statt Tahini sorgen helles, ungesüßtes Cashewmus – oder 1 bis 2 EL griechischer Joghurt mit ein paar Tropfen geröstetem Sesamöl – für eine ähnliche Cremigkeit.",
+    "In der Originalversion mit Tahini ist der Dip von Haus aus rein pflanzlich."
   ],
   "ingredients": [
     {
@@ -49,7 +50,7 @@
       "qty": 2,
       "unit": "Stück",
       "bringNote": "ca. 600 g",
-      "prep": "längs halbiert, Fruchtfleisch rautenförmig eingeschnitten"
+      "prep": "halbiert, rautenförmig eingeritzt"
     },
     {
       "id": "tahini",
@@ -73,8 +74,8 @@
       "n": "Zitronensaft",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "frisch (ca. 1 Zitrone)",
-      "prep": "frisch gepresst, nach Geschmack"
+      "bringNote": "ca. 1 Zitrone",
+      "prep": ""
     },
     {
       "id": "olivenoel",
@@ -82,7 +83,7 @@
       "qty": 3,
       "unit": "EL",
       "bringNote": "nativ extra",
-      "prep": "aufgeteilt: {1:EL} zum Bestreichen + {2:EL} für den Dip"
+      "prep": "nativ extra, geteilt"
     },
     {
       "id": "kreuzkuemmel",
@@ -99,7 +100,7 @@
       "qty": 0.25,
       "unit": "TL",
       "bringNote": "optional",
-      "prep": "optional, für leichte Rauchnote"
+      "prep": "optional"
     },
     {
       "id": "petersilie",
@@ -107,8 +108,8 @@
       "bringName": "Petersilie",
       "qty": null,
       "unit": "",
-      "bringNote": "frisch, optional",
-      "prep": "zum Bestreuen"
+      "bringNote": "optional",
+      "prep": "optional"
     },
     {
       "id": "salzpfeffer",
@@ -117,7 +118,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "gut abschmecken"
+      "prep": ""
     }
   ],
   "steps": [
@@ -175,7 +176,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Auberginen kurz abkühlen lassen, das weiche Fruchtfleisch mit einem Löffel aus der Schale schaben (falls viel Flüssigkeit austritt, kurz im Sieb abtropfen lassen) und in einer Schüssel mit einer Gabel grob zerdrücken. Tahini, Knoblauch, Zitronensaft, restliches Olivenöl, Kreuzkümmel und geräuchertes Paprikapulver unterrühren, gut mit Salz und Pfeffer abschmecken und nach Wunsch mit Petersilie und Sesam servieren."
+      "text": "Die Auberginen kurz abkühlen lassen, das weiche Fruchtfleisch mit einem Löffel aus der Schale schaben (falls viel Flüssigkeit austritt, kurz im Sieb abtropfen lassen) und in einer Schüssel mit einer Gabel grob zerdrücken. Tahini, Knoblauch, Zitronensaft, das übrige Olivenöl ({2:EL}), Kreuzkümmel und geräuchertes Paprikapulver unterrühren, mit Salz und Pfeffer abschmecken und nach Wunsch mit Petersilie und Sesam servieren."
     }
   ]
 }

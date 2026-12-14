@@ -45,11 +45,11 @@
       "qty": 120,
       "unit": "g",
       "bringNote": "",
-      "prep": "gründlich gewaschen"
+      "prep": ""
     },
     {
       "id": "garnelen",
-      "n": "geschälte Riesengarnelen",
+      "n": "Geschälte Riesengarnelen",
       "bringName": "Riesengarnelen (geschält)",
       "qty": 250,
       "unit": "g",
@@ -62,11 +62,11 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "ca. ½ Kopf",
-      "prep": "in kleine Röschen geteilt"
+      "prep": "in kleinen Röschen"
     },
     {
       "id": "paprika",
-      "n": "rote Paprika",
+      "n": "Rote Paprika",
       "bringName": "Rote Paprika",
       "qty": 1,
       "unit": "Stück",
@@ -79,7 +79,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "in halbe Scheiben"
+      "prep": "in halben Scheiben"
     },
     {
       "id": "zwiebel",
@@ -88,7 +88,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "in feine Spalten"
+      "prep": "in feinen Spalten"
     },
     {
       "id": "knoblauch",
@@ -100,7 +100,7 @@
     },
     {
       "id": "ingwer",
-      "n": "frischer Ingwer",
+      "n": "Ingwer",
       "bringName": "Frischer Ingwer",
       "qty": 15,
       "unit": "g",
@@ -109,7 +109,7 @@
     },
     {
       "id": "teriyaki",
-      "n": "zuckerarme Teriyaki-Sauce",
+      "n": "Zuckerarme Teriyaki-Sauce",
       "bringName": "Teriyaki-Sauce (zuckerarm)",
       "qty": 3,
       "unit": "EL",
@@ -118,7 +118,7 @@
     },
     {
       "id": "sojasauce",
-      "n": "helle Sojasauce",
+      "n": "Helle Sojasauce",
       "bringName": "Helle Sojasauce",
       "qty": 1,
       "unit": "EL",
@@ -132,11 +132,11 @@
       "qty": 0.5,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "Saft ausgepresst"
+      "prep": "Saft"
     },
     {
       "id": "sesam",
-      "n": "ungeschälter Sesam",
+      "n": "Ungeschälter Sesam",
       "bringName": "Sesam (ungeschält)",
       "qty": 1.5,
       "unit": "EL",
@@ -145,12 +145,12 @@
     },
     {
       "id": "oel",
-      "n": "neutrales Speiseöl",
+      "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
       "qty": 1,
       "unit": "EL",
       "bringNote": "z. B. Rapsöl",
-      "prep": ""
+      "prep": "geteilt"
     },
     {
       "id": "salzpfeffer",
@@ -159,7 +159,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -174,7 +174,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen. Hitze ganz herunterdrehen und zugedeckt 12 Minuten sanft quellen lassen, dann vom Herd nehmen und kurz ausdampfen lassen."
+      "text": "Den gründlich gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen. Hitze ganz herunterdrehen und zugedeckt 12 Minuten sanft quellen lassen, dann vom Herd nehmen und kurz ausdampfen lassen."
     },
     {
       "num": 2,
@@ -187,7 +187,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Eine große Pfanne oder einen Wok ohne Fett erhitzen und den Sesam 1–2 Minuten rösten, bis er nussig duftet und erste Körner leicht springen. Sofort in ein kleines Schälchen umfüllen, damit er nicht nachdunkelt."
+      "text": "Eine große Pfanne oder einen Wok ohne Fett erhitzen und den Sesam 1 bis 2 Minuten rösten, bis er nussig duftet und erste Körner leicht springen. Sofort in ein kleines Schälchen umfüllen, damit er nicht nachdunkelt."
     },
     {
       "num": 3,
@@ -244,12 +244,12 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "frischer Ingwer",
+          "label": "Ingwer",
           "qty": 15,
           "unit": "g"
         }
       ],
-      "text": "Das übrige {0.5:EL} Öl in die Pfanne geben. Brokkoliröschen und Zwiebelspalten 2 Minuten scharf anrösten, dann mit {3:EL} Wasser ablöschen und zugedeckt 2 Minuten dampfgaren, bis der Brokkoli sattgrün ist. Deckel abnehmen, Paprika und Zucchini dazugeben und 2–3 Minuten knackig mitbraten. In den letzten 30 Sekunden Knoblauch und Ingwer kurz mitrösten."
+      "text": "Das übrige {0.5:EL} Öl in die Pfanne geben. Brokkoliröschen und Zwiebelspalten 2 Minuten scharf anrösten, dann mit {3:EL} Wasser ablöschen und zugedeckt 2 Minuten dampfgaren, bis der Brokkoli sattgrün ist. Deckel abnehmen, Paprika und Zucchini dazugeben und 2 bis 3 Minuten knackig mitbraten. In den letzten 30 Sekunden Knoblauch und Ingwer kurz mitrösten."
     },
     {
       "num": 5,

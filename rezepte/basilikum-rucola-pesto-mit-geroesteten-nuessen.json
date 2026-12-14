@@ -52,7 +52,7 @@
       "qty": 50,
       "unit": "g",
       "bringNote": "frisch",
-      "prep": "Blätter abgezupft, zarte Stiele mitverwenden"
+      "prep": "Blätter & zarte Stiele"
     },
     {
       "id": "rucola",
@@ -60,7 +60,7 @@
       "qty": 50,
       "unit": "g",
       "bringNote": "frisch",
-      "prep": "gewaschen, grobe Stielenden entfernt"
+      "prep": "trocken geschleudert"
     },
     {
       "id": "nuesse",
@@ -69,7 +69,7 @@
       "qty": 50,
       "unit": "g",
       "bringNote": "oder Walnüsse / Cashews",
-      "prep": "nach Wahl"
+      "prep": ""
     },
     {
       "id": "parmesan",
@@ -77,7 +77,7 @@
       "qty": 60,
       "unit": "g",
       "bringNote": "am Stück",
-      "prep": "frisch fein gerieben"
+      "prep": "fein gerieben"
     },
     {
       "id": "olivenoel",
@@ -85,7 +85,7 @@
       "qty": 90,
       "unit": "ml",
       "bringNote": "nativ extra, mild",
-      "prep": "mild bis mittelfruchtig, plus etwas Öl zum Bedecken im Glas"
+      "prep": "nativ extra, mild"
     },
     {
       "id": "knoblauch",
@@ -93,15 +93,15 @@
       "qty": 1.5,
       "unit": "Zehe|Zehen",
       "bringNote": "",
-      "prep": "geschält, grünen Keim entfernt"
+      "prep": "geschält"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "salzpfeffer",
@@ -110,7 +110,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "ca. {0.5:TL} Salz, nach Geschmack abschmecken"
+      "prep": ""
     }
   ],
   "steps": [
@@ -120,7 +120,7 @@
       "timerSec": 180,
       "chips": [
         {
-          "label": "Nüsse",
+          "label": "Pinienkerne, Walnüsse oder Cashews",
           "qty": 50,
           "unit": "g"
         },
@@ -163,14 +163,14 @@
           "unit": "g"
         }
       ],
-      "text": "Kräuter, abgekühlte Nüsse, Knoblauch, Zitronensaft und zwei Drittel des Olivenöls im Zerkleinerer nur in kurzen Pulsen verarbeiten, bis eine leicht körnige Paste entsteht, ohne dass das Messer die Kräuter erwärmt. Erst danach den geriebenen Parmesan und das restliche Olivenöl von Hand unterrühren und mit Salz sowie Pfeffer abschmecken."
+      "text": "Kräuter, abgekühlte Nüsse, Knoblauch (grünen Keim entfernen), Zitronensaft und zwei Drittel des Olivenöls im Zerkleinerer nur in kurzen Pulsen verarbeiten, bis eine leicht körnige Paste entsteht, ohne dass das Messer die Kräuter erwärmt. Erst danach den Parmesan und das übrige Olivenöl von Hand unterrühren und mit ca. {0.5:TL} Salz sowie Pfeffer abschmecken."
     },
     {
       "num": 3,
       "title": "Abfüllen & Anrichten",
       "timerSec": 0,
       "chips": [],
-      "text": "Für warme Pasta das Pesto erst abseits der Hitze mit 2 bis 3 EL Nudelwasser cremig unterheben. Zum Aufbewahren in ein sauberes Schraubglas füllen, glatt streichen und mit einer dünnen Schicht Olivenöl bedecken (hält gekühlt 1 bis 2 Wochen)."
+      "text": "Für warme Pasta das Pesto abseits der Hitze mit 2 bis 3 EL Nudelwasser cremig unterheben. Zum Aufbewahren in ein sauberes Schraubglas füllen, glatt streichen und mit einer dünnen Schicht Olivenöl bedecken (hält gekühlt 1 bis 2 Wochen)."
     }
   ]
 }

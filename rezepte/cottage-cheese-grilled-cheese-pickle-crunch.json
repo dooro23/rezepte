@@ -1,7 +1,7 @@
 {
   "title": "Cottage Cheese Grilled Cheese „Pickle & Crunch“",
   "titleDisplay": "Cottage Cheese <em>Grilled Cheese</em> „Pickle &amp; Crunch“",
-  "summary": "Brot ohne Mehl: Körniger Frischkäse, Ei und Käse backen zu zwei stabilen Scheiben, die anschließend in einer Butter-Parmesan-Kruste brutzeln – gefüllt mit Dijon-Senf, Schmelzkäse und blitzschnell eingelegten Radieschen.",
+  "summary": "Körniger Frischkäse, Ei und Käse backen ohne Mehl zu zwei stabilen Scheiben, die anschließend in einer Butter-Parmesan-Kruste brutzeln – gefüllt mit Dijon-Senf, Schmelzkäse und blitzschnell eingelegten Radieschen.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -54,10 +54,10 @@
     }
   ],
   "macros": {
-    "kcal": 675,
-    "protein": 72,
+    "kcal": 575,
+    "protein": 63,
     "carbs": 12,
-    "fat": 37,
+    "fat": 29,
     "fiber": 4
   },
   "clubNotes": [
@@ -70,8 +70,8 @@
       "n": "Radieschen",
       "qty": 5,
       "unit": "Stück",
-      "bringNote": "frisch",
-      "prep": "in sehr dünne Scheiben geschnitten oder gehobelt"
+      "bringNote": "",
+      "prep": "sehr dünn geschnitten"
     },
     {
       "id": "zwiebel",
@@ -80,7 +80,7 @@
       "qty": 0.5,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "klein, in feinen Ringen"
+      "prep": "in feinen Ringen"
     },
     {
       "id": "gurkenwasser",
@@ -88,8 +88,8 @@
       "bringName": "Gewürzgurken",
       "qty": 120,
       "unit": "ml",
-      "bringNote": "für den Gurkensud",
-      "prep": "Sud direkt aus dem Gewürzgurkenglas"
+      "bringNote": "Sud aus dem Glas",
+      "prep": "aus dem Glas"
     },
     {
       "id": "sudgewuerz",
@@ -98,7 +98,7 @@
       "qty": 0.5,
       "unit": "TL",
       "bringNote": "optional",
-      "prep": "optional für den heißen Aufguss"
+      "prep": "optional"
     },
     {
       "id": "frischkaese",
@@ -107,15 +107,15 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Becher (0,4–0,8 % Fett)",
-      "prep": "im feinen Sieb kurz abgetropft"
+      "prep": "kurz abgetropft"
     },
     {
       "id": "eier",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 2,
       "unit": "Stück",
-      "bringNote": "Größe M",
+      "bringNote": "",
       "prep": ""
     },
     {
@@ -124,7 +124,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "gemahlen",
-      "prep": "gemahlen (alternativ {1:EL} Mandelmehl)"
+      "prep": "gemahlen"
     },
     {
       "id": "gewuerzpulver",
@@ -134,23 +134,23 @@
       "unit": "TL",
       "prefix": "je ",
       "bringNote": "und Zwiebelpulver",
-      "prep": "dazu Salz & schwarzer Pfeffer"
+      "prep": ""
     },
     {
       "id": "gratinkaese",
       "n": "Gratinkäse light",
-      "qty": 80,
+      "qty": 65,
       "unit": "g",
       "bringNote": "gerieben",
-      "prep": "aufgeteilt: {45:g} in den Teig + {35:g} in die Füllung"
+      "prep": "geteilt"
     },
     {
       "id": "parmesan",
       "n": "Parmesan",
-      "qty": 25,
+      "qty": 10,
       "unit": "g",
-      "bringNote": "fein gerieben",
-      "prep": "aufgeteilt: {15:g} in den Teig + {10:g} für die Kruste"
+      "bringNote": "am Stück",
+      "prep": "fein gerieben"
     },
     {
       "id": "senf",
@@ -158,7 +158,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "alternativ körniger Senf"
+      "prep": ""
     },
     {
       "id": "schnittlauch",
@@ -167,7 +167,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "frisch",
-      "prep": "frisch, fein geschnitten"
+      "prep": "fein geschnitten"
     },
     {
       "id": "butter",
@@ -175,7 +175,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "zum Ausbacken in der Pfanne"
+      "prep": ""
     }
   ],
   "steps": [
@@ -232,13 +232,8 @@
       "timerSec": 120,
       "chips": [
         {
-          "label": "Gratinkäse",
-          "qty": 45,
-          "unit": "g"
-        },
-        {
-          "label": "Parmesan",
-          "qty": 15,
+          "label": "Gratinkäse light",
+          "qty": 30,
           "unit": "g"
         },
         {
@@ -247,7 +242,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Gemahlene Flohsamenschalen sowie den Teig-Anteil von Gratinkäse ({45:g}) und Parmesan ({15:g}) mit einem Löffel unterheben. Die Masse 2 Minuten quellen lassen, bis sie streichfähig anzieht."
+      "text": "Gemahlene Flohsamenschalen und {30:g} Gratinkäse mit einem Löffel unterheben. Die Masse 2 Minuten quellen lassen, bis sie streichfähig anzieht."
     },
     {
       "num": 4,
@@ -260,7 +255,7 @@
           "title": "Vorbacken",
           "timerSec": 1200,
           "chips": [],
-          "text": "Den Backofen auf 190 °C Ober-/Unterhitze (175 °C Umluft) vorheizen. Den Teig auf mit Backpapier belegtem Blech pro Sandwich zu zwei gleich großen, ca. 0,8 cm dünnen Rechtecken verstreichen und 18 bis 22 Minuten backen, bis die Ränder bräunen und die Mitte fest gestockt ist."
+          "text": "Den Backofen auf 190 °C Ober-/Unterhitze (175 °C Umluft) vorheizen. Den Teig auf einem mit Backpapier belegten Blech pro Sandwich zu zwei gleich großen, ca. 0,8 cm dünnen Rechtecken verstreichen und 18 bis 22 Minuten backen, bis die Ränder bräunen und die Mitte fest gestockt ist."
         }
       }
     },
@@ -269,7 +264,7 @@
       "title": "Ruhepause",
       "timerSec": 240,
       "chips": [],
-      "text": "Die gebackenen Scheiben 3 bis 4 Minuten auf dem Backpapier abkühlen lassen – erst dann ziehen sie an und lassen sich sauber vom Papier lösen. Währenddessen Radieschen und Zwiebeln abgießen und auf Küchenpapier trockentupfen."
+      "text": "Die gebackenen Scheiben 3 bis 4 Minuten auf dem Backpapier abkühlen lassen – erst dann ziehen sie an und lassen sich sauber vom Papier lösen. Währenddessen Radieschen und Zwiebeln abgießen und auf Küchenpapier trocken tupfen."
     },
     {
       "num": 6,
@@ -282,17 +277,17 @@
           "unit": "TL"
         },
         {
-          "label": "Gratinkäse",
+          "label": "Gratinkäse light",
           "qty": 35,
           "unit": "g"
         },
         {
-          "label": "Schnittlauch / Dill",
+          "label": "Schnittlauch oder Dill",
           "qty": 1,
           "unit": "EL"
         }
       ],
-      "text": "Beide Scheiben vom Papier lösen und wenden, sodass die glatte Unterseite nach außen zeigt. Eine Innenseite dünn mit Dijon-Senf bestreichen, die Hälfte des Füllungs-Gratinkäses darauf verteilen, das trockene Gemüse samt Kräutern auflegen und mit dem restlichen Gratinkäse bedecken. Zweite Scheibe auflegen."
+      "text": "Beide Scheiben vom Papier lösen und wenden, sodass die glatte Unterseite nach außen zeigt. Eine Innenseite dünn mit Dijon-Senf bestreichen, die Hälfte der übrigen {35:g} Gratinkäse darauf verteilen, das trockene Gemüse samt Kräutern auflegen und mit dem restlichen Käse bedecken. Zweite Scheibe auflegen."
     },
     {
       "num": 7,
@@ -311,7 +306,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Butter in einer beschichteten Pfanne bei mittlerer Hitze schmelzen. Die Hälfte des Krusten-Parmesans direkt auf den Pfannenboden streuen, das Sandwich hineinlegen und 2 bis 3 Minuten braten, bis der Parmesan goldbraun ankrustet. Den übrigen Parmesan in die Pfanne streuen, das Sandwich nach etwa 2½ Minuten darauf wenden und weitere 2 bis 3 Minuten braten, bis der Käse innen geschmolzen ist."
+      "text": "Die Butter in einer beschichteten Pfanne bei mittlerer Hitze schmelzen. Die Hälfte des Parmesans direkt auf den Pfannenboden streuen, das Sandwich hineinlegen und 2 bis 3 Minuten braten, bis der Parmesan goldbraun ankrustet. Den übrigen Parmesan in die Pfanne streuen, das Sandwich nach etwa 2½ Minuten darauf wenden und weitere 2 bis 3 Minuten braten, bis der Käse innen geschmolzen ist."
     }
   ]
 }

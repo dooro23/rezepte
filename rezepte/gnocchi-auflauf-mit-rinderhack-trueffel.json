@@ -49,7 +49,7 @@
     "fiber": 4
   },
   "clubNotes": [
-    "Ohne Steinpilz-Trüffelpesto einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (gern mit 1 TL eingeweichten, fein gehackten Trocken-Steinpilzen) unterheben – ergibt eine ebenso volle Pilz-Variante."
+    "Ohne Steinpilz-Trüffelpesto einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (gern mit 1 TL eingeweichten, fein gehackten Trocken-Steinpilzen) unterheben."
   ],
   "ingredients": [
     {
@@ -58,7 +58,7 @@
       "qty": 800,
       "unit": "g",
       "bringNote": "fettreduziert (ca. 7 % Fett)",
-      "prep": "fettreduziert, in 2 Etappen scharf anbraten"
+      "prep": "fettreduziert"
     },
     {
       "id": "gnocchi",
@@ -66,7 +66,7 @@
       "qty": 800,
       "unit": "g",
       "bringNote": "frisch aus dem Kühlregal",
-      "prep": "aus dem Kühlregal, ungekocht"
+      "prep": "Kühlregal, ungekocht"
     },
     {
       "id": "zucchini",
@@ -74,7 +74,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "ca. 1 mittelgroße",
-      "prep": "in ca. 1,5 cm große Würfel geschnitten"
+      "prep": "gewürfelt"
     },
     {
       "id": "schalotten",
@@ -91,7 +91,7 @@
       "qty": 95,
       "unit": "g",
       "bringNote": "ca. 0,5 Glas",
-      "prep": "erst ohne Hitze unterrühren"
+      "prep": ""
     },
     {
       "id": "joghurt",
@@ -99,7 +99,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "2 % Fett",
-      "prep": "2 % Fett, zimmertemperiert"
+      "prep": "2 % Fett"
     },
     {
       "id": "bruehe",
@@ -107,7 +107,7 @@
       "qty": 350,
       "unit": "ml",
       "bringNote": "oder Brühpulver",
-      "prep": "heiß angerührt (ca. {1.5:TL} Brühpulver)"
+      "prep": "heiß"
     },
     {
       "id": "gratinkaese",
@@ -115,15 +115,15 @@
       "qty": 120,
       "unit": "g",
       "bringNote": "gerieben",
-      "prep": "gerieben, zum Überbacken"
+      "prep": "gerieben"
     },
     {
       "id": "parmesan",
       "n": "Parmesan",
       "qty": 50,
       "unit": "g",
-      "bringNote": "fein gerieben",
-      "prep": "aufgeteilt: {30:g} in die Sauce + {20:g} für die Kruste"
+      "bringNote": "am Stück",
+      "prep": "fein gerieben, geteilt"
     },
     {
       "id": "senf",
@@ -138,8 +138,8 @@
       "n": "Zitronensaft",
       "qty": 1,
       "unit": "TL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "trueffeloel",
@@ -147,7 +147,7 @@
       "qty": 1.5,
       "unit": "TL",
       "bringNote": "optional",
-      "prep": "erst nach dem Backen kalt darüberträufeln"
+      "prep": "optional"
     },
     {
       "id": "bratoel",
@@ -155,7 +155,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "neutral",
-      "prep": "aufgeteilt für Zucchini und Pfanne"
+      "prep": "geteilt"
     },
     {
       "id": "salzpfeffer",
@@ -164,7 +164,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -202,7 +202,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl mischen, aber noch nicht salzen, damit sie kein Wasser ziehen. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen.",
+      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl und etwas Salz mischen und im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten bräunen (nach der Hälfte der Zeit einmal schütteln).",
       "byMode": {
         "pan": {
           "title": "Zucchini anbraten",
@@ -219,7 +219,7 @@
               "unit": "TL"
             }
           ],
-          "text": "Die Zucchiniwürfel ungesalzen in einer stark erhitzten Pfanne mit {1:TL} Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Erst am Ende leicht salzen und auf einem Teller beiseitestellen."
+          "text": "Die Zucchiniwürfel in einer stark erhitzten Pfanne mit {1:TL} Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Leicht salzen und auf einem Teller beiseitestellen."
         }
       }
     },
@@ -244,7 +244,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (je ca. {400:g}) im restlichen Bratöl ({2:TL}) krümelig und dunkelbraun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Anschließend das gesamte Fleisch mit den Schalottenwürfeln vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
+      "text": "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (je ca. {400:g}) im übrigen Bratöl ({2:TL}) krümelig braun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Das gesamte Fleisch mit den Schalotten vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
     },
     {
       "num": 4,
@@ -267,7 +267,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie garen leicht an und geben Stärke ab, die später die Sauce bindet."
+      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie garen leicht an und binden die Sauce mit ihrer Stärke."
     },
     {
       "num": 5,
@@ -295,7 +295,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt und das Trüffelaroma nicht verfliegt. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, {30:g} Parmesan und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt und das Trüffelaroma erhalten bleibt. Joghurt, Steinpilz-Trüffelpesto, {30:g} Parmesan und Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
     },
     {
       "num": 6,
@@ -318,7 +318,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan ({20:g}) mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst direkt vor dem Servieren das kalte Trüffelöl darüberträufeln."
+      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und übrigen Parmesan ({20:g}) mischen und darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Kruste goldbraun blubbert. Vor dem Servieren nach Wunsch mit dem kalten Trüffelöl beträufeln."
     }
   ]
 }

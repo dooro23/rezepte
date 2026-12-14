@@ -1,7 +1,7 @@
 {
   "title": "Umami-Blech mit Hähnchen, Spargel & Riesenbohnen",
   "titleDisplay": "<em>Umami-Blech</em> mit Hähnchen, Spargel &amp; Riesenbohnen",
-  "summary": "Ein Blech, zwei Etappen: Erst rösten Gemüse und weiße Riesenbohnen in Soja-Tomatenmark-Marinade vor, dann ziehen Hähnchen und grüner Spargel unter Parmesan, Feta, Koriander und Zitrone auf den Punkt gar.",
+  "summary": "Erst rösten Gemüse und weiße Riesenbohnen in Soja-Tomatenmark-Marinade auf dem Blech vor, dann ziehen Hähnchen und grüner Spargel unter Parmesan, Feta, Koriander und Zitrone auf den Punkt gar.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -28,10 +28,10 @@
     }
   ],
   "macros": {
-    "kcal": 625,
+    "kcal": 550,
     "protein": 55,
     "carbs": 31,
-    "fat": 30,
+    "fat": 22,
     "fiber": 11
   },
   "clubNotes": [
@@ -44,7 +44,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "",
-      "prep": "in kleine, flache Stücke (ca. 2 cm) geschnitten, damit sie im Ofen sicher durchgaren"
+      "prep": "in 2-cm-Stücken"
     },
     {
       "id": "spargelspitzen",
@@ -53,7 +53,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "1 Bund",
-      "prep": "ganz lassen"
+      "prep": ""
     },
     {
       "id": "spitzpaprika",
@@ -62,7 +62,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "rot",
-      "prep": "entkernt und in breite Streifen geschnitten"
+      "prep": "in breiten Streifen"
     },
     {
       "id": "aubergine",
@@ -71,7 +71,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "in mundgerechte Würfel geschnitten"
+      "prep": "gewürfelt"
     },
     {
       "id": "zucchini",
@@ -79,7 +79,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "in mundgerechte Würfel geschnitten"
+      "prep": "gewürfelt"
     },
     {
       "id": "romatomaten",
@@ -88,7 +88,7 @@
       "qty": 4,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "in dicke Spalten geschnitten"
+      "prep": "in dicken Spalten"
     },
     {
       "id": "riesenbohnen",
@@ -96,7 +96,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "im Sieb abgespült, bis das Wasser klar bleibt"
+      "prep": "abgespült & abgetropft"
     },
     {
       "id": "feta",
@@ -104,7 +104,7 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "",
-      "prep": "grob zerkrümelt zum Bestreuen"
+      "prep": "grob zerbröselt"
     },
     {
       "id": "parmesan",
@@ -112,15 +112,15 @@
       "qty": 40,
       "unit": "g",
       "bringNote": "am Stück",
-      "prep": "frisch gerieben"
+      "prep": "gerieben"
     },
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 5,
+      "qty": 2.5,
       "unit": "EL",
       "bringNote": "",
-      "prep": "für die Marinade"
+      "prep": ""
     },
     {
       "id": "sojasauce",
@@ -128,7 +128,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "",
-      "prep": "für die Marinade"
+      "prep": ""
     },
     {
       "id": "tomatenmark",
@@ -136,7 +136,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "",
-      "prep": "für die Marinade"
+      "prep": ""
     },
     {
       "id": "knoblauch",
@@ -160,15 +160,15 @@
       "qty": 0.5,
       "unit": "Bund",
       "bringNote": "frisch (oder Petersilie)",
-      "prep": "grob gehackt (alternativ glatte Petersilie)"
+      "prep": "grob gehackt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1.5,
       "unit": "EL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "pfeffer",
@@ -176,7 +176,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "frisch gemahlen (Salz meist durch Sojasauce & Feta unnötig)"
+      "prep": ""
     }
   ],
   "steps": [
@@ -187,7 +187,7 @@
       "chips": [
         {
           "label": "Olivenöl",
-          "qty": 5,
+          "qty": 2.5,
           "unit": "EL"
         },
         {
@@ -221,7 +221,7 @@
           "unit": "Stück"
         },
         {
-          "label": "Spitzpaprika",
+          "label": "roter Spitzpaprika|rote Spitzpaprika",
           "qty": 1,
           "unit": "Stück"
         },
@@ -236,7 +236,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Olivenöl, Sojasauce, Tomatenmark, gehackten Knoblauch, Paprikapulver und Pfeffer glatt rühren. Aubergine, Zucchini, Spitzpaprika, Roma-Tomaten und abgespülte Riesenbohnen mit zwei Dritteln der Marinade mischen, auf einem mit Backpapier belegten Blech verteilen und 15 Minuten anrösten. Hähnchen und Spargelspitzen separat mit dem restlichen Drittel marinieren."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Olivenöl, Sojasauce, Tomatenmark, Knoblauch, Paprikapulver und reichlich schwarzen Pfeffer glattrühren. Aubergine, Zucchini, Spitzpaprika, Roma-Tomaten und Riesenbohnen mit zwei Dritteln der Marinade mischen, auf einem mit Backpapier belegten Blech verteilen und 15 Minuten anrösten. Hähnchen und Spargelspitzen separat mit dem restlichen Drittel marinieren."
     },
     {
       "num": 2,
@@ -250,7 +250,7 @@
           "unit": "g"
         },
         {
-          "label": "Spargelspitzen",
+          "label": "grüne Spargelspitzen",
           "qty": 250,
           "unit": "g"
         },
@@ -260,7 +260,7 @@
           "unit": "g"
         }
       ],
-      "text": "Das Blech kurz herausnehmen, die kleinen Hähnchenstücke und Spargelspitzen flach und gut verteilt auf das heiße Gemüse legen und 8 Minuten backen. Dann den geriebenen Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern durch ist und der Parmesan goldgelb bräunt."
+      "text": "Das Blech kurz herausnehmen, die flachen Hähnchenstücke und Spargelspitzen gleichmäßig auf dem heißen Gemüse verteilen und 8 Minuten backen. Dann den Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern durch ist und der Parmesan goldgelb bräunt."
     },
     {
       "num": 3,
@@ -283,7 +283,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Das Blech aus dem Ofen nehmen, Feta grob mit den Händen über das heiße Gericht bröseln, gehackten Koriander darüberstreuen und alles mit frischem Zitronensaft beträufeln."
+      "text": "Das Blech aus dem Ofen nehmen, Feta grob darüberbröseln, gehackten Koriander (oder Petersilie) aufstreuen und alles mit Zitronensaft beträufeln. Meist reichen Sojasauce und Feta völlig aus, ohne zusätzlich zu salzen."
     }
   ]
 }

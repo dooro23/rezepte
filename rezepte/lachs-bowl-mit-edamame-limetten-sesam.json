@@ -45,37 +45,37 @@
     }
   ],
   "macros": {
-    "kcal": 790,
-    "protein": 44,
-    "carbs": 64,
-    "fat": 39,
-    "fiber": 10
+    "kcal": 655,
+    "protein": 38,
+    "carbs": 55,
+    "fat": 30,
+    "fiber": 7
   },
   "clubNotes": [
-    "Ohne geröstetes Sesamöl reicht 1 TL neutrales Öl plus etwas mehr gerösteter Sesam als Topping – das Röstaroma steckt dann in den Körnern.",
-    "Ahornsirup ersetzt den Honig eins zu eins; wer es klassisch japanisch mag, nimmt Jasmin- oder Sushireis statt Basmati."
+    "Mit magererem Wildlachs statt Zuchtlachs sinken die Werte um rund 95 kcal und 11 g Fett pro Bowl.",
+    "Ohne geröstetes Sesamöl reicht 1 TL neutrales Öl plus etwas mehr gerösteter Sesam als Topping; Ahornsirup ersetzt den Honig eins zu eins."
   ],
   "ingredients": [
     {
       "id": "basmati",
       "n": "Basmati-Reis",
-      "qty": 120,
+      "qty": 100,
       "unit": "g",
       "bringNote": "",
-      "prep": "gründlich gewaschen"
+      "prep": ""
     },
     {
       "id": "lachs",
       "n": "Lachsfilet",
       "bringName": "Lachsfilet (ohne Haut)",
-      "qty": 300,
+      "qty": 250,
       "unit": "g",
-      "bringNote": "2 Filets à 150 g",
-      "prep": "trocken getupft"
+      "bringNote": "2 Filets à 125 g",
+      "prep": "ohne Haut, trocken getupft"
     },
     {
       "id": "edamame",
-      "n": "geschälte Edamame",
+      "n": "Geschälte Edamame",
       "bringName": "Edamame (geschält)",
       "qty": 100,
       "unit": "g",
@@ -86,10 +86,10 @@
       "id": "avocado",
       "n": "Avocado|Avocados",
       "bringName": "Avocado (reif)",
-      "qty": 1,
+      "qty": 0.5,
       "unit": "Stück",
       "bringNote": "reif",
-      "prep": "in Spalten"
+      "prep": "in dünnen Spalten"
     },
     {
       "id": "gurke",
@@ -98,7 +98,7 @@
       "qty": 0.5,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "in mundgerechte Würfel"
+      "prep": "gewürfelt"
     },
     {
       "id": "fruehlingszwiebel",
@@ -107,11 +107,11 @@
       "qty": 2,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "in feine Ringe"
+      "prep": "in feinen Ringen"
     },
     {
       "id": "sojasauce",
-      "n": "helle Sojasauce",
+      "n": "Helle Sojasauce",
       "bringName": "Helle Sojasauce",
       "qty": 2.5,
       "unit": "EL",
@@ -124,12 +124,12 @@
       "bringName": "Bio-Limette",
       "qty": 1,
       "unit": "Stück",
-      "bringNote": "",
-      "prep": "Schale fein abgerieben, Saft ausgepresst"
+      "bringNote": "unbehandelt",
+      "prep": "Abrieb & Saft"
     },
     {
       "id": "sesamoel",
-      "n": "geröstetes Sesamöl",
+      "n": "Geröstetes Sesamöl",
       "bringName": "Geröstetes Sesamöl",
       "qty": 1,
       "unit": "TL",
@@ -146,7 +146,7 @@
     },
     {
       "id": "ingwer",
-      "n": "frischer Ingwer",
+      "n": "Ingwer",
       "bringName": "Frischer Ingwer",
       "qty": 10,
       "unit": "g",
@@ -163,12 +163,12 @@
     },
     {
       "id": "sesam",
-      "n": "ungeschälter Sesam",
+      "n": "Ungeschälter Sesam",
       "bringName": "Sesam",
       "qty": 1,
       "unit": "EL",
       "bringNote": "",
-      "prep": "kurz trocken angeröstet"
+      "prep": "trocken angeröstet"
     },
     {
       "id": "salzpfeffer",
@@ -177,7 +177,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -188,7 +188,7 @@
       "chips": [
         {
           "label": "Basmati-Reis",
-          "qty": 120,
+          "qty": 100,
           "unit": "g"
         },
         {
@@ -197,7 +197,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen. Die Edamame in einer Schüssel mit kochendem Wasser übergießen, 2 Minuten ziehen lassen und anschließend gut abgießen."
+      "text": "Den gründlich gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen. Die Edamame in einer Schüssel mit kochendem Wasser übergießen, 2 Minuten ziehen lassen und abgießen."
     },
     {
       "num": 2,
@@ -225,7 +225,7 @@
           "unit": "TL"
         },
         {
-          "label": "frischer Ingwer",
+          "label": "Ingwer",
           "qty": 10,
           "unit": "g"
         },
@@ -244,11 +244,11 @@
       "chips": [
         {
           "label": "Lachsfilet",
-          "qty": 300,
+          "qty": 250,
           "unit": "g"
         }
       ],
-      "text": "Die Lachsfilets leicht salzen, mit etwa einem Drittel des Dressings bestreichen und ohne zusätzliches Öl auf Backpapier in den Korb legen. Bei 190 °C 8–9 Minuten garen, bis die Ränder leicht karamellisieren und sich der Fisch mit einer Gabel mühelos in zarte Lamellen teilen lässt.",
+      "text": "Die Lachsfilets leicht salzen, mit etwa einem Drittel des Dressings bestreichen und ohne zusätzliches Öl auf Backpapier in den Korb legen. Bei 190 °C 8 bis 9 Minuten garen, bis die Ränder leicht karamellisieren und sich der Fisch mit einer Gabel mühelos in zarte Lamellen teilen lässt.",
       "byMode": {
         "pan": {
           "timerSec": 420,
@@ -269,7 +269,7 @@
         },
         {
           "label": "Avocado|Avocados",
-          "qty": 1,
+          "qty": 0.5,
           "unit": "Stück"
         },
         {
@@ -283,7 +283,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den warmen Reis in Schüsseln verteilen. Gurkenwürfel, Avocadospalten und Edamame am Rand anordnen und die warmen Lachsfilets in die Mitte setzen. Das übrige Dressing gleichmäßig darüberträufeln und mit Frühlingszwiebeln sowie geröstetem Sesam bestreuen."
+      "text": "Den warmen Reis in Schüsseln verteilen. Gurkenwürfel, dünn gefächerte Avocadospalten und Edamame am Rand anordnen und die warmen Lachsfilets in die Mitte setzen. Das übrige Dressing gleichmäßig darüberträufeln und mit Frühlingszwiebeln sowie geröstetem Sesam bestreuen."
     }
   ]
 }

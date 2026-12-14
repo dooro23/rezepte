@@ -1,7 +1,7 @@
 {
   "title": "Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
   "titleDisplay": "<em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
-  "summary": "Maultaschen und Nürnberger braten im eigenen Fett ohne extra Öl kross an, bevor braune Champignons, Edamame und eine leichte Joghurt-Tomaten-Rahmsauce daraus eine schnelle Ein-Pfannen-Mahlzeit machen.",
+  "summary": "Maultaschen und Geflügel-Nürnberger braten kross an, bevor braune Champignons, Edamame und eine leichte Joghurt-Tomaten-Rahmsauce daraus eine schnelle Ein-Pfannen-Mahlzeit machen.",
   "categories": [
     "Pfanne",
     "One-Pot",
@@ -29,15 +29,15 @@
     }
   ],
   "macros": {
-    "kcal": 700,
-    "protein": 41,
+    "kcal": 590,
+    "protein": 44,
     "carbs": 47,
-    "fat": 36,
+    "fat": 23,
     "fiber": 7
   },
   "clubNotes": [
-    "Statt Fischsauce bringen 2 TL Sojasauce die gleiche herzhafte Tiefe in die Tomaten-Rahmsauce.",
-    "Weil die Nürnberger beim Anbraten direkt genug eigenes Fett auslassen, braucht die Pfanne kein zusätzliches Bratöl."
+    "Statt Fischsauce bringen {2:TL} Sojasauce die gleiche herzhafte Tiefe in die Tomaten-Rahmsauce.",
+    "Mit klassischen Schweine-Nürnbergern wird die Pfanne noch deftiger (ca. 80 kcal und 9 g Fett mehr pro Teller); bei sehr mageren Geflügelwürstchen nach Bedarf 1 TL Öl zum Anbraten ergänzen."
   ],
   "ingredients": [
     {
@@ -46,15 +46,16 @@
       "qty": 600,
       "unit": "g",
       "bringNote": "2 Packungen (klassisch oder Protein)",
-      "prep": "klassisch oder Protein-Variante, in ca. 1,5 cm dicke Scheiben geschnitten"
+      "prep": "in 1,5-cm-Scheiben"
     },
     {
       "id": "nuernberger",
-      "n": "Nürnberger Rostbratwürstchen",
+      "n": "Geflügel-Nürnberger",
+      "bringName": "Geflügel-Rostbratwürstchen",
       "qty": 250,
       "unit": "g",
-      "bringNote": "1 Packung",
-      "prep": "in Scheiben geschnitten"
+      "bringNote": "1 Packung (oder klassische Nürnberger)",
+      "prep": "in Scheiben"
     },
     {
       "id": "champignons",
@@ -62,7 +63,7 @@
       "qty": 275,
       "unit": "g",
       "bringNote": "1 Schale",
-      "prep": "geputzt und geviertelt"
+      "prep": "geviertelt"
     },
     {
       "id": "edamame",
@@ -70,7 +71,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht) oder TK",
-      "prep": "abgegossen, kalt abgespült und abgetropft"
+      "prep": "abgespült & abgetropft"
     },
     {
       "id": "zwiebeln",
@@ -96,7 +97,7 @@
       "qty": 4,
       "unit": "EL",
       "bringNote": "mit Paprika oder klassisch",
-      "prep": "gern mit Paprika – bei klassischem Tomatenmark {1:TL} Paprikapulver edelsüß ergänzen"
+      "prep": "gern mit Paprika"
     },
     {
       "id": "bruehe",
@@ -104,15 +105,15 @@
       "qty": 300,
       "unit": "ml",
       "bringNote": "",
-      "prep": "warm angerührt"
+      "prep": "warm"
     },
     {
       "id": "joghurt",
       "n": "Griechischer Joghurt",
       "qty": 175,
       "unit": "g",
-      "bringNote": "ca. 7 EL (10 % Fett)",
-      "prep": "zimmertemperiert"
+      "bringNote": "2 % Fett",
+      "prep": "2 % Fett"
     },
     {
       "id": "fischsauce",
@@ -120,14 +121,14 @@
       "qty": 2,
       "unit": "TL",
       "bringNote": "alternativ Sojasauce",
-      "prep": "für würzige Tiefe"
+      "prep": ""
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1,
       "unit": "TL",
-      "bringNote": "frisch",
+      "bringNote": "",
       "prep": ""
     },
     {
@@ -137,7 +138,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "edelsüß",
-      "prep": "Salz meist durch Würstchen, Brühe & Feta unnötig"
+      "prep": ""
     }
   ],
   "steps": [
@@ -147,7 +148,7 @@
       "timerSec": 420,
       "chips": [
         {
-          "label": "Nürnberger",
+          "label": "Geflügel-Nürnberger",
           "qty": 250,
           "unit": "g"
         },
@@ -157,7 +158,7 @@
           "unit": "g"
         }
       ],
-      "text": "Eine sehr große Pfanne oder einen Wok ohne zusätzliches Öl erhitzen. Zuerst die Nürnberger-Scheiben 1 bis 2 Minuten anbraten, bis etwas Fett austritt, dann die Maultaschenscheiben zugeben (bei Bedarf in zwei Etappen) und zusammen 5 bis 6 Minuten goldbraun und knusprig braten."
+      "text": "Eine sehr große beschichtete Pfanne oder einen Wok erhitzen. Zuerst die Nürnberger-Scheiben 1 bis 2 Minuten anbraten, bis etwas Fett austritt (bei Bedarf 1 TL Öl ergänzen), dann die Maultaschenscheiben zugeben und zusammen 5 bis 6 Minuten goldbraun und knusprig braten."
     },
     {
       "num": 2,
@@ -190,7 +191,7 @@
           "unit": "g"
         }
       ],
-      "text": "Champignons und gewürfelte Zwiebeln zugeben und 4 Minuten braun mitbraten. Tomatenmark einrühren und 1 bis 2 Minuten am Pfannenboden mitrösten. Mit Gemüsebrühe ablöschen, den Bratensatz lösen, abgetropfte Edamame unterheben und 3 bis 4 Minuten sanft einköcheln lassen."
+      "text": "Champignons und Zwiebeln zugeben und 4 Minuten braun mitbraten. Tomatenmark einrühren und 1 bis 2 Minuten am Pfannenboden mitrösten (bei klassischem Tomatenmark {1:TL} Paprikapulver edelsüß ergänzen). Mit Gemüsebrühe ablöschen, den Bratensatz lösen, Edamame unterheben und 3 bis 4 Minuten sanft einköcheln lassen."
     },
     {
       "num": 3,
@@ -218,7 +219,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Pfanne vom Herd ziehen, damit der Joghurt nicht gerinnt. Zimmertemperierten griechischen Joghurt, Fischsauce und Zitronensaft zügig unterrühren, bis eine sämige Rahmsauce entsteht. Mit schwarzem Pfeffer und Paprikapulver abschmecken, optional Feta grob darüberbröseln und kurz in der Resthitze anziehen lassen."
+      "text": "Die Pfanne vom Herd ziehen, damit der Joghurt nicht gerinnt. Griechischen Joghurt, Fischsauce und Zitronensaft zügig unterrühren, bis eine sämige Rahmsauce entsteht. Mit schwarzem Pfeffer und Paprikapulver abschmecken (Salz ist durch Würstchen, Brühe und Feta meist unnötig), optional Feta darüberbröseln und servieren."
     }
   ]
 }

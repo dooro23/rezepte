@@ -63,7 +63,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Block",
-      "prep": "gut trocken getupft, in {4:flache Rechtecke} oder {6:Sticks} geschnitten"
+      "prep": "trocken getupft, in {4:Rechtecken} oder {6:Sticks}"
     },
     {
       "id": "reispapier",
@@ -71,16 +71,16 @@
       "qty": 6,
       "unit": "Blatt|Blätter",
       "bringNote": "Asia-Regal",
-      "prep": "1 Blatt pro Stick oder 2 Blätter für größere Rechtecke"
+      "prep": ""
     },
     {
       "id": "ei",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 1,
       "unit": "Stück",
-      "bringNote": "Größe M",
-      "prep": "verquirlt für das Ei-Bad"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "sojasauce",
@@ -88,7 +88,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "",
-      "prep": "mit {1:EL} Wasser ins Ei-Bad"
+      "prep": ""
     },
     {
       "id": "panko",
@@ -113,7 +113,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "",
-      "prep": "zum Vorölen der Panade"
+      "prep": ""
     },
     {
       "id": "gewuerze",
@@ -132,7 +132,7 @@
       "qty": 1.5,
       "unit": "TL",
       "bringNote": "",
-      "prep": "zum Beträufeln"
+      "prep": ""
     },
     {
       "id": "chili",
@@ -140,7 +140,7 @@
       "qty": 1,
       "unit": "Prise|Prisen",
       "bringNote": "",
-      "prep": "zum Bestreuen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -150,7 +150,7 @@
       "timerSec": 0,
       "chips": [
         {
-          "label": "Panko",
+          "label": "Panko-Paniermehl",
           "qty": 50,
           "unit": "g"
         },
@@ -160,7 +160,7 @@
           "unit": "EL"
         },
         {
-          "label": "Öl",
+          "label": "Olivenöl oder Rapsöl",
           "qty": 1,
           "unit": "EL"
         },
@@ -175,7 +175,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Panko, Sesam, Paprikapulver, Knoblauchpulver und Oregano auf einem tiefen Teller mischen. Das Öl mit einer Gabel gut einarbeiten, bis alle Brösel leicht glänzen. Auf einem zweiten Teller das Ei mit Sojasauce und {1:EL} Wasser verquirlen."
+      "text": "Panko, Sesam, Paprikapulver, Knoblauchpulver und Oregano auf einem tiefen Teller mischen. Das Öl mit einer Gabel einarbeiten, bis alle Brösel leicht glänzen. Auf einem zweiten Teller das Ei mit Sojasauce und {1:EL} Wasser verquirlen."
     },
     {
       "num": 2,
@@ -193,7 +193,7 @@
           "unit": "Blatt|Blätter"
         }
       ],
-      "text": "Je ein Reispapierblatt 3 bis 5 Sekunden in lauwarmes Wasser tauchen und auf ein feuchtes Brett legen. Ein Stück trocken getupften Feta mittig platzieren, die Seiten fest einschlagen und eng aufrollen – die Reispapierhülle versiegelt den Käse gegen Auslaufen. Die Päckchen kurz durch das Ei-Sojasauce-Bad ziehen, abtropfen lassen und rundherum in der vorgeölten Panko-Sesam-Mischung panieren."
+      "text": "Je ein Reispapierblatt 3 bis 5 Sekunden in lauwarmes Wasser tauchen und auf ein feuchtes Brett legen. Ein Stück trocken getupften Feta mittig platzieren (für größere Rechtecke 2 Blätter nehmen), die Seiten fest einschlagen und eng aufrollen – das Reispapier versiegelt den Käse gegen Auslaufen. Die Päckchen kurz durch das Ei-Sojasauce-Bad ziehen, abtropfen lassen und rundherum in der vorgeölten Panko-Sesam-Mischung panieren."
     },
     {
       "num": 3,
@@ -202,12 +202,17 @@
       "chimeAtSec": 360,
       "chips": [
         {
-          "label": "Honig / Agavendicksaft",
+          "label": "Honig oder Agavendicksaft",
           "qty": 1.5,
           "unit": "TL"
+        },
+        {
+          "label": "Chiliflocken",
+          "qty": 1,
+          "unit": "Prise|Prisen"
         }
       ],
-      "text": "Die Päckchen mit etwas Abstand direkt auf das Airfryer-Gitter legen und bei 190 °C für 10 bis 12 Minuten backen (nach 6 Minuten einmal wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren.",
+      "text": "Die Päckchen mit etwas Abstand direkt auf das Airfryer-Gitter legen und bei 190 °C für 10 bis 12 Minuten backen (nach 6 Minuten einmal wenden), bis die Panade rundum goldbraun und knusprig ist. Mit Honig beträufelt und mit Chiliflocken bestreut servieren.",
       "byMode": {
         "alt": {
           "title": "Knusprig backen",
@@ -215,12 +220,17 @@
           "chimeAtSec": 480,
           "chips": [
             {
-              "label": "Honig / Agavendicksaft",
+              "label": "Honig oder Agavendicksaft",
               "qty": 1.5,
               "unit": "TL"
+            },
+            {
+              "label": "Chiliflocken",
+              "qty": 1,
+              "unit": "Prise|Prisen"
             }
           ],
-          "text": "Die Päckchen auf leicht geöltes Backpapier auf den Backofenrost legen und bei 200 °C Umluft (220 °C Ober-/Unterhitze) 15 bis 18 Minuten backen (nach der Hälfte der Zeit einmal wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren."
+          "text": "Die Päckchen auf leicht geöltes Backpapier auf den Backofenrost legen und bei 200 °C Umluft (220 °C Ober-/Unterhitze) 15 bis 18 Minuten backen (nach der Hälfte der Zeit einmal wenden), bis die Panade rundum goldbraun und knusprig ist. Mit Honig beträufelt und mit Chiliflocken bestreut servieren."
         }
       }
     }

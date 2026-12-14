@@ -59,7 +59,7 @@
       "qty": 500,
       "unit": "g",
       "bringNote": "1–2 Stück",
-      "prep": "geschält und in 0,5 cm dicke Scheiben geschnitten"
+      "prep": "in 0,5-cm-Scheiben"
     },
     {
       "id": "zucchini",
@@ -67,7 +67,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "1 Stück",
-      "prep": "in 0,5 cm dicke Scheiben geschnitten"
+      "prep": "in 0,5-cm-Scheiben"
     },
     {
       "id": "aubergine",
@@ -75,7 +75,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "1 Stück",
-      "prep": "in 0,5 cm dicke Scheiben geschnitten, leicht gesalzen und abgetupft"
+      "prep": "in 0,5-cm-Scheiben"
     },
     {
       "id": "veganes_hack",
@@ -132,16 +132,16 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "10 % Fett",
-      "prep": "für die Kruste"
+      "prep": "10 % Fett"
     },
     {
       "id": "eier",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 2,
       "unit": "Stück",
-      "bringNote": "Größe M",
-      "prep": "für die Kruste"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "reibekaese",
@@ -150,14 +150,14 @@
       "qty": 80,
       "unit": "g",
       "bringNote": "Gouda oder Mozzarella gerieben",
-      "prep": "für die Kruste"
+      "prep": "gerieben"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "frisch",
+      "bringNote": "",
       "prep": ""
     },
     {
@@ -175,7 +175,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {1:EL} zum Bestreichen + {1:EL} für die Pfanne"
+      "prep": "geteilt"
     },
     {
       "id": "gewuerze",
@@ -184,7 +184,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "{1:TL} Oregano, {0.5:TL} Kreuzkümmel, 1 Prise Zimt, etwas Muskat, Salz & Pfeffer"
+      "prep": ""
     }
   ],
   "steps": [
@@ -214,7 +214,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen mit Küchenpapier abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen und im Airfryer bei 190 bis 200 °C ca. 10 bis 12 Minuten vorrösten (bei Bedarf in zwei Durchgängen), bis sie leicht weich und an den Rändern gebräunt sind.",
+      "text": "Süßkartoffel-, Auberginen- und Zucchinischeiben leicht salzen, dünn mit {1:EL} Olivenöl bestreichen und im Airfryer bei 190 bis 200 °C ca. 10 bis 12 Minuten vorrösten (bei Bedarf in zwei Durchgängen), bis sie leicht weich und an den Rändern gebräunt sind.",
       "byMode": {
         "oven": {
           "title": "Gemüse vorrösten",
@@ -241,7 +241,7 @@
               "unit": "EL"
             }
           ],
-          "text": "Den Backofen auf 200 °C Umluft vorheizen. Die leicht gesalzenen Auberginenscheiben nach 10 Minuten Ziehen abtupfen. Süßkartoffel-, Auberginen- und Zucchinischeiben dünn mit {1:EL} Olivenöl bestreichen, nebeneinander auf 1 bis 2 mit Backpapier belegte Bleche legen und 15 bis 18 Minuten vorrösten, bis sie leicht weich und an den Rändern gebräunt sind."
+          "text": "Den Backofen auf 200 °C Umluft vorheizen. Süßkartoffel-, Auberginen- und Zucchinischeiben leicht salzen, dünn mit {1:EL} Olivenöl bestreichen, nebeneinander auf 1 bis 2 mit Backpapier belegte Bleche legen und 15 bis 18 Minuten vorrösten, bis sie leicht weich und an den Rändern gebräunt sind."
         }
       }
     },
@@ -286,7 +286,7 @@
           "unit": "g"
         }
       ],
-      "text": "Zwiebel und Knoblauch in {1:EL} Olivenöl glasig dünsten. Das vegane Hack zugeben und scharf anbraten. Tomatenmark kurz mitrösten, stückige Tomaten angießen und gehackte Oliven, Oregano, Kreuzkümmel sowie eine Prise Zimt einrühren. 10 Minuten sanft einköcheln lassen und gut mit Salz und Pfeffer abschmecken."
+      "text": "Zwiebel und Knoblauch in {1:EL} Olivenöl glasig dünsten. Das vegane Hack zugeben und scharf anbraten. Tomatenmark kurz mitrösten, stückige Tomaten angießen und Oliven, {1:TL} Oregano, {0.5:TL} Kreuzkümmel sowie eine Prise Zimt einrühren. 10 Minuten sanft einköcheln lassen und gut mit Salz und Pfeffer abschmecken."
     },
     {
       "num": 3,
@@ -319,10 +319,10 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist.",
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, Kräuter sowie etwas Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist.",
       "byMode": {
         "oven": {
-          "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist."
+          "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, Kräuter sowie etwas Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist."
         }
       }
     }

@@ -1,0 +1,323 @@
+{
+  "title": "Spitzkohl-Auflauf mit Riesenbohnen & Knoblauch-Feta",
+  "titleDisplay": "<em>Spitzkohl-Auflauf</em> mit Riesenbohnen &amp; Knoblauch-Feta",
+  "summary": "Spitzkohl, Aubergine, Paprika und Zwiebeln rösten erst dunkel im Ofen vor, bevor weiße Riesenbohnen, gewürzter Räuchertofu und ein Guss aus Joghurt, Knoblauch, Feta und Ei daraus einen runden vegetarischen Auflauf machen.",
+  "categories": [
+    "Ofen",
+    "One-Pot",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 15,
+  "cookMin": 38,
+  "servings": 4,
+  "equipment": "Große Auflaufform",
+  "date": "2026-12-11T12:10:00+01:00",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "38 Min. (210 °C O/U)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Große Auflaufform"
+    }
+  ],
+  "macros": {
+    "kcal": 495,
+    "protein": 32,
+    "carbs": 28,
+    "fat": 26,
+    "fiber": 11
+  },
+  "clubNotes": [
+    "Als schnelle Abkürzung ersetzen {2:EL} fertige Knoblauch-Aioli die Mayonnaise und den Knoblauch im Guss.",
+    "Mit gewürztem Tofu Rosso spart man sich das Tomatenmark und reißt ihn direkt in die Form; alternativ passt auch gewürfelter Halloumi."
+  ],
+  "ingredients": [
+    {
+      "id": "spitzkohl",
+      "n": "Spitzkohl",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "ca. 1 kleiner Kopf",
+      "prep": "in groben Spalten"
+    },
+    {
+      "id": "aubergine",
+      "n": "Aubergine",
+      "qty": 300,
+      "unit": "g",
+      "bringNote": "1 mittelgroße",
+      "prep": "grob gewürfelt"
+    },
+    {
+      "id": "paprika",
+      "n": "Paprika",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "1–2 Stück",
+      "prep": "in breiten Streifen"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Zwiebeln",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "1–2 Stück",
+      "prep": "geviertelt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "riesenbohnen",
+      "n": "Weiße Riesenbohnen",
+      "qty": 240,
+      "unit": "g",
+      "bringNote": "1 Dose (Abtropfgewicht)",
+      "prep": "abgespült & abgetropft"
+    },
+    {
+      "id": "strauchtomaten",
+      "n": "Strauchtomate|Strauchtomaten",
+      "bringName": "Strauchtomaten",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": "geviertelt"
+    },
+    {
+      "id": "tofu",
+      "n": "Räuchertofu",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "1 Packung (oder Halloumi)",
+      "prep": "grob zerrupft"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "2 % Fett",
+      "prep": "2 % Fett"
+    },
+    {
+      "id": "mayo",
+      "n": "Mayonnaise",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 180,
+      "unit": "g",
+      "bringNote": "1 Block",
+      "prep": "geteilt"
+    },
+    {
+      "id": "eier",
+      "n": "Ei|Eier",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zitronensaft",
+      "n": "Zitronensaft",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": "geteilt"
+    },
+    {
+      "id": "petersilie",
+      "n": "Petersilie",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "gehackt, geteilt"
+    },
+    {
+      "id": "basilikum",
+      "n": "Basilikum",
+      "qty": 0.5,
+      "unit": "Bund",
+      "bringNote": "frisch",
+      "prep": "gezupft"
+    },
+    {
+      "id": "oregano",
+      "n": "Oregano & Thymian",
+      "bringName": "Oregano",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "getrocknet",
+      "prep": "getrocknet"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": ""
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Gemüse rösten",
+      "timerSec": 1200,
+      "chips": [
+        {
+          "label": "Spitzkohl",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Aubergine",
+          "qty": 300,
+          "unit": "g"
+        },
+        {
+          "label": "Paprika",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Zwiebeln",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Oregano & Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Spitzkohl, Aubergine, Paprika und Zwiebeln in der Auflaufform mit Olivenöl, Salz, Pfeffer und den getrockneten Kräutern mischen. Auf mittlerer Schiene 20 Minuten offen vorrösten, bis die Ränder des Spitzkohls dunkel bräunen."
+    },
+    {
+      "num": 2,
+      "title": "Knoblauch-Feta-Guss",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Mayonnaise",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Feta",
+          "qty": 120,
+          "unit": "g"
+        }
+      ],
+      "text": "Während das Gemüse röstet, griechischen Joghurt, Mayonnaise, gepressten Knoblauch, Eier und {1:TL} vom Zitronensaft glattrühren. Zwei Drittel des Fetas ({120:g}) mit einer Gabel direkt in die Masse zerdrücken, die Hälfte der Petersilie sowie reichlich schwarzen Pfeffer unterheben (Salz nur sparsam ergänzen)."
+    },
+    {
+      "num": 3,
+      "title": "Überbacken",
+      "timerSec": 1080,
+      "chips": [
+        {
+          "label": "weiße Riesenbohnen",
+          "qty": 240,
+          "unit": "g"
+        },
+        {
+          "label": "Strauchtomate|Strauchtomaten",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Räuchertofu",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Feta",
+          "qty": 60,
+          "unit": "g"
+        }
+      ],
+      "text": "Die Form aus dem Ofen nehmen. Die gerupften Tofubrocken mit dem Tomatenmark und schwarzem Pfeffer mischen. Zusammen mit den abgespülten Riesenbohnen und den geviertelten Strauchtomaten zwischen dem heißen Gemüse verteilen und mit dem übrigen Zitronensaft beträufeln. Den Knoblauch-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, die restlichen {60:g} Feta darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und goldbraun ist."
+    },
+    {
+      "num": 4,
+      "title": "Kräuter & Servieren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Basilikum",
+          "qty": 0.5,
+          "unit": "Bund"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.25,
+          "unit": "Bund"
+        }
+      ],
+      "text": "Den Auflauf aus dem Ofen holen, mit den gezupften Basilikumblättern und der übrigen Petersilie bestreuen und direkt servieren."
+    }
+  ]
+}

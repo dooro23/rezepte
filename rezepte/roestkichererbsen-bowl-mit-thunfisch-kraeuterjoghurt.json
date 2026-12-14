@@ -53,7 +53,7 @@
     "fiber": 10
   },
   "clubNotes": [
-    "Damit die Kichererbsen wirklich knusprig werden, nach dem Abspülen zwischen Küchentüchern gut trocken rubbeln und getrennt von der feuchten Zucchini rösten. Mit einem Dual-Kammer-Airfryer laufen beide einfach parallel."
+    "Damit die Kichererbsen wirklich knusprig werden, nach dem Abspülen zwischen Küchentüchern gut trocken rubbeln und getrennt von der feuchten Zucchini rösten. Mit einem Dual-Kammer-Airfryer laufen beide parallel."
   ],
   "ingredients": [
     {
@@ -62,7 +62,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "abgespült und auf Küchenpapier gut trocken gerubbelt"
+      "prep": "abgespült & trocken gerubbelt"
     },
     {
       "id": "thunfisch",
@@ -70,7 +70,7 @@
       "qty": 280,
       "unit": "g",
       "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
-      "prep": "gut abgetropft und grob zerpflückt"
+      "prep": "im eigenen Saft, abgetropft"
     },
     {
       "id": "zucchini",
@@ -78,7 +78,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "ca. 2 kleine",
-      "prep": "längs halbiert und in ca. 1 cm dicke Halbmonde geschnitten"
+      "prep": "in 1-cm-Halbmonden"
     },
     {
       "id": "gurke",
@@ -86,7 +86,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "ca. 0,5 bis 1 Stück",
-      "prep": "kalt, in mundgerechte Würfel geschnitten"
+      "prep": "kalt, gewürfelt"
     },
     {
       "id": "oliven",
@@ -94,7 +94,7 @@
       "qty": 60,
       "unit": "g",
       "bringNote": "entsteint",
-      "prep": "entsteint und halbiert"
+      "prep": "entsteint & halbiert"
     },
     {
       "id": "joghurt",
@@ -102,15 +102,15 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "10 % Fett",
-      "prep": "kalt aus dem Kühlschrank"
+      "prep": "10 % Fett, kalt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "frisch gepresst",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "knoblauch",
@@ -127,7 +127,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "frisch",
-      "prep": "frisch gehackt"
+      "prep": "gehackt"
     },
     {
       "id": "paprika",
@@ -135,7 +135,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "geräuchert oder edelsüß",
-      "prep": "geräuchert oder edelsüß, optional 1 Prise Kreuzkümmel"
+      "prep": "geräuchert oder edelsüß"
     },
     {
       "id": "olivenoel",
@@ -143,7 +143,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {1:EL} Zucchini + {1:EL} Kichererbsen"
+      "prep": "geteilt"
     },
     {
       "id": "salzpfeffer",
@@ -152,7 +152,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -172,7 +172,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Zucchini-Halbmonde ungesalzen mit {1:EL} Olivenöl mischen und im Airfryer bei 190 °C für 8 bis 9 Minuten rösten, bis sie weich sind und leichte Röstkanten zeigen. Erst nach dem Rösten leicht salzen und in tiefen Tellern bereitlegen.",
+      "text": "Die Zucchini-Halbmonde mit {1:EL} Olivenöl und etwas Salz mischen und im Airfryer bei 190 °C für 8 bis 9 Minuten rösten, bis sie weich sind und leichte Röstkanten zeigen. In tiefen Tellern bereitlegen.",
       "byMode": {
         "oven": {
           "title": "Kichererbsen starten",
@@ -194,7 +194,7 @@
               "unit": "TL"
             }
           ],
-          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die gut trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver und Salz mischen, auf einer Hälfte eines mit Backpapier belegten Blechs ausbreiten und 8 Minuten vorrösten."
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver (optional 1 Prise Kreuzkümmel) und Salz mischen, auf einer Hälfte eines mit Backpapier belegten Blechs ausbreiten und 8 Minuten vorrösten."
         }
       }
     },
@@ -220,7 +220,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die abgespülten Kichererbsen auf Küchenpapier gut trocken rubbeln und getrennt vom feuchten Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach 6 bis 7 Minuten einmal durchschütteln), bis sie beim Schütteln hörbar rascheln.",
+      "text": "Die trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver (optional 1 Prise Kreuzkümmel) und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach 6 bis 7 Minuten einmal durchschütteln), bis sie beim Schütteln hörbar rascheln.",
       "byMode": {
         "oven": {
           "title": "Zucchini dazu",
@@ -237,7 +237,7 @@
               "unit": "EL"
             }
           ],
-          "text": "Die Zucchini-Halbmonde ungesalzen mit dem zweiten {1:EL} Olivenöl mischen. Das Blech kurz herausziehen, die Kichererbsen durchrütteln, die Zucchini auf die freie Blechhälfte setzen und alles zusammen weitere 12 Minuten rösten, bis die Kichererbsen kross rascheln und die Zucchini Röstkanten zeigen. Die Zucchini erst danach leicht salzen."
+          "text": "Die Zucchini-Halbmonde mit dem zweiten {1:EL} Olivenöl und etwas Salz mischen. Das Blech kurz herausziehen, die Kichererbsen durchrütteln, die Zucchini auf die freie Blechhälfte setzen und alles zusammen weitere 12 Minuten rösten, bis die Kichererbsen kross rascheln und die Zucchini Röstkanten zeigen."
         }
       }
     },
@@ -262,12 +262,12 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "Dill / Petersilie",
+          "label": "Dill oder Petersilie",
           "qty": 2,
           "unit": "EL"
         }
       ],
-      "text": "Während das Gemüse röstet, die kalte Salatgurke würfeln und die Oliven halbieren. Kalten griechischen Joghurt mit Zitronensaft, gepresstem Knoblauch, gehackten Kräutern, Salz, Pfeffer und 1 bis 2 EL kaltem Wasser zu einem glatten, löffelfähigen Dressing verrühren."
+      "text": "Während das Gemüse röstet, die kalte Salatgurke würfeln und die Oliven halbieren. Kalten griechischen Joghurt mit Zitronensaft, Knoblauch, Kräutern, Salz, Pfeffer und 1 bis 2 EL kaltem Wasser zu einem glatten, löffelfähigen Dressing verrühren."
     },
     {
       "num": 4,

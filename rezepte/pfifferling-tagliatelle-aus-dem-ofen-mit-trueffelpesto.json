@@ -1,7 +1,7 @@
 {
   "title": "Pfifferling-Tagliatelle aus dem Ofen mit Trüffelpesto",
   "titleDisplay": "<em>Pfifferling-Tagliatelle</em> aus dem Ofen mit Trüffelpesto",
-  "summary": "Pfifferlinge und Schalotten rösten zuerst in der Form vor, dann garen die rohen Tagliatelle direkt darin in heißer Brühe – abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffelpesto, dazu ein schneller Pflücksalat.",
+  "summary": "Pfifferlinge und Schalotten rösten zuerst in der Form vor, dann garen die rohen Tagliatelle direkt darin in heißer Brühe – abseits der Hitze gebunden mit griechischem Joghurt, Parmesan und Trüffelpesto.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -27,34 +27,33 @@
     }
   ],
   "macros": {
-    "kcal": 705,
-    "protein": 24,
-    "carbs": 99,
-    "fat": 22,
-    "fiber": 7
+    "kcal": 610,
+    "protein": 29,
+    "carbs": 80,
+    "fat": 18,
+    "fiber": 6
   },
   "clubNotes": [
-    "Mit tiefgekühlten Pfifferlingen direkt gefroren starten und Schritt 1 auf ca. 15 Minuten verlängern, bis das Schmelzwasser verdampft ist. Außerhalb der Saison funktionieren geviertelte braune Champignons oder Kräuterseitlinge (ca. 10 bis 12 Minuten in Schritt 1) genauso gut.",
-    "Statt Trüffel-Steinpilz-Pesto bringen 2 TL grünes Pesto – oder eine kleine Handvoll eingeweichter, fein gehackter Trocken-Steinpilze – eine ähnlich herzhafte Note.",
-    "Falls die eigene Auflaufform flacher als 3,5 Liter ist, die Tagliatelle einfach 4 Minuten im Topf vorkochen und danach mit den gerösteten Pilzen und nur etwa einem Drittel der Brühe im Ofen fertig ziehen lassen."
+    "Mit tiefgekühlten Pfifferlingen direkt gefroren starten und Schritt 1 auf ca. 15 Minuten verlängern, bis das Schmelzwasser verdampft ist. Außerhalb der Saison passen geviertelte braune Champignons oder Kräuterseitlinge (ca. 10 bis 12 Minuten in Schritt 1).",
+    "Statt Trüffel-Steinpilz-Pesto bringen 2 TL grünes Pesto – oder eine kleine Handvoll eingeweichter, fein gehackter Trocken-Steinpilze – eine ähnlich herzhafte Tiefe.",
+    "Bei einer flacheren Auflaufform unter 3,5 Litern die Tagliatelle einfach 4 Minuten im Topf vorkochen und danach mit den gerösteten Pilzen und etwa einem Drittel der Brühe im Ofen fertig ziehen lassen."
   ],
   "ingredients": [
     {
       "id": "tagliatelle",
       "n": "Tagliatelle",
-      "qty": 500,
+      "qty": 400,
       "unit": "g",
-      "bringNote": "1 Packung",
+      "bringNote": "",
       "prep": "ungekocht"
     },
     {
       "id": "pfifferlinge",
-      "n": "Frische Pfifferlinge",
-      "bringName": "Pfifferlinge",
-      "qty": 350,
+      "n": "Pfifferlinge",
+      "qty": 400,
       "unit": "g",
       "bringNote": "frisch (alternativ TK oder braune Champignons)",
-      "prep": "trocken geputzt, größere Exemplare halbiert"
+      "prep": "trocken geputzt, große halbiert"
     },
     {
       "id": "schalotten",
@@ -76,18 +75,18 @@
     {
       "id": "bruehe",
       "n": "Gemüsebrühe",
-      "qty": 1150,
+      "qty": 950,
       "unit": "ml",
-      "bringNote": "alternativ milde Hühnerbrühe",
-      "prep": "kochend heiß, eher mild abgeschmeckt (Brühpulver nur für ca. 850 ml dosieren)"
+      "bringNote": "",
+      "prep": "kochend heiß, mild abgeschmeckt"
     },
     {
-      "id": "saure_sahne",
-      "n": "Saure Sahne",
-      "qty": 200,
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 250,
       "unit": "g",
-      "bringNote": "1 Becher (10 % Fett)",
-      "prep": "zimmertemperiert"
+      "bringNote": "2 % Fett",
+      "prep": "2 % Fett"
     },
     {
       "id": "pesto",
@@ -100,10 +99,10 @@
     {
       "id": "parmesan",
       "n": "Parmesan",
-      "qty": 55,
+      "qty": 80,
       "unit": "g",
-      "bringNote": "frisch gerieben",
-      "prep": "frisch fein gerieben"
+      "bringNote": "am Stück",
+      "prep": "fein gerieben"
     },
     {
       "id": "petersilie",
@@ -120,23 +119,23 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "",
-      "prep": "als Beilage"
+      "prep": ""
     },
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 4,
+      "qty": 3,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {2:EL} Pasta + {2:EL} Salatdressing"
+      "prep": "geteilt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "frisch",
-      "prep": "aufgeteilt: {1:TL} Pasta + Rest Salatdressing"
+      "bringNote": "",
+      "prep": "geteilt"
     },
     {
       "id": "honig",
@@ -145,7 +144,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "für das Salatdressing"
+      "prep": ""
     },
     {
       "id": "salzpfeffer",
@@ -154,7 +153,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "reichlich frisch gemahlener Pfeffer"
+      "prep": ""
     }
   ],
   "steps": [
@@ -165,7 +164,7 @@
       "chips": [
         {
           "label": "Pfifferlinge",
-          "qty": 350,
+          "qty": 400,
           "unit": "g"
         },
         {
@@ -184,7 +183,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Geputzte Pfifferlinge, Schalotten, Knoblauch und die fein gehackten Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 8 bis 10 Minuten auf mittlerer Schiene anrösten, bis die Pilze duften und leicht zusammenfallen. Währenddessen die Gemüsebrühe kochend heiß bereitstellen."
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Pfifferlinge, Schalotten, Knoblauch und die fein gehackten Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 8 bis 10 Minuten auf mittlerer Schiene anrösten, bis die Pilze duften und leicht zusammenfallen. Währenddessen die Gemüsebrühe kochend heiß bereitstellen (Brühpulver nur für ca. 700 ml dosieren, damit es beim Einkochen nicht zu salzig wird)."
     },
     {
       "num": 2,
@@ -193,12 +192,12 @@
       "chips": [
         {
           "label": "Tagliatelle",
-          "qty": 500,
+          "qty": 400,
           "unit": "g"
         },
         {
           "label": "Gemüsebrühe",
-          "qty": 1150,
+          "qty": 950,
           "unit": "ml"
         }
       ],
@@ -217,8 +216,8 @@
       "timerSec": 0,
       "chips": [
         {
-          "label": "saure Sahne",
-          "qty": 200,
+          "label": "griechischer Joghurt",
+          "qty": 250,
           "unit": "g"
         },
         {
@@ -228,7 +227,7 @@
         },
         {
           "label": "Parmesan",
-          "qty": 55,
+          "qty": 80,
           "unit": "g"
         },
         {
@@ -248,16 +247,16 @@
         },
         {
           "label": "Olivenöl",
-          "qty": 2,
+          "qty": 1,
           "unit": "EL"
         },
         {
-          "label": "Pflücksalat",
+          "label": "mediterraner Pflücksalat",
           "qty": 100,
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen und 2 Minuten leicht abkühlen lassen, damit die saure Sahne nicht gerinnt. Dann zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
+      "text": "Die Form aus dem Ofen nehmen und 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt. Dann Joghurt, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {1:EL} Olivenöl, {1:EL} Wasser, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
     }
   ]
 }

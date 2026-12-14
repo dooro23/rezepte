@@ -1,14 +1,13 @@
 {
   "title": "Riesenbohnen-Salat mit Thunfisch & Röstkichererbsen",
   "titleDisplay": "<em>Riesenbohnen-Salat</em> mit Thunfisch &amp; Röstkichererbsen",
-  "summary": "Sättigender Vorratssalat mit Biss: Weiße Riesenbohnen, Thunfisch, Rote Bete und Feta ziehen in einem runden Senf-Tomaten-Dressing, während im Airfryer oder Ofen knusprige Kichererbsen fürs Topping rösten.",
+  "summary": "Weiße Riesenbohnen, Thunfisch, Rote Bete und Feta ziehen in einem runden Senf-Tomaten-Dressing, während im Airfryer oder Ofen knusprige Kichererbsen fürs Topping rösten.",
   "categories": [
     "Airfryer",
     "Ofen",
     "Schnell",
     "High-Protein",
-    "Fisch",
-    "Glutenfrei"
+    "Fisch"
   ],
   "prepMin": 15,
   "cookMin": 15,
@@ -46,15 +45,15 @@
     }
   ],
   "macros": {
-    "kcal": 560,
+    "kcal": 525,
     "protein": 40,
     "carbs": 45,
-    "fat": 24,
+    "fat": 20,
     "fiber": 12
   },
   "clubNotes": [
-    "Falls weder Airfryer noch Backofen laufen sollen: Die trocken getupften Kichererbsen werden auch in einer beschichteten Pfanne mit 1 EL Öl bei mittlerer Hitze in 8 bis 10 Minuten kross.",
-    "Zwei Esslöffel vom eingelegten Rote-Bete-Sud direkt im Dressing sparen Öl und geben dem Salat eine runde, leicht süß-säuerliche Frische."
+    "Ohne Airfryer oder Ofen werden die trocken getupften Kichererbsen auch in einer beschichteten Pfanne mit {1:EL} Öl bei mittlerer Hitze in 8 bis 10 Minuten kross.",
+    "Mit glutenfreier Tamari statt normaler Sojasauce wird der gesamte Salat im Handumdrehen glutenfrei."
   ],
   "ingredients": [
     {
@@ -63,7 +62,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "abgespült und abgetropft"
+      "prep": "abgespült & abgetropft"
     },
     {
       "id": "thunfisch",
@@ -71,7 +70,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
-      "prep": "im eigenen Saft, gut abgetropft"
+      "prep": "im eigenen Saft, abgetropft"
     },
     {
       "id": "rote_bete",
@@ -80,7 +79,7 @@
       "qty": 350,
       "unit": "g",
       "bringNote": "1 Glas (Abtropfgewicht)",
-      "prep": "abgetropft ({2:EL} Sud fürs Dressing auffangen) und fein gewürfelt"
+      "prep": "fein gewürfelt, Sud auffangen"
     },
     {
       "id": "mais",
@@ -104,7 +103,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "abgespült und gut trocken getupft"
+      "prep": "abgespült & trocken getupft"
     },
     {
       "id": "feta",
@@ -118,18 +117,18 @@
       "id": "oel",
       "n": "Olivenöl oder Rapsöl",
       "bringName": "Olivenöl",
-      "qty": 5,
+      "qty": 3.5,
       "unit": "EL",
       "bringNote": "oder Rapsöl",
-      "prep": "aufgeteilt: {1:EL} Kichererbsen + {4:EL} Dressing"
+      "prep": "geteilt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "sojasauce",
@@ -161,7 +160,7 @@
       "qty": 3,
       "unit": "EL",
       "bringNote": "TK oder frisch gehackt",
-      "prep": "tiefgekühlt oder frisch gehackt"
+      "prep": "TK oder gehackt"
     },
     {
       "id": "knoblauch",
@@ -169,7 +168,7 @@
       "qty": 1.5,
       "unit": "Zehe|Zehen",
       "bringNote": "",
-      "prep": "fein gepresst (alternativ {1:TL} TK-Knoblauch)"
+      "prep": "fein gepresst"
     },
     {
       "id": "salzpfeffer",
@@ -178,7 +177,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -194,7 +193,7 @@
           "unit": "g"
         },
         {
-          "label": "Öl",
+          "label": "Olivenöl oder Rapsöl",
           "qty": 1,
           "unit": "EL"
         }
@@ -212,7 +211,7 @@
               "unit": "g"
             },
             {
-              "label": "Öl",
+              "label": "Olivenöl oder Rapsöl",
               "qty": 1,
               "unit": "EL"
             }
@@ -227,8 +226,8 @@
       "timerSec": 0,
       "chips": [
         {
-          "label": "Öl",
-          "qty": 4,
+          "label": "Olivenöl oder Rapsöl",
+          "qty": 2.5,
           "unit": "EL"
         },
         {
@@ -257,12 +256,12 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "Kräuter",
+          "label": "italienische Kräuter",
           "qty": 3,
           "unit": "EL"
         },
         {
-          "label": "Rote Bete",
+          "label": "eingelegte Rote Bete",
           "qty": 350,
           "unit": "g"
         },
@@ -272,7 +271,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das restliche Öl ({4:EL}), {2:EL} Rote-Bete-Sud, Zitronensaft, Senf, Tomatenmark, Sojasauce, Knoblauch, Kräuter, Salz und Pfeffer in einer großen Schüssel glatt verrühren. Die fein gewürfelte Rote Bete und Paprika direkt im Dressing wenden und 5 Minuten ziehen lassen."
+      "text": "Das übrige Öl ({2.5:EL}), {2:EL} Rote-Bete-Sud, Zitronensaft, Senf, Tomatenmark, Sojasauce, Knoblauch, Kräuter, Salz und Pfeffer in einer großen Schüssel glatt verrühren – der Sud spart Öl und bringt eine runde Säure mit. Die fein gewürfelte Rote Bete und Paprika direkt im Dressing wenden und 5 Minuten ziehen lassen."
     },
     {
       "num": 3,

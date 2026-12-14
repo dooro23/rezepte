@@ -50,7 +50,7 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "ungesalzen, naturbelassen",
-      "prep": ""
+      "prep": "ungesalzen"
     },
     {
       "id": "petersilie",
@@ -59,7 +59,7 @@
       "qty": 1,
       "unit": "Bund",
       "bringNote": "ca. 40 g, glatt",
-      "prep": "gewaschen, trocken geschüttelt, nur holzige Stielenden entfernt, grob gehackt"
+      "prep": "grob gehackt"
     },
     {
       "id": "parmesan",
@@ -71,10 +71,9 @@
     },
     {
       "id": "knoblauch",
-      "n": "Knoblauchzehe|Knoblauchzehen",
-      "bringName": "Knoblauch",
+      "n": "Knoblauch",
       "qty": 1,
-      "unit": "Stück",
+      "unit": "Zehe|Zehen",
       "bringNote": "kleine Zehe",
       "prep": "geschält"
     },
@@ -84,8 +83,8 @@
       "bringName": "Bio-Zitrone",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "frisch gepresst",
-      "prep": "frisch gepresst, optional etwas feiner Schalenabrieb"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "wasser",
@@ -93,7 +92,7 @@
       "qty": 4,
       "unit": "EL",
       "bringNote": "",
-      "prep": "möglichst kalt"
+      "prep": "sehr kalt"
     },
     {
       "id": "olivenoel",
@@ -101,7 +100,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "nativ extra",
-      "prep": "mild-fruchtig"
+      "prep": "nativ extra, mild"
     },
     {
       "id": "salzpfeffer",
@@ -110,7 +109,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -134,9 +133,9 @@
       "chimeAtSec": 600,
       "chips": [
         {
-          "label": "Knoblauchzehe|Knoblauchzehen",
+          "label": "Knoblauch",
           "qty": 1,
-          "unit": "Stück"
+          "unit": "Zehe|Zehen"
         }
       ],
       "text": "Die gerösteten Cashews in eine Schüssel geben, knapp mit kochendem Wasser bedecken und insgesamt 15 Minuten weich ziehen lassen. Nach 10 Minuten die geschälte Knoblauchzehe mit ins heiße Wasser legen, damit sie ihre rohe Schärfe verliert. Danach beides in einem Sieb gut abgießen und kurz abdampfen lassen."
@@ -162,7 +161,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die abgetropften Cashews und die Knoblauchzehe zusammen mit Parmesan, Zitronensaft und zunächst {3:EL} vom kalten Wasser im Zerkleinerer oder mit dem Pürierstab sehr fein pürieren, bis eine glatte, dickcremige Basis ohne Stückchen entsteht. Das restliche kalte Wasser ({1:EL}) nach Bedarf ergänzen."
+      "text": "Die abgetropften Cashews und die Knoblauchzehe zusammen mit Parmesan, Zitronensaft (optional etwas Abrieb) und zunächst {3:EL} vom kalten Wasser im Zerkleinerer oder mit dem Pürierstab sehr fein pürieren, bis eine glatte, dickcremige Basis ohne Stückchen entsteht. Das übrige kalte Wasser ({1:EL}) nach Bedarf ergänzen."
     },
     {
       "num": 4,
@@ -188,7 +187,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Creme in eine Schüssel umfüllen und das Olivenöl von Hand mit einem Löffel unterheben – nicht mehr mixen, damit das Öl nicht bitter wird. Mit frisch gemahlenem schwarzem Pfeffer und erst ganz zum Schluss mit Salz abschmecken. Pur als Brotaufstrich oder mit 2 bis 3 EL heißem Nudelwasser gelockert direkt zu warmer Pasta servieren."
+      "text": "Die Creme in eine Schüssel umfüllen und das Olivenöl von Hand mit einem Löffel unterheben – nicht mehr mixen, damit das Öl nicht bitter wird. Mit schwarzem Pfeffer und erst ganz zum Schluss mit Salz abschmecken. Pur als Brotaufstrich oder mit 2 bis 3 EL heißem Nudelwasser gelockert direkt zu warmer Pasta servieren."
     }
   ]
 }

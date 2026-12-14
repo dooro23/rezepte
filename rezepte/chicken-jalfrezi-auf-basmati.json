@@ -29,11 +29,11 @@
     }
   ],
   "macros": {
-    "kcal": 665,
-    "protein": 60,
-    "carbs": 76,
-    "fat": 13,
-    "fiber": 10
+    "kcal": 605,
+    "protein": 59,
+    "carbs": 67,
+    "fat": 10,
+    "fiber": 9
   },
   "clubNotes": [
     "Statt Garam Masala passt eine Mischung aus etwas mehr Kreuzkümmel, mildem Currypulver und einer winzigen Prise Zimt.",
@@ -43,10 +43,10 @@
     {
       "id": "basmati",
       "n": "Basmati-Reis",
-      "qty": 120,
+      "qty": 100,
       "unit": "g",
       "bringNote": "",
-      "prep": "gründlich gewaschen"
+      "prep": ""
     },
     {
       "id": "haehnchen",
@@ -54,7 +54,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "",
-      "prep": "in grobe Würfel geschnitten"
+      "prep": "grob gewürfelt"
     },
     {
       "id": "brokkoli",
@@ -62,16 +62,16 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "ca. ½ Kopf",
-      "prep": "in kleine Röschen geteilt"
+      "prep": "in kleinen Röschen"
     },
     {
       "id": "paprika",
-      "n": "rote Paprika",
+      "n": "Rote Paprika",
       "bringName": "Rote Paprika",
       "qty": 1,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "in grobe Stücke"
+      "prep": "in groben Stücken"
     },
     {
       "id": "zucchini",
@@ -79,7 +79,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "in halbe Scheiben"
+      "prep": "in halben Scheiben"
     },
     {
       "id": "zwiebel",
@@ -88,7 +88,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "groß",
-      "prep": "geviertelt und in Schichten gelöst"
+      "prep": "geviertelt, in Schichten"
     },
     {
       "id": "knoblauch",
@@ -100,7 +100,7 @@
     },
     {
       "id": "ingwer",
-      "n": "frischer Ingwer",
+      "n": "Ingwer",
       "bringName": "Frischer Ingwer",
       "qty": 15,
       "unit": "g",
@@ -109,7 +109,7 @@
     },
     {
       "id": "tomaten",
-      "n": "passierte Tomaten",
+      "n": "Passierte Tomaten",
       "bringName": "Passierte Tomaten",
       "qty": 200,
       "unit": "ml",
@@ -131,7 +131,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "1 kleine Zitrone für den Saft",
-      "prep": "frisch gepresst"
+      "prep": "geteilt"
     },
     {
       "id": "garam",
@@ -143,7 +143,7 @@
     },
     {
       "id": "cumin",
-      "n": "gemahlener Kreuzkümmel",
+      "n": "Gemahlener Kreuzkümmel",
       "bringName": "Kreuzkümmel (gemahlen)",
       "qty": 1,
       "unit": "TL",
@@ -184,7 +184,7 @@
     },
     {
       "id": "koriander",
-      "n": "frischer Koriander",
+      "n": "Koriander",
       "bringName": "Koriander",
       "qty": 2,
       "unit": "EL",
@@ -193,12 +193,12 @@
     },
     {
       "id": "oel",
-      "n": "neutrales Speiseöl",
+      "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
-      "qty": 1.5,
+      "qty": 1,
       "unit": "EL",
       "bringNote": "z. B. Rapsöl",
-      "prep": ""
+      "prep": "geteilt"
     },
     {
       "id": "salzpfeffer",
@@ -207,7 +207,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -218,7 +218,7 @@
       "chips": [
         {
           "label": "Basmati-Reis",
-          "qty": 120,
+          "qty": 100,
           "unit": "g"
         },
         {
@@ -237,7 +237,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen. Währenddessen die Hähnchenwürfel mit Kurkuma, {0.5:EL} Zitronensaft und einer guten Prise Salz mischen und kurz durchziehen lassen."
+      "text": "Den gründlich gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 12 Minuten auf kleinster Stufe quellen lassen. Währenddessen die Hähnchenwürfel mit Kurkuma, {0.5:EL} Zitronensaft und einer guten Prise Salz mischen und kurz durchziehen lassen."
     },
     {
       "num": 2,
@@ -246,11 +246,11 @@
       "chips": [
         {
           "label": "neutrales Speiseöl",
-          "qty": 1,
+          "qty": 0.5,
           "unit": "EL"
         }
       ],
-      "text": "{1:EL} Öl in einer großen Pfanne sehr stark erhitzen. Die Hähnchenwürfel nebeneinander hineinlegen und 4–5 Minuten rundum scharf anbraten, bis deutliche Röststellen entstehen, das Fleisch innen aber noch saftig bleibt. Aus der Pfanne nehmen und beiseitestellen."
+      "text": "{0.5:EL} Öl in einer großen beschichteten Pfanne sehr stark erhitzen. Die Hähnchenwürfel nebeneinander hineinlegen und 4 bis 5 Minuten rundum scharf anbraten, bis deutliche Röststellen entstehen, das Fleisch innen aber noch saftig bleibt. Aus der Pfanne nehmen und beiseitestellen."
     },
     {
       "num": 3,
@@ -283,7 +283,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das restliche {0.5:EL} Öl in derselben Pfanne erhitzen. Zwiebelschichten, Brokkoli und Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. Zucchini und {3:EL} Wasser dazugeben und 2 Minuten offen weiterbraten, bis das Wasser verdampft und der Brokkoli bissfest ist."
+      "text": "Das übrige {0.5:EL} Öl in derselben Pfanne erhitzen. Zwiebelschichten, Brokkoli und Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. Zucchini und {3:EL} Wasser dazugeben und 2 Minuten offen weiterbraten, bis das Wasser verdampft und der Brokkoli bissfest ist."
     },
     {
       "num": 4,
@@ -296,7 +296,7 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "frischer Ingwer",
+          "label": "Ingwer",
           "qty": 15,
           "unit": "g"
         },
@@ -349,12 +349,12 @@
       "timerSec": 90,
       "chips": [
         {
-          "label": "frischer Koriander",
+          "label": "Koriander",
           "qty": 2,
           "unit": "EL"
         }
       ],
-      "text": "Das Hähnchen samt ausgetretenem Bratensaft zurück in die Sauce geben und 1–2 Minuten durchziehen lassen, bis alles heiß ist. Mit Salz und Pfeffer abschmecken, Koriander unterheben und sofort mit dem locker aufgeschüttelten Basmati-Reis servieren."
+      "text": "Das Hähnchen samt ausgetretenem Bratensaft zurück in die Sauce geben und 1 bis 2 Minuten durchziehen lassen, bis alles heiß ist. Mit Salz und Pfeffer abschmecken, Koriander unterheben und sofort mit dem locker aufgeschüttelten Basmati-Reis servieren."
     }
   ]
 }

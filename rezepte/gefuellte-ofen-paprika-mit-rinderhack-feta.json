@@ -28,34 +28,33 @@
     }
   ],
   "macros": {
-    "kcal": 690,
-    "protein": 42,
+    "kcal": 600,
+    "protein": 44,
     "carbs": 58,
-    "fat": 31,
+    "fat": 20,
     "fiber": 7
   },
   "clubNotes": [
     "Durch das Längshalbieren garen die Schoten schneller als mit abgeschnittenem Deckel und bieten doppelt so viel Fläche für den gebackenen Feta.",
-    "Mit fettreduziertem Rinderhack sinken die Kalorien um rund 80 kcal pro Portion, ohne dass die Füllung im Tomatenbett trocken wird.",
-    "Statt Alufolie tut es zum Abdecken genauso ein passendes Backblech oder ein ofenfester Topfdeckel über der Form."
+    "Mit klassischem Rinderhack (ca. 14 % Fett) wird die Füllung noch etwas kräftiger (rund 90 kcal mehr pro Portion); statt Alufolie deckt auch ein umgedrehtes Backblech die Form sauber ab."
   ],
   "ingredients": [
     {
       "id": "paprika",
-      "n": "rote Paprika",
+      "n": "Rote Paprika",
       "bringName": "Rote Paprika (groß)",
       "qty": 2,
       "unit": "Stück",
       "bringNote": "große, bauchige Schoten",
-      "prep": "längs halbiert und entkernt"
+      "prep": "längs halbiert & entkernt"
     },
     {
       "id": "rinderhack",
       "n": "Rinderhackfleisch",
       "qty": 250,
       "unit": "g",
-      "bringNote": "",
-      "prep": ""
+      "bringNote": "fettreduziert (ca. 5–7 % Fett)",
+      "prep": "fettreduziert"
     },
     {
       "id": "basmati",
@@ -63,7 +62,7 @@
       "qty": 80,
       "unit": "g",
       "bringNote": "",
-      "prep": "gründlich gewaschen"
+      "prep": ""
     },
     {
       "id": "zwiebel",
@@ -80,16 +79,16 @@
       "qty": 2,
       "unit": "Zehe|Zehen",
       "bringNote": "",
-      "prep": "fein gehackt"
+      "prep": "fein gehackt, geteilt"
     },
     {
       "id": "tomaten",
-      "n": "passierte Tomaten",
+      "n": "Passierte Tomaten",
       "bringName": "Passierte Tomaten",
       "qty": 400,
       "unit": "ml",
       "bringNote": "",
-      "prep": ""
+      "prep": "geteilt"
     },
     {
       "id": "tomatenmark",
@@ -105,16 +104,16 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "",
-      "prep": "grob zerbröselt"
+      "prep": "zerbröselt, geteilt"
     },
     {
       "id": "oregano",
-      "n": "getrockneter Oregano",
+      "n": "Oregano",
       "bringName": "Oregano (getrocknet)",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "",
-      "prep": ""
+      "bringNote": "getrocknet",
+      "prep": "getrocknet, geteilt"
     },
     {
       "id": "paprikapulver",
@@ -134,16 +133,16 @@
     },
     {
       "id": "petersilie",
-      "n": "glatte Petersilie",
+      "n": "Glatte Petersilie",
       "bringName": "Glatte Petersilie",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "",
+      "bringNote": "frisch",
       "prep": "grob gehackt"
     },
     {
       "id": "oel",
-      "n": "neutrales Speiseöl",
+      "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
       "qty": 0.5,
       "unit": "EL",
@@ -157,7 +156,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -177,7 +176,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Den Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 10 Minuten auf kleinster Stufe vorgaren – er zieht später im Ofen fertig. Währenddessen die Paprikaschoten längs halbieren und Kerne sowie weiße Trennhäute entfernen."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Den gewaschenen Basmati-Reis mit der anderthalbfachen Menge leicht gesalzenem Wasser aufkochen und zugedeckt 10 Minuten auf kleinster Stufe vorgaren – er zieht später im Ofen fertig. Währenddessen die Paprikaschoten längs halbieren und Kerne sowie weiße Trennhäute entfernen."
     },
     {
       "num": 2,
@@ -195,7 +194,7 @@
           "unit": "Zehe|Zehen"
         },
         {
-          "label": "getrockneter Oregano",
+          "label": "Oregano",
           "qty": 0.5,
           "unit": "TL"
         },
@@ -243,7 +242,7 @@
           "unit": "TL"
         },
         {
-          "label": "getrockneter Oregano",
+          "label": "Oregano",
           "qty": 1,
           "unit": "TL"
         },
@@ -283,7 +282,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Abdeckung abnehmen, die übrigen {60:g} Feta über die gefüllten Paprika bröseln und weitere 15 Minuten offen backen, bis der Käse an den Spitzen leicht bräunt und die Sauce rundherum blubbert. Kurz ruhen lassen, mit Petersilie bestreuen und samt reichlich Tomatensauce servieren."
+      "text": "Die Abdeckung abnehmen, die übrigen {60:g} Feta über die gefüllten Paprika bröseln und weitere 15 Minuten offen backen, bis der Käse an den Spitzen bräunt und die Sauce rundherum blubbert. Mit Petersilie bestreuen und samt reichlich Tomatensauce servieren."
     }
   ]
 }

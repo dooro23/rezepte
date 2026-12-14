@@ -46,7 +46,7 @@
   },
   "clubNotes": [
     "Fehlt ein passender Pfannendeckel, reicht auch ein großer Topfdeckel oder ein flaches Backblech – der leichte Dampf lässt die Pancakes hoch aufgehen, ohne dass der Boden zu dunkel wird.",
-    "Mit Erythrit statt Zucker sinken die Werte um rund 50 kcal pro Portion."
+    "Mit Erythrit statt Zucker sinken die Werte um rund 50 kcal pro Portion; bei flüssiger Süße wie Agavendicksaft einfach {15:ml} weniger Milch nehmen."
   ],
   "ingredients": [
     {
@@ -78,11 +78,11 @@
       "qty": 90,
       "unit": "ml",
       "bringNote": "oder Mandel-/Kuhmilch",
-      "prep": "bei griechischem Joghurt oder flüssiger Süße auf {70:ml} reduzieren",
+      "prep": "",
       "byMode": {
         "alt": {
           "qty": 70,
-          "prep": "bei flüssiger Süße auf {60:ml} reduzieren"
+          "prep": ""
         }
       }
     },
@@ -92,7 +92,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "neutral",
-      "prep": "für den Teig"
+      "prep": ""
     },
     {
       "id": "suesse",
@@ -101,7 +101,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "alternativ Erythrit oder Agavendicksaft",
-      "prep": "alternativ {1.5:EL} Agavendicksaft"
+      "prep": ""
     },
     {
       "id": "dinkelmehl",
@@ -125,7 +125,7 @@
       "qty": 0.5,
       "unit": "TL",
       "bringNote": "",
-      "prep": "reagiert mit der Säure aus Skyr/Joghurt"
+      "prep": ""
     },
     {
       "id": "vanille_salz",
@@ -134,7 +134,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "1 Prise Salz und etwas gemahlene Vanille"
+      "prep": ""
     },
     {
       "id": "butter",
@@ -142,7 +142,7 @@
       "qty": 5,
       "unit": "g",
       "bringNote": "",
-      "prep": "zum dünnen Auswischen der Pfanne"
+      "prep": "für die Pfanne"
     }
   ],
   "steps": [
@@ -162,7 +162,7 @@
           "unit": "Stück"
         },
         {
-          "label": "Milch",
+          "label": "Milch oder Hafermilch",
           "qty": 90,
           "unit": "ml"
         },
@@ -172,7 +172,7 @@
           "unit": "EL"
         },
         {
-          "label": "Zucker / Erythrit",
+          "label": "Zucker oder Erythrit",
           "qty": 2,
           "unit": "EL"
         }
@@ -192,7 +192,7 @@
               "unit": "Stück"
             },
             {
-              "label": "Milch",
+              "label": "Milch oder Hafermilch",
               "qty": 70,
               "unit": "ml"
             },
@@ -202,7 +202,7 @@
               "unit": "EL"
             },
             {
-              "label": "Zucker / Erythrit",
+              "label": "Zucker oder Erythrit",
               "qty": 2,
               "unit": "EL"
             }
@@ -217,7 +217,7 @@
       "timerSec": 900,
       "chips": [
         {
-          "label": "Dinkelmehl 630",
+          "label": "Dinkelmehl Type 630",
           "qty": 200,
           "unit": "g"
         },
@@ -232,7 +232,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Dinkelmehl, Backpulver, Natron, Vanille und 1 Prise Salz separat mischen. Zur flüssigen Basis geben und mit einem Teigschaber nur 10 bis 15 Sekunden locker unterheben – kleine Mehlklümpchen dürfen bleiben. Der Teig sollte schwer und dickflüssig vom Löffel reißen (bei sehr festem Skyr einfach 2 bis 3 EL Milch extra unterheben). 15 Minuten ruhen lassen, bis sichtbare Luftbläschen entstehen."
+      "text": "Dinkelmehl, Backpulver, Natron, etwas Vanille und 1 Prise Salz separat mischen. Zur flüssigen Basis geben und mit einem Teigschaber nur 10 bis 15 Sekunden locker unterheben – kleine Mehlklümpchen dürfen bleiben. Der Teig sollte schwer und dickflüssig vom Löffel reißen (bei sehr festem Skyr einfach 2 bis 3 EL Milch extra unterheben). 15 Minuten ruhen lassen, bis sichtbare Luftbläschen entstehen."
     },
     {
       "num": 3,

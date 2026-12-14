@@ -1,7 +1,7 @@
 {
   "title": "Zucchini-Parmesan-Wrap mit Tuna Crunch",
   "titleDisplay": "<em>Zucchini-Parmesan-Wrap</em> mit Tuna Crunch",
-  "summary": "Dünne Zucchinibänder backen zwischen Mozzarella und Parmesan zu einem biegsamen Fladen, der eine knackige Füllung aus Thunfisch, Staudensellerie, Cornichons, frischen Kräutern und Aioli sicher umschließt.",
+  "summary": "Dünne Zucchinibänder backen zwischen Mozzarella und Parmesan zu einem biegsamen Fladen, der eine knackige Füllung aus Thunfisch, Staudensellerie, Cornichons, Kräutern und schneller Joghurt-Knoblauch-Creme umschließt.",
   "categories": [
     "Ofen",
     "Schnell",
@@ -37,14 +37,14 @@
     }
   ],
   "macros": {
-    "kcal": 530,
-    "protein": 41,
-    "carbs": 7,
-    "fat": 36,
+    "kcal": 400,
+    "protein": 46,
+    "carbs": 10,
+    "fat": 19,
     "fiber": 3
   },
   "clubNotes": [
-    "Ohne fertige Aioli reichen {2:EL} Mayonnaise – oder leichter {2:EL} griechischer Joghurt bzw. Skyr –, verrührt mit ½ gepressten Knoblauchzehe und einem Spritzer Zitronensaft.",
+    "Als schnelle Abkürzung ersetzen {2:EL} fertige Knoblauch-Aioli den Joghurt, die Mayonnaise und den Knoblauch in der Füllung (ca. 75 kcal mehr pro Wrap).",
     "Ein Gemüsehobel ist gar nicht nötig: Mit einem breiten Sparschäler lassen sich die dünnen Zucchinibänder besonders sicher und gleichmäßig abziehen."
   ],
   "ingredients": [
@@ -54,22 +54,23 @@
       "qty": 350,
       "unit": "g",
       "bringNote": "gerade gewachsen",
-      "prep": "gerade gewachsen, längs in 1,5–2 mm dünne Bänder gehobelt oder geschält"
+      "prep": "längs in dünne Bänder gehobelt"
     },
     {
       "id": "mozzarella",
-      "n": "Mozzarella",
+      "n": "Mozzarella light",
+      "bringName": "Mozzarella light (gerieben)",
       "qty": 100,
       "unit": "g",
-      "bringNote": "gerieben",
-      "prep": "schnittfester Reibekäse"
+      "bringNote": "schnittfest gerieben",
+      "prep": "gerieben"
     },
     {
       "id": "parmesan",
       "n": "Parmesan",
       "qty": 50,
       "unit": "g",
-      "bringNote": "fein gerieben",
+      "bringNote": "am Stück",
       "prep": "fein gerieben"
     },
     {
@@ -85,8 +86,8 @@
       "n": "Thunfisch",
       "qty": 150,
       "unit": "g",
-      "bringNote": "1 Dose in Olivenöl (Abtropfgewicht)",
-      "prep": "in Olivenöl, gut abgetropft gewogen"
+      "bringNote": "1 Dose im eigenen Saft (Abtropfgewicht)",
+      "prep": "im eigenen Saft, abgetropft"
     },
     {
       "id": "sellerie",
@@ -102,7 +103,7 @@
       "qty": 4,
       "unit": "Stück",
       "bringNote": "inkl. etwas Sud",
-      "prep": "fein gewürfelt, plus {1:TL} Gurkensud"
+      "prep": "fein gewürfelt, plus {1:TL} Sud"
     },
     {
       "id": "zwiebel",
@@ -119,7 +120,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "frisch",
-      "prep": "frisch, fein geschnitten"
+      "prep": "fein geschnitten"
     },
     {
       "id": "schnittlauch",
@@ -127,16 +128,31 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "frisch",
-      "prep": "frisch, in feinen Röllchen"
+      "prep": "in feinen Röllchen"
     },
     {
-      "id": "aioli",
-      "n": "Knoblauch-Aioli",
-      "bringName": "Aioli",
-      "qty": 30,
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "qty": 50,
       "unit": "g",
-      "bringNote": "ca. 2 EL",
-      "prep": "Ersatz-Tipp unter „Aus dem Club.“"
+      "bringNote": "2 % Fett",
+      "prep": "2 % Fett"
+    },
+    {
+      "id": "mayo",
+      "n": "Mayonnaise",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 0.5,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst"
     },
     {
       "id": "senf",
@@ -149,11 +165,11 @@
     {
       "id": "zitrone",
       "n": "Zitrone|Zitronen",
-      "bringName": "Zitrone",
+      "bringName": "Bio-Zitrone",
       "qty": 0.5,
       "unit": "Stück",
       "bringNote": "unbehandelt",
-      "prep": "unbehandelt, Schalenabrieb und ca. {2:TL} Saft"
+      "prep": "Abrieb & Saft"
     },
     {
       "id": "rucola",
@@ -161,15 +177,15 @@
       "qty": 40,
       "unit": "g",
       "bringNote": "",
-      "prep": "gewaschen und trocken geschleudert"
+      "prep": "trocken geschleudert"
     },
     {
       "id": "pfeffer",
       "n": "Schwarzer Pfeffer",
       "qty": null,
       "unit": "",
-      "bringNote": "frisch gemahlen",
-      "prep": "frisch gemahlen"
+      "bringNote": "",
+      "prep": ""
     }
   ],
   "steps": [
@@ -192,7 +208,7 @@
       "timerSec": 840,
       "chips": [
         {
-          "label": "Mozzarella",
+          "label": "Mozzarella light",
           "qty": 100,
           "unit": "g"
         },
@@ -211,10 +227,10 @@
     },
     {
       "num": 3,
-      "title": "Ruhepause & Zuschnitt",
+      "title": "Abkühlen & Zuschnitt",
       "timerSec": 300,
       "chips": [],
-      "text": "Das Blech aus dem Ofen nehmen und den Fladen 5 Minuten auf dem Backpapier abkühlen lassen – erst beim leichten Abkühlen zieht der geschmolzene Käse zu einer zusammenhängenden, biegsamen Hülle an. Anschließend pro Blech mittig in Rechtecke à ca. 18 × 26 cm teilen."
+      "text": "Das Blech aus dem Ofen nehmen und den Fladen 5 Minuten auf dem Backpapier abkühlen lassen – erst dabei zieht der geschmolzene Käse zu einer zusammenhängenden, biegsamen Hülle an. Anschließend pro Blech mittig in Rechtecke à ca. 18 × 26 cm teilen."
     },
     {
       "num": 4,
@@ -247,9 +263,19 @@
           "unit": "Stück"
         },
         {
-          "label": "Knoblauch-Aioli",
-          "qty": 30,
+          "label": "griechischer Joghurt",
+          "qty": 50,
           "unit": "g"
+        },
+        {
+          "label": "Mayonnaise",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 0.5,
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Dijon-Senf",
@@ -267,7 +293,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die fein gewürfelte rote Zwiebel mit Zitronensaft und {1:TL} Cornichon-Sud verrühren und 2 Minuten ziehen lassen, um die rohe Schärfe zu mildern. Den abgetropften Thunfisch mit einer Gabel auflockern. Staudensellerie, gewürfelte Cornichons, Dill, Schnittlauch, Zitronenabrieb, Dijon-Senf, Aioli sowie die marinierten Zwiebeln samt Sud unterheben und mit schwarzem Pfeffer abschmecken."
+      "text": "Die fein gewürfelte rote Zwiebel mit Zitronensaft und {1:TL} Cornichon-Sud verrühren und 2 Minuten ziehen lassen, um die rohe Schärfe zu mildern. Den abgetropften Thunfisch mit einer Gabel auflockern. Joghurt, Mayonnaise, gepressten Knoblauch und Dijon-Senf kurz glattrühren, dann mit Thunfisch, Staudensellerie, Cornichons, Dill, Schnittlauch, Zitronenabrieb sowie den marinierten Zwiebeln samt Sud mischen und pfeffern."
     },
     {
       "num": 5,
@@ -280,7 +306,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die zugeschnittenen Fladen vorsichtig mit einer Palette vom Backpapier lösen, zum Rollen aber darauf liegen lassen. Den trockenen Rucola als Feuchtigkeitsschutz auf das untere Drittel entlang der schmalen 18-cm-Kante legen und die Thunfisch-Mischung kompakt darauf verteilen. Mithilfe des Backpapiers von der schmalen Seite her straff aufrollen, schräg halbieren und sofort servieren."
+      "text": "Die zugeschnittenen Fladen mit einer Palette vom Backpapier lösen, zum Rollen aber darauf liegen lassen. Den trockenen Rucola als Feuchtigkeitsschutz auf das untere Drittel entlang der schmalen 18-cm-Kante legen und die Thunfisch-Mischung kompakt darauf verteilen. Mithilfe des Backpapiers von der schmalen Seite her straff aufrollen, schräg halbieren und sofort servieren."
     }
   ]
 }

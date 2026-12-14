@@ -70,7 +70,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "2 Dosen im eigenen Saft (Abtropfgewicht)",
-      "prep": "im eigenen Saft, gut abgetropft"
+      "prep": "im eigenen Saft, abgetropft"
     },
     {
       "id": "cocktailtomaten",
@@ -78,7 +78,7 @@
       "qty": 450,
       "unit": "g",
       "bringNote": "",
-      "prep": "im Ganzen"
+      "prep": ""
     },
     {
       "id": "kapern",
@@ -94,7 +94,7 @@
       "qty": 50,
       "unit": "g",
       "bringNote": "entsteint",
-      "prep": "entsteint und halbiert"
+      "prep": "entsteint & halbiert"
     },
     {
       "id": "fischsauce",
@@ -102,7 +102,7 @@
       "qty": 2,
       "unit": "TL",
       "bringNote": "",
-      "prep": "ersetzt Sardellenfilets im Sugo"
+      "prep": ""
     },
     {
       "id": "tomatenmark",
@@ -135,15 +135,15 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "",
-      "prep": "je zur Hälfte für Gnocchi und Tomaten"
+      "prep": "geteilt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "parmesan",
@@ -151,7 +151,7 @@
       "qty": 25,
       "unit": "g",
       "bringNote": "am Stück",
-      "prep": "frisch gerieben"
+      "prep": "gerieben"
     },
     {
       "id": "petersilie",
@@ -159,7 +159,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "frisch",
-      "prep": "frisch gehackt"
+      "prep": "gehackt"
     },
     {
       "id": "gewuerze",
@@ -168,7 +168,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "erst am Ende prüfen, ob überhaupt Salz nötig ist"
+      "prep": ""
     }
   ],
   "steps": [
@@ -227,7 +227,7 @@
               "unit": "EL"
             }
           ],
-          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die Gnocchi mit der Hälfte des Olivenöls auf eine Seite eines mit Backpapier belegten Blechs geben. Cocktailtomaten, Zwiebelwürfel, Knoblauch, Tomatenmark und das übrige Olivenöl in eine kleine ofenfeste Form mischen und daneben aufs Blech stellen (so weicht der Tomatensaft die Gnocchi nicht auf). Alles zusammen 18 bis 20 Minuten rösten, bis die Gnocchi goldbraun sind und die Tomaten aufplatzen (Gnocchi nach 10 Minuten einmal wenden)."
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die Gnocchi mit der Hälfte des Olivenöls auf eine Seite eines mit Backpapier belegten Blechs geben. Ganze Cocktailtomaten, Zwiebelwürfel, Knoblauch, Tomatenmark und das übrige Olivenöl in eine kleine ofenfeste Form mischen und daneben aufs Blech stellen (so weicht der Tomatensaft die Gnocchi nicht auf). Alles zusammen 18 bis 20 Minuten rösten, bis die Gnocchi goldbraun sind und die Tomaten aufplatzen (Gnocchi nach 10 Minuten einmal wenden)."
         }
       }
     },
@@ -329,7 +329,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den abgetropften Thunfisch locker unter den heißen Tomatensugo heben. Den Sugo zu den knusprigen Gnocchi in die Schüssel geben, Petersilie, Zitronensaft und frisch gemahlenen Pfeffer zufügen, kurz durchschwenken und mit geriebenem Parmesan servieren."
+      "text": "Den abgetropften Thunfisch locker unter den heißen Tomatensugo heben. Den Sugo zu den knusprigen Gnocchi in die Schüssel geben, Petersilie, Zitronensaft und Pfeffer zufügen (Salz ist durch Kapern, Oliven und Fischsauce meist unnötig), kurz durchschwenken und mit Parmesan servieren."
     }
   ]
 }

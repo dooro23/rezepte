@@ -36,8 +36,7 @@
     "fiber": 10
   },
   "clubNotes": [
-    "Statt der Limetten passt auch unbehandelte Zitrone (1 Zitrone ersetzt 2 Limetten) für Schale und Saft – das schmeckt etwas milder und fruchtiger. Wer keinen Koriander mag, nimmt stattdessen frische glatte Petersilie.",
-    "Entstanden ist das Gericht ursprünglich an einem Feierabend mit wenig Zeit und einer Packung vorgegarter Putenhacksteaks aus dem Kühlschrank – mit frisch angebratenem Putenhack schmeckt der Sud aber spürbar runder.",
+    "Statt der Limetten passt auch unbehandelte Zitrone (1 Zitrone ersetzt 2 Limetten) für Schale und Saft – das schmeckt etwas milder und fruchtiger. Wer keinen Koriander mag, nimmt glatte Petersilie.",
     "Ohne Bräter mit Deckel funktioniert auch eine große Auflaufform – in Schritt 3 einfach dicht mit Alufolie oder einem umgedrehten Backblech verschließen, sonst verdampft die Brühe, bevor der Spitzkohl weich ist."
   ],
   "ingredients": [
@@ -47,7 +46,7 @@
       "qty": 900,
       "unit": "g",
       "bringNote": "großer Kopf",
-      "prep": "längs durch den Strunk in 4–6 Spalten geschnitten (je nach Größe)"
+      "prep": "in 4–6 Spalten am Strunk"
     },
     {
       "id": "zwiebeln",
@@ -55,14 +54,14 @@
       "qty": 280,
       "unit": "g",
       "bringNote": "mild, ca. 3 Stück",
-      "prep": "milde Sorte, geschält und geviertelt"
+      "prep": "geviertelt"
     },
     {
       "id": "putenhack",
       "n": "Putenhackfleisch",
       "qty": 500,
       "unit": "g",
-      "bringNote": "frisch",
+      "bringNote": "",
       "prep": ""
     },
     {
@@ -71,7 +70,7 @@
       "qty": 350,
       "unit": "g",
       "bringNote": "TK-Röschen",
-      "prep": "tiefgekühlte Röschen, unaufgetaut"
+      "prep": "TK, unaufgetaut"
     },
     {
       "id": "ingwer",
@@ -79,7 +78,7 @@
       "qty": 30,
       "unit": "g",
       "bringNote": "frisch",
-      "prep": "frisch, geschält und fein gerieben"
+      "prep": "fein gerieben"
     },
     {
       "id": "huehnerbruehe",
@@ -87,20 +86,20 @@
       "qty": 250,
       "unit": "ml",
       "bringNote": "",
-      "prep": "heiß und würzig angerührt"
+      "prep": "heiß"
     },
     {
       "id": "limetten",
       "n": "Limette|Limetten",
-      "bringName": "Limetten",
+      "bringName": "Bio-Limetten",
       "qty": 2,
       "unit": "Stück",
       "bringNote": "unbehandelt",
-      "prep": "unbehandelt, Schalenabrieb und Saft"
+      "prep": "Abrieb & Saft"
     },
     {
       "id": "koriander",
-      "n": "Frischer Koriander",
+      "n": "Koriander",
       "bringName": "Koriander",
       "qty": 1,
       "unit": "Bund",
@@ -114,7 +113,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "10 % Fett",
-      "prep": "zum Servieren"
+      "prep": "10 % Fett, kalt"
     },
     {
       "id": "oel",
@@ -123,7 +122,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {1:EL} für den Kohl + {0.5:EL} zum Anbraten"
+      "prep": "geteilt"
     },
     {
       "id": "paprika",
@@ -131,7 +130,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "edelsüß",
-      "prep": "edelsüß, für das Putenhack"
+      "prep": "edelsüß"
     },
     {
       "id": "salzpfeffer",
@@ -140,7 +139,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -160,12 +159,12 @@
           "unit": "g"
         },
         {
-          "label": "Öl",
+          "label": "Olivenöl oder Rapsöl",
           "qty": 1,
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 4 bis 6 Spalten schneiden (je nach Größe), sodass die Blätter am Strunk zusammenhalten. Die Zwiebeln schälen und vierteln. Beides mit {1:EL} Öl, wenig Salz und schwarzem Pfeffer vermengen."
+      "text": "Den Backofen zusammen mit dem leeren Bräter (ohne Deckel) auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Den Spitzkohl längs durch den Strunk in 4 bis 6 Spalten schneiden, sodass die Blätter zusammenhalten. Die Zwiebeln vierteln und beides mit {1:EL} Öl, wenig Salz und schwarzem Pfeffer vermengen."
     },
     {
       "num": 2,
@@ -178,7 +177,7 @@
           "unit": "g"
         },
         {
-          "label": "Öl",
+          "label": "Olivenöl oder Rapsöl",
           "qty": 0.5,
           "unit": "EL"
         },
@@ -224,7 +223,7 @@
           "unit": "Stück"
         },
         {
-          "label": "frischer Koriander",
+          "label": "Koriander",
           "qty": 1,
           "unit": "Bund"
         },
@@ -234,7 +233,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Bräter aus dem Ofen nehmen und den Deckel abheben. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Nach Bedarf mit Salz und Pfeffer abschmecken und den gehackten Koriander großzügig darüberstreuen. Den griechischen Joghurt ({200:g}) kalt als Klecks dazu servieren – auf dem Teller lässt er sich direkt mit dem heißen Sud zu einer cremigen Sauce verrühren."
+      "text": "Den Bräter aus dem Ofen nehmen und den Deckel abheben. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Nach Bedarf mit Salz und Pfeffer abschmecken und den Koriander großzügig darüberstreuen. Den griechischen Joghurt ({200:g}) kalt als Klecks dazu servieren – auf dem Teller lässt er sich direkt mit dem heißen Sud zu einer cremigen Sauce verrühren."
     }
   ]
 }

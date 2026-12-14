@@ -1,7 +1,7 @@
 {
   "title": "Börek-Schnecken aus Reispapier mit Putenhack",
   "titleDisplay": "<em>Börek-Schnecken</em> aus Reispapier mit Putenhack",
-  "summary": "Statt Yufka-Teig umhüllen hier drei Lagen Reispapier aus dem Ei-Bad das Putenhack mit Schalotten, Salzgurken, Käse und Knoblauch-Joghurt – wird im Airfryer oder auf dem Ofengitter rundum kross.",
+  "summary": "Statt Yufka-Teig umhüllen drei Lagen Reispapier aus dem Ei-Bad das Putenhack mit Schalotten, Salzgurken, Käse und Knoblauch-Joghurt – wird im Airfryer oder auf dem Ofengitter rundum kross.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -79,7 +79,7 @@
       "qty": 3,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "in dünne Halbringe oder 5-mm-Würfel geschnitten"
+      "prep": "in dünnen Halbringen"
     },
     {
       "id": "reispapier",
@@ -87,7 +87,7 @@
       "qty": 12,
       "unit": "Blatt|Blätter",
       "bringNote": "Asia-Regal",
-      "prep": "3 Blätter pro Schnecke"
+      "prep": ""
     },
     {
       "id": "light_kaese",
@@ -105,15 +105,15 @@
       "qty": 3,
       "unit": "Stück",
       "bringNote": "mittelgroß, inkl. 1 TL Gurkenwasser",
-      "prep": "sehr fein gewürfelt und in Küchenpapier gut ausgedrückt"
+      "prep": "fein gewürfelt & ausgedrückt"
     },
     {
       "id": "joghurt",
       "n": "Griechischer Joghurt",
       "qty": 75,
       "unit": "g",
-      "bringNote": "ca. 3 EL (10 % Fett)",
-      "prep": "ca. {3:EL}, für die Knoblauchsauce"
+      "bringNote": "10 % Fett (ca. 3 EL)",
+      "prep": "10 % Fett"
     },
     {
       "id": "knoblauch",
@@ -129,16 +129,16 @@
       "qty": 0.5,
       "unit": "Bund",
       "bringNote": "frisch",
-      "prep": "frisch gehackt"
+      "prep": "gehackt"
     },
     {
       "id": "eier",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 2,
       "unit": "Stück",
-      "bringNote": "Größe M",
-      "prep": "verquirlt für das Ei-Bad"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "oel",
@@ -147,7 +147,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt für Hack, Schalotten, Ei-Bad und zum Bestreichen"
+      "prep": "geteilt"
     },
     {
       "id": "sesam",
@@ -155,7 +155,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "",
-      "prep": "zum Bestreuen"
+      "prep": ""
     },
     {
       "id": "gewuerze",
@@ -164,7 +164,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "{1:TL} Paprikapulver, {0.5:TL} Oregano, {0.5:TL} Pfeffer, {0.5:TL} Salz"
+      "prep": ""
     }
   ],
   "steps": [
@@ -189,7 +189,7 @@
           "unit": "Zehe|Zehen"
         }
       ],
-      "text": "Eine Backpapierschale in den Airfryer-Korb setzen. Putenhack mit {1:TL} Öl, Paprikapulver, Oregano, Pfeffer und sparsam Salz locker verteilen und bei 185 °C 4 Minuten angaren. Währenddessen die Schalotten mit {0.5:TL} Öl mischen, die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren.",
+      "text": "Eine Backpapierschale in den Airfryer-Korb setzen. Putenhack mit {1:TL} Öl, {1:TL} Paprikapulver, {0.5:TL} Oregano, Pfeffer und sparsam Salz locker verteilen und bei 185 °C 4 Minuten angaren. Währenddessen die Schalotten mit {0.5:TL} Öl mischen, die gewürfelten Salzgurken in Küchenpapier ausdrücken und den griechischen Joghurt mit Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glattrühren.",
       "byMode": {
         "oven": {
           "title": "Putenhack braten",
@@ -211,7 +211,7 @@
               "unit": "Zehe|Zehen"
             }
           ],
-          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Das Putenhack in einer Pfanne mit {1:TL} Öl bei hoher Hitze 4 Minuten krümelig braun braten und mit Paprikapulver, Oregano, Pfeffer und sparsam Salz würzen. Parallel die Salzgurken ausdrücken und den griechischen Joghurt mit gepresstem Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glatt rühren."
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Das Putenhack in einer Pfanne mit {1:TL} Öl bei hoher Hitze 4 Minuten krümelig braun braten und mit {1:TL} Paprikapulver, {0.5:TL} Oregano, Pfeffer und sparsam Salz würzen. Parallel die Salzgurken ausdrücken und den griechischen Joghurt mit Knoblauch, {1:TL} Gurkenwasser, Salz und Pfeffer glattrühren."
         }
       }
     },
@@ -274,7 +274,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Reibekäse, ausgedrückte Salzgurken, gehackte Petersilie und die Knoblauch-Joghurtsauce unter das lauwarme Hack heben. Die Eier mit einem Schuss Wasser und {1:TL} Öl in einem flachen Teller verquirlen. Pro Schnecke 3 Reispapierblätter einzeln 3 bis 5 Sekunden durch das Ei-Bad ziehen und ca. 4 cm überlappend hintereinander zu einer langen Bahn auf ein feuchtes Brett legen. Die Füllung gleichmäßig auf die Bahnen aufteilen, jeweils als schmalen Strang am unteren Rand auslegen, eng aufrollen und zur Schnecke eindrehen."
+      "text": "Reibekäse, ausgedrückte Salzgurken, Petersilie und die Knoblauch-Joghurtsauce unter das lauwarme Hack heben. Die Eier mit einem Schuss Wasser und {1:TL} Öl in einem flachen Teller verquirlen. Pro Schnecke 3 Reispapierblätter einzeln 3 bis 5 Sekunden durch das Ei-Bad ziehen und ca. 4 cm überlappend hintereinander zu einer langen Bahn auf ein feuchtes Brett legen. Die Füllung gleichmäßig als schmalen Strang am unteren Rand auslegen, eng aufrollen und zur Schnecke eindrehen."
     },
     {
       "num": 4,
@@ -288,7 +288,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Schnecken auf leicht geöltes Backpapier oder direkt auf das Gitter in den Korb legen, dünn mit Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten aufstreuen). Bei 185 bis 190 °C für 10 bis 12 Minuten backen, nach 6 bis 7 Minuten einmal wenden, bis die Oberfläche rundum goldbraun und knusprig ist.",
+      "text": "Die Schnecken auf leicht geöltes Backpapier oder direkt auf das Gitter in den Korb legen, dünn mit dem übrigen Öl bepinseln und mit Sesam bestreuen (vorgerösteten Sesam erst in den letzten 3 Minuten aufstreuen). Bei 185 bis 190 °C für 10 bis 12 Minuten backen, nach 6 bis 7 Minuten einmal wenden, bis die Oberfläche rundum goldbraun und knusprig ist.",
       "byMode": {
         "oven": {
           "title": "Knusprig backen",

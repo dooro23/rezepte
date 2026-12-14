@@ -7,7 +7,8 @@
     "Pfanne",
     "Schnell",
     "High-Protein",
-    "Fleisch"
+    "Fleisch",
+    "Glutenfrei"
   ],
   "prepMin": 15,
   "cookMin": 11,
@@ -65,7 +66,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "fettreduziert",
-      "prep": "fettreduziert (oder gemischtes Hackfleisch)"
+      "prep": "fettreduziert"
     },
     {
       "id": "feta",
@@ -73,7 +74,7 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "light oder klassisch",
-      "prep": "längs in {6:gleichmäßige Stifte} geschnitten"
+      "prep": "in {6:Stiften}"
     },
     {
       "id": "zwiebel",
@@ -82,7 +83,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "klein, gerieben oder sehr fein gewürfelt, damit die Hülle nicht bricht"
+      "prep": "sehr fein gewürfelt"
     },
     {
       "id": "knoblauch",
@@ -98,7 +99,7 @@
       "qty": 45,
       "unit": "g",
       "bringNote": "ca. 1,5 EL (oder griechischer Joghurt)",
-      "prep": "alternativ griechischer Joghurt, hält das magere Fleisch saftig"
+      "prep": "alternativ Joghurt"
     },
     {
       "id": "tomatenmark",
@@ -130,7 +131,7 @@
       "qty": 0.25,
       "unit": "TL",
       "bringNote": "optional",
-      "prep": "optional – sorgt nach Balkan-Art für lockere, pralle Konsistenz"
+      "prep": "optional"
     },
     {
       "id": "petersilie",
@@ -138,15 +139,15 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "frisch, glatt",
-      "prep": "frisch, sehr fein gehackt"
+      "prep": "sehr fein gehackt"
     },
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
       "qty": 1,
       "unit": "TL",
-      "bringNote": "frisch",
-      "prep": "frisch gepresst"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "salz",
@@ -155,7 +156,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "ca. {0.75:TL} Salz und reichlich schwarzer Pfeffer"
+      "prep": ""
     }
   ],
   "steps": [
@@ -223,7 +224,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Hackfleisch, feine Zwiebel, gepressten Knoblauch, Skyr, Tomatenmark, Paprikapulver, Oregano, Petersilie, Zitronensaft, Salz, schwarzen Pfeffer (und optional Natron) in eine Schüssel geben. Mit den Händen 1 bis 2 Minuten gut durchkneten, bis eine glatte, bindige Fleischmasse entsteht."
+      "text": "Hackfleisch, Zwiebel, Knoblauch, Skyr, Tomatenmark, Paprikapulver, Oregano, Petersilie, Zitronensaft, {0.75:TL} Salz, reichlich schwarzen Pfeffer (und optional Natron für pralle Balkan-Konsistenz) in eine Schüssel geben. Mit den Händen 1 bis 2 Minuten gut durchkneten, bis eine glatte, bindige Fleischmasse entsteht."
     },
     {
       "num": 3,
@@ -245,7 +246,7 @@
           "timerSec": 540,
           "chimeAtSec": 270,
           "chips": [],
-          "text": "Wenig neutrales Öl in einer beschichteten Pfanne auf mittlerer bis leicht erhöhter Stufe erhitzen. Die gefüllten Cevapcici darin 8 bis 10 Minuten unter gelegentlichem Wenden rundherum dunkelbraun braten – nicht zu heiß starten, damit das Fleisch durchgart, ohne dass die Hülle reißt."
+          "text": "Wenig neutrales Öl in einer beschichteten Pfanne auf mittlerer bis leicht erhöhter Stufe erhitzen. Die gefüllten Cevapcici darin 8 bis 10 Minuten unter gelegentlichem Wenden rundherum braun braten – nicht zu heiß starten, damit das Fleisch durchgart, ohne dass die Hülle reißt."
         }
       }
     }

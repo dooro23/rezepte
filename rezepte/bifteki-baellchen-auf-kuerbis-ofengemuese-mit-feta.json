@@ -6,7 +6,8 @@
     "Ofen",
     "One-Pot",
     "High-Protein",
-    "Fleisch"
+    "Fleisch",
+    "Glutenfrei"
   ],
   "prepMin": 15,
   "cookMin": 35,
@@ -28,10 +29,10 @@
     }
   ],
   "macros": {
-    "kcal": 685,
+    "kcal": 640,
     "protein": 36,
     "carbs": 62,
-    "fat": 29,
+    "fat": 24,
     "fiber": 7
   },
   "ingredients": [
@@ -41,7 +42,7 @@
       "qty": 500,
       "unit": "g",
       "bringNote": "entkernt gewogen",
-      "prep": "mit Schale in kleine 1,5–2 cm Würfel geschnitten"
+      "prep": "mit Schale, in 2-cm-Würfeln"
     },
     {
       "id": "paprika",
@@ -49,7 +50,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "ca. 2 Stück",
-      "prep": "entkernt, in breite Streifen geschnitten"
+      "prep": "in breiten Streifen"
     },
     {
       "id": "zwiebeln",
@@ -57,7 +58,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "ca. 2 mittelgroße",
-      "prep": "geschält und geviertelt"
+      "prep": "geviertelt"
     },
     {
       "id": "knoblauch",
@@ -65,7 +66,7 @@
       "qty": 4,
       "unit": "Zehe|Zehen",
       "bringNote": "",
-      "prep": "{3:Zehe|Zehen} ungeschält angedrückt (Form), {1:Zehe|Zehen} fein gepresst (Hack)"
+      "prep": "geteilt"
     },
     {
       "id": "hack",
@@ -73,7 +74,7 @@
       "qty": 400,
       "unit": "g",
       "bringNote": "gemischt, fettreduziert",
-      "prep": "fettreduziert gemischt (oder mageres Rinderhack)"
+      "prep": "fettreduziert gemischt"
     },
     {
       "id": "joghurt",
@@ -81,7 +82,7 @@
       "qty": 40,
       "unit": "g",
       "bringNote": "ca. 2 EL",
-      "prep": "oder saure Sahne, hält das magere Hackfleisch saftig"
+      "prep": ""
     },
     {
       "id": "tomaten",
@@ -89,7 +90,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "",
-      "prep": "ganz lassen (kommen erst in Schritt 3 in die Form)"
+      "prep": ""
     },
     {
       "id": "feta",
@@ -105,7 +106,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "",
-      "prep": "kalt klar gewaschen"
+      "prep": ""
     },
     {
       "id": "tomatenmark",
@@ -113,15 +114,15 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "optional",
-      "prep": "optional, zum Mitrösten auf dem Gemüse"
+      "prep": "optional"
     },
     {
       "id": "olivenoel",
       "n": "Olivenöl",
-      "qty": 4,
+      "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {3:EL} für das Gemüse + {1:EL} in die Hackmasse"
+      "prep": ""
     },
     {
       "id": "oregano",
@@ -129,7 +130,7 @@
       "qty": 2,
       "unit": "TL",
       "bringNote": "getrocknet",
-      "prep": "aufgeteilt: {1:TL} fürs Gemüse + {1:TL} in die Bifteki-Masse"
+      "prep": "getrocknet, geteilt"
     },
     {
       "id": "kraeuter",
@@ -138,7 +139,7 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "und Rosmarin",
-      "prep": "getrocknet, fürs Ofengemüse"
+      "prep": "getrocknet"
     },
     {
       "id": "salzpfeffer",
@@ -147,7 +148,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "für Gemüse, Hackmasse und Reiswasser"
+      "prep": ""
     }
   ],
   "steps": [
@@ -177,7 +178,7 @@
           "unit": "Zehe|Zehen"
         }
       ],
-      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Damit alles in einer Form gleichzeitig gart, hilft der richtige Schnitt: den festen Hokkaido-Kürbis mit Schale in kleine Würfel (1,5 bis 2 cm) schneiden, Spitzpaprika in breite Streifen und Zwiebeln in grobe Viertel teilen – so bräunen sie, ohne zu verbrennen. Drei Viertel der Knoblauchzehen ungeschält mit der Messerseite leicht andrücken."
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Den festen Hokkaido-Kürbis mit Schale in kleine Würfel (1,5 bis 2 cm) schneiden, Spitzpaprika in breite Streifen und Zwiebeln in grobe Viertel teilen – so gart alles gleichmäßig, ohne zu verbrennen. {3:Zehe|Zehen} Knoblauch ungeschält mit der Messerseite leicht andrücken."
     },
     {
       "num": 2,
@@ -186,7 +187,7 @@
       "chips": [
         {
           "label": "Olivenöl",
-          "qty": 4,
+          "qty": 2,
           "unit": "EL"
         },
         {
@@ -208,9 +209,14 @@
           "label": "griechischer Joghurt",
           "qty": 40,
           "unit": "g"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 1,
+          "unit": "Zehe|Zehen"
         }
       ],
-      "text": "Kürbis, Paprika, Zwiebeln und angedrückten Knoblauch in einer großen Ofenform mit {3:EL} Olivenöl, Salz, Pfeffer, Thymian, Rosmarin und {1:TL} Oregano mischen (optional Tomatenmark in kleinen Tupfern verteilen) und 20 Minuten vorrösten. (Wer einen Reiskocher nutzt, startet den Reis jetzt; im Topf reicht Schritt 3.) Währenddessen Hackfleisch mit Joghurt, {1:EL} Olivenöl, gepresstem Knoblauch, {1:TL} Oregano, Salz und Pfeffer verkneten und zu walnussgroßen Bällchen rollen."
+      "text": "Kürbis, Paprika, Zwiebeln und die angedrückten Knoblauchzehen in einer großen Ofenform mit Olivenöl, Salz, Pfeffer, Thymian, Rosmarin und {1:TL} Oregano mischen (optional Tomatenmark in kleinen Tupfern verteilen) und 20 Minuten vorrösten. Währenddessen Hackfleisch mit Joghurt, {1:Zehe|Zehen} fein gepresstem Knoblauch, {1:TL} Oregano, Salz und Pfeffer verkneten und zu walnussgroßen Bällchen rollen – der Joghurt hält das Fleisch auch ganz ohne extra Öl saftig."
     },
     {
       "num": 3,
@@ -233,14 +239,14 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form kurz aus dem Ofen holen. Den Feta-Block in die Mitte auf das angeröstete Gemüse setzen, die ganzen Kirschtomaten darum verteilen und die rohen Bifteki-Bällchen oben auf das Gemüse legen, sodass ihr Bratensaft beim Garen in die Form zieht. Weitere 15 Minuten bei 210 °C backen, bis die Bällchen gebräunt und durch sind, der Feta weich wird und die Kirschtomaten aufplatzen. Parallel den gewaschenen Basmatireis im Topf in der doppelten Menge leicht gesalzenem Wasser 12 bis 15 Minuten gar ziehen lassen."
+      "text": "Die Form kurz aus dem Ofen holen. Den Feta-Block in die Mitte setzen, die ganzen Kirschtomaten darum verteilen und die rohen Bifteki-Bällchen oben auf das Gemüse legen, sodass ihr Bratensaft beim Garen in die Form zieht. Weitere 15 Minuten bei 210 °C backen, bis die Bällchen gebräunt und durch sind und die Tomaten aufplatzen. Parallel den gewaschenen Basmatireis im Topf in der anderthalbfachen Menge leicht gesalzenem Wasser 12 Minuten sanft gar ziehen lassen."
     },
     {
       "num": 4,
       "title": "Sauce binden",
       "timerSec": 0,
       "chips": [],
-      "text": "Die weich geschmorten Knoblauchzehen aus der Schale direkt in die heiße Form drücken. Den weichen Feta, die aufgeplatzten Kirschtomaten und einige weiche Kürbiswürfel mit einer Gabel grob zerdrücken und mit dem Bratensaft vermengen – die Stärke des Kürbisses bindet den Sud direkt zu einer cremigen Sauce. Mit dem lockeren Basmatireis auf tiefen Tellern anrichten."
+      "text": "Die weich geschmorten Knoblauchzehen aus der Schale direkt in die heiße Form drücken. Den weichen Feta, die aufgeplatzten Kirschtomaten und einige weiche Kürbiswürfel mit einer Gabel grob zerdrücken und mit dem Bratensaft vermengen – die Stärke des Kürbisses bindet den Sud direkt zu einer sämigen Sauce. Mit dem lockeren Basmatireis auf tiefen Tellern anrichten."
     }
   ]
 }

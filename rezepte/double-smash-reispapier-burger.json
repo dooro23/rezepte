@@ -1,7 +1,7 @@
 {
   "title": "Double-Smash Reispapier-Burger",
   "titleDisplay": "Double-Smash <em>Reispapier-Burger</em>",
-  "summary": "Statt Bun umschließt hier knusprig gebackenes Reispapier gleich zwei dünn angekrustete Rindfleisch-Patties, geschmolzenen Cheddar, Schmorzwiebeln und Joghurt-Burgersauce – griffig verpackt im kühlen Romana-Blatt.",
+  "summary": "Statt Bun umschließt knusprig gebackenes Reispapier zwei dünn angekrustete Rindfleisch-Patties, geschmolzenen Cheddar, Schmorzwiebeln und Joghurt-Burgersauce – griffig verpackt im kühlen Romana-Blatt.",
   "categories": [
     "Airfryer",
     "Pfanne",
@@ -69,7 +69,7 @@
       "qty": 600,
       "unit": "g",
       "bringNote": "fettreduziert (ca. 7–10 % Fett)",
-      "prep": "fettreduziert, ungewürzt locker in {8:Kugeln} geteilt"
+      "prep": "fettreduziert, in {8:Kugeln}"
     },
     {
       "id": "cheddar",
@@ -85,16 +85,16 @@
       "qty": 8,
       "unit": "Blatt|Blätter",
       "bringNote": "groß (22 cm, Asia-Regal)",
-      "prep": "je 2 große Blätter pro Burger"
+      "prep": "groß (22 cm)"
     },
     {
       "id": "eier",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 3,
       "unit": "Stück",
-      "bringNote": "Größe M",
-      "prep": "für das Ei-Bad"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "zwiebeln",
@@ -103,7 +103,7 @@
       "qty": 2,
       "unit": "Stück",
       "bringNote": "groß",
-      "prep": "in feine Halbringe geschnitten"
+      "prep": "in feinen Halbringen"
     },
     {
       "id": "schalotte",
@@ -112,7 +112,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "sehr fein gewürfelt (für die Sauce)"
+      "prep": "sehr fein gewürfelt"
     },
     {
       "id": "cornichons",
@@ -120,15 +120,15 @@
       "qty": 8,
       "unit": "Stück",
       "bringNote": "inkl. etwas Gurkensud",
-      "prep": "etwa zwei Drittel fein gewürfelt (Sauce), Rest in Scheiben (Belag), plus {2:TL} Sud"
+      "prep": "geteilt, plus {2:TL} Sud"
     },
     {
       "id": "joghurt",
       "n": "Griechischer Joghurt",
       "qty": 100,
       "unit": "g",
-      "bringNote": "ca. 2–5 % Fett",
-      "prep": "für die Burgersauce"
+      "bringNote": "2–5 % Fett",
+      "prep": "2–5 % Fett"
     },
     {
       "id": "ketchup",
@@ -152,7 +152,7 @@
       "qty": 10,
       "unit": "Blatt|Blätter",
       "bringNote": "1–2 Herzen",
-      "prep": "gewaschen und trocken geschleudert, zum Umwickeln"
+      "prep": ""
     },
     {
       "id": "sesam",
@@ -160,7 +160,7 @@
       "qty": 2,
       "unit": "TL",
       "bringNote": "",
-      "prep": "zum Bestreuen"
+      "prep": ""
     },
     {
       "id": "oel",
@@ -168,11 +168,11 @@
       "qty": 1,
       "unit": "TL",
       "bringNote": "",
-      "prep": "für die Schmorzwiebeln",
+      "prep": "",
       "byMode": {
         "pan": {
           "qty": 2,
-          "prep": "aufgeteilt: {1:TL} Schmorzwiebeln + {1:TL} für die Burger-Päckchen"
+          "prep": "geteilt"
         }
       }
     },
@@ -183,7 +183,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "edelsüß",
-      "prep": "{0.5:TL} Paprikapulver für die Sauce, Salz & Pfeffer für die Patties"
+      "prep": ""
     }
   ],
   "steps": [
@@ -198,7 +198,7 @@
           "unit": "g"
         },
         {
-          "label": "Ketchup",
+          "label": "Tomatenketchup",
           "qty": 2.5,
           "unit": "EL"
         },
@@ -218,7 +218,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Joghurt, Ketchup, Senf, die fein gewürfelten Cornichons samt {2:TL} Gurkensud, Schalotte, {0.5:TL} Paprikapulver, Salz und Pfeffer glatt rühren. Die Zwiebelringe in {1:TL} Bratöl mit einer Prise Salz bei mittlerer Hitze 6 bis 8 Minuten weich und goldbraun schmoren, dann beiseitestellen."
+      "text": "Etwa zwei Drittel der Cornichons fein würfeln, den Rest in Scheiben schneiden. Joghurt, Ketchup, Senf, gewürfelte Cornichons samt {2:TL} Gurkensud, Schalotte, {0.5:TL} Paprikapulver, Salz und Pfeffer glattrühren. Die Zwiebelringe in {1:TL} Bratöl mit einer Prise Salz bei mittlerer Hitze 6 bis 8 Minuten weich und goldbraun schmoren, dann beiseitestellen."
     },
     {
       "num": 2,

@@ -51,12 +51,12 @@
     },
     {
       "id": "riesenbohnen",
-      "n": "weiße Riesenbohnen",
+      "n": "Weiße Riesenbohnen",
       "bringName": "Weiße Riesenbohnen (Dose)",
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose, Abtropfgewicht",
-      "prep": "kalt abgespült und abgetropft"
+      "prep": "abgespült & abgetropft"
     },
     {
       "id": "zucchini",
@@ -68,7 +68,7 @@
     },
     {
       "id": "paprika",
-      "n": "rote Paprika",
+      "n": "Rote Paprika",
       "bringName": "Rote Paprika",
       "qty": 2,
       "unit": "Stück",
@@ -94,7 +94,7 @@
     },
     {
       "id": "tomaten",
-      "n": "passierte Tomaten",
+      "n": "Passierte Tomaten",
       "bringName": "Passierte Tomaten",
       "qty": 400,
       "unit": "ml",
@@ -111,7 +111,7 @@
     },
     {
       "id": "sojasauce",
-      "n": "helle Sojasauce",
+      "n": "Helle Sojasauce",
       "bringName": "Helle Sojasauce",
       "qty": 1.5,
       "unit": "EL",
@@ -133,7 +133,7 @@
       "qty": 1,
       "unit": "EL",
       "bringNote": "½ Zitrone",
-      "prep": "frisch gepresst"
+      "prep": ""
     },
     {
       "id": "feta",
@@ -149,7 +149,7 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "10 % Fett",
-      "prep": ""
+      "prep": "geteilt"
     },
     {
       "id": "paprikaedelsuess",
@@ -161,7 +161,7 @@
     },
     {
       "id": "paprikager",
-      "n": "geräuchertes Paprikapulver",
+      "n": "Geräuchertes Paprikapulver",
       "bringName": "Geräuchertes Paprikapulver",
       "qty": 1,
       "unit": "TL",
@@ -170,16 +170,16 @@
     },
     {
       "id": "oregano",
-      "n": "getrockneter Oregano",
+      "n": "Oregano",
       "bringName": "Oregano (getrocknet)",
       "qty": 1.5,
       "unit": "TL",
-      "bringNote": "",
-      "prep": ""
+      "bringNote": "getrocknet",
+      "prep": "getrocknet"
     },
     {
       "id": "cumin",
-      "n": "gemahlener Kreuzkümmel",
+      "n": "Gemahlener Kreuzkümmel",
       "bringName": "Kreuzkümmel (gemahlen)",
       "qty": 0.5,
       "unit": "TL",
@@ -196,16 +196,16 @@
     },
     {
       "id": "petersilie",
-      "n": "glatte Petersilie",
+      "n": "Glatte Petersilie",
       "bringName": "Glatte Petersilie",
       "qty": 2,
       "unit": "EL",
-      "bringNote": "",
+      "bringNote": "frisch",
       "prep": "grob gehackt"
     },
     {
       "id": "oel",
-      "n": "neutrales Speiseöl",
+      "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
       "qty": 1.5,
       "unit": "EL",
@@ -219,7 +219,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "frisch gemahlen"
+      "prep": ""
     }
   ],
   "steps": [
@@ -239,7 +239,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Eine große, tiefe Pfanne stark erhitzen. Die Hälfte des Putenhacks in der Hälfte des Öls krümelig und kräftig braun braten – in zwei Durchgängen brät das Fleisch wirklich an, statt im eigenen Saft zu kochen. Herausnehmen und die zweite Hälfte im restlichen Öl genauso braten."
+      "text": "Eine große, tiefe Pfanne stark erhitzen. Die Hälfte des Putenhacks in der Hälfte des Öls krümelig braun braten – in zwei Durchgängen brät das Fleisch wirklich an, statt im eigenen Saft zu kochen. Herausnehmen und die zweite Hälfte im restlichen Öl genauso braten."
     },
     {
       "num": 2,
@@ -272,7 +272,7 @@
           "unit": "TL"
         },
         {
-          "label": "getrockneter Oregano",
+          "label": "Oregano",
           "qty": 1.5,
           "unit": "TL"
         },
@@ -292,7 +292,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Das gesamte Hackfleisch wieder in der Pfanne sammeln. Zwiebeln und Knoblauch 2–3 Minuten mitbraten, bis die Zwiebeln glasig werden. Tomatenmark, beide Paprikapulver, Oregano, Kreuzkümmel, Chiliflocken und Hoisin-Sauce 1 Minute am Pfannenboden mitrösten, bis es aromatisch duftet."
+      "text": "Das gesamte Hackfleisch wieder in der Pfanne sammeln. Zwiebeln und Knoblauch 2 bis 3 Minuten mitbraten, bis die Zwiebeln glasig werden. Tomatenmark, beide Paprikapulver, Oregano, Kreuzkümmel, Chiliflocken und Hoisin-Sauce 1 Minute am Pfannenboden mitrösten, bis es aromatisch duftet."
     },
     {
       "num": 3,
@@ -315,7 +315,7 @@
           "unit": "g"
         }
       ],
-      "text": "Zucchini, Paprika und die abgetropften Riesenbohnen dazugeben und bei hoher Hitze 4–5 Minuten mitbraten, sodass das Gemüse leichte Röststellen bekommt, aber Biss behält."
+      "text": "Zucchini, Paprika und die abgetropften Riesenbohnen dazugeben und bei hoher Hitze 4 bis 5 Minuten mitbraten, sodass das Gemüse leichte Röststellen bekommt, aber Biss behält."
     },
     {
       "num": 4,
@@ -343,7 +343,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Mit passierten Tomaten und Sojasauce ablöschen und 3–4 Minuten leicht sämig einköcheln lassen. Die Hitze stark herunterdrehen, die Hälfte der Sauren Sahne ({75:g}) und den Zitronensaft einrühren, damit die Sauce samtig bleibt und nicht ausflockt. Mit Salz und Pfeffer abschmecken."
+      "text": "Mit passierten Tomaten und Sojasauce ablöschen und 3 bis 4 Minuten leicht sämig einköcheln lassen. Die Hitze stark herunterdrehen, die Hälfte der Sauren Sahne ({75:g}) und den Zitronensaft einrühren, damit die Sauce samtig bleibt und nicht ausflockt. Mit Salz und Pfeffer abschmecken."
     },
     {
       "num": 5,
@@ -366,7 +366,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Pfanne auf Teller verteilen, mit dem zerbröselten Feta bestreuen und die übrigen {75:g} Saure Sahne als kühle Kleckse daraufsetzen. Mit frischer Petersilie bestreuen und sofort servieren."
+      "text": "Die Pfanne auf Teller verteilen, mit dem zerbröselten Feta bestreuen und die übrigen {75:g} Saure Sahne als kühle Kleckse daraufsetzen. Mit Petersilie bestreuen und sofort servieren."
     }
   ]
 }

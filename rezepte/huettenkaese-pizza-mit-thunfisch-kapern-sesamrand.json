@@ -44,15 +44,15 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Becher",
-      "prep": "kurz im feinen Sieb abgetropft"
+      "prep": "kurz abgetropft"
     },
     {
       "id": "eier",
-      "n": "Ei (Größe M)|Eier (Größe M)",
+      "n": "Ei|Eier",
       "bringName": "Eier",
       "qty": 2,
       "unit": "Stück",
-      "bringNote": "Größe M",
+      "bringNote": "",
       "prep": ""
     },
     {
@@ -62,16 +62,16 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "Mozzarella oder Gouda light",
-      "prep": "schnittfest gerieben, für den Boden"
+      "prep": "gerieben"
     },
     {
       "id": "bauernbrot",
-      "n": "Bauernbrot (oder Brot vom Vortag)",
+      "n": "Bauernbrot",
       "bringName": "Bauernbrot",
       "qty": 25,
       "unit": "g",
-      "bringNote": "ca. 1 halbe Scheibe (oder Paniermehl)",
-      "prep": "trocken fein zerkleinert, gibt dem Boden echten Brot-Biss"
+      "bringNote": "ca. ½ Scheibe (oder Paniermehl)",
+      "prep": "fein zerkrümelt"
     },
     {
       "id": "backpulver",
@@ -87,7 +87,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "geröstet",
-      "prep": "geröstet (halb in den Teig, halb für den Rand)"
+      "prep": "geröstet, geteilt"
     },
     {
       "id": "tomatensauce",
@@ -95,7 +95,7 @@
       "qty": 80,
       "unit": "g",
       "bringNote": "dickflüssig",
-      "prep": "dickflüssig, dünn aufstreichen"
+      "prep": ""
     },
     {
       "id": "thunfisch",
@@ -103,7 +103,7 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "1 Dose im eigenen Saft (Abtropfgewicht)",
-      "prep": "im eigenen Saft, sehr gut ausgedrückt"
+      "prep": "im eigenen Saft, ausgedrückt"
     },
     {
       "id": "light_mozzarella",
@@ -111,7 +111,7 @@
       "qty": 125,
       "unit": "g",
       "bringNote": "1 Kugel",
-      "prep": "auf Küchenpapier trocken getupft und gezupft"
+      "prep": "trocken getupft & gezupft"
     },
     {
       "id": "zwiebel",
@@ -120,7 +120,7 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "klein, in hauchdünne Ringe geschnitten"
+      "prep": "in hauchdünnen Ringen"
     },
     {
       "id": "kapern",
@@ -128,7 +128,7 @@
       "qty": 1.5,
       "unit": "EL",
       "bringNote": "",
-      "prep": "gut abgetropft"
+      "prep": "abgetropft"
     },
     {
       "id": "gewuerze",
@@ -137,7 +137,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "{1:TL} Oregano, {0.5:TL} Knoblauchpulver, sparsam Salz"
+      "prep": ""
     }
   ],
   "steps": [
@@ -167,7 +167,7 @@
           "unit": "TL"
         },
         {
-          "label": "Reibekäse",
+          "label": "Reibekäse light",
           "qty": 100,
           "unit": "g"
         },
@@ -177,7 +177,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Zuerst das Bauernbrot im Zerkleinerer fein zerkrümeln. Körnigen Frischkäse, Eier, Backpulver und Gewürze zugeben und 15 bis 20 Sekunden glatt pürieren. Zuletzt Reibekäse und die Hälfte des Sesams mit einem Löffel unterheben und 5 Minuten quellen lassen."
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen. Das Bauernbrot im Zerkleinerer fein zerkrümeln – es gibt dem Boden echten Brot-Biss. Körnigen Frischkäse, Eier, Backpulver, {1:TL} Oregano, {0.5:TL} Knoblauchpulver, Pfeffer und sparsam Salz zugeben und 15 bis 20 Sekunden glatt pürieren. Zuletzt Reibekäse und die Hälfte des Sesams mit einem Löffel unterheben und 5 Minuten quellen lassen."
     },
     {
       "num": 2,
@@ -185,12 +185,12 @@
       "timerSec": 1080,
       "chips": [
         {
-          "label": "Sesam (Rand)",
+          "label": "Sesam",
           "qty": 0.75,
           "unit": "EL"
         }
       ],
-      "text": "Die Masse ca. 0,5 cm dünn auf ein mit Backpapier belegtes Blech streichen, den restlichen Sesam auf den äußeren Rand streuen und leicht andrücken. Auf mittlerer Schiene 16 bis 18 Minuten vorbacken, bis der Boden fest gestockt ist und die Ränder goldbraun sind. Herausnehmen und 2 Minuten ausdampfen lassen."
+      "text": "Die Masse ca. 0,5 cm dünn auf ein mit Backpapier belegtes Blech streichen, den übrigen Sesam auf den äußeren Rand streuen und leicht andrücken. Auf mittlerer Schiene 16 bis 18 Minuten vorbacken, bis der Boden fest gestockt ist und die Ränder goldbraun sind. Herausnehmen und kurz ausdampfen lassen."
     },
     {
       "num": 3,
@@ -223,7 +223,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den vorgebackenen Boden dünn mit passierten Tomaten bestreichen und mit Thunfisch, trocken getupftem Mozzarella, Zwiebelringen und Kapern belegen. Weitere 8 bis 10 Minuten bei 200 °C backen, bis der Mozzarella geschmolzen ist und erste hellbraune Stellen zeigt. Vor dem Schneiden 2 Minuten auf dem Blech ruhen lassen."
+      "text": "Den vorgebackenen Boden dünn mit passierten Tomaten bestreichen und mit Thunfisch, trocken getupftem Mozzarella, Zwiebelringen und Kapern belegen. Weitere 8 bis 10 Minuten bei 200 °C backen, bis der Mozzarella geschmolzen ist und erste hellbraune Stellen zeigt."
     }
   ]
 }

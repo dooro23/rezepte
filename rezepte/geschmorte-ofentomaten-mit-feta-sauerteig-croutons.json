@@ -1,7 +1,7 @@
 {
   "title": "Geschmorte Ofentomaten mit Feta & Sauerteig-Croutons",
   "titleDisplay": "Geschmorte <em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons",
-  "summary": "Geröstete Roma-Tomaten und geschmolzener Feta bilden direkt in der Form eine sämige Sauce für weiße Bohnen und knackigen Brokkoli – serviert auf Reis mit warmen, krossen Sauerteig-Croutons.",
+  "summary": "Geröstete Roma-Tomaten und geschmolzener Feta bilden direkt in der Form eine sämige Sauce für weiße Bohnen und Brokkoli – serviert auf Reis mit krossen Sauerteig-Croutons.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -34,8 +34,8 @@
     "fiber": 12
   },
   "clubNotes": [
-    "Wer keine Fischsauce nutzt, nimmt stattdessen 1 TL Sojasauce – die runde, salzige Tiefe in der Tomatensauce bleibt erhalten.",
-    "Noch entspannter wird das Essen ohne Reis: Einfach ein paar Scheiben Sauerteigbrot mehr rösten und die Tomaten-Bohnen-Sauce direkt damit auftunken."
+    "Für Nicht-Vegetarier bringt 1 TL Fischsauce statt Sojasauce eine noch tiefere, salzige Note in den Tomatensud.",
+    "Ohne Reis geht es noch entspannter: Einfach ein paar Scheiben Sauerteigbrot mehr rösten und die Tomaten-Bohnen-Sauce direkt damit auftunken."
   ],
   "ingredients": [
     {
@@ -60,7 +60,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht), z. B. Cannellini oder Riesenbohnen",
-      "prep": "abgespült und gut abgetropft"
+      "prep": "abgespült & abgetropft"
     },
     {
       "id": "zwiebeln",
@@ -77,7 +77,7 @@
       "qty": 300,
       "unit": "g",
       "bringNote": "TK-Röschen",
-      "prep": "kurz unter warmem Wasser angetaut und gut abgetropft (erst in Schritt 2)"
+      "prep": "angetaut & abgetropft"
     },
     {
       "id": "knoblauch",
@@ -85,7 +85,7 @@
       "qty": 3,
       "unit": "Zehe|Zehen",
       "bringNote": "",
-      "prep": "leicht angedrückt oder in Scheiben"
+      "prep": "in Scheiben"
     },
     {
       "id": "feta",
@@ -105,12 +105,12 @@
       "prep": ""
     },
     {
-      "id": "fischsauce",
-      "n": "Fischsauce",
+      "id": "sojasauce",
+      "n": "Sojasauce",
       "qty": 1,
       "unit": "TL",
-      "bringNote": "alternativ Sojasauce",
-      "prep": "alternativ Sojasauce"
+      "bringNote": "",
+      "prep": ""
     },
     {
       "id": "kapern",
@@ -134,7 +134,7 @@
       "qty": 100,
       "unit": "g",
       "bringNote": "helles Misch- oder Weizenbrot",
-      "prep": "in mundgerechte Würfel geschnitten oder gerissen"
+      "prep": "in Würfeln"
     },
     {
       "id": "reis",
@@ -142,7 +142,7 @@
       "qty": 140,
       "unit": "g",
       "bringNote": "z. B. Basmati",
-      "prep": "separat gekocht als Beilage"
+      "prep": ""
     },
     {
       "id": "olivenoel",
@@ -150,7 +150,7 @@
       "qty": 3,
       "unit": "EL",
       "bringNote": "",
-      "prep": "aufgeteilt: {2:EL} für die Form + {1:EL} für die Croutons"
+      "prep": "geteilt"
     },
     {
       "id": "basilikum",
@@ -165,12 +165,12 @@
       "n": "Zitronensaft",
       "qty": 1,
       "unit": "TL",
-      "bringNote": "frisch",
+      "bringNote": "",
       "prep": ""
     },
     {
       "id": "salzpfeffer",
-      "n": "Salz, Pfeffer & 1 Prise Zucker",
+      "n": "Salz, schwarzer Pfeffer & 1 Prise Zucker",
       "bringName": "Schwarzer Pfeffer",
       "qty": null,
       "unit": "",
@@ -238,7 +238,7 @@
           "unit": "g"
         },
         {
-          "label": "Fischsauce",
+          "label": "Sojasauce",
           "qty": 1,
           "unit": "TL"
         },
@@ -263,7 +263,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, abgespülte weiße Bohnen, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce lebhaft blubbert und der Feta an den Kanten bräunt."
+      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, abgespülte weiße Bohnen, Sojasauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen, den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce lebhaft blubbert und der Feta an den Kanten bräunt."
     },
     {
       "num": 3,
@@ -281,7 +281,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Während die Form im Ofen ist, das restliche Olivenöl ({1:EL}) in einer Pfanne bei mittlerer Hitze erwärmen und die Brotwürfel unter regelmäßigem Schwenken 5 bis 6 Minuten rundherum goldbraun und knusprig rösten. Kurz auf Küchenpapier abtropfen lassen."
+      "text": "Während die Form im Ofen ist, das übrige Olivenöl ({1:EL}) in einer Pfanne bei mittlerer Hitze erwärmen und die Brotwürfel unter regelmäßigem Schwenken 5 bis 6 Minuten rundherum goldbraun und knusprig rösten. Kurz auf Küchenpapier abtropfen lassen."
     },
     {
       "num": 4,
