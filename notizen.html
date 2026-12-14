@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Werkstatt: Notizen & Fotos · Comfort Kitchen Club</title>
+  <title>Werkstatt · Comfort Kitchen Club</title>
   <script>
     (function () {
       const m = localStorage.getItem("ckc-theme-manual");
@@ -14,26 +14,68 @@
   </script>
   <link rel="stylesheet" href="./style.css" />
   <style>
-    .notes-hint { font-size: 13px; color: var(--ink-muted); margin: -14px 0 22px; line-height: 1.55; }
-    .notes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .notes-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; padding: 7px 14px; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .ws-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ws-head .legal-h1 { margin-bottom: 0; }
+    .ws-sub { font-size: 13.8px; color: var(--ink-muted); margin-bottom: 20px; line-height: 1.55; }
+    .ws-tabs { margin-bottom: 22px; }
+    .ws-pane { display: none; }
+    .ws-pane.active { display: block; }
+
+    .ws-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .ws-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ws-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .ws-chip { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 12.8px; cursor: pointer; transition: all 0.15s; }
+    .ws-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .ws-chip.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); font-weight: 700; -webkit-text-stroke-width: 0px; }
+
+    .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; height: 34px; padding: 0 13px; font-family: var(--sans); font-size: 13.2px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; -webkit-text-stroke-width: 0px; transition: background 0.15s; }
     .btn-save-solid:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); }
     .btn-save-solid:disabled { opacity: 0.4; cursor: not-allowed; }
-    .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 18px 20px; margin-bottom: 14px; }
-    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-    .note-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--ink); }
+
+    .ws-status { font-size: 13.2px; color: var(--sage); margin-bottom: 14px; min-height: 20px; }
+    .ws-draft-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 14px; margin-bottom: 14px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 13px; color: var(--ink); }
+    .ws-draft-bar.show { display: flex; }
+
+    .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow); transition: border-color 0.15s, background-color 0.15s; }
+    .note-card.is-focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .note-card.drag-over { border-color: var(--accent); background: var(--surface-warm); }
+    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .note-title-wrap { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .note-title { font-family: var(--serif); font-size: calc(1.18rem * var(--serif-scale)); font-weight: 700; color: var(--ink); line-height: 1.18; }
+    .note-ext { color: var(--ink-muted); text-decoration: none; font-size: 13px; padding: 2px 5px; border-radius: 4px; -webkit-text-stroke-width: 0px; }
+    .note-ext:hover { color: var(--ink); background: var(--surface-subtle); }
     .note-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .badge-ok { font-size: 11.5px; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-border); padding: 2px 8px; border-radius: 999px; }
-    .badge-wait { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 999px; }
-    .badge-clear { border: none; background: none; color: inherit; font-size: 13px; line-height: 1; cursor: pointer; padding: 0 2px; opacity: 0.75; }
-    .badge-clear:hover { opacity: 1; }
-    .photo-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink-secondary); border: 1px solid var(--line-strong); background: var(--surface-warm); padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+
+    .badge-ok { font-size: 11.8px; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-wait { display: inline-flex; align-items: center; gap: 5px; font-size: 11.8px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-warn { font-size: 11.8px; color: var(--err); background: var(--err-soft); border: 1px solid rgba(155, 34, 38, 0.25); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .photo-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12.4px; color: var(--ink-secondary); border: 1px solid var(--line-strong); background: var(--surface-warm); padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
     .photo-lbl:hover { border-color: var(--ink); color: var(--ink); }
     .photo-lbl input { display: none; }
-    .note-input { width: 100%; min-height: 50px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface-warm); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; resize: vertical; outline: none; }
-    .note-input:focus { border-color: var(--accent); background: var(--surface); }
-    .note-status { font-size: 13px; color: var(--sage); margin-bottom: 16px; min-height: 20px; }
+
+    .thumb-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .thumb-item { width: 132px; background: var(--surface-warm); border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+    .thumb-img-box { position: relative; aspect-ratio: 3 / 2; background: var(--surface-subtle); }
+    .thumb-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(18, 18, 19, 0.76); color: #fff; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; -webkit-text-stroke-width: 0px; }
+    .thumb-meta { padding: 5px 7px; font-size: 11px; color: var(--ink-muted); line-height: 1.3; word-break: break-all; }
+    .thumb-warn { display: block; color: var(--err); margin-top: 2px; font-weight: 700; -webkit-text-stroke-width: 0px; }
+
+    .note-input, .imp-textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-warm); color: var(--ink); font-family: var(--sans); font-size: 14.2px; line-height: 1.52; resize: vertical; outline: none; }
+    .note-input { min-height: 52px; }
+    .note-input:focus, .imp-textarea:focus { border-color: var(--ink); background: var(--surface); }
+    .imp-textarea { min-height: 190px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.6px; -webkit-text-stroke-width: 0px; }
+
+    .imp-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+    .imp-list-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13.8px; color: var(--ink-secondary); }
+    .imp-row { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; }
+    .imp-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .imp-file-inp { flex: 1; min-width: 210px; background: var(--surface-warm); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.4px; -webkit-text-stroke-width: 0px; outline: none; }
+    .imp-file-inp:focus { border-color: var(--ink); background: var(--surface); }
+    .imp-title-preview { font-size: 13.2px; color: var(--ink-muted); }
+    .imp-issues { font-size: 12.2px; color: var(--err); background: var(--err-soft); padding: 7px 10px; border-radius: 6px; line-height: 1.45; }
+    .imp-del { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface-warm); color: var(--ink-secondary); cursor: pointer; font-size: 15px; -webkit-text-stroke-width: 0px; }
+    .imp-del:hover { border-color: var(--ink); color: var(--ink); }
   </style>
 </head>
 <body>
@@ -44,7 +86,8 @@
         <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
       </a>
       <div class="top-actions">
-        <button type="button" class="nav-btn compact-m" id="themeToggle">
+        <button type="button" class="nav-btn" id="chefToggleBtn" title="Chef-Modus (Bring! & Werkstatt-Link im Footer) umschalten">Chef-Modus</button>
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln">
           <span id="themeIcon">☾</span>
           <span class="btn-text" id="themeLabel">Dunkel</span>
         </button>
@@ -53,28 +96,72 @@
   </header>
 
   <div class="page-narrow">
-    <h1 class="legal-h1">Werkstatt: <em>Notizen &amp; Fotos</em></h1>
-    <p class="notes-hint">
-      Ideal im Querformat (3:2): <strong>Titelbild</strong> speichert als <code>slug.jpg</code> (Karte &amp; Bild 1), <strong>+ Galerie</strong> hängt automatisch <code>slug-2.jpg</code>, <code>slug-3.jpg</code> usw. an. Fertige Fotos einfach in <code>rezepte/bilder/</code> ziehen.
+    <div class="ws-head">
+      <h1 class="legal-h1"><em>Werkstatt.</em></h1>
+    </div>
+    <p class="ws-sub">
+      Lokales Redaktions-Werkzeug – nichts wird an einen Server gesendet. Fertige Dateien auf GitHub ablegen:
+      <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>.
     </p>
 
-    <div class="notes-bar">
-      <div class="search-wrap" style="max-width:300px;">
-        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="search" id="noteSearch" class="search-input" placeholder="Rezept suchen…" />
-      </div>
-      <div class="notes-actions">
-        <button type="button" class="nav-btn" id="copyBtn">Notizen kopieren</button>
-        <button type="button" class="btn-save-solid" id="dlBtn">notizen.json laden</button>
-        <button type="button" class="btn-save-solid" id="fotoZipBtn" disabled>Fotos als ZIP (0)</button>
-      </div>
-    </div>
+    <nav class="nav-tabs ws-tabs" role="tablist" aria-label="Werkstatt-Bereiche">
+      <button type="button" class="nav-tab active" id="tabNotesBtn" role="tab" aria-selected="true">Notizen &amp; Fotos</button>
+      <button type="button" class="nav-tab" id="tabImportBtn" role="tab" aria-selected="false">Rezept-Import (JSON)</button>
+    </nav>
 
-    <div class="note-status" id="statusMsg"></div>
-    <div id="notesList">Lade Rezepte…</div>
+    <!-- TAB 1: NOTIZEN & FOTOS -->
+    <section class="ws-pane active" id="paneNotes">
+      <div class="ws-bar">
+        <div class="search-wrap" style="max-width:290px;">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="noteSearch" class="search-input" placeholder="Rezept suchen…" />
+        </div>
+        <div class="ws-actions">
+          <button type="button" class="nav-btn" id="copyNotesBtn">Notizen kopieren</button>
+          <button type="button" class="btn-save-solid" id="dlNotesBtn">notizen.json laden</button>
+          <button type="button" class="btn-save-solid" id="fotoZipBtn" disabled>Fotos (0)</button>
+          <button type="button" class="nav-btn" id="fotoDirBtn" style="display:none;" disabled>In Ordner…</button>
+        </div>
+      </div>
+
+      <div class="ws-filters" id="noteFilters"></div>
+      <div class="ws-draft-bar" id="draftBar">
+        <span id="draftText"></span>
+        <button type="button" class="text-btn" id="discardDraftBtn">Änderungen verwerfen</button>
+      </div>
+      <div class="ws-status" id="statusMsg"></div>
+      <div id="notesList">Lade Rezepte…</div>
+    </section>
+
+    <!-- TAB 2: REZEPT-IMPORT -->
+    <section class="ws-pane" id="paneImport">
+      <div class="imp-box">
+        <div class="ws-bar" style="margin-bottom:10px;">
+          <span style="font-size:13.8px;color:var(--ink-secondary);">Komplette Chat-Antwort (auch mehrere Blöcke nacheinander) oder reines JSON einfügen:</span>
+          <button type="button" class="nav-btn" id="copyPromptBtn">Master-Prompt kopieren</button>
+        </div>
+        <textarea id="impInput" class="imp-textarea" placeholder="Dateiname: mein-rezept.json&#10;{ ... }"></textarea>
+        <div class="ws-actions" style="margin-top:12px;">
+          <button type="button" class="btn-save-solid" id="impAddBtn">Zur Liste hinzufügen</button>
+          <button type="button" class="btn-save-solid" id="impDownloadBtn" disabled>Herunterladen (0)</button>
+          <button type="button" class="nav-btn" id="impDirBtn" style="display:none;" disabled>Direkt in Ordner speichern</button>
+          <button type="button" class="text-btn" id="impClearBtn" style="margin-left:auto;">Liste leeren</button>
+        </div>
+      </div>
+
+      <div class="ws-status" id="impStatus"></div>
+      <div class="imp-box" id="impListBox">
+        <div class="imp-list-head">
+          <span id="impCountLbl">Noch keine Rezepte in der Liste.</span>
+          <span style="font-size:12.4px;color:var(--ink-muted);">Live-Abgleich &amp; Stil-Check aktiv</span>
+        </div>
+        <div id="impFileList"></div>
+      </div>
+    </section>
   </div>
 
   <script>
+    const DRAFT_KEY = "ckc-werkstatt-notes-draft";
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -96,8 +183,38 @@
       syncThemeUI();
     });
 
-    let recipes = [], notes = {};
-    const photoQueue = new Map();
+    /* Chef-Modus direkt schaltbar */
+    const chefBtn = document.getElementById("chefToggleBtn");
+    function syncChefBtn() {
+      const on = localStorage.getItem("ckc-chef") === "1";
+      chefBtn.classList.toggle("active", on);
+      chefBtn.textContent = on ? "Chef-Modus ✓" : "Chef-Modus aus";
+    }
+    syncChefBtn();
+    chefBtn.addEventListener("click", () => {
+      if (localStorage.getItem("ckc-chef") === "1") localStorage.removeItem("ckc-chef");
+      else localStorage.setItem("ckc-chef", "1");
+      syncChefBtn();
+    });
+
+    /* Tabs */
+    const tabNotesBtn = document.getElementById("tabNotesBtn");
+    const tabImportBtn = document.getElementById("tabImportBtn");
+    const paneNotes = document.getElementById("paneNotes");
+    const paneImport = document.getElementById("paneImport");
+    function switchTab(which) {
+      const isNotes = which !== "import";
+      tabNotesBtn.classList.toggle("active", isNotes);
+      tabImportBtn.classList.toggle("active", !isNotes);
+      tabNotesBtn.setAttribute("aria-selected", String(isNotes));
+      tabImportBtn.setAttribute("aria-selected", String(!isNotes));
+      paneNotes.classList.toggle("active", isNotes);
+      paneImport.classList.toggle("active", !isNotes);
+      history.replaceState(null, "", isNotes ? location.pathname + location.search : location.pathname + location.search + "#import");
+    }
+    tabNotesBtn.addEventListener("click", () => switchTab("notes"));
+    tabImportBtn.addEventListener("click", () => switchTab("import"));
+    if (location.hash === "#import") switchTab("import");
 
     function esc(s = "") {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -108,144 +225,6 @@
       const a = document.createElement("a");
       a.href = url; a.download = filename; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
-
-    function buildJsonString() {
-      const out = {};
-      const allSlugs = new Set([...recipes.map((r) => r.slug), ...Object.keys(notes)]);
-      [...allSlugs].sort((a, b) => a.localeCompare(b, "de")).forEach((slug) => {
-        out[slug] = (notes[slug] || "").trim();
-      });
-      return JSON.stringify(out, null, 2) + "\n";
-    }
-
-    function compressPhotoToJpg(file) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          const maxSide = 1400;
-          let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) {
-            const ratio = Math.min(maxSide / w, maxSide / h);
-            w = Math.round(w * ratio); h = Math.round(h * ratio);
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          canvas.toBlob(async (blob) => {
-            if (!blob) return reject(new Error("Konvertierung fehlgeschlagen"));
-            resolve(new Uint8Array(await blob.arrayBuffer()));
-          }, "image/jpeg", 0.85);
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Bildformat nicht lesbar")); };
-        img.src = url;
-      });
-    }
-
-    function getQueuedForSlug(slug) {
-      return [...photoQueue.entries()].filter(([name]) => name === `${slug}.jpg` || name.startsWith(`${slug}-`));
-    }
-
-    function updatePhotoBtn() {
-      const btn = document.getElementById("fotoZipBtn");
-      btn.disabled = photoQueue.size === 0;
-      btn.textContent = photoQueue.size === 1 ? "1 Foto herunterladen" : `Fotos als ZIP (${photoQueue.size})`;
-    }
-
-    function renderList() {
-      const q = document.getElementById("noteSearch").value.trim().toLowerCase();
-      const wrap = document.getElementById("notesList");
-      const filtered = recipes.filter((r) => !q || r.title.toLowerCase().includes(q) || r.slug.includes(q));
-      if (!filtered.length) { wrap.innerHTML = "<p>Keine Rezepte gefunden.</p>"; return; }
-
-      wrap.innerHTML = "";
-      filtered.forEach((r) => {
-        const primaryName = `${r.slug}.jpg`;
-        const queued = getQueuedForSlug(r.slug);
-        const onlineCount = Number(r.photoCount || (r.image ? 1 : 0));
-
-        const card = document.createElement("div");
-        card.className = "note-card";
-        const head = document.createElement("div");
-        head.className = "note-card-head";
-        head.innerHTML = `<span class="note-title">${esc(r.title)}</span>`;
-
-        const tools = document.createElement("div");
-        tools.className = "note-tools";
-
-        if (onlineCount > 0) {
-          const okBadge = document.createElement("span");
-          okBadge.className = "badge-ok";
-          okBadge.textContent = onlineCount > 1 ? `${onlineCount} Fotos online ✓` : "Foto online ✓";
-          tools.appendChild(okBadge);
-        }
-
-        if (queued.length > 0) {
-          const totalKb = Math.round(queued.reduce((s, [, b]) => s + b.length, 0) / 1024);
-          const waitBadge = document.createElement("span");
-          waitBadge.className = "badge-wait";
-          waitBadge.title = queued.map(([n]) => n).join(", ");
-          waitBadge.textContent = queued.length === 1 ? `Bereit (${totalKb} KB)` : `${queued.length} bereit (${totalKb} KB)`;
-          const clr = document.createElement("button");
-          clr.type = "button"; clr.className = "badge-clear"; clr.title = "Entfernen"; clr.textContent = "×";
-          clr.addEventListener("click", () => { queued.forEach(([n]) => photoQueue.delete(n)); updatePhotoBtn(); renderList(); });
-          waitBadge.appendChild(clr);
-          tools.appendChild(waitBadge);
-        }
-
-        const primaryLbl = document.createElement("label");
-        primaryLbl.className = "photo-lbl";
-        primaryLbl.textContent = onlineCount > 0 || photoQueue.has(primaryName) ? "Titelbild tauschen" : "Titelbild";
-        const primaryInp = document.createElement("input");
-        primaryInp.type = "file"; primaryInp.accept = "image/*";
-        primaryInp.addEventListener("change", async () => {
-          const f = primaryInp.files && primaryInp.files[0];
-          if (!f) return;
-          try {
-            const bytes = await compressPhotoToJpg(f);
-            photoQueue.set(primaryName, bytes);
-            updatePhotoBtn(); renderList();
-            document.getElementById("statusMsg").textContent = `✓ „${primaryName}“ verkleinert (${Math.round(bytes.length / 1024)} KB) – oben herunterladen & in rezepte/bilder/ ziehen.`;
-          } catch (e) { alert(e.message); }
-        });
-        primaryLbl.appendChild(primaryInp);
-        tools.appendChild(primaryLbl);
-
-        const galLbl = document.createElement("label");
-        galLbl.className = "photo-lbl"; galLbl.textContent = "+ Galerie";
-        const galInp = document.createElement("input");
-        galInp.type = "file"; galInp.accept = "image/*"; galInp.multiple = true;
-        galInp.addEventListener("change", async () => {
-          const files = [...(galInp.files || [])];
-          if (!files.length) return;
-          try {
-            const added = [];
-            let nextIdx = Math.max(2, onlineCount + 1);
-            for (const f of files) {
-              while (photoQueue.has(`${r.slug}-${nextIdx}.jpg`)) nextIdx++;
-              const outName = `${r.slug}-${nextIdx}.jpg`;
-              photoQueue.set(outName, await compressPhotoToJpg(f));
-              added.push(outName); nextIdx++;
-            }
-            updatePhotoBtn(); renderList();
-            document.getElementById("statusMsg").textContent = `✓ Galerie-Foto(s) bereit: ${added.join(", ")} – oben herunterladen & in rezepte/bilder/ ziehen.`;
-          } catch (e) { alert(e.message); }
-        });
-        galLbl.appendChild(galInp);
-        tools.appendChild(galLbl);
-        head.appendChild(tools);
-
-        const ta = document.createElement("textarea");
-        ta.className = "note-input";
-        ta.placeholder = "Persönliche Notiz ergänzen (leer = ausgeblendet)…";
-        ta.value = notes[r.slug] || "";
-        ta.addEventListener("input", () => { notes[r.slug] = ta.value; });
-
-        card.append(head, ta);
-        wrap.appendChild(card);
-      });
     }
 
     function makeBinaryZip(entries) {
@@ -259,7 +238,8 @@
       const crc32 = (b) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = crcTable[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
       const chunks = [], central = [];
       let offset = 0;
-      for (const [name, db] of entries) {
+      for (const [name, raw] of entries) {
+        const db = typeof raw === "string" ? enc.encode(raw) : raw;
         const nb = enc.encode(name), crc = crc32(db);
         const lh = new Uint8Array(30 + nb.length), lv = new DataView(lh.buffer);
         lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
@@ -280,39 +260,525 @@
       return new Blob([...chunks, ...central, eocd], { type: "application/zip" });
     }
 
+    const canPickDir = "showDirectoryPicker" in window;
+    if (canPickDir) {
+      document.getElementById("fotoDirBtn").style.display = "inline-flex";
+      document.getElementById("impDirBtn").style.display = "inline-flex";
+    }
+
+    /* ================= TAB 1: NOTIZEN & FOTOS ================= */
+    let recipes = [], liveNotes = {}, notes = {}, activeFilter = "all";
+    const focusSlug = new URLSearchParams(location.search).get("slug") || "";
+    const photoQueue = new Map();
+
+    function buildNotesJson() {
+      const out = {};
+      const allSlugs = new Set([...recipes.map((r) => r.slug), ...Object.keys(notes)]);
+      [...allSlugs].sort((a, b) => a.localeCompare(b, "de")).forEach((slug) => {
+        out[slug] = (notes[slug] || "").trim();
+      });
+      return JSON.stringify(out, null, 2) + "\n";
+    }
+
+    function countDirtyNotes() {
+      const allSlugs = new Set([...recipes.map((r) => r.slug), ...Object.keys(notes), ...Object.keys(liveNotes)]);
+      let dirty = 0;
+      for (const s of allSlugs) {
+        if ((notes[s] || "").trim() !== (liveNotes[s] || "").trim()) dirty++;
+      }
+      return dirty;
+    }
+
+    function syncDraftBar() {
+      const dirty = countDirtyNotes();
+      const bar = document.getElementById("draftBar");
+      bar.classList.toggle("show", dirty > 0);
+      if (dirty > 0) {
+        document.getElementById("draftText").textContent = `${dirty} geänderte ${dirty === 1 ? "Notiz" : "Notizen"} (lokal zwischengespeichert – noch als notizen.json laden).`;
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(notes));
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
+
+    document.getElementById("discardDraftBtn").addEventListener("click", () => {
+      notes = { ...liveNotes };
+      localStorage.removeItem(DRAFT_KEY);
+      syncDraftBar();
+      renderFilters();
+      renderNotesList();
+      document.getElementById("statusMsg").textContent = "Entwurf verworfen – Live-Stand wiederhergestellt.";
+    });
+
+    function compressPhotoToJpg(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const portrait = img.height > img.width;
+          const maxSide = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            const ratio = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * ratio); h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          canvas.toBlob(async (blob) => {
+            if (!blob) return reject(new Error("Konvertierung fehlgeschlagen"));
+            const bytes = new Uint8Array(await blob.arrayBuffer());
+            resolve({ bytes, previewUrl: URL.createObjectURL(blob), portrait, kb: Math.round(bytes.length / 1024) });
+          }, "image/jpeg", 0.85);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Bildformat nicht lesbar")); };
+        img.src = url;
+      });
+    }
+
+    function setQueuedPhoto(filename, item) {
+      const old = photoQueue.get(filename);
+      if (old && old.previewUrl) URL.revokeObjectURL(old.previewUrl);
+      photoQueue.set(filename, item);
+      updatePhotoBtns();
+    }
+
+    function removeQueuedPhoto(filename) {
+      const old = photoQueue.get(filename);
+      if (old && old.previewUrl) URL.revokeObjectURL(old.previewUrl);
+      photoQueue.delete(filename);
+      updatePhotoBtns();
+    }
+
+    function getQueuedForSlug(slug) {
+      return [...photoQueue.entries()].filter(([name]) => name === `${slug}.jpg` || name.startsWith(`${slug}-`));
+    }
+
+    function updatePhotoBtns() {
+      const btn = document.getElementById("fotoZipBtn");
+      const dirBtn = document.getElementById("fotoDirBtn");
+      btn.disabled = photoQueue.size === 0;
+      dirBtn.disabled = photoQueue.size === 0;
+      btn.textContent = photoQueue.size === 1 ? "1 Foto laden" : `Fotos als ZIP (${photoQueue.size})`;
+    }
+
+    async function addPhotosForRecipe(r, files, asPrimary) {
+      const onlineCount = Number(r.photoCount || (r.image ? 1 : 0));
+      const added = [];
+      let nextIdx = Math.max(2, onlineCount + 1);
+      for (const f of files) {
+        if (!f.type.startsWith("image/")) continue;
+        let outName;
+        if (asPrimary && added.length === 0) {
+          outName = `${r.slug}.jpg`;
+        } else {
+          while (photoQueue.has(`${r.slug}-${nextIdx}.jpg`)) nextIdx++;
+          outName = `${r.slug}-${nextIdx}.jpg`;
+          nextIdx++;
+        }
+        setQueuedPhoto(outName, await compressPhotoToJpg(f));
+        added.push(outName);
+      }
+      if (added.length) {
+        renderFilters();
+        renderNotesList();
+        document.getElementById("statusMsg").textContent = `✓ Bereit: ${added.join(", ")} – oben herunterladen und in rezepte/bilder/ ablegen.`;
+      }
+    }
+
+    function renderFilters() {
+      const noPhoto = recipes.filter((r) => !(r.photoCount || r.image)).length;
+      const withPhoto = recipes.length - noPhoto;
+      const withNote = recipes.filter((r) => (notes[r.slug] || "").trim()).length;
+      const items = [
+        ["all", `Alle (${recipes.length})`],
+        ["nophoto", `Ohne Foto (${noPhoto})`],
+        ["photo", `Mit Foto (${withPhoto})`],
+        ["note", `Mit Notiz (${withNote})`]
+      ];
+      const wrap = document.getElementById("noteFilters");
+      wrap.innerHTML = "";
+      items.forEach(([key, lbl]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ws-chip" + (activeFilter === key ? " active" : "");
+        b.textContent = lbl;
+        b.addEventListener("click", () => { activeFilter = key; renderFilters(); renderNotesList(); });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderNotesList() {
+      const q = document.getElementById("noteSearch").value.trim().toLowerCase();
+      const wrap = document.getElementById("notesList");
+      const filtered = recipes.filter((r) => {
+        const hasPhoto = Boolean(r.photoCount || r.image);
+        if (activeFilter === "nophoto" && hasPhoto) return false;
+        if (activeFilter === "photo" && !hasPhoto) return false;
+        if (activeFilter === "note" && !(notes[r.slug] || "").trim()) return false;
+        return !q || r.title.toLowerCase().includes(q) || r.slug.includes(q);
+      });
+      if (!filtered.length) { wrap.innerHTML = `<div class="empty-state"><p>Keine passenden Rezepte.</p></div>`; return; }
+
+      wrap.innerHTML = "";
+      filtered.forEach((r) => {
+        const primaryName = `${r.slug}.jpg`;
+        const queued = getQueuedForSlug(r.slug);
+        const onlineCount = Number(r.photoCount || (r.image ? 1 : 0));
+
+        const card = document.createElement("div");
+        card.id = `card-${r.slug}`;
+        card.className = "note-card" + (focusSlug && r.slug === focusSlug ? " is-focus" : "");
+
+        card.addEventListener("dragover", (e) => { e.preventDefault(); card.classList.add("drag-over"); });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", async (e) => {
+          e.preventDefault(); card.classList.remove("drag-over");
+          const files = [...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith("image/"));
+          if (!files.length) return;
+          const needPrimary = onlineCount === 0 && !photoQueue.has(primaryName);
+          try { await addPhotosForRecipe(r, files, needPrimary); } catch (err) { alert(err.message); }
+        });
+
+        const head = document.createElement("div");
+        head.className = "note-card-head";
+        head.innerHTML = `<span class="note-title-wrap"><span class="note-title">${esc(r.title)}</span><a class="note-ext" href="./${esc(r.url)}" target="_blank" rel="noopener" title="Live-Rezept öffnen">↗</a></span>`;
+
+        const tools = document.createElement("div");
+        tools.className = "note-tools";
+        if (onlineCount > 0) {
+          const okBadge = document.createElement("span");
+          okBadge.className = "badge-ok";
+          okBadge.textContent = onlineCount > 1 ? `${onlineCount} Fotos online ✓` : "Foto online ✓";
+          tools.appendChild(okBadge);
+        }
+
+        const primaryLbl = document.createElement("label");
+        primaryLbl.className = "photo-lbl";
+        primaryLbl.textContent = onlineCount > 0 || photoQueue.has(primaryName) ? "Titelbild tauschen" : "Titelbild";
+        const primaryInp = document.createElement("input");
+        primaryInp.type = "file"; primaryInp.accept = "image/*";
+        primaryInp.addEventListener("change", async () => {
+          if (!primaryInp.files?.[0]) return;
+          try { await addPhotosForRecipe(r, [primaryInp.files[0]], true); } catch (e) { alert(e.message); }
+        });
+        primaryLbl.appendChild(primaryInp);
+        tools.appendChild(primaryLbl);
+
+        const galLbl = document.createElement("label");
+        galLbl.className = "photo-lbl"; galLbl.textContent = "+ Galerie";
+        const galInp = document.createElement("input");
+        galInp.type = "file"; galInp.accept = "image/*"; galInp.multiple = true;
+        galInp.addEventListener("change", async () => {
+          const files = [...(galInp.files || [])];
+          if (!files.length) return;
+          try { await addPhotosForRecipe(r, files, false); } catch (e) { alert(e.message); }
+        });
+        galLbl.appendChild(galInp);
+        tools.appendChild(galLbl);
+        head.appendChild(tools);
+        card.appendChild(head);
+
+        if (queued.length > 0) {
+          const strip = document.createElement("div");
+          strip.className = "thumb-strip";
+          queued.forEach(([fname, item]) => {
+            const box = document.createElement("div");
+            box.className = "thumb-item";
+            box.innerHTML = `
+              <div class="thumb-img-box">
+                <img src="${item.previewUrl}" alt="${esc(fname)}" />
+                <button type="button" class="thumb-del" title="Foto entfernen">×</button>
+              </div>
+              <div class="thumb-meta">${esc(fname)} · ${item.kb} KB${item.portrait ? `<span class="thumb-warn">Hochformat (3:2 quer ideal)</span>` : ""}</div>`;
+            box.querySelector(".thumb-del").addEventListener("click", () => { removeQueuedPhoto(fname); renderNotesList(); });
+            strip.appendChild(box);
+          });
+          card.appendChild(strip);
+        }
+
+        const ta = document.createElement("textarea");
+        ta.className = "note-input";
+        ta.placeholder = "Persönliche Notiz ergänzen (leer = ausgeblendet) · Foto per Drag & Drop auf Karte ziehen…";
+        ta.value = notes[r.slug] || "";
+        ta.addEventListener("input", () => { notes[r.slug] = ta.value; syncDraftBar(); });
+        card.appendChild(ta);
+
+        wrap.appendChild(card);
+      });
+    }
+
     document.getElementById("fotoZipBtn").addEventListener("click", () => {
       if (!photoQueue.size) return;
       if (photoQueue.size === 1) {
-        const [[name, bytes]] = [...photoQueue.entries()];
-        triggerDownload(new Blob([bytes], { type: "image/jpeg" }), name);
-        document.getElementById("statusMsg").textContent = "Foto heruntergeladen – jetzt auf GitHub in rezepte/bilder/ ziehen.";
+        const [[name, item]] = [...photoQueue.entries()];
+        triggerDownload(new Blob([item.bytes], { type: "image/jpeg" }), name);
+        document.getElementById("statusMsg").textContent = `„${name}“ heruntergeladen – auf GitHub in rezepte/bilder/ ziehen.`;
       } else {
-        triggerDownload(makeBinaryZip([...photoQueue.entries()]), "fotos.zip");
-        document.getElementById("statusMsg").textContent = "fotos.zip heruntergeladen – entpacken und die Bilder auf GitHub in rezepte/bilder/ ziehen.";
+        triggerDownload(makeBinaryZip([...photoQueue.entries()].map(([n, it]) => [n, it.bytes])), "fotos.zip");
+        document.getElementById("statusMsg").textContent = "fotos.zip heruntergeladen – entpacken und in rezepte/bilder/ ziehen.";
       }
     });
 
-    document.getElementById("dlBtn").addEventListener("click", () => {
-      triggerDownload(new Blob([buildJsonString()], { type: "application/json" }), "notizen.json");
-      document.getElementById("statusMsg").textContent = "notizen.json heruntergeladen – jetzt auf GitHub in den Hauptordner ziehen.";
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
+    document.getElementById("fotoDirBtn").addEventListener("click", async () => {
+      if (!photoQueue.size) return;
       try {
-        await navigator.clipboard.writeText(buildJsonString());
-        document.getElementById("statusMsg").textContent = "Notizen in die Zwischenablage kopiert ✓";
+        const dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        for (const [name, item] of photoQueue.entries()) {
+          const fh = await dir.getFileHandle(name, { create: true });
+          const w = await fh.createWritable(); await w.write(item.bytes); await w.close();
+        }
+        document.getElementById("statusMsg").textContent = `✓ ${photoQueue.size} Foto(s) direkt im Ordner gespeichert.`;
       } catch (_) {}
     });
 
-    document.getElementById("noteSearch").addEventListener("input", renderList);
+    document.getElementById("dlNotesBtn").addEventListener("click", () => {
+      triggerDownload(new Blob([buildNotesJson()], { type: "application/json" }), "notizen.json");
+      liveNotes = { ...notes };
+      syncDraftBar();
+      document.getElementById("statusMsg").textContent = "notizen.json heruntergeladen – auf GitHub in den Hauptordner ziehen.";
+    });
 
+    document.getElementById("copyNotesBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildNotesJson());
+        document.getElementById("statusMsg").textContent = "notizen.json in die Zwischenablage kopiert ✓";
+      } catch (_) {}
+    });
+
+    document.getElementById("noteSearch").addEventListener("input", renderNotesList);
+
+    /* ================= TAB 2: REZEPT-IMPORT (JSON) ================= */
+    const MASTER_PROMPT = `Du bist der Rezept-Entwickler für die Webseite „Comfort Kitchen Club“.
+Erstelle oder konvertiere jedes gewünschte Gericht als reine, valide JSON-Datei für den Ordner \`rezepte/\`. Design, HTML, \`Setup\`-Mapping, 2-Absatz-Gliederung und Technik werden automatisch von unserem Build-System erzeugt.
+
+AUSGABE-FORMAT:
+1. Erste Zeile: Empfohlener Dateiname ohne Leerzeichen/Umlaute (z. B. \`Dateiname: lachs-gurkensalat.json\`). Bestehende Dateinamen beim Überarbeiten niemals ändern.
+2. Darunter ein einziger, 100 % valider \`json\`-Codeblock exakt nach dem Schema unten (keine Kommentare, keine fehlenden Kommas).
+
+TITEL-, SPRACH- & REDAKTIONS-STANDARD (ZERO-BIAS & ANTI-KI):
+1. Knackige, moderne Kochbuch-Titel ohne KI-Füllwörter („Knusprige…“, „Cremige…“, „Mediterrane…“, „Große…“), ohne Werbe-Superlative, ohne Diät-Framing und ohne Geräte-Anhang („aus dem Airfryer“).
+2. Zurückhaltendes Titel-Highlight: Setze in \`titleDisplay\` ausschließlich 1 bis maximal 2 zentrale Wörter in \`<em>...</em>\` (\`&\` als \`&amp;\`).
+3. Aktive Magazin-Summary (\`summary\`): 1–2 Sätze mit echten Verben, die den Clou oder Charakter des Gerichts benennen – keine Partizip-Zutatenliste.
+4. Airfryer-Pflichtregel: Bei Airfryer-Rezepten IMMER einen \`modes\`-Umschalter mit kochhandwerklich stimmiger Alternative (\`Backofen\` oder \`Pfanne\`) einbauen und Garzeit, \`specs\`, Schritte, Timer und \`categories\` anpassen.
+5. Natürliche Kochbuchsprache ohne UI-/App- oder Laborbegriffe (kein „im Pfannen-Modus“, „beim Signalton“, „siehe Hinweise unten“, „Zellwasser“, „Emulsion“, „Käsestruktur“, keine Pleonasmen wie „goldbraun gebräunt“).
+6. Einheitliche \`specs\`-Labels: Für Gerät/Gefäß im JSON \`Zubereitung\` nutzen (wird automatisch als \`Setup\` ausgegeben).
+7. Kurze Stations-Überschriften (\`steps[].title\`): 1–3 Wörter.
+8. Reine, einheitliche \`steps[].chips\`: Nur echte Zutaten mit Menge, keine \`Salz & Pfeffer\`-Chips ohne Menge, Adjektive am Anfang kleingeschrieben (\`griechischer Joghurt\`).
+9. Saubere Plural-Pipes (\`|\`) bei zählbaren Zutaten und Einheiten (\`Zehe|Zehen\`, \`Stange|Stangen\`, \`Prise|Prisen\`, \`Blatt|Blätter\`, \`Zwiebel|Zwiebeln\`) sowie \`{Menge:Einheit}\` bei skalierenden Mengen im Text.
+10. Ehrliche Makros pro 1 normaler Portion, konsistente Mengen und klare sensorische Garpunkte.
+11. Abwechslungsreiche \`clubNotes\` ohne die Schablone „Kein(e) X im Haus/Schrank/zur Hand?“. Weglassen, wenn kein echter Mehrwert.
+12. Bei Saucen/Dips/Cremes \`unitSingular\` auf \`"Portion Sauce"\` / \`"Portion Dip"\` / \`"Portion Creme"\` setzen und \`macroNote\` mit typischer Beilage angeben.
+13. Kategorien (\`categories\`, 2–5): \`Ofen\`, \`Airfryer\`, \`Pfanne\`, \`One-Pot\`, \`Schnell\` (≤ 30 Min.), \`High-Protein\`, \`Glutenfrei\`, \`Geflügel\`, \`Fleisch\`, \`Fisch\`, \`Vegetarisch\`, \`Frühstück\`, \`Süß\`, \`Snack\`.`;
+
+    document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("copyPromptBtn");
+      try {
+        await navigator.clipboard.writeText(MASTER_PROMPT);
+        btn.textContent = "Master-Prompt kopiert ✓";
+        setTimeout(() => (btn.textContent = "Master-Prompt kopieren"), 2200);
+      } catch (_) {}
+    });
+
+    const impQueue = new Map();
+
+    function slugify(s) {
+      return String(s).toLowerCase()
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json";
+    }
+
+    function extractRecipes(raw) {
+      const found = [];
+      let i = 0, lastEnd = 0;
+      while (i < raw.length) {
+        const start = raw.indexOf("{", i);
+        if (start === -1) break;
+        let depth = 0, inStr = false, escCh = false, end = -1;
+        for (let j = start; j < raw.length; j++) {
+          const ch = raw[j];
+          if (escCh) { escCh = false; continue; }
+          if (ch === "\\" && inStr) { escCh = true; continue; }
+          if (ch === '"') { inStr = !inStr; continue; }
+          if (!inStr) {
+            if (ch === "{") depth++;
+            else if (ch === "}") { depth--; if (depth === 0) { end = j; break; } }
+          }
+        }
+        if (end === -1) break;
+        const candidate = raw.slice(start, end + 1);
+        try {
+          const obj = JSON.parse(candidate);
+          if (obj && typeof obj === "object" && obj.title) {
+            const before = raw.slice(Math.max(lastEnd, start - 180), start);
+            const nameMatches = [...before.matchAll(/([a-z0-9][a-z0-9_-]*\.json)\b/gi)];
+            const filename = nameMatches.length ? nameMatches[nameMatches.length - 1][1].toLowerCase() : slugify(obj.title);
+            found.push({ filename, obj, content: JSON.stringify(obj, null, 2) + "\n" });
+            lastEnd = end + 1;
+            i = end + 1;
+            continue;
+          }
+        } catch (_) {}
+        i = start + 1;
+      }
+      return found;
+    }
+
+    function lintRecipe(obj) {
+      const issues = [];
+      ["title", "titleDisplay", "summary", "servings", "ingredients", "steps", "macros"].forEach((k) => {
+        if (!obj[k]) issues.push(`Feld „${k}“ fehlt`);
+      });
+      if (obj.titleDisplay && !/<em>[^<]+<\/em>/.test(obj.titleDisplay)) issues.push("titleDisplay ohne <em>-Akzent");
+      if (obj.titleDisplay && /&(?!amp;|lt;|gt;|quot;|#)/.test(obj.titleDisplay)) issues.push("Unmaskiertes & in titleDisplay (&amp; nutzen)");
+      if ((obj.categories || []).includes("Airfryer") && (!Array.isArray(obj.modes) || obj.modes.length < 2)) {
+        issues.push("Airfryer-Rezept ohne alternatives Setup (modes)");
+      }
+      const allStepText = (obj.steps || []).map((s) => [s.text || "", ...Object.values(s.byMode || {}).map((m) => m.text || "")].join(" ")).join(" ");
+      if (/signalton/i.test(allStepText)) issues.push("„Signalton“ im Schritt-Text");
+      if (/goldbraun gebräunt|dunkelbraun bräunen/i.test(allStepText)) issues.push("Pleonasmus („goldbraun gebräunt“)");
+      if (/zellwasser|käsestruktur|\bemulsion\b/i.test(allStepText)) issues.push("Laborbegriff im Schritt-Text");
+      const allClub = (obj.clubNotes || []).map((n) => (typeof n === "string" ? n : n.text || "")).join(" ");
+      if (/kein(?:e|en)?\s+[^?]{2,40}\s+(?:im haus|im schrank|zur hand)\?/i.test(allClub)) issues.push("Frage-Schablone in clubNotes");
+      const badUnits = (obj.ingredients || []).filter((i) => /^(Zehe|Zehen|Stange|Stangen|Prise|Prisen)$/.test(i.unit || ""));
+      if (badUnits.length) issues.push(`Plural-Pipe fehlt bei Einheit (${badUnits.map((u) => u.unit).join(", ")})`);
+      return issues;
+    }
+
+    function renderImportList(statusMsg = "") {
+      if (statusMsg) document.getElementById("impStatus").textContent = statusMsg;
+      const countLbl = document.getElementById("impCountLbl");
+      countLbl.textContent = impQueue.size ? `${impQueue.size} Rezept-${impQueue.size === 1 ? "Datei" : "Dateien"} bereit:` : "Noch keine Rezepte in der Liste.";
+
+      const dlBtn = document.getElementById("impDownloadBtn");
+      const dirBtn = document.getElementById("impDirBtn");
+      dlBtn.disabled = impQueue.size === 0;
+      dirBtn.disabled = impQueue.size === 0;
+      dlBtn.textContent = impQueue.size === 1 ? "1 JSON herunterladen" : `Als 1 ZIP herunterladen (${impQueue.size})`;
+
+      const liveBySlug = new Map(recipes.map((r) => [r.slug.toLowerCase(), r]));
+      const liveByTitle = new Map(recipes.map((r) => [r.title.trim().toLowerCase(), r.slug]));
+
+      const wrap = document.getElementById("impFileList");
+      wrap.innerHTML = "";
+      for (const [name, entry] of impQueue.entries()) {
+        const slug = name.replace(/\.json$/i, "").toLowerCase();
+        const isExisting = liveBySlug.has(slug);
+        const dupSlug = !isExisting ? liveByTitle.get((entry.obj.title || "").trim().toLowerCase()) : null;
+        const issues = lintRecipe(entry.obj);
+
+        const row = document.createElement("div");
+        row.className = "imp-row";
+
+        const top = document.createElement("div");
+        top.className = "imp-row-top";
+
+        const inp = document.createElement("input");
+        inp.className = "imp-file-inp";
+        inp.value = name;
+        inp.addEventListener("change", () => {
+          let next = inp.value.trim().toLowerCase();
+          if (next && !next.endsWith(".json")) next += ".json";
+          if (!next || next === name) { inp.value = name; return; }
+          impQueue.delete(name);
+          impQueue.set(next, entry);
+          renderImportList();
+        });
+
+        const statusBadge = document.createElement("span");
+        if (isExisting) { statusBadge.className = "badge-ok"; statusBadge.textContent = "Update ✓"; }
+        else if (dupSlug) { statusBadge.className = "badge-warn"; statusBadge.textContent = `⚠ Titel existiert als ${dupSlug}.json`; }
+        else { statusBadge.className = "badge-wait"; statusBadge.textContent = "Neu"; }
+
+        const lintBadge = document.createElement("span");
+        lintBadge.className = issues.length ? "badge-warn" : "badge-ok";
+        lintBadge.textContent = issues.length ? `${issues.length} Hinweis${issues.length === 1 ? "" : "e"}` : "Geprüft ✓";
+
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "imp-del"; del.textContent = "×"; del.title = "Entfernen";
+        del.addEventListener("click", () => { impQueue.delete(name); renderImportList(); });
+
+        top.append(inp, statusBadge, lintBadge, del);
+        row.appendChild(top);
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "imp-title-preview";
+        titleEl.textContent = entry.obj.title || "";
+        row.appendChild(titleEl);
+
+        if (issues.length) {
+          const issEl = document.createElement("div");
+          issEl.className = "imp-issues";
+          issEl.textContent = issues.join(" · ");
+          row.appendChild(issEl);
+        }
+        wrap.appendChild(row);
+      }
+    }
+
+    document.getElementById("impAddBtn").addEventListener("click", () => {
+      const raw = document.getElementById("impInput").value.trim();
+      if (!raw) return;
+      const items = extractRecipes(raw);
+      if (!items.length) { alert("Kein gültiges Rezept-JSON im Text gefunden."); return; }
+      items.forEach((it) => impQueue.set(it.filename, { obj: it.obj, content: it.content }));
+      document.getElementById("impInput").value = "";
+      renderImportList(`✓ +${items.length} Rezept(e) hinzugefügt – gesamt ${impQueue.size} Datei(en) bereit.`);
+    });
+
+    document.getElementById("impDownloadBtn").addEventListener("click", () => {
+      if (!impQueue.size) return;
+      if (impQueue.size === 1) {
+        const [[name, entry]] = [...impQueue.entries()];
+        triggerDownload(new Blob([entry.content], { type: "application/json" }), name);
+        renderImportList(`„${name}“ heruntergeladen – auf GitHub in rezepte/ ziehen.`);
+      } else {
+        triggerDownload(makeBinaryZip([...impQueue.entries()].map(([n, e]) => [n, e.content])), "rezepte.zip");
+        renderImportList(`rezepte.zip (${impQueue.size} Dateien) heruntergeladen – entpacken und in rezepte/ ziehen.`);
+      }
+    });
+
+    document.getElementById("impDirBtn").addEventListener("click", async () => {
+      if (!impQueue.size) return;
+      try {
+        const dir = await window.showDirectoryPicker({ mode: "readwrite" });
+        for (const [name, entry] of impQueue.entries()) {
+          const fh = await dir.getFileHandle(name, { create: true });
+          const w = await fh.createWritable(); await w.write(entry.content); await w.close();
+        }
+        renderImportList(`✓ Alle ${impQueue.size} JSON-Dateien direkt im Ordner gespeichert.`);
+      } catch (_) {}
+    });
+
+    document.getElementById("impClearBtn").addEventListener("click", () => {
+      impQueue.clear();
+      renderImportList("Liste geleert.");
+    });
+
+    /* Initialdaten laden */
     Promise.all([
       fetch(`./recipes.json?v=${Date.now()}`).then((r) => r.json()).catch(() => ({ recipes: [] })),
       fetch(`./notizen.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([rData, nData]) => {
       recipes = (rData.recipes || []).sort((a, b) => a.title.localeCompare(b.title, "de"));
-      notes = nData || {};
-      renderList();
+      liveNotes = nData || {};
+      notes = { ...liveNotes };
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        if (draft && typeof draft === "object") notes = { ...liveNotes, ...draft };
+      } catch (_) {}
+
+      renderFilters();
+      renderNotesList();
+      syncDraftBar();
+      renderImportList();
+
+      if (focusSlug) {
+        const target = document.getElementById(`card-${focusSlug}`);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      }
     });
   </script>
 </body>
