@@ -143,12 +143,12 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .site-header.home-header:not(.is-scrolled) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
 
 .header-inner { max-width: 1040px; margin: 0 auto; height: var(--header-h); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand-nav { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; overflow: hidden; flex-shrink: 0; }
+.brand-nav { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; flex-shrink: 0; }
 .brand-mark { height: 34px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--serif); font-size: 19.5px; line-height: 1; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color 0.15s; }
 .brand-nav:hover .brand-mark { border-color: var(--accent); }
-.back-pill { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); font-size: 13px; flex-shrink: 0; transition: all 0.15s; }
+.back-pill { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); font-size: 13px; flex-shrink: 0; transition: all 0.15s; }
 .brand-nav:hover .back-pill { border-color: var(--ink); color: var(--ink); transform: translateX(-1px); }
-.brand-name { font-family: var(--serif); font-size: calc(1.18rem * var(--serif-scale)); font-weight: 700; line-height: 1.05; letter-spacing: -0.012em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-name { font-family: var(--serif); font-size: calc(1.34rem * var(--serif-scale)); font-weight: 700; line-height: 1.05; letter-spacing: -0.012em; color: var(--ink); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-short { display: none; }
 
 /* Dezenter Desktop-Rezepttitel in der freien Topbar-Mitte (0 px Extra-Höhe) */
