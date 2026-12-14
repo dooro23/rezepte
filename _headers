@@ -15,18 +15,25 @@ https://:branch.:project.pages.dev/*
 /impressum.html
   X-Robots-Tag: noindex, follow
 
-# Security-Header & große Google-Bildvorschau global
+# Security-Header global (max-image-preview liegt sauber im HTML-Meta-Tag)
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  X-Robots-Tag: max-image-preview:large
 
 # Maximales Caching für gecache-bustete lokale Schriften
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Langes Caching für Rezeptfotos
-/rezepte/Bilder/*
+# Langes Caching für Rezeptfotos (liegen nach dem Build unter /rezepte/)
+/rezepte/*.jpg
+  Cache-Control: public, max-age=2592000
+/rezepte/*.jpeg
+  Cache-Control: public, max-age=2592000
+/rezepte/*.png
+  Cache-Control: public, max-age=2592000
+/rezepte/*.webp
+  Cache-Control: public, max-age=2592000
+/rezepte/*.avif
   Cache-Control: public, max-age=2592000
