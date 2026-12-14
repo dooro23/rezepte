@@ -1,7 +1,7 @@
 {
   "title": "Spitzkohl-Auflauf mit Riesenbohnen & Aioli-Feta",
   "titleDisplay": "<em>Spitzkohl-Auflauf</em> mit Riesenbohnen &amp; Aioli-Feta",
-  "summary": "Im Ofen dunkel gerösteter Spitzkohl mit Aubergine, Paprika und Zwiebeln, überbacken mit weißen Riesenbohnen, gewürztem Räuchertofu und einem Guss aus griechischem Joghurt, Feta, Ei und Aioli.",
+  "summary": "Spitzkohl, Aubergine, Paprika und Zwiebeln rösten erst dunkel im Ofen vor, bevor weiße Riesenbohnen, gewürzter Räuchertofu und ein Guss aus Joghurt, Feta, Ei und Aioli daraus einen runden vegetarischen Auflauf machen.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -35,8 +35,8 @@
     "fiber": 11
   },
   "clubNotes": [
-    "Keine fertige Aioli im Haus? Einfach {2:EL} Mayonnaise – oder für eine leichtere Variante {2:EL} zusätzlichen griechischen Joghurt – mit 1 fein gepressten Knoblauchzehe und einem Spritzer Zitronensaft glatt rühren.",
-    "Die erste Runde entstand spontan mit einer Packung Tofu Rosso, die noch im Kühlschrank wegmusste – wer ihn da hat, spart sich das Tomatenmark und reißt ihn direkt in die Form. Alternativ passt auch gewürfelter Halloumi."
+    "Statt fertiger Aioli lassen sich {2:EL} Mayonnaise – oder leichter {2:EL} zusätzlicher griechischer Joghurt – einfach mit 1 fein gepressten Knoblauchzehe und etwas Zitronensaft glatt rühren.",
+    "Die erste Runde entstand spontan mit einer Packung Tofu Rosso aus dem Kühlschrank – mit ihm spart man sich das Tomatenmark und reißt ihn direkt in die Form. Alternativ passt auch gewürfelter Halloumi."
   ],
   "ingredients": [
     {
@@ -143,7 +143,7 @@
       "qty": 2,
       "unit": "EL",
       "bringNote": "",
-      "prep": "für den Guss (Alternativen siehe Hinweise unten)"
+      "prep": "für den Guss (Ersatz-Tipp unter „Aus dem Club.“)"
     },
     {
       "id": "zitronensaft",
@@ -225,7 +225,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Spitzkohl, Aubergine, Paprika und Zwiebeln in der Auflaufform mit Olivenöl, Salz, Pfeffer und den getrockneten Kräutern mischen. Auf mittlerer Schiene 20 Minuten trocken anrösten, bis die Ränder des Spitzkohls dunkelbraun bräunen."
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Spitzkohl, Aubergine, Paprika und Zwiebeln in der Auflaufform mit Olivenöl, Salz, Pfeffer und den getrockneten Kräutern mischen. Auf mittlerer Schiene 20 Minuten offen vorrösten, bis die Ränder des Spitzkohls dunkel bräunen."
     },
     {
       "num": 2,
@@ -286,7 +286,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen. Die gerissenen Tofubrocken mit dem Tomatenmark und etwas schwarzem Pfeffer mischen. Zusammen mit den abgespülten Riesenbohnen und den geviertelten Strauchtomaten zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun gebräunt ist."
+      "text": "Die Form aus dem Ofen nehmen. Die gerissenen Tofubrocken mit dem Tomatenmark und etwas schwarzem Pfeffer mischen. Zusammen mit den abgespülten Riesenbohnen und den geviertelten Strauchtomaten zwischen dem heißen Gemüse verteilen und mit dem restlichen Zitronensaft beträufeln. Den Aioli-Feta-Guss gleichmäßig darübergießen, sodass einzelne Kohlspitzen und Tofustücke frei bleiben, das restliche Drittel Feta ({60:g}) darüberbröseln und 16 bis 18 Minuten backen, bis der Guss gestockt und oben goldbraun ist."
     },
     {
       "num": 4,

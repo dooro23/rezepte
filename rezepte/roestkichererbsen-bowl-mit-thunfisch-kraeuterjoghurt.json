@@ -1,7 +1,7 @@
 {
   "title": "Röstkichererbsen-Bowl mit Thunfisch & Kräuterjoghurt",
   "titleDisplay": "<em>Röstkichererbsen-Bowl</em> mit Thunfisch &amp; Kräuterjoghurt",
-  "summary": "Trocken-knusprig geröstete Paprika-Kichererbsen und warme Zucchini-Halbmonde, angerichtet mit kalter Gurke, Kalamata-Oliven, Thunfisch und Zitronen-Kräuter-Joghurt.",
+  "summary": "Trocken geröstete Paprika-Kichererbsen und warme Zucchini-Halbmonde setzen den Kontrast zu kühler Salatgurke, Kalamata-Oliven, Thunfisch und einem frischen Zitronen-Kräuter-Joghurt.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -53,7 +53,7 @@
     "fiber": 10
   },
   "clubNotes": [
-    "Entscheidend für wirklich knusprige Kichererbsen ist es, sie nach dem Abspülen zwischen Küchentüchern kräftig trocken zu rubbeln und getrennt von der feuchten Zucchini zu rösten. Mit einem Dual-Kammer-Airfryer laufen beide Kammern einfach parallel."
+    "Damit die Kichererbsen wirklich knusprig werden, nach dem Abspülen zwischen Küchentüchern gut trocken rubbeln und getrennt von der feuchten Zucchini rösten. Mit einem Dual-Kammer-Airfryer laufen beide einfach parallel."
   ],
   "ingredients": [
     {
@@ -62,7 +62,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "abgespült und auf Küchenpapier sehr gründlich trocken gerubbelt"
+      "prep": "abgespült und auf Küchenpapier gut trocken gerubbelt"
     },
     {
       "id": "thunfisch",
@@ -116,7 +116,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 1,
-      "unit": "Zehe",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gepresst"
     },
@@ -194,7 +194,7 @@
               "unit": "TL"
             }
           ],
-          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die sorgfältig trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver und Salz mischen, auf einer Hälfte eines mit Backpapier belegten Blechs ausbreiten und 8 Minuten vorrösten."
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die gut trocken gerubbelten Kichererbsen mit {1:EL} Olivenöl, Paprikapulver und Salz mischen, auf einer Hälfte eines mit Backpapier belegten Blechs ausbreiten und 8 Minuten vorrösten."
         }
       }
     },
@@ -220,7 +220,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die abgespülten Kichererbsen auf Küchenpapier sorgfältig trocken rubbeln und separat ohne feuchtes Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach der Hälfte beim Signalton kräftig schütteln), bis sie beim Schütteln hörbar rascheln.",
+      "text": "Die abgespülten Kichererbsen auf Küchenpapier gut trocken rubbeln und getrennt vom feuchten Gemüse im Korb mit {1:EL} Olivenöl, Paprikapulver und Salz mischen. Bei 195 °C für 12 bis 14 Minuten knusprig rösten (nach 6 bis 7 Minuten einmal durchschütteln), bis sie beim Schütteln hörbar rascheln.",
       "byMode": {
         "oven": {
           "title": "Zucchini dazu",
@@ -259,7 +259,7 @@
         {
           "label": "Knoblauch",
           "qty": 1,
-          "unit": "Zehe"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Dill / Petersilie",

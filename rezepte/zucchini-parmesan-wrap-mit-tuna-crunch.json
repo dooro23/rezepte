@@ -1,7 +1,7 @@
 {
   "title": "Zucchini-Parmesan-Wrap mit Tuna Crunch",
   "titleDisplay": "<em>Zucchini-Parmesan-Wrap</em> mit Tuna Crunch",
-  "summary": "Im Ofen gebackener, biegsamer Fladen aus dünnen Zucchinibändern, Mozzarella und Parmesan – gefüllt mit Thunfisch, Staudensellerie, Cornichons, Zitrone, Kräutern und Knoblauch-Aioli.",
+  "summary": "Dünne Zucchinibänder backen zwischen Mozzarella und Parmesan zu einem biegsamen Fladen, der eine knackige Füllung aus Thunfisch, Staudensellerie, Cornichons, frischen Kräutern und Aioli sicher umschließt.",
   "categories": [
     "Ofen",
     "Schnell",
@@ -44,8 +44,8 @@
     "fiber": 3
   },
   "clubNotes": [
-    "Keine fertige Aioli im Haus? Einfach {2:EL} Mayonnaise – oder für eine leichtere Füllung {2:EL} griechischen Joghurt bzw. Skyr – mit ½ fein gepressten Knoblauchzehe und einem extra Spritzer Zitronensaft verrühren.",
-    "Kein Gemüsehobel zur Hand? Mit einem normalen breiten Sparschäler lassen sich die dünnen Zucchinibänder sogar besonders sicher und gleichmäßig abziehen."
+    "Ohne fertige Aioli reichen {2:EL} Mayonnaise – oder leichter {2:EL} griechischer Joghurt bzw. Skyr –, verrührt mit ½ gepressten Knoblauchzehe und einem Spritzer Zitronensaft.",
+    "Ein Gemüsehobel ist gar nicht nötig: Mit einem breiten Sparschäler lassen sich die dünnen Zucchinibänder besonders sicher und gleichmäßig abziehen."
   ],
   "ingredients": [
     {
@@ -92,7 +92,7 @@
       "id": "sellerie",
       "n": "Staudensellerie",
       "qty": 1,
-      "unit": "Stange",
+      "unit": "Stange|Stangen",
       "bringNote": "",
       "prep": "sehr fein gewürfelt"
     },
@@ -136,7 +136,7 @@
       "qty": 30,
       "unit": "g",
       "bringNote": "ca. 2 EL",
-      "prep": "Alternativen siehe Hinweise unten"
+      "prep": "Ersatz-Tipp unter „Aus dem Club.“"
     },
     {
       "id": "senf",
@@ -184,7 +184,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Backofen auf 190 °C Umluft (210 °C Ober-/Unterhitze) vorheizen. Die Zucchini waschen, die Enden abschneiden und mit einem breiten Sparschäler oder Gemüsehobel von beiden Längsseiten in 1,5 bis 2 mm dünne Bänder schneiden, bis das weiche Kerngehäuse sichtbar wird (den wasserreichen Kern nicht für den Fladen verwenden). Die Bänder zwischen doppeltem Küchenpapier kräftig trockenpressen und nicht salzen, damit kein Zellwasser austritt."
+      "text": "Den Backofen auf 190 °C Umluft (210 °C Ober-/Unterhitze) vorheizen. Die Zucchini waschen, die Enden abschneiden und mit einem breiten Sparschäler oder Gemüsehobel von beiden Längsseiten in 1,5 bis 2 mm dünne Bänder schneiden, bis das weiche Kerngehäuse sichtbar wird (den wasserreichen Kern nicht für den Fladen verwenden). Die Bänder zwischen doppeltem Küchenpapier fest trockenpressen und nicht salzen, damit sie kein Wasser ziehen."
     },
     {
       "num": 2,
@@ -239,7 +239,7 @@
         {
           "label": "Staudensellerie",
           "qty": 1,
-          "unit": "Stange"
+          "unit": "Stange|Stangen"
         },
         {
           "label": "Cornichons",

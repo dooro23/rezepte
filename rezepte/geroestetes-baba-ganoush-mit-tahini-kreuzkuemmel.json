@@ -1,7 +1,7 @@
 {
   "title": "Geröstetes Baba Ganoush mit Tahini & Kreuzkümmel",
   "titleDisplay": "Geröstetes <em>Baba Ganoush</em> mit Tahini &amp; Kreuzkümmel",
-  "summary": "Im Ofen dunkel geröstete Auberginenhälften, grob mit der Gabel zerdrückt und kräftig abgeschmeckt mit Tahini, Knoblauch, Zitrone, Kreuzkümmel und geräuchertem Paprikapulver.",
+  "summary": "Bei großer Hitze im Ofen karamellisieren die Auberginenhälften, bis das Fruchtfleisch ganz weich ist – grob mit der Gabel zerdrückt und mit Tahini, Zitrone und Kreuzkümmel abgeschmeckt entsteht ein rauchiger Dip ohne Mixer.",
   "categories": [
     "Ofen",
     "Vegetarisch",
@@ -39,7 +39,7 @@
   },
   "macroNote": "Mit 1 warmen Fladenbrot- oder Pita-Viertel (ca. 80 g) oder 2 Scheiben geröstetem Sauerteigbrot: ca. 380 kcal · 11 g Eiweiß · 48 g KH · 14 g Fett (mit Gemüsesticks praktisch unverändert).",
   "clubNotes": [
-    "Kein Tahini im Schrank? Helles, ungesüßtes Cashewmus – oder 1 bis 2 EL griechischer Joghurt mit etwas geröstetem Sesamöl – bringen eine ähnliche Cremigkeit."
+    "Statt Tahini sorgen helles, ungesüßtes Cashewmus – oder 1 bis 2 EL griechischer Joghurt mit ein paar Tropfen geröstetem Sesamöl – für eine ähnliche Cremigkeit."
   ],
   "ingredients": [
     {
@@ -64,7 +64,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 1.5,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gepresst"
     },
@@ -117,7 +117,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "nach Bedarf",
-      "prep": "kräftig abschmecken"
+      "prep": "gut abschmecken"
     }
   ],
   "steps": [
@@ -152,7 +152,7 @@
         {
           "label": "Knoblauch",
           "qty": 1.5,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Zitronensaft",
@@ -175,7 +175,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Auberginen kurz abkühlen lassen, das weiche Fruchtfleisch mit einem Löffel aus der Schale schaben (falls viel Flüssigkeit austritt, kurz im Sieb abtropfen lassen) und in einer Schüssel mit einer Gabel grob zerdrücken. Tahini, Knoblauch, Zitronensaft, restliches Olivenöl, Kreuzkümmel und geräuchertes Paprikapulver unterrühren, kräftig mit Salz und Pfeffer abschmecken und nach Wunsch mit Petersilie und Sesam servieren."
+      "text": "Die Auberginen kurz abkühlen lassen, das weiche Fruchtfleisch mit einem Löffel aus der Schale schaben (falls viel Flüssigkeit austritt, kurz im Sieb abtropfen lassen) und in einer Schüssel mit einer Gabel grob zerdrücken. Tahini, Knoblauch, Zitronensaft, restliches Olivenöl, Kreuzkümmel und geräuchertes Paprikapulver unterrühren, gut mit Salz und Pfeffer abschmecken und nach Wunsch mit Petersilie und Sesam servieren."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "title": "Geschmorte Ofentomaten mit Feta & Sauerteig-Croutons",
   "titleDisplay": "Geschmorte <em>Ofentomaten</em> mit Feta &amp; Sauerteig-Croutons",
-  "summary": "Im Ofen geröstete Roma-Tomaten mit Zwiebeln und Knoblauch, geschmort mit weißen Bohnen, Feta und bissfestem Brokkoli – serviert mit Reis und krossen Sauerteig-Croutons.",
+  "summary": "Geröstete Roma-Tomaten und geschmolzener Feta bilden direkt in der Form eine sämige Sauce für weiße Bohnen und knackigen Brokkoli – serviert auf Reis mit warmen, krossen Sauerteig-Croutons.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -34,8 +34,8 @@
     "fiber": 12
   },
   "clubNotes": [
-    "Keine Fischsauce im Schrank? Ein Teelöffel Sojasauce plus ein Spritzer Zitrone fängt die herzhafte Tiefe problemlos auf.",
-    "Wer es noch unkomplizierter mag, lässt den Reis weg und tunkt die sämige Tomaten-Bohnen-Sauce einfach mit extra geröstetem Sauerteigbrot auf."
+    "Wer keine Fischsauce nutzt, nimmt stattdessen 1 TL Sojasauce – die runde, salzige Tiefe in der Tomatensauce bleibt erhalten.",
+    "Noch entspannter wird das Essen ohne Reis: Einfach ein paar Scheiben Sauerteigbrot mehr rösten und die Tomaten-Bohnen-Sauce direkt damit auftunken."
   ],
   "ingredients": [
     {
@@ -83,7 +83,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 3,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "leicht angedrückt oder in Scheiben"
     },
@@ -202,7 +202,7 @@
         {
           "label": "Knoblauch",
           "qty": 3,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Tomatenmark",
@@ -263,7 +263,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, abgespülte weiße Bohnen, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce kräftig blubbert und der Feta an den Kanten bräunt."
+      "text": "Die Form aus dem Ofen holen. Passierte Tomaten, abgespülte weiße Bohnen, Fischsauce, gehacktes Basilikum, Kapern und Jalapeños einrühren und dabei das geröstete Tomatenmark vom Boden lösen. Die abgetropften Brokkoli-Röschen in der Sauce verteilen (so bleiben sie grün und bissfest), den Feta-Block mittig auflegen und weitere 15 Minuten backen, bis die Sauce lebhaft blubbert und der Feta an den Kanten bräunt."
     },
     {
       "num": 3,
@@ -294,7 +294,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die weichen Ofentomaten und den heißen Feta direkt in der Form grob mit der Gabel in die Bohnen-Sauce drücken und mit Zitronensaft abschmecken. Zusammen mit dem gekochten Reis auf tiefe Teller geben und die knusprigen Sauerteig-Croutons erst unmittelbar vor dem Essen aufstreuen."
+      "text": "Die weichen Ofentomaten und den heißen Feta direkt in der Form grob mit der Gabel in die Bohnen-Sauce drücken und mit Zitronensaft abschmecken. Zusammen mit dem gekochten Reis auf tiefe Teller geben und die knusprigen Sauerteig-Croutons erst direkt vor dem Essen aufstreuen."
     }
   ]
 }

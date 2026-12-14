@@ -1,7 +1,7 @@
 {
   "title": "New York Cheesecake Muffins",
   "titleDisplay": "New York <em>Cheesecake Muffins</em>",
-  "summary": "Cremige Käsekuchen-Muffins aus griechischem Joghurt, Frischkäse und Vanillepuddingpulver, sanft im Airfryer oder Backofen gebacken – ganz ohne Eischnee.",
+  "summary": "Sanfte Hitze statt Eischnee: Griechischer Joghurt, Frischkäse und Vanillepuddingpulver backen im Airfryer oder Ofen zu glatten, dichten Käsekuchen-Muffins im New-York-Stil.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -64,7 +64,7 @@
     "fiber": 0
   },
   "clubNotes": [
-    "Kein Puder-Erythrit im Haus? 100 g normaler Puderzucker funktionieren 1:1 genauso (pro Muffin ca. 40 kcal mehr).",
+    "Statt Puder-Erythrit funktionieren {100:g} normaler Puderzucker genauso (pro Muffin ca. 40 kcal mehr).",
     "Ohne Silikonförmchen klappt im Backofen jedes normale 12er-Muffinblech mit Papierförmchen. Das Papier erst abziehen, wenn die Muffins komplett durchgekühlt sind, sonst klebt der Boden."
   ],
   "ingredients": [
@@ -130,7 +130,7 @@
       "id": "salz",
       "n": "Salz",
       "qty": 1,
-      "unit": "Prise",
+      "unit": "Prise|Prisen",
       "bringNote": "",
       "prep": "bei Verwendung von Hüttenkäse weglassen"
     }
@@ -226,7 +226,7 @@
       "title": "Sanft backen",
       "timerSec": 1200,
       "chips": [],
-      "text": "Den Airfryer auf 160 °C vorheizen und die Muffins (je nach Korbgröße in zwei Durchgängen) 18 bis 22 Minuten backen. Sie sind fertig, wenn die Ränder gestockt sind, die Mitte beim vorsichtigen Rütteln aber noch leicht wie Pudding nachschwingt.",
+      "text": "Den Airfryer auf 160 °C vorheizen und die Muffins (je nach Korbgröße in zwei Durchgängen) 18 bis 22 Minuten backen. Sie sind fertig, wenn die Ränder gestockt sind, die Mitte beim leichten Rütteln aber noch wie Pudding nachschwingt.",
       "byMode": {
         "oven": {
           "title": "Sanft backen",
@@ -241,13 +241,13 @@
       "title": "Durchkühlen",
       "timerSec": 0,
       "chips": [],
-      "text": "Die Muffins bei leicht geöffneter Airfryer-Schublade langsam auf Raumtemperatur abkühlen lassen, damit sie nicht einfallen. Danach mindestens 4 Stunden – besser über Nacht – im Kühlschrank vollständig fest werden lassen.",
+      "text": "Die Muffins bei leicht geöffneter Airfryer-Schublade langsam auf Raumtemperatur abkühlen lassen, damit sie nicht einfallen. Danach mindestens 4 Stunden – besser über Nacht – im Kühlschrank komplett fest werden lassen.",
       "byMode": {
         "oven": {
           "title": "Durchkühlen",
           "timerSec": 0,
           "chips": [],
-          "text": "Den Ofen ausschalten und die Muffins bei angelehnter Backofentür 20 bis 30 Minuten langsam herunterkühlen, damit sie nicht einfallen. Danach vollständig auf Raumtemperatur bringen und mindestens 4 Stunden – besser über Nacht – im Kühlschrank durchkühlen."
+          "text": "Den Ofen ausschalten und die Muffins bei angelehnter Backofentür 20 bis 30 Minuten langsam herunterkühlen, damit sie nicht einfallen. Danach auf Raumtemperatur abkühlen lassen und mindestens 4 Stunden – besser über Nacht – im Kühlschrank durchkühlen."
         }
       }
     }

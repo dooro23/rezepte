@@ -1,7 +1,7 @@
 {
   "title": "Maultaschen-Pfanne in Paprika-Tomaten-Rahm",
   "titleDisplay": "<em>Maultaschen-Pfanne</em> in Paprika-Tomaten-Rahm",
-  "summary": "Kross angebratene Maultaschen und Nürnberger Rostbratwürstchen mit braunen Champignons, Edamame und einer cremigen Joghurt-Tomaten-Rahmsauce.",
+  "summary": "Maultaschen und Nürnberger braten im eigenen Fett ohne extra Öl kross an, bevor braune Champignons, Edamame und eine leichte Joghurt-Tomaten-Rahmsauce daraus eine schnelle Ein-Pfannen-Mahlzeit machen.",
   "categories": [
     "Pfanne",
     "One-Pot",
@@ -36,7 +36,7 @@
     "fiber": 7
   },
   "clubNotes": [
-    "Keine Fischsauce zur Hand? Zwei Teelöffel Sojasauce übernehmen die herzhafte Tiefe in der Tomaten-Rahmsauce problemlos.",
+    "Statt Fischsauce bringen 2 TL Sojasauce die gleiche herzhafte Tiefe in die Tomaten-Rahmsauce.",
     "Weil die Nürnberger beim Anbraten direkt genug eigenes Fett auslassen, braucht die Pfanne kein zusätzliches Bratöl."
   ],
   "ingredients": [
@@ -190,7 +190,7 @@
           "unit": "g"
         }
       ],
-      "text": "Champignons und gewürfelte Zwiebeln zugeben und 4 Minuten kräftig mitbraten, bis die Pilze Farbe annehmen. Tomatenmark einrühren und 1 bis 2 Minuten am Pfannenboden mitrösten. Mit Gemüsebrühe ablöschen, den Bratensatz lösen, abgetropfte Edamame unterheben und 3 bis 4 Minuten sanft einköcheln lassen."
+      "text": "Champignons und gewürfelte Zwiebeln zugeben und 4 Minuten braun mitbraten. Tomatenmark einrühren und 1 bis 2 Minuten am Pfannenboden mitrösten. Mit Gemüsebrühe ablöschen, den Bratensatz lösen, abgetropfte Edamame unterheben und 3 bis 4 Minuten sanft einköcheln lassen."
     },
     {
       "num": 3,
@@ -218,7 +218,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Pfanne vollständig vom Herd ziehen, damit der Joghurt nicht gerinnt. Zimmertemperierten griechischen Joghurt, Fischsauce und Zitronensaft zügig unterrühren, bis eine sämige Rahmsauce entsteht. Mit schwarzem Pfeffer und Paprikapulver abschmecken, optional Feta grob darüberbröseln und kurz in der Resthitze anziehen lassen."
+      "text": "Die Pfanne vom Herd ziehen, damit der Joghurt nicht gerinnt. Zimmertemperierten griechischen Joghurt, Fischsauce und Zitronensaft zügig unterrühren, bis eine sämige Rahmsauce entsteht. Mit schwarzem Pfeffer und Paprikapulver abschmecken, optional Feta grob darüberbröseln und kurz in der Resthitze anziehen lassen."
     }
   ]
 }

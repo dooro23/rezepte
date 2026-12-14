@@ -1,7 +1,7 @@
 {
   "title": "Gnocchi alla Ghiotta mit Thunfisch & Kapern",
   "titleDisplay": "Gnocchi alla <em>Ghiotta</em> mit Thunfisch &amp; Kapern",
-  "summary": "Knusprig geröstete Gnocchi, geschwenkt in einem kräftigen Rösttomaten-Sugo mit Thunfisch, Kalamata-Oliven, Kapern, Zitrone und frisch geriebenem Parmesan.",
+  "summary": "Statt im Topf zu kochen, rösten die Gnocchi knusprig im Airfryer oder auf dem Blech – und landen direkt in einem sizilianischen Rösttomaten-Sugo mit Thunfisch, Oliven, Kapern und Zitrone.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -52,7 +52,7 @@
     "fiber": 5
   },
   "clubNotes": [
-    "Keine Fischsauce im Haus? Im klassischen sizilianischen Sugo übernehmen 2 bis 3 fein gehackte Sardellenfilets genau diese Rolle – alternativ bringt 1 EL Sojasauce plus ein Spritzer Zitrone ähnlich viel Tiefe.",
+    "Im klassischen sizilianischen Sugo sorgen 2 bis 3 fein gehackte Sardellenfilets für die Würze der Fischsauce – alternativ tut es auch 1 EL Sojasauce mit etwas Zitrone.",
     "Mit einem Dual-Kammer-Airfryer lassen sich Gnocchi und Rösttomaten gleichzeitig garen, dann halbiert sich die reine Garzeit auf rund 12 Minuten."
   ],
   "ingredients": [
@@ -125,7 +125,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 2,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gehackt"
     },
@@ -214,7 +214,7 @@
             {
               "label": "Knoblauch",
               "qty": 2,
-              "unit": "Zehen"
+              "unit": "Zehe|Zehen"
             },
             {
               "label": "Tomatenmark",
@@ -227,7 +227,7 @@
               "unit": "EL"
             }
           ],
-          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die Gnocchi mit der Hälfte des Olivenöls auf eine Seite eines mit Backpapier belegten Blechs geben. Cocktailtomaten, Zwiebelwürfel, Knoblauch, Tomatenmark und das übrige Olivenöl in eine kleine ofenfeste Form mischen und daneben aufs Blech stellen (so weicht der Tomatensaft die Gnocchi nicht auf). Alles zusammen 18 bis 20 Minuten rösten, bis die Gnocchi goldbraun sind und die Tomaten aufplatzen (Gnocchi nach 10 Minuten beim Signalton einmal wenden)."
+          "text": "Den Backofen auf 210 °C Umluft (230 °C Ober-/Unterhitze) vorheizen. Die Gnocchi mit der Hälfte des Olivenöls auf eine Seite eines mit Backpapier belegten Blechs geben. Cocktailtomaten, Zwiebelwürfel, Knoblauch, Tomatenmark und das übrige Olivenöl in eine kleine ofenfeste Form mischen und daneben aufs Blech stellen (so weicht der Tomatensaft die Gnocchi nicht auf). Alles zusammen 18 bis 20 Minuten rösten, bis die Gnocchi goldbraun sind und die Tomaten aufplatzen (Gnocchi nach 10 Minuten einmal wenden)."
         }
       }
     },
@@ -249,7 +249,7 @@
         {
           "label": "Knoblauch",
           "qty": 2,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Tomatenmark",

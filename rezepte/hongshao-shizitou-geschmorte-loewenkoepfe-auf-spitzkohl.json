@@ -1,7 +1,7 @@
 {
   "title": "Hongshao Shizitou — Geschmorte Löwenköpfe auf Spitzkohl",
   "titleDisplay": "Hongshao Shizitou — Geschmorte <em>Löwenköpfe</em> auf Spitzkohl",
-  "summary": "Große, weich gebundene Hackbällchen nach Shanghaier Art, geschmort in einem Bett aus Spitzkohl und Soja-Hühnerbrühe, abgerundet mit geröstetem Sesam, Zitrone und Schnittlauch.",
+  "summary": "Saftige, mandarinengroße Hackbällchen nach Shanghaier Art schmoren auf einem dichten Bett aus Spitzkohl in Soja-Hühnerbrühe – wahlweise glänzend glasiert oder als klarer, aromatischer Suppentopf.",
   "categories": [
     "One-Pot",
     "High-Protein",
@@ -44,7 +44,7 @@
     "fiber": 7
   },
   "clubNotes": [
-    "Kein klassischer Schmortopf im Schrank? Eine tiefe Pfanne oder ein großer Suppentopf mit gut schließendem Deckel funktioniert genauso."
+    "Anstelle eines Schmortopfs klappt jede tiefe Pfanne oder ein großer Suppentopf – entscheidend ist nur ein gut schließender Deckel."
   ],
   "ingredients": [
     {
@@ -76,7 +76,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 4,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "Hälfte fein gepresst (Bällchen), Hälfte in Scheiben (Kohlbett)"
     },
@@ -208,7 +208,7 @@
         {
           "label": "Knoblauch",
           "qty": 4,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Schnittlauch",
@@ -253,7 +253,7 @@
             {
               "label": "Knoblauch",
               "qty": 4,
-              "unit": "Zehen"
+              "unit": "Zehe|Zehen"
             },
             {
               "label": "Schnittlauch",
@@ -331,7 +331,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Hackfleisch, fein geriebene Zwiebel, gepressten Knoblauch, Ei, Sojasauce, Sesamöl, kaltes Wasser mit Brühpulver, Speisestärke, Zucker, schwarzen Pfeffer und etwas Schnittlauch in eine Schüssel geben. Die Masse 2 Minuten kräftig immer in dieselbe Richtung rühren, bis das Fleisch die Flüssigkeit aufnimmt und faserig-cremig bindet. Mit angefeuchteten Händen mandarinengroße Kugeln formen und jede Kugel 3 bis 4 Mal sanft von Hand zu Hand werfen, damit Lufteinschlüsse entweichen."
+      "text": "Hackfleisch, fein geriebene Zwiebel, gepressten Knoblauch, Ei, Sojasauce, Sesamöl, kaltes Wasser mit Brühpulver, Speisestärke, Zucker, schwarzen Pfeffer und etwas Schnittlauch in eine Schüssel geben. Die Masse 2 Minuten zügig immer in dieselbe Richtung rühren, bis das Fleisch die Flüssigkeit aufnimmt und faserig-cremig bindet. Mit angefeuchteten Händen mandarinengroße Kugeln formen und jede Kugel 3 bis 4 Mal sanft von Hand zu Hand werfen, damit Lufteinschlüsse entweichen."
     },
     {
       "num": 3,
@@ -349,7 +349,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Einen großen Schmortopf trocken erhitzen, den Sesam darin ca. 2 Minuten goldbraun anrösten und sofort in ein Schälchen umfüllen. Das Rapsöl in denselben Topf geben, die geformten Bällchen einsetzen und rundherum 5 bis 6 Minuten kräftig braun anbraten (behutsam mit zwei Löffeln wenden, da die Masse weich ist). Die Bällchen kurz auf einen Teller herausnehmen – innen sind sie noch roh."
+      "text": "Einen großen Schmortopf trocken erhitzen, den Sesam darin ca. 2 Minuten goldbraun anrösten und sofort in ein Schälchen umfüllen. Das Rapsöl in denselben Topf geben, die geformten Bällchen einsetzen und rundherum 5 bis 6 Minuten braun anbraten (behutsam mit zwei Löffeln wenden, da die Masse weich ist). Die Bällchen kurz auf einen Teller herausnehmen – innen sind sie noch roh."
     },
     {
       "num": 4,
@@ -357,7 +357,7 @@
       "timerSec": 1080,
       "chimeAtSec": 540,
       "chips": [],
-      "text": "Im verbliebenen Bratfett die Zwiebelstreifen und Knoblauchscheiben 1 Minute anschwitzen. Zwei Drittel des Spitzkohls als dichtes Bett in den Topf legen, die angebratenen Bällchen daraufsetzen und mit dem restlichen Drittel Spitzkohl abdecken. Den heißen Schmorsud angießen, den Deckel auflegen und bei sanfter Hitze 18 Minuten schmoren. Nach der Hälfte der Zeit (Signalton bei 9 Min.) die Bällchen vorsichtig etwas tiefer in den Kohl-Sud drücken."
+      "text": "Im verbliebenen Bratfett die Zwiebelstreifen und Knoblauchscheiben 1 Minute anschwitzen. Zwei Drittel des Spitzkohls als dichtes Bett in den Topf legen, die angebratenen Bällchen daraufsetzen und mit dem restlichen Drittel Spitzkohl abdecken. Den heißen Schmorsud angießen, den Deckel auflegen und bei sanfter Hitze 18 Minuten schmoren. Nach 9 Minuten die Bällchen behutsam etwas tiefer in den Kohl-Sud drücken."
     },
     {
       "num": 5,

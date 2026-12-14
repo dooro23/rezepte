@@ -1,7 +1,7 @@
 {
   "title": "Riesenbohnen-Salat mit Thunfisch & Röstkichererbsen",
   "titleDisplay": "<em>Riesenbohnen-Salat</em> mit Thunfisch &amp; Röstkichererbsen",
-  "summary": "Kräftiger Salat aus weißen Riesenbohnen, Thunfisch, Roter Bete, Paprika, Mais und Feta in einem Senf-Tomaten-Soja-Dressing, getoppt mit knusprig gerösteten Kichererbsen.",
+  "summary": "Sättigender Vorratssalat mit Biss: Weiße Riesenbohnen, Thunfisch, Rote Bete und Feta ziehen in einem runden Senf-Tomaten-Dressing, während im Airfryer oder Ofen knusprige Kichererbsen fürs Topping rösten.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -104,7 +104,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "abgespült und gründlich trocken getupft"
+      "prep": "abgespült und gut trocken getupft"
     },
     {
       "id": "feta",
@@ -167,7 +167,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 1.5,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gepresst (alternativ {1:TL} TK-Knoblauch)"
     },
@@ -199,7 +199,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die abgespülten Kichererbsen mit Küchenpapier sorgfältig trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und im Airfryer bei 190 °C für 12 bis 15 Minuten rösten (bei Halbzeit kräftig schütteln), bis sie rundum trocken und knusprig sind.",
+      "text": "Die abgespülten Kichererbsen mit Küchenpapier gut trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und im Airfryer bei 190 °C für 12 bis 15 Minuten rösten (nach der Hälfte der Zeit einmal durchschütteln), bis sie rundum trocken und knusprig sind.",
       "byMode": {
         "oven": {
           "title": "Kichererbsen rösten",
@@ -217,7 +217,7 @@
               "unit": "EL"
             }
           ],
-          "text": "Den Backofen auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Die abgespülten Kichererbsen mit Küchenpapier sehr gründlich trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und flach auf einem mit Backpapier belegten Blech ausbreiten. 18 bis 20 Minuten rösten (nach 10 Minuten beim Signalton einmal wenden), bis sie außen trocken und kross sind."
+          "text": "Den Backofen auf 200 °C Umluft (220 °C Ober-/Unterhitze) vorheizen. Die abgespülten Kichererbsen mit Küchenpapier gut trocken tupfen, mit {1:EL} Öl, Salz und Pfeffer mischen und flach auf einem mit Backpapier belegten Blech ausbreiten. 18 bis 20 Minuten rösten und nach 10 Minuten einmal wenden, bis sie außen trocken und kross sind."
         }
       }
     },
@@ -254,7 +254,7 @@
         {
           "label": "Knoblauch",
           "qty": 1.5,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Kräuter",
@@ -300,7 +300,7 @@
           "unit": "g"
         }
       ],
-      "text": "Riesenbohnen, Mais und den zerpflückten Thunfisch vorsichtig unterheben. Den Feta grob darüberbröseln und die gerösteten Kichererbsen erst unmittelbar vor dem Essen aufstreuen, damit sie ihren Biss behalten."
+      "text": "Riesenbohnen, Mais und den zerpflückten Thunfisch locker unterheben. Den Feta grob darüberbröseln und die gerösteten Kichererbsen erst direkt vor dem Essen aufstreuen, damit sie ihren Biss behalten."
     }
   ]
 }

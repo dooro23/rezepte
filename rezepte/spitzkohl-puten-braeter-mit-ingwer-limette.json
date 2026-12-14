@@ -1,7 +1,7 @@
 {
   "title": "Spitzkohl-Puten-Bräter mit Ingwer & Limette",
   "titleDisplay": "Spitzkohl-<em>Puten-Bräter</em> mit Ingwer &amp; Limette",
-  "summary": "Im Ofen geröstete Spitzkohl-Spalten und milde Zwiebeln, geschmort in heißer Ingwer-Hühnerbrühe mit würzig angebratenem Putenhack und Brokkoli – serviert mit frischer Limette, Koriander und griechischem Joghurt.",
+  "summary": "Im heißen Bräter bekommen Spitzkohl-Spalten und Zwiebeln erst Röstaromen, bevor sie mit angebratenem Putenhack und Brokkoli in Ingwer-Hühnerbrühe zart schmoren – auf dem Teller runden Limette, Koriander und kalter griechischer Joghurt den Sud ab.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -38,7 +38,7 @@
   "clubNotes": [
     "Statt der Limetten passt auch unbehandelte Zitrone (1 Zitrone ersetzt 2 Limetten) für Schale und Saft – das schmeckt etwas milder und fruchtiger. Wer keinen Koriander mag, nimmt stattdessen frische glatte Petersilie.",
     "Entstanden ist das Gericht ursprünglich an einem Feierabend mit wenig Zeit und einer Packung vorgegarter Putenhacksteaks aus dem Kühlschrank – mit frisch angebratenem Putenhack schmeckt der Sud aber spürbar runder.",
-    "Kein Bräter mit Deckel zur Hand? Eine große Auflaufform klappt genauso – in Schritt 3 nur wirklich dicht mit Alufolie oder einem umgedrehten Backblech abdecken, sonst verdampft die Brühe, bevor der Spitzkohl weich ist."
+    "Ohne Bräter mit Deckel funktioniert auch eine große Auflaufform – in Schritt 3 einfach dicht mit Alufolie oder einem umgedrehten Backblech verschließen, sonst verdampft die Brühe, bevor der Spitzkohl weich ist."
   ],
   "ingredients": [
     {
@@ -87,7 +87,7 @@
       "qty": 250,
       "unit": "ml",
       "bringNote": "",
-      "prep": "heiß und kräftig angerührt"
+      "prep": "heiß und würzig angerührt"
     },
     {
       "id": "limetten",
@@ -188,7 +188,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Spitzkohl-Spalten mit den Schnittflächen nach unten sowie die Zwiebelviertel in den heißen Bräter legen und offen auf mittlerer Schiene 15 Minuten rösten, bis die Ränder deutlich bräunen. Währenddessen das Putenhack in einer Pfanne im übrigen Öl ({0.5:EL}) 4 bis 5 Minuten kräftig krümelig anbraten, mit Paprikapulver, Salz und Pfeffer würzen und den Ingwer fein reiben."
+      "text": "Die Spitzkohl-Spalten mit den Schnittflächen nach unten sowie die Zwiebelviertel in den heißen Bräter legen und offen auf mittlerer Schiene 15 Minuten rösten, bis die Ränder deutlich bräunen. Währenddessen das Putenhack in einer Pfanne im übrigen Öl ({0.5:EL}) 4 bis 5 Minuten krümelig braun anbraten, mit Paprikapulver, Salz und Pfeffer würzen und den Ingwer fein reiben."
     },
     {
       "num": 3,
@@ -211,7 +211,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den geriebenen Ingwer in die heiße, kräftig angerührte Hühnerbrühe einrühren. Das angebratene Putenhack zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und die gefrorenen Brokkoli-Röschen unaufgetaut obenauf in die Zwischenräume setzen (nicht in den Sud drücken). Den Deckel aufsetzen und im geschlossenen Bräter 15 bis 18 Minuten schmoren, bis der Spitzkohl bis zum Strunk zart und der Brokkoli bissfest gegart ist. Währenddessen den Koriander grob hacken."
+      "text": "Den geriebenen Ingwer in die heiße, würzige Hühnerbrühe einrühren. Das angebratene Putenhack zwischen und auf dem Kohl verteilen, die Brühe am Rand angießen und die gefrorenen Brokkoli-Röschen unaufgetaut obenauf in die Zwischenräume setzen (nicht in den Sud drücken). Den Deckel aufsetzen und im geschlossenen Bräter 15 bis 18 Minuten schmoren, bis der Spitzkohl bis zum Strunk zart und der Brokkoli bissfest gegart ist. Währenddessen den Koriander grob hacken."
     },
     {
       "num": 4,
@@ -224,22 +224,17 @@
           "unit": "Stück"
         },
         {
-          "label": "Frischer Koriander",
+          "label": "frischer Koriander",
           "qty": 1,
           "unit": "Bund"
         },
         {
-          "label": "Griechischer Joghurt",
+          "label": "griechischer Joghurt",
           "qty": 200,
           "unit": "g"
-        },
-        {
-          "label": "Salz & schwarzer Pfeffer",
-          "qty": null,
-          "unit": ""
         }
       ],
-      "text": "Den Bräter aus dem Ofen nehmen und den Deckel abheben. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Nach Bedarf mit Salz und Pfeffer abschmecken und den gehackten Koriander großzügig darüberstreuen. Den griechischen Joghurt ({200:g}) kalt als Klecks dazu servieren – auf dem Teller lässt er sich direkt mit dem heißen Sud zu einer sämigen Sauce verrühren."
+      "text": "Den Bräter aus dem Ofen nehmen und den Deckel abheben. Die Schale der Limetten fein über das Gericht reiben, den Saft auspressen und gleichmäßig darüberträufeln. Nach Bedarf mit Salz und Pfeffer abschmecken und den gehackten Koriander großzügig darüberstreuen. Den griechischen Joghurt ({200:g}) kalt als Klecks dazu servieren – auf dem Teller lässt er sich direkt mit dem heißen Sud zu einer cremigen Sauce verrühren."
     }
   ]
 }

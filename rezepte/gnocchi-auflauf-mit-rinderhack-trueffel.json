@@ -1,7 +1,7 @@
 {
   "title": "Gnocchi-Auflauf mit Rinderhack & Trüffel",
   "titleDisplay": "<em>Gnocchi-Auflauf</em> mit Rinderhack &amp; Trüffel",
-  "summary": "Kurz in Rinderhack-Brühe vorgegarte Gnocchi mit gerösteten Zucchiniwürfeln, gebunden mit griechischem Joghurt und Steinpilz-Trüffelpesto, überbacken mit Parmesan-Käsekruste.",
+  "summary": "Die ungekochten Gnocchi ziehen kurz in der Rinderhack-Brühe vor und binden die Sauce aus griechischem Joghurt und Steinpilz-Trüffelpesto mit ihrer eigenen Stärke – dazu geröstete Zucchini unter einer Parmesan-Kruste.",
   "categories": [
     "Ofen",
     "Airfryer",
@@ -49,7 +49,7 @@
     "fiber": 4
   },
   "clubNotes": [
-    "Kein Steinpilz-Trüffelpesto im Haus? Einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (und wer hat, 1 TL eingeweichte, fein gehackte Trocken-Steinpilze) unterheben – ergibt eine genauso kräftige Pilz-Variante."
+    "Ohne Steinpilz-Trüffelpesto einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (gern mit 1 TL eingeweichten, fein gehackten Trocken-Steinpilzen) unterheben – ergibt eine ebenso volle Pilz-Variante."
   ],
   "ingredients": [
     {
@@ -58,7 +58,7 @@
       "qty": 800,
       "unit": "g",
       "bringNote": "fettreduziert (ca. 7 % Fett)",
-      "prep": "fettreduziert, in 2 Etappen kräftig anbraten"
+      "prep": "fettreduziert, in 2 Etappen scharf anbraten"
     },
     {
       "id": "gnocchi",
@@ -202,7 +202,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl mischen, aber noch nicht salzen, damit kein Zellwasser austritt. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen.",
+      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl mischen, aber noch nicht salzen, damit sie kein Wasser ziehen. Im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten deutlich bräunen (nach der Hälfte der Zeit einmal schütteln). Erst danach leicht salzen.",
       "byMode": {
         "pan": {
           "title": "Zucchini anbraten",
@@ -267,7 +267,7 @@
           "unit": "g"
         }
       ],
-      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie erwärmen sich vor und geben oberflächlich Stärke ab, welche die Sauce sämig bindet."
+      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie garen leicht an und geben Stärke ab, die später die Sauce bindet."
     },
     {
       "num": 5,
@@ -295,7 +295,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht ausflockt und die hitzeempfindlichen Trüffelaromen erhalten bleiben. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, {30:g} Parmesan und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt und das Trüffelaroma nicht verfliegt. Den zimmertemperierten Joghurt, das Steinpilz-Trüffelpesto, {30:g} Parmesan und den Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
     },
     {
       "num": 6,
@@ -318,7 +318,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan ({20:g}) mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst unmittelbar vor dem Servieren das kalte Trüffelöl darüberträufeln."
+      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und restlichen Parmesan ({20:g}) mischen und gleichmäßig darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Käsekruste goldbraun blubbert. Aus dem Ofen nehmen, 3 Minuten setzen lassen und erst direkt vor dem Servieren das kalte Trüffelöl darüberträufeln."
     }
   ]
 }

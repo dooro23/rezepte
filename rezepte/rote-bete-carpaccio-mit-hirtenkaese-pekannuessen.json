@@ -1,7 +1,7 @@
 {
   "title": "Rote-Bete-Carpaccio mit Hirtenkäse & Pekannüssen",
   "titleDisplay": "Rote-Bete-<em>Carpaccio</em> mit Hirtenkäse &amp; Pekannüssen",
-  "summary": "Dünne Scheiben eingelegter Roter Bete mit gerösteten Pekannüssen, zerbrochenem Hirtenkäse, frischer Minze, Basilikum und einer fruchtigen Beeren-Senf-Vinaigrette.",
+  "summary": "Süß-erdig, salzig, nussig: Dünne Scheiben eingelegter Roter Bete verbinden sich mit gerösteten Pekannüssen, zerbrochenem Hirtenkäse, Minze, Basilikum und einer schnellen Beeren-Senf-Vinaigrette in 15 Minuten.",
   "categories": [
     "Schnell",
     "Vegetarisch",
@@ -148,11 +148,11 @@
           "unit": "g"
         }
       ],
-      "text": "Die grob gehackten Pekannüsse in einer fettfreien Pfanne bei mittlerer Hitze unter stetem Schwenken 2 bis 3 Minuten rösten, bis sie intensiv duften. Auf einem Teller vollständig abkühlen lassen."
+      "text": "Die grob gehackten Pekannüsse in einer fettfreien Pfanne bei mittlerer Hitze unter stetem Schwenken 2 bis 3 Minuten rösten, bis sie intensiv duften. Auf einem Teller abkühlen lassen."
     },
     {
       "num": 3,
-      "title": "Dressing & Finish",
+      "title": "Dressing & Anrichten",
       "timerSec": 0,
       "chips": [
         {
@@ -191,7 +191,7 @@
           "unit": "Zweig|Zweige"
         }
       ],
-      "text": "Olivenöl, {2:EL} Rote-Bete-Sud, Zitronensaft, Konfitüre und Senf mit einem kleinen Schneebesen glatt aufschlagen und kräftig mit Salz sowie grobem Pfeffer abschmecken. Gleichmäßig über die Rote Bete träufeln, den Hirtenkäse grob darüberbrechen und mit den gerösteten Pekannüssen sowie gezupften Minz- und Basilikumblättern sofort servieren."
+      "text": "Olivenöl, {2:EL} Rote-Bete-Sud, Zitronensaft, Konfitüre und Senf mit einem kleinen Schneebesen glatt aufschlagen und gut mit Salz sowie grobem Pfeffer abschmecken. Gleichmäßig über die Rote Bete träufeln, den Hirtenkäse grob darüberbrechen und mit den gerösteten Pekannüssen sowie gezupften Minz- und Basilikumblättern sofort servieren."
     }
   ]
 }

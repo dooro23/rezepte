@@ -1,7 +1,7 @@
 {
   "title": "Cottage Cheese Grilled Cheese „Pickle & Crunch“",
   "titleDisplay": "Cottage Cheese <em>Grilled Cheese</em> „Pickle &amp; Crunch“",
-  "summary": "Mehlfrei gebackenes Sandwich auf Basis von körnigem Frischkäse und Flohsamenschalen, außen in einer Butter-Parmesan-Kruste gebraten, innen gefüllt mit geschmolzenem Käse, Dijon-Senf und heiß eingelegten Essiggurken-Radieschen.",
+  "summary": "Brot ohne Mehl: Körniger Frischkäse, Ei und Käse backen zu zwei stabilen Scheiben, die anschließend in einer Butter-Parmesan-Kruste brutzeln – gefüllt mit Dijon-Senf, Schmelzkäse und blitzschnell eingelegten Radieschen.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -61,8 +61,8 @@
     "fiber": 4
   },
   "clubNotes": [
-    "Keine Flohsamenschalen im Haus? {1:EL} Mandelmehl oder {1.5:EL} fein mitpürierte Haferflocken binden den Teig ähnlich gut (für glutenfreie Küche entsprechend zertifizierte Haferflocken nehmen).",
-    "Für die Radieschenscheiben braucht es keinen Gemüsehobel – ein scharfes Messer reicht völlig, und die Frischkäse-Basis wird mit dem normalen Pürierstab genauso glatt wie im Mixer."
+    "Statt Flohsamenschalen binden auch {1:EL} Mandelmehl oder {1.5:EL} fein mitpürierte Haferflocken den Teig (bei Glutenverzicht zertifizierte Haferflocken nehmen).",
+    "Die Frischkäse-Basis wird mit einem normalen Pürierstab genauso glatt wie im Standmixer, und für die Radieschen genügt ein scharfes Messer."
   ],
   "ingredients": [
     {
@@ -269,7 +269,7 @@
       "title": "Ruhepause",
       "timerSec": 240,
       "chips": [],
-      "text": "Die gebackenen Scheiben 3 bis 4 Minuten auf dem Backpapier abkühlen lassen – erst dabei festigt sich die Käsestruktur, sodass sich die Scheiben reißfest lösen lassen. Währenddessen die eingelegten Radieschen und Zwiebeln abgießen und auf Küchenpapier gründlich trockentupfen."
+      "text": "Die gebackenen Scheiben 3 bis 4 Minuten auf dem Backpapier abkühlen lassen – erst dann ziehen sie an und lassen sich sauber vom Papier lösen. Währenddessen Radieschen und Zwiebeln abgießen und auf Küchenpapier trockentupfen."
     },
     {
       "num": 6,
@@ -311,7 +311,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Butter in einer beschichteten Pfanne bei mittlerer Hitze schmelzen. Die Hälfte des Krusten-Parmesans direkt auf den Pfannenboden streuen, das Sandwich hineinlegen und 2 bis 3 Minuten goldbraun braten (Signalton zum Wenden nach 2:30 Min.). Den übrigen Parmesan in die Pfanne streuen, das Sandwich darauf wenden und weitere 2 bis 3 Minuten braten, bis der Käse im Inneren vollständig geschmolzen ist."
+      "text": "Die Butter in einer beschichteten Pfanne bei mittlerer Hitze schmelzen. Die Hälfte des Krusten-Parmesans direkt auf den Pfannenboden streuen, das Sandwich hineinlegen und 2 bis 3 Minuten braten, bis der Parmesan goldbraun ankrustet. Den übrigen Parmesan in die Pfanne streuen, das Sandwich nach etwa 2½ Minuten darauf wenden und weitere 2 bis 3 Minuten braten, bis der Käse innen geschmolzen ist."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "title": "Hüttenkäse-Pizza mit Thunfisch, Kapern & Sesamrand",
   "titleDisplay": "<em>Hüttenkäse-Pizza</em> mit Thunfisch, Kapern &amp; Sesamrand",
-  "summary": "Stabiler, eiweißreicher Pizzaboden aus abgetropftem Hüttenkäse, Eiern, fein zerkleinertem Bauernbrot und geröstetem Sesamrand – belegt mit Thunfisch, Mozzarella, roten Zwiebeln und Kapern.",
+  "summary": "Ein halbes Stück fein zerkleinertes Bauernbrot gibt diesem Hüttenkäse-Ei-Boden echten Biss, dazu sorgt gerösteter Sesam am Rand für Aroma – klassisch belegt mit Thunfisch, Mozzarella, roten Zwiebeln und Kapern.",
   "categories": [
     "Ofen",
     "High-Protein",
@@ -34,7 +34,7 @@
     "fiber": 3
   },
   "clubNotes": [
-    "Kein Bauernbrot im Haus? {25:g} Paniermehl oder feine Haferflocken geben dem Boden genauso viel Halt – und sparen sogar das Zerkleinern.",
+    "Statt Bauernbrot geben {25:g} Paniermehl oder feine Haferflocken dem Boden genauso viel Halt – und man spart sich sogar das Zerkleinern.",
     "Ohne Standmixer gelingt die Masse problemlos mit einem normalen Pürierstab in einem hohen Rührbecher."
   ],
   "ingredients": [
@@ -137,7 +137,7 @@
       "qty": null,
       "unit": "",
       "bringNote": "",
-      "prep": "1 TL Oregano, ½ TL Knoblauchpulver, sparsam Salz"
+      "prep": "{1:TL} Oregano, {0.5:TL} Knoblauchpulver, sparsam Salz"
     }
   ],
   "steps": [

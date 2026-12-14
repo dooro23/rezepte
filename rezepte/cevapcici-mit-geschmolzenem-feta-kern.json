@@ -1,7 +1,7 @@
 {
   "title": "Cevapcici mit geschmolzenem Feta-Kern",
   "titleDisplay": "Cevapcici mit geschmolzenem <em>Feta-Kern</em>",
-  "summary": "Würzige Hackfleischröllchen mit Skyr, Paprika, Knoblauch und glatter Petersilie, gefüllt mit einem Stift aus Schafskäse – saftig gegart im Airfryer oder in der Pfanne.",
+  "summary": "Ein Löffel Skyr hält das magere Rinderhack saftig, während innen ein Stift Feta weich schmilzt – gewürzt mit Paprika, Knoblauch und glatter Petersilie für Airfryer oder Pfanne.",
   "categories": [
     "Airfryer",
     "Pfanne",
@@ -56,7 +56,7 @@
     "fiber": 1
   },
   "clubNotes": [
-    "Feta light bleibt beim Garen noch einen Tick formstabiler im Kern; wer es kräftiger mag, greift zu klassischem Schafskäse oder gemischtem Hackfleisch."
+    "Feta light läuft beim Garen etwas weniger schnell aus; für mehr Würze einfach klassischen Schafskäse oder gemischtes Hackfleisch nehmen."
   ],
   "ingredients": [
     {
@@ -82,13 +82,13 @@
       "qty": 1,
       "unit": "Stück",
       "bringNote": "klein",
-      "prep": "klein, gerieben oder extrem fein gewürfelt, damit die Hülle nicht bricht"
+      "prep": "klein, gerieben oder sehr fein gewürfelt, damit die Hülle nicht bricht"
     },
     {
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 2,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gepresst"
     },
@@ -180,7 +180,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Feta in {6:längliche, stabile Stifte} schneiden. Die Petersilie und die Zwiebel extrem fein hacken (oder die Zwiebel grob reiben) – grobe Zwiebelstücke würden später beim Garen Schwachstellen bilden, an denen der geschmolzene Käse austritt."
+      "text": "Den Feta in {6:längliche, stabile Stifte} schneiden. Petersilie und Zwiebel sehr fein hacken (oder die Zwiebel grob reiben) – grobe Zwiebelstücke würden beim Garen Schwachstellen bilden, an denen der Käse austritt."
     },
     {
       "num": 2,
@@ -200,7 +200,7 @@
         {
           "label": "Knoblauch",
           "qty": 2,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Tomatenmark",
@@ -223,14 +223,14 @@
           "unit": "TL"
         }
       ],
-      "text": "Hackfleisch, feine Zwiebel, gepressten Knoblauch, Skyr, Tomatenmark, Paprikapulver, Oregano, Petersilie, Zitronensaft, Salz, schwarzen Pfeffer (und optional Natron) in eine Schüssel geben. Mit den Händen 1 bis 2 Minuten kräftig durchkneten, bis eine glatte, gut klebende Fleischmasse entsteht."
+      "text": "Hackfleisch, feine Zwiebel, gepressten Knoblauch, Skyr, Tomatenmark, Paprikapulver, Oregano, Petersilie, Zitronensaft, Salz, schwarzen Pfeffer (und optional Natron) in eine Schüssel geben. Mit den Händen 1 bis 2 Minuten gut durchkneten, bis eine glatte, bindige Fleischmasse entsteht."
     },
     {
       "num": 3,
       "title": "Formen",
       "timerSec": 0,
       "chips": [],
-      "text": "Die Hackmasse in {6:gleich große Portionen} teilen. Jede Portion mit leicht angefeuchteten Händen flach in der Handfläche ausbreiten, einen Feta-Stift mittig auflegen und das Fleisch vollständig darum verschließen. Besonders die Naht und beide Enden fest zusammendrücken und glatt rollen, damit beim Backen kein Käse ausläuft."
+      "text": "Die Hackmasse in {6:gleich große Portionen} teilen. Jede Portion mit leicht angefeuchteten Händen flach in der Handfläche ausbreiten, einen Feta-Stift mittig auflegen und das Fleisch rundum dicht darum verschließen. Besonders die Naht und beide Enden fest zusammendrücken und glatt rollen, damit beim Garen kein Käse ausläuft."
     },
     {
       "num": 4,
@@ -238,14 +238,14 @@
       "timerSec": 660,
       "chimeAtSec": 330,
       "chips": [],
-      "text": "Die gefüllten Cevapcici mit etwas Abstand in den Korb des Airfryers legen und bei 180 °C für 10 bis 12 Minuten garen. Nach der Hälfte der Zeit (Signalton bei 5:30 Min.) einmal vorsichtig wenden, bis sie rundherum kräftig gebräunt sind und der Feta im Kern weich geschmolzen ist.",
+      "text": "Die gefüllten Cevapcici mit etwas Abstand in den Korb des Airfryers legen und bei 180 °C für 10 bis 12 Minuten garen. Nach 5 bis 6 Minuten einmal wenden, bis sie rundherum gebräunt sind und der Feta im Kern weich geschmolzen ist.",
       "byMode": {
         "pan": {
           "title": "Braten",
           "timerSec": 540,
           "chimeAtSec": 270,
           "chips": [],
-          "text": "Wenig neutrales Öl in einer beschichteten Pfanne auf mittlerer bis leicht erhöhter Stufe erhitzen. Die gefüllten Cevapcici darin 8 bis 10 Minuten unter gelegentlichem Wenden rundherum kräftig braun braten (nicht zu heiß starten, damit das Fleisch durchgart, ohne dass die Hülle reißt)."
+          "text": "Wenig neutrales Öl in einer beschichteten Pfanne auf mittlerer bis leicht erhöhter Stufe erhitzen. Die gefüllten Cevapcici darin 8 bis 10 Minuten unter gelegentlichem Wenden rundherum dunkelbraun braten – nicht zu heiß starten, damit das Fleisch durchgart, ohne dass die Hülle reißt."
         }
       }
     }

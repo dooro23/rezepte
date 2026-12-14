@@ -1,7 +1,7 @@
 {
   "title": "Panko-Feta im Reispapier mit Honig & Chili",
   "titleDisplay": "<em>Panko-Feta</em> im Reispapier mit Honig &amp; Chili",
-  "summary": "In angefeuchtetem Reispapier auslaufsicher versiegelter Feta mit vorgeölter Panko-Sesam-Panade, im Airfryer oder Backofen goldbraun gebacken und mit Honig und Chili serviert.",
+  "summary": "Eine dünne Hülle aus Reispapier versiegelt den Feta beim Backen gegen Auslaufen, während vorgeöltes Panko mit Sesam außen rundum kross wird – serviert mit Honig und Chiliflocken.",
   "categories": [
     "Airfryer",
     "Ofen",
@@ -63,7 +63,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Block",
-      "prep": "gut trocken getupft, in 4 flache Rechtecke oder 6–8 Sticks geschnitten"
+      "prep": "gut trocken getupft, in {4:flache Rechtecke} oder {6:Sticks} geschnitten"
     },
     {
       "id": "reispapier",
@@ -138,7 +138,7 @@
       "id": "chili",
       "n": "Chiliflocken",
       "qty": 1,
-      "unit": "Prise",
+      "unit": "Prise|Prisen",
       "bringNote": "",
       "prep": "zum Bestreuen"
     }
@@ -175,7 +175,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Panko, Sesam, Paprikapulver, Knoblauchpulver und Oregano auf einem tiefen Teller mischen. Das Öl mit einer Gabel gründlich einarbeiten, bis alle Brösel leicht glänzen. Auf einem zweiten Teller das Ei mit Sojasauce und {1:EL} Wasser verquirlen."
+      "text": "Panko, Sesam, Paprikapulver, Knoblauchpulver und Oregano auf einem tiefen Teller mischen. Das Öl mit einer Gabel gut einarbeiten, bis alle Brösel leicht glänzen. Auf einem zweiten Teller das Ei mit Sojasauce und {1:EL} Wasser verquirlen."
     },
     {
       "num": 2,
@@ -207,7 +207,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Päckchen mit etwas Abstand direkt auf das Airfryer-Gitter legen und bei 190 °C für 10 bis 12 Minuten backen (nach 6 Minuten beim Signalton vorsichtig wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren.",
+      "text": "Die Päckchen mit etwas Abstand direkt auf das Airfryer-Gitter legen und bei 190 °C für 10 bis 12 Minuten backen (nach 6 Minuten einmal wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren.",
       "byMode": {
         "alt": {
           "title": "Knusprig backen",
@@ -220,7 +220,7 @@
               "unit": "TL"
             }
           ],
-          "text": "Die Päckchen auf leicht geöltes Backpapier auf den Backofenrost legen und bei 200 °C Umluft (220 °C Ober-/Unterhitze) 15 bis 18 Minuten backen (nach der Hälfte der Zeit vorsichtig wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren."
+          "text": "Die Päckchen auf leicht geöltes Backpapier auf den Backofenrost legen und bei 200 °C Umluft (220 °C Ober-/Unterhitze) 15 bis 18 Minuten backen (nach der Hälfte der Zeit einmal wenden), bis die Panade rundum goldbraun und knusprig ist. 2 Minuten ruhen lassen, mit Honig und Chiliflocken servieren."
         }
       }
     }

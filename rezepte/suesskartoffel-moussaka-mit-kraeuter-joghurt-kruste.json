@@ -1,7 +1,7 @@
 {
   "title": "Süßkartoffel-Moussaka mit Kräuter-Joghurt-Kruste",
   "titleDisplay": "<em>Süßkartoffel-Moussaka</em> mit Kräuter-Joghurt-Kruste",
-  "summary": "Geschichteter Ofenauflauf aus vorgerösteten Süßkartoffel-, Auberginen- und Zucchinischeiben mit würziger veganer Hack-Oliven-Sauce und einer Kräuter-Joghurt-Ei-Kruste.",
+  "summary": "Vorgeröstete Scheiben aus Süßkartoffel, Aubergine und Zucchini wechseln sich mit einer aromatischen veganen Hack-Oliven-Sauce ab – überbacken unter einer leichten Kräuter-Joghurt-Kruste.",
   "categories": [
     "Ofen",
     "Airfryer",
@@ -98,7 +98,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 2,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gehackt"
     },
@@ -263,7 +263,7 @@
         {
           "label": "Knoblauch",
           "qty": 2,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "veganes Hack",
@@ -286,7 +286,7 @@
           "unit": "g"
         }
       ],
-      "text": "Zwiebel und Knoblauch in {1:EL} Olivenöl glasig dünsten. Das vegane Hack zugeben und kräftig anbraten. Tomatenmark kurz mitrösten, stückige Tomaten angießen und gehackte Oliven, Oregano, Kreuzkümmel sowie eine Prise Zimt einrühren. 10 Minuten sanft einköcheln lassen und kräftig mit Salz und Pfeffer abschmecken."
+      "text": "Zwiebel und Knoblauch in {1:EL} Olivenöl glasig dünsten. Das vegane Hack zugeben und scharf anbraten. Tomatenmark kurz mitrösten, stückige Tomaten angießen und gehackte Oliven, Oregano, Kreuzkümmel sowie eine Prise Zimt einrühren. 10 Minuten sanft einköcheln lassen und gut mit Salz und Pfeffer abschmecken."
     },
     {
       "num": 3,
@@ -319,10 +319,10 @@
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist.",
+      "text": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist.",
       "byMode": {
         "oven": {
-          "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun gebräunt ist."
+          "text": "Den vorgeheizten Backofen auf 200 °C Ober-/Unterhitze stellen. Griechischen Joghurt, Eier, Reibekäse, Zitronensaft, gehackte Kräuter sowie Muskat, Salz und Pfeffer glatt verquirlen. In einer Auflaufform zuerst die Süßkartoffeln, dann die Hälfte der Sauce, darauf die Auberginen, die restliche Sauce und als Abschluss die Zucchinischeiben schichten. Die Joghurtmasse gleichmäßig aufstreichen und 25 bis 30 Minuten backen, bis die Kruste gestockt und goldbraun ist."
         }
       }
     }

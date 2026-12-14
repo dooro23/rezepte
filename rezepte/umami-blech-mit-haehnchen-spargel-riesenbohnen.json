@@ -1,7 +1,7 @@
 {
   "title": "Umami-Blech mit Hähnchen, Spargel & Riesenbohnen",
   "titleDisplay": "<em>Umami-Blech</em> mit Hähnchen, Spargel &amp; Riesenbohnen",
-  "summary": "Im Ofen geröstetes Mittelmeergemüse mit weißen Riesenbohnen in Soja-Tomatenmark-Marinade, vollendet mit Hähnchen, grünen Spargelspitzen, Parmesan, Feta, Koriander und Zitrone.",
+  "summary": "Ein Blech, zwei Etappen: Erst rösten Gemüse und weiße Riesenbohnen in Soja-Tomatenmark-Marinade vor, dann ziehen Hähnchen und grüner Spargel unter Parmesan, Feta, Koriander und Zitrone auf den Punkt gar.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -53,11 +53,11 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "1 Bund",
-      "prep": "im Ganzen belassen"
+      "prep": "ganz lassen"
     },
     {
       "id": "spitzpaprika",
-      "n": "Roter Spitzpaprika",
+      "n": "Roter Spitzpaprika|Rote Spitzpaprika",
       "bringName": "Spitzpaprika",
       "qty": 1,
       "unit": "Stück",
@@ -66,7 +66,8 @@
     },
     {
       "id": "aubergine",
-      "n": "Aubergine",
+      "n": "Aubergine|Auberginen",
+      "bringName": "Aubergine",
       "qty": 1,
       "unit": "Stück",
       "bringNote": "mittelgroß",
@@ -95,7 +96,7 @@
       "qty": 240,
       "unit": "g",
       "bringNote": "1 Dose (Abtropfgewicht)",
-      "prep": "im Sieb gründlich abgespült, bis das Wasser klar bleibt"
+      "prep": "im Sieb abgespült, bis das Wasser klar bleibt"
     },
     {
       "id": "feta",
@@ -103,7 +104,7 @@
       "qty": 150,
       "unit": "g",
       "bringNote": "",
-      "prep": "grob zerkrümelt für das Finish"
+      "prep": "grob zerkrümelt zum Bestreuen"
     },
     {
       "id": "parmesan",
@@ -141,7 +142,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 2,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gehackt"
     },
@@ -202,7 +203,7 @@
         {
           "label": "Knoblauch",
           "qty": 2,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Paprikapulver",
@@ -210,7 +211,7 @@
           "unit": "TL"
         },
         {
-          "label": "Aubergine",
+          "label": "Aubergine|Auberginen",
           "qty": 1,
           "unit": "Stück"
         },
@@ -259,7 +260,7 @@
           "unit": "g"
         }
       ],
-      "text": "Das Blech kurz herausnehmen, die kleinen Hähnchenstücke und Spargelspitzen flach und gut verteilt auf das heiße Gemüse legen und 8 Minuten backen. Beim Signalton den geriebenen Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern vollständig durchgegart ist und der Parmesan goldgelb bräunt."
+      "text": "Das Blech kurz herausnehmen, die kleinen Hähnchenstücke und Spargelspitzen flach und gut verteilt auf das heiße Gemüse legen und 8 Minuten backen. Dann den geriebenen Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern durch ist und der Parmesan goldgelb bräunt."
     },
     {
       "num": 3,

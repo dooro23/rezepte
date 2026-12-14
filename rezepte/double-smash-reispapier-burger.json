@@ -1,7 +1,7 @@
 {
   "title": "Double-Smash Reispapier-Burger",
   "titleDisplay": "Double-Smash <em>Reispapier-Burger</em>",
-  "summary": "Knusprig gebackene Reispapier-Päckchen mit je zwei dünn angekrusteten Rindfleisch-Patties, geschmolzenem Cheddar, Schmorzwiebeln und frischer Joghurt-Burgersauce im Romana-Blatt.",
+  "summary": "Statt Bun umschließt hier knusprig gebackenes Reispapier gleich zwei dünn angekrustete Rindfleisch-Patties, geschmolzenen Cheddar, Schmorzwiebeln und Joghurt-Burgersauce – griffig verpackt im kühlen Romana-Blatt.",
   "categories": [
     "Airfryer",
     "Pfanne",
@@ -59,8 +59,8 @@
     "fiber": 3
   },
   "clubNotes": [
-    "Wer die Burgersauce etwas reichhaltiger mag, rührt zusätzlich 1 EL Mayonnaise unter – mit ½ fein gepressten Knoblauchzehe und einem Spritzer Zitrone entsteht direkt eine schnelle Aioli-Note.",
-    "Werden die Päckchen am Ende in der Pfanne gebraten, die Pfanne nach den Patties kurz mit Küchenpapier auswischen – so bräunt das Reispapier sauber und gleichmäßig knusprig."
+    "Für eine reichhaltigere Burgersauce einfach 1 EL Mayonnaise unterrühren – mit ½ gepressten Knoblauchzehe und einem Spritzer Zitrone bekommt sie eine schnelle Aioli-Note.",
+    "Wird am Ende in der Pfanne gebraten, diese nach den Patties kurz mit Küchenpapier auswischen – so bräunt das Reispapier sauber und gleichmäßig kross."
   ],
   "ingredients": [
     {
@@ -120,7 +120,7 @@
       "qty": 8,
       "unit": "Stück",
       "bringNote": "inkl. etwas Gurkensud",
-      "prep": "5 fein gewürfelt (Sauce), 3 in Scheiben (Belag), plus {2:TL} Sud"
+      "prep": "etwa zwei Drittel fein gewürfelt (Sauce), Rest in Scheiben (Belag), plus {2:TL} Sud"
     },
     {
       "id": "joghurt",
@@ -232,7 +232,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Hackfleischkugeln sehr dünn flach drücken (etwas breiter als die Cheddar-Scheiben) und erst unmittelbar vor dem Braten auf der Oberseite salzen und pfeffern. In einer stark erhitzten, trockenen Pfanne mit der gewürzten Seite nach unten 90 Sekunden scharf ankrusten, Oberseite würzen, wenden und weitere 60 bis 90 Sekunden braten. Auf doppeltem Küchenpapier gründlich abtupfen, damit kein Bratfett das Reispapier aufweicht."
+      "text": "Die Hackfleischkugeln sehr dünn flach drücken (etwas breiter als die Cheddar-Scheiben) und erst direkt vor dem Braten auf der Oberseite salzen und pfeffern. In einer stark erhitzten, trockenen Pfanne mit der gewürzten Seite nach unten 90 Sekunden scharf ankrusten, Oberseite würzen, wenden und weitere 60 bis 90 Sekunden braten. Auf doppeltem Küchenpapier gut abtupfen, damit kein Bratfett das Reispapier aufweicht."
     },
     {
       "num": 3,
@@ -274,7 +274,7 @@
           "unit": "Blatt|Blätter"
         }
       ],
-      "text": "Die Päckchen aus der Schüssel stürzen, mit der Naht nach unten auf Backpapier in den Airfryer setzen, dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Bei 190 °C für 8 bis 10 Minuten backen (nach 5 Minuten beim Signalton vorsichtig wenden), bis die Hülle rundum goldbraun und kross ist. Zum Essen griffig in knackige Romana-Blätter einschlagen und übrige Sauce dazu reichen.",
+      "text": "Die Päckchen aus der Schüssel stürzen, mit der Naht nach unten auf Backpapier in den Airfryer setzen, dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Bei 190 °C für 8 bis 10 Minuten backen und nach 5 Minuten einmal wenden, bis die Hülle rundum goldbraun und kross ist. Zum Essen griffig in knackige Romana-Blätter einschlagen und übrige Sauce dazu reichen.",
       "byMode": {
         "pan": {
           "title": "Knusprig braten",
@@ -297,7 +297,7 @@
               "unit": "Blatt|Blätter"
             }
           ],
-          "text": "Die Pfanne kurz auswischen, mit {1:TL} Bratöl auf mittlere Hitze erwärmen und die Burger-Päckchen mit der Naht nach unten hineinsetzen. Die Oberseite dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Von der ersten Seite 3 Minuten goldbraun braten, dann beim Signalton vorsichtig wenden und weitere 2 bis 3 Minuten kross ausbacken, bis der Cheddar innen vollständig geschmolzen ist. In knackige Romana-Blätter einschlagen und mit der restlichen Sauce servieren."
+          "text": "Die Pfanne kurz auswischen, mit {1:TL} Bratöl auf mittlere Hitze erwärmen und die Burger-Päckchen mit der Naht nach unten hineinsetzen. Die Oberseite dünn mit restlichem Ei bestreichen und mit Sesam bestreuen. Von der ersten Seite 3 Minuten goldbraun braten, dann wenden und weitere 2 bis 3 Minuten kross ausbacken, bis der Cheddar innen geschmolzen ist. In knackige Romana-Blätter einschlagen und mit der restlichen Sauce servieren."
         }
       }
     }

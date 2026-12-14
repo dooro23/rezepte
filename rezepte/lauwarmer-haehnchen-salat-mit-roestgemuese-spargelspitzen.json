@@ -1,7 +1,7 @@
 {
   "title": "Lauwarmer Hähnchen-Salat mit Röstgemüse & Spargelspitzen",
   "titleDisplay": "Lauwarmer <em>Hähnchen-Salat</em> mit Röstgemüse &amp; Spargelspitzen",
-  "summary": "Scharf angebratene Hähnchenstreifen, grüne Spargelspitzen, Zucchini und Aubergine, kombiniert mit knackig-roher Paprika, feinen Radieschenscheiben, Feta und einem Zitronen-Fischsauce-Dressing.",
+  "summary": "Warm trifft roh: Gebratene Hähnchenstreifen, grüne Spargelspitzen, Zucchini und Aubergine landen lauwarm auf knackiger Paprika und feinen Radieschen – zusammengehalten von Feta und einem frischen Zitronendressing.",
   "categories": [
     "Pfanne",
     "Schnell",
@@ -36,8 +36,8 @@
     "fiber": 8
   },
   "clubNotes": [
-    "Keine Fischsauce im Schrank? Einfach 1:1 durch Sojasauce ersetzen – zusammen mit dem frischen Zitronensaft entsteht ein genauso ausgewogenes Dressing.",
-    "Für die Radieschen braucht es keinen Gemüsehobel – ein scharfes Messer reicht für feine Scheiben völlig aus."
+    "Wer keine Fischsauce im Haus hat, greift im Verhältnis 1:1 zu Sojasauce – zusammen mit dem frischen Zitronensaft wird das Dressing genauso rund.",
+    "Die Radieschen lassen sich problemlos mit einem scharfen Messer in feine Scheiben schneiden – ein Gemüsehobel ist nicht nötig."
   ],
   "ingredients": [
     {
@@ -172,7 +172,7 @@
           "unit": "g"
         }
       ],
-      "text": "{1:EL} Olivenöl in einer großen Pfanne stark erhitzen, Hähnchenstreifen scharf rundherum durchbraten und herausnehmen. Das zweite {1:EL} Olivenöl in die Pfanne geben und Auberginen-, Zucchiniwürfel sowie Spargelspitzen kräftig rösten, bis sie gebräunt und noch leicht bissfest sind. Mit dem Fleisch vereinigen und 2 bis 3 Minuten auf lauwarm abkühlen lassen."
+      "text": "{1:EL} Olivenöl in einer großen Pfanne stark erhitzen, Hähnchenstreifen scharf rundherum durchbraten und herausnehmen. Das zweite {1:EL} Olivenöl in die Pfanne geben und Auberginen-, Zucchiniwürfel sowie Spargelspitzen scharf anrösten, bis sie gebräunt und noch leicht bissfest sind. Mit dem Fleisch vereinigen und 2 bis 3 Minuten auf lauwarm abkühlen lassen."
     },
     {
       "num": 2,
@@ -215,7 +215,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Das restliche Olivenöl ({2:EL}), Zitronensaft, Fischsauce, Salz und Pfeffer kräftig zu einer Emulsion verschlagen. Das lauwarme Pfannengemüse und Hähnchen in einer großen Schüssel mit den knackig-rohen Paprikastreifen und Radieschenscheiben mischen, das Dressing unterheben und mit Feta sowie frischen Kräutern servieren."
+      "text": "Das restliche Olivenöl ({2:EL}), Zitronensaft, Fischsauce, Salz und Pfeffer gut verquirlen. Das lauwarme Pfannengemüse und Hähnchen in einer großen Schüssel mit den knackig-rohen Paprikastreifen und Radieschenscheiben mischen, das Dressing unterheben und mit Feta sowie frischen Kräutern servieren."
     }
   ]
 }

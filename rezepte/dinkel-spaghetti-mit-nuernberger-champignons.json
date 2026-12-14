@@ -1,7 +1,7 @@
 {
   "title": "Dinkel-Spaghetti mit Nürnberger & Champignons",
   "titleDisplay": "<em>Dinkel-Spaghetti</em> mit Nürnberger &amp; Champignons",
-  "summary": "Kross gebratene Nürnberger Rostbratwürstchen mit braunen Champignons, Paprika und Kirschtomaten in einer sämigen Hüttenkäse-Parmesan-Sauce auf Dinkel-Spaghetti.",
+  "summary": "Krosse Nürnberger, braune Champignons, Paprika und Kirschtomaten treffen auf eine schnelle Sauce aus körnigem Frischkäse, Parmesan und Nudelwasser – herzhafte Feierabend-Pasta in unter 30 Minuten.",
   "categories": [
     "Pfanne",
     "Airfryer",
@@ -49,7 +49,7 @@
     "fiber": 9
   },
   "clubNotes": [
-    "Wer die Würstchen direkt in der Pfanne brät, röstet die Champignons anschließend einfach im selben Bratensatz – das spart Abwasch und zusätzliches Öl.",
+    "Braten die Würstchen direkt in der Pfanne, wandern die Champignons anschließend einfach in denselben Bratensatz – das gibt Aroma und spart Öl wie Abwasch.",
     "Mit Geflügel-Rostbratwürstchen statt klassischer Nürnberger sinkt der Fettgehalt um rund 12 g pro Teller, ohne dass der herzhafte Charakter verloren geht."
   ],
   "ingredients": [
@@ -158,7 +158,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die geschnittenen Nürnberger ohne zusätzliches Öl mit {0.5:TL} Paprikapulver mischen (sie bringen genug eigenes Fett mit) und im Airfryer bei 180 °C für 8 bis 9 Minuten kross rösten. Parallel die Dinkel-Spaghetti in reichlich Salzwasser knapp bissfest garen und vor dem Abgießen eine kleine Tasse (ca. {150:ml}) stärkehaltiges Nudelwasser auffangen.",
+      "text": "Die geschnittenen Nürnberger ohne zusätzliches Öl mit {0.5:TL} Paprikapulver mischen (sie bringen genug eigenes Fett mit) und im Airfryer bei 180 °C für 8 bis 9 Minuten kross rösten. Parallel die Dinkel-Spaghetti in reichlich Salzwasser knapp bissfest garen und vor dem Abgießen eine kleine Tasse (ca. {150:ml}) Nudelwasser auffangen.",
       "byMode": {
         "pan": {
           "title": "Würstchen & Pasta",
@@ -175,7 +175,7 @@
               "unit": "g"
             }
           ],
-          "text": "Die Dinkel-Spaghetti in reichlich Salzwasser aufsetzen und knapp bissfest garen (vor dem Abgießen ca. {150:ml} Nudelwasser auffangen). Parallel die Nürnberger-Stücke trocken ohne Öl in einer großen Pfanne bei mittlerer bis hoher Hitze 5 bis 6 Minuten kräftig braun braten, mit {0.5:TL} Paprikapulver schwenken und auf einen Teller herausnehmen – den Bratensatz in der Pfanne lassen."
+          "text": "Die Dinkel-Spaghetti in reichlich Salzwasser aufsetzen und knapp bissfest garen (vor dem Abgießen ca. {150:ml} Nudelwasser auffangen). Parallel die Nürnberger-Stücke trocken ohne Öl in einer großen Pfanne bei mittlerer bis hoher Hitze 5 bis 6 Minuten braun braten, mit {0.5:TL} Paprikapulver schwenken und auf einen Teller herausnehmen – den Bratensatz in der Pfanne lassen."
         }
       }
     },
@@ -205,7 +205,7 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Champignonscheiben in einer großen Pfanne im Olivenöl bei hoher Hitze 3 bis 4 Minuten kräftig braun anbraten. Paprikastreifen, halbierte Kirschtomaten und Thymian zugeben und weitere 3 bis 4 Minuten braten, bis die Tomaten weich werden und Saft ziehen.",
+      "text": "Die Champignonscheiben in einer großen Pfanne im Olivenöl bei hoher Hitze 3 bis 4 Minuten scharf anbraten. Paprikastreifen, halbierte Kirschtomaten und Thymian zugeben und weitere 3 bis 4 Minuten braten, bis die Tomaten weich werden und Saft ziehen.",
       "byMode": {
         "pan": {
           "title": "Pilze & Gemüse",
@@ -227,7 +227,7 @@
               "unit": "g"
             }
           ],
-          "text": "Die Champignonscheiben direkt im Bratensatz der Würstchen (bei Bedarf {1:TL} Olivenöl ergänzen) bei hoher Hitze 3 bis 4 Minuten kräftig braun anbraten. Paprikastreifen, halbierte Kirschtomaten und Thymian zugeben und weitere 3 bis 4 Minuten braten, bis die Tomaten weich werden und Saft ziehen."
+          "text": "Die Champignonscheiben direkt im Bratensatz der Würstchen (bei Bedarf {1:TL} Olivenöl ergänzen) bei hoher Hitze 3 bis 4 Minuten scharf anbraten. Paprikastreifen, halbierte Kirschtomaten und Thymian zugeben und weitere 3 bis 4 Minuten braten, bis die Tomaten weich werden und Saft ziehen."
         }
       }
     },
@@ -247,7 +247,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Pfanne vom Herd ziehen. Körnigen Frischkäse und einen kräftigen Schuss heißes Nudelwasser einrühren, bis sich eine sämige Sauce bildet (nicht mehr kochen lassen). Abgetropfte Spaghetti, geriebenen Parmesan und die krossen Nürnberger unterheben, mit Salz und schwarzem Pfeffer abschmecken und mit frischem Basilikum servieren."
+      "text": "Die Pfanne vom Herd ziehen. Körnigen Frischkäse und einen guten Schuss heißes Nudelwasser einrühren, bis sich eine cremige Sauce bildet (nicht mehr kochen lassen). Abgetropfte Spaghetti, geriebenen Parmesan und die krossen Nürnberger unterheben, mit Salz und schwarzem Pfeffer abschmecken und mit frischem Basilikum servieren."
     }
   ]
 }

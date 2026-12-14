@@ -1,7 +1,7 @@
 {
   "title": "Pfifferling-Tagliatelle aus dem Ofen mit Trüffelpesto",
   "titleDisplay": "<em>Pfifferling-Tagliatelle</em> aus dem Ofen mit Trüffelpesto",
-  "summary": "Im Ofen geröstete frische Pfifferlinge mit Schalotten und direkt in der Auflaufform gegarten Tagliatelle, abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffel-Steinpilz-Pesto samt Pflücksalat.",
+  "summary": "Pfifferlinge und Schalotten rösten zuerst in der Form vor, dann garen die rohen Tagliatelle direkt darin in heißer Brühe – abseits der Hitze gebunden mit saurer Sahne, Parmesan und Trüffelpesto, dazu ein schneller Pflücksalat.",
   "categories": [
     "Ofen",
     "One-Pot",
@@ -35,8 +35,8 @@
   },
   "clubNotes": [
     "Mit tiefgekühlten Pfifferlingen direkt gefroren starten und Schritt 1 auf ca. 15 Minuten verlängern, bis das Schmelzwasser verdampft ist. Außerhalb der Saison funktionieren geviertelte braune Champignons oder Kräuterseitlinge (ca. 10 bis 12 Minuten in Schritt 1) genauso gut.",
-    "Kein Trüffel-Steinpilz-Pesto zur Hand? Zwei Teelöffel grünes Pesto – oder eine kleine Handvoll eingeweichter, fein gehackter Trocken-Steinpilze – bringen eine ähnliche Würze.",
-    "Keine sehr tiefe 3,5-Liter-Auflaufform im Haus? Die Tagliatelle einfach 4 Minuten im Topf vorkochen und anschließend mit den gerösteten Pilzen und nur etwa einem Drittel der Brühe in einer normalen Form fertig ziehen lassen."
+    "Statt Trüffel-Steinpilz-Pesto bringen 2 TL grünes Pesto – oder eine kleine Handvoll eingeweichter, fein gehackter Trocken-Steinpilze – eine ähnlich herzhafte Note.",
+    "Falls die eigene Auflaufform flacher als 3,5 Liter ist, die Tagliatelle einfach 4 Minuten im Topf vorkochen und danach mit den gerösteten Pilzen und nur etwa einem Drittel der Brühe im Ofen fertig ziehen lassen."
   ],
   "ingredients": [
     {
@@ -69,7 +69,7 @@
       "id": "knoblauch",
       "n": "Knoblauch",
       "qty": 2,
-      "unit": "Zehen",
+      "unit": "Zehe|Zehen",
       "bringNote": "",
       "prep": "fein gehackt"
     },
@@ -176,7 +176,7 @@
         {
           "label": "Knoblauch",
           "qty": 2,
-          "unit": "Zehen"
+          "unit": "Zehe|Zehen"
         },
         {
           "label": "Olivenöl",
@@ -209,7 +209,7 @@
       "title": "Offen fertig garen",
       "timerSec": 420,
       "chips": [],
-      "text": "Die Abdeckung abnehmen und die angeweichten Tagliatelle mit zwei Gabeln gründlich auseinanderziehen und mit den Pilzen vermengen. Offen weitere 6 bis 8 Minuten backen, bis die Bandnudeln bissfest sind und am Formboden noch ein wenig sämiger Sud steht (falls die Pasta zu trocken wirkt, schluckweise heißes Wasser nachgießen)."
+      "text": "Die Abdeckung abnehmen und die angeweichten Tagliatelle mit zwei Gabeln locker auseinanderziehen und mit den Pilzen vermengen. Offen weitere 6 bis 8 Minuten backen, bis die Bandnudeln bissfest sind und am Formboden noch ein wenig sämiger Sud steht (falls die Pasta zu trocken wirkt, schluckweise heißes Wasser nachgießen)."
     },
     {
       "num": 4,
@@ -257,7 +257,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen und 2 Minuten leicht abkühlen lassen, damit die saure Sahne nicht ausflockt. Dann zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
+      "text": "Die Form aus dem Ofen nehmen und 2 Minuten leicht abkühlen lassen, damit die saure Sahne nicht gerinnt. Dann zimmertemperierte saure Sahne, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {2:EL} Olivenöl, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
     }
   ]
 }

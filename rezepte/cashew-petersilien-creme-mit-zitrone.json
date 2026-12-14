@@ -1,7 +1,7 @@
 {
   "title": "Cashew-Petersilien-Creme mit Zitrone",
   "titleDisplay": "Cashew-<em>Petersilien-Creme</em> mit Zitrone",
-  "summary": "Samtige Creme aus gerösteten, eingeweichten Cashews, einem ganzen Bund glatter Petersilie, Parmesan, mildem Knoblauch und frischem Zitronensaft – pur aufs Sauerteigbrot oder mit Nudelwasser als Pasta-Pesto.",
+  "summary": "Geröstete, kurz eingeweichte Cashews verbinden sich mit einem ganzen Bund glatter Petersilie, Parmesan und Zitrone zu einer leuchtend grünen Creme – kräftig genug fürs Sauerteigbrot und mit etwas Nudelwasser im Handumdrehen ein Pasta-Pesto.",
   "categories": [
     "Schnell",
     "Vegetarisch",
@@ -39,9 +39,9 @@
   },
   "macroNote": "Angaben gelten pro Portion Creme (ca. 60 g). Mit 2 Scheiben Sauerteigbrot (ca. 100 g): ca. 465 kcal · 17 g Eiweiß · 53 g KH · 19 g Fett. Als Pasta-Pesto mit 100 g Spaghetti (roh gewogen): ca. 580 kcal · 21 g Eiweiß · 78 g KH · 20 g Fett.",
   "clubNotes": [
-    "Als Pasta-Pesto einfach 2 bis 3 EL heißes, stärkehaltiges Nudelwasser abseits der Hitze unter die Creme rühren – so legt sie sich samtig um Spaghetti oder Penne, ohne dass zusätzliches Öl nötig ist.",
-    "Für eine frischere, etwas leichtere Variante als Brotaufstrich {2:EL} vom kalten Wasser durch griechischen Joghurt oder Frischkäse ersetzen.",
-    "Funktioniert im kleinen Zerkleinerer genauso gut wie im hohen Mixbecher mit dem Pürierstab – im Kühlschrank zieht die Creme noch leicht an und hält sich luftdicht 3 bis 4 Tage."
+    "Als Pasta-Pesto 2 bis 3 EL heißes Nudelwasser abseits der Hitze unter die Creme rühren – so legt sie sich samtig um Spaghetti oder Penne, ohne dass zusätzliches Öl nötig ist.",
+    "Als etwas leichterer Brotaufstrich lassen sich {2:EL} vom kalten Wasser durch griechischen Joghurt oder Frischkäse ersetzen.",
+    "Klappt im kleinen Zerkleinerer genauso gut wie im hohen Mixbecher mit dem Pürierstab. Im Kühlschrank zieht die Creme noch etwas an und hält sich luftdicht 3 bis 4 Tage."
   ],
   "ingredients": [
     {
@@ -139,7 +139,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Die gerösteten Cashews in eine Schüssel geben, knapp mit kochendem Wasser bedecken und insgesamt 15 Minuten weich ziehen lassen. Nach 10 Minuten die geschälte Knoblauchzehe mit ins heiße Wasser legen, damit sie ihre rohe Schärfe verliert. Danach beides in einem Sieb gründlich abgießen und kurz abdampfen lassen."
+      "text": "Die gerösteten Cashews in eine Schüssel geben, knapp mit kochendem Wasser bedecken und insgesamt 15 Minuten weich ziehen lassen. Nach 10 Minuten die geschälte Knoblauchzehe mit ins heiße Wasser legen, damit sie ihre rohe Schärfe verliert. Danach beides in einem Sieb gut abgießen und kurz abdampfen lassen."
     },
     {
       "num": 3,
@@ -188,7 +188,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Die Creme in eine Schüssel umfüllen und das Olivenöl von Hand mit einem Löffel unterheben – nicht mehr mixen, damit das Öl nicht bitter wird. Mit frisch gemahlenem schwarzem Pfeffer und erst ganz zum Schluss vorsichtig mit Salz abschmecken. Pur als Brotaufstrich oder mit 2 bis 3 EL heißem Nudelwasser gelockert direkt zu warmer Pasta servieren."
+      "text": "Die Creme in eine Schüssel umfüllen und das Olivenöl von Hand mit einem Löffel unterheben – nicht mehr mixen, damit das Öl nicht bitter wird. Mit frisch gemahlenem schwarzem Pfeffer und erst ganz zum Schluss mit Salz abschmecken. Pur als Brotaufstrich oder mit 2 bis 3 EL heißem Nudelwasser gelockert direkt zu warmer Pasta servieren."
     }
   ]
 }
