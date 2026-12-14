@@ -176,7 +176,20 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
   -webkit-text-stroke-width: 0.008em;
 }
 [data-theme="dark"] .topbar-recipe-title { -webkit-text-stroke-width: 0.006em; }
+.topbar-recipe-title em {
+  font-style: italic;
+  font-weight: 700;
+  padding-inline: 0.04em;
+  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 74%, var(--ink-secondary));
+  font-synthesis: none;
+  -webkit-text-stroke-width: 0.011em;
+  paint-order: stroke fill;
+  transition: color 0.15s ease;
+}
+[data-theme="dark"] .topbar-recipe-title em { -webkit-text-stroke-width: 0.009em; }
 .topbar-recipe-title:hover { color: var(--ink); }
+.topbar-recipe-title:hover em { color: var(--accent); }
 .site-header.show-recipe-title .topbar-recipe-title {
   opacity: 1;
   transform: translateY(0);
