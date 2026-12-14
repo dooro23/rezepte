@@ -29,7 +29,7 @@ if (fs.existsSync(NOTES_PATH)) {
 }
 
 /* Terrakotta-C-Favicon als echte Datei für Google-Suche & Browser-Tabs */
-const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#B84A24"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="42" fill="#FAF7F2">C</text></svg>\n`;
+const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#B84A24"/><text x="31" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#FAF7F2">C.</text></svg>\n`;
 fs.writeFileSync(path.join(OUT_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
 const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`;
 
