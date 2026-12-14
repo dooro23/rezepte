@@ -1,0 +1,32 @@
+# Alle Cloudflare pages.dev & Preview-Deployments aus Suchmaschinen ausschließen
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:branch.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Private/rechtliche Hilfsseiten zusätzlich per HTTP-Header sperren
+/notizen
+  X-Robots-Tag: noindex, nofollow
+/notizen.html
+  X-Robots-Tag: noindex, nofollow
+/impressum
+  X-Robots-Tag: noindex, follow
+/impressum.html
+  X-Robots-Tag: noindex, follow
+
+# Security-Header & große Google-Bildvorschau global
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Robots-Tag: max-image-preview:large
+
+# Maximales Caching für gecache-bustete lokale Schriften
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Langes Caching für Rezeptfotos
+/rezepte/Bilder/*
+  Cache-Control: public, max-age=2592000
