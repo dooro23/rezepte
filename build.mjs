@@ -239,9 +239,12 @@ if (fs.existsSync(RECIPES_DIR)) {
       datePublished: pubDate,
       recipeYield: `${baseServings} ${unitPlur}`,
       recipeIngredient: (data.ingredients || []).map((i) => {
-        const nm = (i.n || "").includes("|") ? i.n.split("|")[1] : (i.n || "");
-        const u = (i.unit || "").includes("|") ? i.unit.split("|")[1] : (i.unit === "Stück" ? "" : (i.unit || ""));
-        return i.qty != null ? `${i.qty} ${u} ${nm}`.replace(/\s+/g, " ").trim() : nm;
+        const q = i.qty;
+        const isSing = q != null && Number(q) <= 1;
+        const nm = (i.n || "").includes("|") ? i.n.split("|")[isSing ? 0 : 1] : (i.n || "");
+        const u = (i.unit || "").includes("|") ? i.unit.split("|")[isSing ? 0 : 1] : (i.unit === "Stück" ? "" : (i.unit || ""));
+        const pfx = i.prefix || "";
+        return q != null ? `${pfx}${q} ${u} ${nm}`.replace(/\s+/g, " ").trim() : nm;
       }),
       recipeInstructions: (data.steps || []).map((s) => ({
         "@type": "HowToStep",
