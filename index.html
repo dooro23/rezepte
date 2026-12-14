@@ -102,8 +102,11 @@
       </div>
 
       <div class="legal-bar">
-        <span>Comfort Kitchen Club</span>
-        <a href="./impressum.html">Impressum &amp; Datenschutz</a>
+        <span class="legal-brand" id="secretTrigger">Comfort Kitchen Club</span>
+        <span class="legal-links">
+          <a href="./notizen.html" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
+          <a href="./impressum.html">Impressum &amp; Datenschutz</a>
+        </span>
       </div>
     </footer>
   </div>
@@ -112,7 +115,30 @@
     const SAVED_KEY = "ckc-saved";
     const HOME_STATE_KEY = "ckc-home-filter";
     const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
-    const isChef = localStorage.getItem("ckc-chef") === "1";
+    let isChef = localStorage.getItem("ckc-chef") === "1";
+
+    function syncChefUI() {
+      const wl = document.getElementById("werkstattLink");
+      if (wl) wl.style.display = isChef ? "inline" : "none";
+      if (allRecipes.length) updateSavedBar();
+    }
+
+    let secretTaps = 0, secretTimer = null;
+    const secretEl = document.getElementById("secretTrigger");
+    secretEl.addEventListener("click", () => {
+      secretTaps++;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => (secretTaps = 0), 800);
+      if (secretTaps >= 3) {
+        secretTaps = 0;
+        isChef = !isChef;
+        if (isChef) localStorage.setItem("ckc-chef", "1");
+        else localStorage.removeItem("ckc-chef");
+        syncChefUI();
+        secretEl.textContent = isChef ? "✓ Chef-Modus · Werkstatt freigeschaltet" : "Gäste-Ansicht aktiv";
+        setTimeout(() => (secretEl.textContent = "Comfort Kitchen Club"), 2000);
+      }
+    });
 
     document.getElementById("homeTopLink").addEventListener("click", (e) => {
       e.preventDefault();
@@ -199,7 +225,7 @@
       } catch (_) {}
     }
 
-    /* Desktop-Tastaturkürzel: "/" fokussiert Suche, "Escape" leert sie */
+    /* Desktop-Tastaturkürzel: "/" Suche, "Escape" leert, "Shift+W" Werkstatt */
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && !e.ctrlKey && !e.metaKey) {
@@ -208,6 +234,9 @@
       } else if (e.key === "Escape" && document.activeElement === searchInput) {
         if (searchInput.value) { searchInput.value = ""; renderView(); }
         else searchInput.blur();
+      } else if (e.shiftKey && e.key === "W" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        window.location.href = "./notizen.html";
       }
     });
 
@@ -248,9 +277,10 @@
       picked.forEach((r) => {
         (r.ingItems || []).forEach((it) => {
           const name = it.bn || (it.n || "").replace("|", "/");
-          const rawU = (it.u || "").includes("|") ? it.u.split("|")[1] : (it.u === "Stück" ? "" : (it.u || ""));
-          const key = `${name.toLowerCase()}__${rawU.toLowerCase()}`;
-          if (!map.has(key)) map.set(key, { name, unit: rawU, qty: 0, hasQty: false });
+          const unitSpec = it.u === "Stück" ? "" : (it.u || "");
+          const unitKey = unitSpec.includes("|") ? unitSpec.split("|")[1] : unitSpec;
+          const key = `${name.toLowerCase()}__${unitKey.toLowerCase()}`;
+          if (!map.has(key)) map.set(key, { name, unitSpec, qty: 0, hasQty: false });
           const entry = map.get(key);
           if (it.q != null) { entry.qty += Number(it.q); entry.hasQty = true; }
         });
@@ -259,10 +289,11 @@
         recipes: picked,
         items: [...map.values()].sort((a, b) => a.name.localeCompare(b.name, "de")).map((e) => {
           if (!e.hasQty) return { n: e.name, s: "", line: e.name };
-          const qVal = (e.unit === "g" || e.unit === "ml")
+          const unit = e.unitSpec.includes("|") ? e.unitSpec.split("|")[e.qty <= 1 ? 0 : 1] : e.unitSpec;
+          const qVal = (unit === "g" || unit === "ml")
             ? (e.qty >= 50 ? Math.round(e.qty / 5) * 5 : Math.round(e.qty))
             : String(Math.round(e.qty * 10) / 10).replace(".", ",");
-          const s = `${qVal}${e.unit ? " " + e.unit : ""}`;
+          const s = `${qVal}${unit ? " " + unit : ""}`;
           return { n: e.name, s, line: `${s} ${e.name}` };
         })
       };
@@ -415,14 +446,19 @@
             if (pick) window.location.href = pick.url;
           });
         }
-        buildFilterTabs(); renderView();
+        buildFilterTabs(); renderView(); syncChefUI();
       } catch (_) {}
     }
 
+    syncChefUI();
     searchInput.addEventListener("input", renderView);
     document.getElementById("clearSearch").addEventListener("click", () => { searchInput.value = ""; renderView(); });
     sortSelect.addEventListener("change", renderView);
-    window.addEventListener("pageshow", () => { if (allRecipes.length) { buildFilterTabs(); renderView(); } });
+    window.addEventListener("pageshow", () => {
+      isChef = localStorage.getItem("ckc-chef") === "1";
+      syncChefUI();
+      if (allRecipes.length) { buildFilterTabs(); renderView(); }
+    });
     loadRecipes();
   </script>
 </body>
