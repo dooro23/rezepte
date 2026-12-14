@@ -7,18 +7,18 @@
   <title>{{PAGE_TITLE}}</title>
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
-      if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
-      const manual = localStorage.getItem("ckc-theme-manual");
-      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
+      if (p.get("chef") === "0") localStorage.removeItem("ckc-chef");
+      const m = localStorage.getItem("ckc-theme-manual");
+      const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (m ? m === "dark" : d) ? "dark" : "light");
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="../index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
         <span class="back-pill" aria-hidden="true">←</span>
@@ -30,15 +30,19 @@
           <span id="topLiveTimerText">00:00</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="wakeLockBtn" style="display:none;" title="Display beim Kochen eingeschaltet lassen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <span class="btn-text" id="wakeLabel">Display wach</span>
         </button>
-        <button type="button" class="nav-btn compact-m" id="shareRecipeBtn" title="Rezept-Link teilen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        <button type="button" class="nav-btn compact-m" id="favRecipeBtn" title="Rezept merken">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <span class="btn-text" id="favRecipeLabel">Merken</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="shareRecipeBtn" title="Rezept-Link (inkl. Portionen) teilen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span class="btn-text" id="shareRecipeLabel">Teilen</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="printBtn" title="Auf DIN A4 drucken">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           <span class="btn-text">Drucken</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln" title="Hell / Dunkel wechseln">
@@ -55,15 +59,29 @@
       <div class="specs-bar" id="specsBar">{{SPECS_HTML}}</div>
     </header>
 
-    <div class="grid">
-      <aside class="sidebar">
+    <div class="mobile-tabs" id="mobileTabs" data-active="ing">
+      <div class="mobile-tabs-track" role="tablist" aria-label="Rezeptansicht">
+        <span class="mobile-tab-slider" aria-hidden="true"></span>
+        <button type="button" class="mobile-tab active" id="tabBtnIng" role="tab" aria-selected="true" aria-controls="panelIng">
+          <span>Zutaten</span>
+          <span class="mobile-tab-badge" id="tabBadgeIng"></span>
+        </button>
+        <button type="button" class="mobile-tab" id="tabBtnSteps" role="tab" aria-selected="false" aria-controls="panelSteps" tabindex="-1">
+          <span>Zubereitung</span>
+          <span class="mobile-tab-badge" id="tabBadgeSteps"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid" id="recipeGrid" data-mobile-tab="ing">
+      <aside class="sidebar" id="panelIng">
         <div class="panel">
           <div class="section-head">
             <h2 class="section-title">Zutaten</h2>
             <div class="servings" aria-label="Portionsrechner">
-              <button type="button" class="servings-btn" id="btnMinus" aria-label="Portion reduzieren">−</button>
+              <button type="button" class="servings-btn" id="btnMinus" aria-label="Portion reduzieren" title="Portion reduzieren (−)">−</button>
               <span class="servings-val" id="portionLabel"></span>
-              <button type="button" class="servings-btn" id="btnPlus" aria-label="Portion erhöhen">+</button>
+              <button type="button" class="servings-btn" id="btnPlus" aria-label="Portion erhöhen" title="Portion erhöhen (+)">+</button>
             </div>
           </div>
 
@@ -83,7 +101,7 @@
               <span id="guestExportCount"></span>
             </div>
             <button type="button" class="btn-primary" id="btnCopyList">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               <span id="btnCopyLabel">Offene Zutaten kopieren</span>
             </button>
             <div class="feedback" id="copyFeedback"></div>
@@ -98,7 +116,7 @@
               <span id="exportCount"></span>
             </div>
             <button type="button" class="btn-primary" id="btnBringPush">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
               <span id="btnBringLabel">Auf die Bring!-Liste setzen</span>
             </button>
             <div class="sub-actions">
@@ -110,11 +128,12 @@
         </div>
       </aside>
 
-      <main>
+      <main id="panelSteps">
         <div class="steps-header">
           <h2 class="section-title">Zubereitung</h2>
           <div class="steps-tools">
             <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
+            <button type="button" class="nav-btn cook-launch-btn" id="btnCookMode" title="Große Schritt-für-Schritt-Ansicht am Herd">Kochmodus</button>
             <div class="steps-progress" id="stepsProgressWrap">
               <span id="stepsCounter"></span>
               <span>·</span>
@@ -144,6 +163,21 @@
     </footer>
   </div>
 
+  <div class="cook-modal" id="cookModal" role="dialog" aria-modal="true" aria-label="Kochmodus">
+    <div class="cook-top">
+      <span class="cook-progress-lbl" id="cookProgressLbl"></span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="nav-btn cook-launch-btn" id="cookDoneBtn">Erledigt ✓</button>
+        <button type="button" class="nav-btn cook-launch-btn" id="cookCloseBtn">Schließen ×</button>
+      </div>
+    </div>
+    <div class="cook-body" id="cookBody"></div>
+    <div class="cook-nav">
+      <button type="button" class="nav-btn cook-nav-btn" id="cookPrevBtn">← Zurück</button>
+      <button type="button" class="btn-primary cook-nav-btn" id="cookNextBtn">Weiter →</button>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoansicht">
     <button type="button" class="lightbox-close" id="lbClose" aria-label="Schließen">×</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Vorheriges Foto" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
@@ -156,7 +190,10 @@
   <script>
     const DATA = JSON.parse(document.getElementById("recipe-data").textContent);
     const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
-    const CANONICAL_URL = window.location.href.startsWith("http") ? window.location.href.split("?")[0].split("#")[0] : "https://comfortkitchenclub.de/";
+    const BASE_URL = window.location.href.startsWith("http") ? window.location.href.split("?")[0].split("#")[0] : "https://comfortkitchenclub.de/";
+    const SLUG = DATA._slug || decodeURIComponent(window.location.pathname.split("/").pop() || "").replace(/\.html$/i, "") || "recipe";
+    const SESSION_KEY = `ckc-state-${SLUG}`;
+    const SAVED_KEY = "ckc-saved";
 
     const BASE_PORTIONS = Number(DATA.servings || 4);
     let portions = BASE_PORTIONS;
@@ -164,13 +201,40 @@
     const U_PLUR = DATA.unitPlural || "Portionen";
     const U_SHORT = DATA.unitShort || "Port.";
 
-    let activeMode = Array.isArray(DATA.modes) && DATA.modes.length ? DATA.modes[0].id : null;
+    const VALID_MODES = Array.isArray(DATA.modes) ? DATA.modes.map((m) => m.id) : [];
+    let activeMode = VALID_MODES[0] || null;
     let cloudPush = false, bringInitialized = false;
     let isChef = localStorage.getItem("ckc-chef") === "1";
 
     const checked = new Set();
     const doneSteps = new Set();
     const timers = {};
+
+    /* Sitzungs-Status & URL-Parameter (?p=...&mode=...) wiederherstellen */
+    (function restoreState() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+        if (saved) {
+          if (saved.p >= 1 && saved.p <= 12) portions = Number(saved.p);
+          if (saved.m && VALID_MODES.includes(saved.m)) activeMode = saved.m;
+          (saved.c || []).forEach((id) => checked.add(id));
+          (saved.d || []).forEach((n) => doneSteps.add(Number(n)));
+        }
+      } catch (_) {}
+      const params = new URLSearchParams(window.location.search);
+      const urlP = Number(params.get("p"));
+      const urlM = params.get("mode");
+      if (urlP >= 1 && urlP <= 12) portions = Math.round(urlP);
+      if (urlM && VALID_MODES.includes(urlM)) activeMode = urlM;
+    })();
+
+    function saveSessionState() {
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+          p: portions, m: activeMode, c: [...checked], d: [...doneSteps]
+        }));
+      } catch (_) {}
+    }
 
     const GALLERY = Array.isArray(DATA._gallery) ? DATA._gallery : [];
     const STEP_IMAGES = DATA._stepImages && typeof DATA._stepImages === "object" ? DATA._stepImages : {};
@@ -184,6 +248,111 @@
       const ov = obj.byMode[activeMode];
       return typeof ov === "object" && !Array.isArray(ov) ? { ...obj, ...ov } : { ...obj, value: ov };
     }
+
+    /* Merkliste (Local Storage) */
+    function getSavedSlugs() {
+      try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch (_) { return []; }
+    }
+    function syncFavUI() {
+      const isFav = getSavedSlugs().includes(SLUG);
+      const btn = document.getElementById("favRecipeBtn");
+      btn.classList.toggle("is-fav", isFav);
+      document.getElementById("favRecipeLabel").textContent = isFav ? "Gemerkt" : "Merken";
+    }
+    syncFavUI();
+    document.getElementById("favRecipeBtn").addEventListener("click", () => {
+      const list = getSavedSlugs();
+      const idx = list.indexOf(SLUG);
+      if (idx >= 0) list.splice(idx, 1); else list.push(SLUG);
+      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+      syncFavUI();
+    });
+
+    /* Mobile Tabs & Swipe („Zutaten“ <-> „Zubereitung“) */
+    const mqMobile = window.matchMedia("(max-width: 860px)");
+    const mobileTabsEl = document.getElementById("mobileTabs");
+    const gridEl = document.getElementById("recipeGrid");
+    const tabBtnIng = document.getElementById("tabBtnIng");
+    const tabBtnSteps = document.getElementById("tabBtnSteps");
+    let mobileTab = "ing";
+    const tabScroll = { ing: 0, steps: 0 };
+
+    function setMobileTab(next, animate = true) {
+      if (next !== "ing" && next !== "steps") return;
+      if (next === mobileTab) return;
+
+      const isMob = mqMobile.matches;
+      let anchorY = 0, wasPastHero = false;
+      if (isMob) {
+        tabScroll[mobileTab] = window.scrollY;
+        const headerH = document.getElementById("siteHeader").offsetHeight || 54;
+        const tabsStyle = getComputedStyle(mobileTabsEl);
+        const tabsTotalH = mobileTabsEl.offsetHeight + parseFloat(tabsStyle.marginBottom || "0");
+        const gridDocTop = gridEl.getBoundingClientRect().top + window.scrollY;
+        anchorY = Math.max(0, Math.round(gridDocTop - headerH - tabsTotalH));
+        wasPastHero = window.scrollY > anchorY + 4;
+      }
+
+      mobileTab = next;
+      mobileTabsEl.dataset.active = next;
+      gridEl.dataset.mobileTab = next;
+      const isIng = next === "ing";
+      tabBtnIng.classList.toggle("active", isIng);
+      tabBtnSteps.classList.toggle("active", !isIng);
+      tabBtnIng.setAttribute("aria-selected", String(isIng));
+      tabBtnSteps.setAttribute("aria-selected", String(!isIng));
+      tabBtnIng.tabIndex = isIng ? 0 : -1;
+      tabBtnSteps.tabIndex = isIng ? -1 : 0;
+
+      if (isMob) {
+        gridEl.classList.remove("anim-left", "anim-right");
+        if (animate) {
+          void gridEl.offsetWidth;
+          gridEl.classList.add(next === "steps" ? "anim-right" : "anim-left");
+        }
+        if (wasPastHero) {
+          window.scrollTo({ top: Math.max(anchorY, tabScroll[next] || anchorY), behavior: "instant" });
+        }
+      }
+    }
+
+    tabBtnIng.addEventListener("click", () => setMobileTab("ing"));
+    tabBtnSteps.addEventListener("click", () => setMobileTab("steps"));
+    mobileTabsEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const next = mobileTab === "ing" ? "steps" : "ing";
+        setMobileTab(next);
+        (next === "ing" ? tabBtnIng : tabBtnSteps).focus();
+      }
+    });
+
+    (function initGridSwipe() {
+      let sx = 0, sy = 0, st = 0, valid = false, lastSwipeAt = 0;
+      gridEl.addEventListener("touchstart", (e) => {
+        valid = false;
+        if (!mqMobile.matches || e.touches.length !== 1) return;
+        const x = e.touches[0].clientX;
+        if (x < 24 || x > window.innerWidth - 24) return;
+        sx = x; sy = e.touches[0].clientY; st = Date.now(); valid = true;
+      }, { passive: true });
+
+      gridEl.addEventListener("touchend", (e) => {
+        if (!valid || !e.changedTouches.length) return;
+        valid = false;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Date.now() - st > 650) return;
+        if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+          if (dx < 0 && mobileTab === "ing") { lastSwipeAt = Date.now(); setMobileTab("steps"); }
+          else if (dx > 0 && mobileTab === "steps") { lastSwipeAt = Date.now(); setMobileTab("ing"); }
+        }
+      }, { passive: true });
+
+      gridEl.addEventListener("click", (e) => {
+        if (Date.now() - lastSwipeAt < 350) { e.stopPropagation(); e.preventDefault(); }
+      }, true);
+    })();
 
     /* Galerie & Vollbild-Lightbox */
     const lbEl = document.getElementById("lightbox");
@@ -226,7 +395,7 @@
 
     function closeLightbox() {
       lbEl.classList.remove("open");
-      document.body.style.overflow = "";
+      if (!cookModalEl.classList.contains("open")) document.body.style.overflow = "";
     }
 
     function stepLightbox(delta) {
@@ -240,26 +409,17 @@
     lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
     lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
 
-    document.addEventListener("keydown", (e) => {
-      if (!lbEl.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") stepLightbox(-1);
-      else if (e.key === "ArrowRight") stepLightbox(1);
-    });
-
     function attachSwipe(el, onPrev, onNext, onTap) {
       let sx = 0, sy = 0, swiped = false;
       el.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
-        swiped = false;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false;
       }, { passive: true });
       el.addEventListener("touchend", (e) => {
         if (!e.changedTouches.length) return;
         const dx = e.changedTouches[0].clientX - sx;
         const dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
           swiped = true;
           if (dx < 0) onNext(); else onPrev();
         }
@@ -289,6 +449,7 @@
       );
     }
 
+    /* Darstellung (Hell / Dunkel) */
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -296,30 +457,37 @@
       document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
     }
     syncThemeUI();
-
     mqDark.addEventListener("change", (e) => {
       if (!localStorage.getItem("ckc-theme-manual")) {
         document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
         syncThemeUI();
       }
     });
-
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      const sysNow = mqDark.matches ? "dark" : "light";
-      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
       else localStorage.setItem("ckc-theme-manual", next);
       syncThemeUI();
     });
 
+    /* Teilen inkl. eingestellter Portionen & Modus */
+    function buildShareUrl() {
+      const sp = new URLSearchParams();
+      if (portions !== BASE_PORTIONS) sp.set("p", String(portions));
+      if (activeMode && VALID_MODES[0] && activeMode !== VALID_MODES[0]) sp.set("mode", activeMode);
+      const qs = sp.toString();
+      return qs ? `${BASE_URL}?${qs}` : BASE_URL;
+    }
+
     document.getElementById("shareRecipeBtn").addEventListener("click", async () => {
+      const url = buildShareUrl();
       const lbl = document.getElementById("shareRecipeLabel");
       if (navigator.share) {
-        try { await navigator.share({ title: DATA.title, url: CANONICAL_URL }); return; } catch (_) {}
+        try { await navigator.share({ title: DATA.title, url }); return; } catch (_) {}
       }
       try {
-        await navigator.clipboard.writeText(CANONICAL_URL);
+        await navigator.clipboard.writeText(url);
         lbl.textContent = "Kopiert ✓";
         setTimeout(() => (lbl.textContent = "Teilen"), 2000);
       } catch (_) {}
@@ -327,30 +495,40 @@
 
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-    let wakeLock = null;
+    /* Screen Wake Lock mit Auto-Reconnect nach App-Wechsel */
+    let wakeLock = null, wantWakeLock = false;
     const wakeBtn = document.getElementById("wakeLockBtn");
+    function updateWakeUI() {
+      const on = Boolean(wakeLock);
+      wakeBtn.classList.toggle("active", on);
+      document.getElementById("wakeLabel").textContent = on ? "Bleibt an" : "Display wach";
+    }
+    async function acquireWakeLock() {
+      if (!("wakeLock" in navigator) || wakeLock) return;
+      try {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { wakeLock = null; updateWakeUI(); });
+      } catch (_) {}
+      updateWakeUI();
+    }
     if ("wakeLock" in navigator) {
       wakeBtn.style.display = "inline-flex";
       wakeBtn.addEventListener("click", async () => {
-        try {
-          if (wakeLock) { await wakeLock.release(); wakeLock = null; }
-          else {
-            wakeLock = await navigator.wakeLock.request("screen");
-            wakeLock.addEventListener("release", () => { wakeLock = null; updateWakeUI(); });
-          }
-        } catch (_) {}
-        updateWakeUI();
+        if (wakeLock) { wantWakeLock = false; await wakeLock.release(); wakeLock = null; updateWakeUI(); }
+        else { wantWakeLock = true; await acquireWakeLock(); }
       });
-      function updateWakeUI() {
-        wakeBtn.classList.toggle("active", Boolean(wakeLock));
-        document.getElementById("wakeLabel").textContent = wakeLock ? "Bleibt an" : "Display wach";
-      }
     }
 
+    /* Mengen- & Textformatierung */
+    const UNIT_PLURALS = {
+      Zehe: "Zehe|Zehen", Zehen: "Zehe|Zehen",
+      Stange: "Stange|Stangen", Stangen: "Stange|Stangen",
+      Dose: "Dose|Dosen", Dosen: "Dose|Dosen"
+    };
+
     function getScaledValue(qty, minOne = false) {
-      let scaled = (qty * portions) / BASE_PORTIONS;
-      if (minOne) scaled = Math.max(1, Math.round(scaled));
-      return scaled;
+      let s = (qty * portions) / BASE_PORTIONS;
+      return minOne ? Math.max(1, Math.round(s)) : s;
     }
 
     function toCookbookFraction(val) {
@@ -367,15 +545,13 @@
 
     function adaptUnitPlural(unit = "", scaled = 2) {
       if (!unit || unit === "Stück") return "";
-      if (unit.includes("|")) { const [s, p] = unit.split("|"); return scaled <= 1 ? s : p; }
-      if (unit === "Zehe" || unit === "Zehen") return scaled <= 1 ? "Zehe" : "Zehen";
-      if (unit === "Stange" || unit === "Stangen") return scaled <= 1 ? "Stange" : "Stangen";
-      if (unit === "Dose" || unit === "Dosen") return scaled <= 1 ? "Dose" : "Dosen";
-      return unit;
+      const norm = UNIT_PLURALS[unit] || unit;
+      if (norm.includes("|")) { const [s, p] = norm.split("|"); return scaled <= 1 ? s : p; }
+      return norm;
     }
 
     function formatHumanQty(qty, unit, minOne = false, prefix = "") {
-      if (qty === null || qty === undefined) return "";
+      if (qty == null) return "";
       const scaled = getScaledValue(qty, minOne);
       if (unit === "g" || unit === "ml") {
         const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
@@ -386,14 +562,14 @@
     }
 
     function formatBringQty(qty, unit, minOne = false) {
-      if (qty === null || qty === undefined) return "";
+      if (qty == null) return "";
       const scaled = getScaledValue(qty, minOne);
       if (unit === "g" || unit === "ml") {
         const rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.round(scaled);
         return `${rounded} ${unit}`;
       }
       const rounded = Math.round(scaled * 10) / 10;
-      const u = (unit || "").includes("|") ? unit.split("|")[1] : (unit || "");
+      const u = (unit || "").includes("|") ? unit.split("|")[1] : (unit === "Stück" ? "" : (unit || ""));
       return `${String(rounded).replace(".", ",")} ${u}`.trim();
     }
 
@@ -407,32 +583,26 @@
       return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => formatHumanQty(Number(q), u));
     }
 
-    /* Automatische 2-Absatz-Gliederung für lange Schritte (schützt deutsche Abkürzungen) */
     function formatStepParagraphs(rawText = "") {
       const formatted = formatTokens(rawText).trim();
       if (!formatted) return "";
       const explicit = formatted.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-      if (explicit.length > 1) {
-        return explicit.map((p) => `<p class="step-para">${esc(p)}</p>`).join("");
-      }
+      if (explicit.length > 1) return explicit.map((p) => `<p class="step-para">${esc(p)}</p>`).join("");
       const text = explicit[0];
       if (text.length < 260) return `<p class="step-para">${esc(text)}</p>`;
 
       const ABBR = /(?:^|\s)(?:ca|z|B|bzw|Min|Std|Sek|max|mind|evtl|inkl|ggf|Nr|Stk|EL|TL|usw|vgl|Abs|\d+)\.$/i;
       const sentences = [];
-      let start = 0;
+      let start = 0, m;
       const re = /[.!?]\s+(?=[A-ZÄÖÜ0-9„"'(])/g;
-      let m;
       while ((m = re.exec(text)) !== null) {
-        const end = m.index + 1;
-        const candidate = text.slice(start, end);
+        const candidate = text.slice(start, m.index + 1);
         if (ABBR.test(candidate)) continue;
         sentences.push(candidate.trim());
         start = m.index + m[0].length;
       }
       const tail = text.slice(start).trim();
       if (tail) sentences.push(tail);
-
       if (sentences.length < 3) return `<p class="step-para">${esc(text)}</p>`;
 
       const target = text.length / 2;
@@ -445,10 +615,18 @@
         if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
       }
       if (bestIdx === -1) return `<p class="step-para">${esc(text)}</p>`;
+      return `<p class="step-para">${esc(sentences.slice(0, bestIdx + 1).join(" "))}</p><p class="step-para">${esc(sentences.slice(bestIdx + 1).join(" "))}</p>`;
+    }
 
-      const p1 = sentences.slice(0, bestIdx + 1).join(" ");
-      const p2 = sentences.slice(bestIdx + 1).join(" ");
-      return `<p class="step-para">${esc(p1)}</p><p class="step-para">${esc(p2)}</p>`;
+    function buildChipsMarkup(step) {
+      return (step.chips || [])
+        .filter((c) => !c.static && c.qty != null)
+        .map((c) => {
+          const scaled = getScaledValue(c.qty, c.minOne);
+          const qStr = formatHumanQty(c.qty, c.unit, c.minOne, c.prefix || "");
+          return `<span class="chip"><strong>${esc(qStr)}</strong>${esc(pickLabelPlural(c.label, scaled))}</span>`;
+        })
+        .join("");
     }
 
     function renderModes() {
@@ -469,8 +647,12 @@
             if (st.timerSec > 0 && timers[num] && !timers[num].running) {
               timers[num].total = st.timerSec;
               timers[num].left = st.timerSec;
+              timers[num].chimeAtSec = st.chimeAtSec || 0;
+              timers[num].chimeFired = false;
+              timers[num].ringing = false;
             }
           });
+          saveSessionState();
           renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); updateShoppingUI();
         });
         wrap.appendChild(btn);
@@ -498,7 +680,7 @@
         const qHuman = formatHumanQty(item.qty, item.unit, item.minOne, item.prefix || "");
         const note = formatTokens(item.bringNote || "");
         const sParts = [qBring, note].filter(Boolean);
-        const displayName = item.qty !== null && item.n.includes("|") ? pickLabelPlural(item.n, getScaledValue(item.qty, item.minOne)) : item.n.replace("|", "/");
+        const displayName = item.qty != null && item.n.includes("|") ? pickLabelPlural(item.n, getScaledValue(item.qty, item.minOne)) : item.n.replace("|", "/");
         const copyLine = qHuman ? `${qHuman} ${displayName}` : displayName;
         const schemaLine = qBring ? `${qBring} ${targetName}${note ? " (" + note + ")" : ""}` : `${targetName}${note ? " (" + note + ")" : ""}`;
         return { n: targetName, s: sParts.join(", "), schemaLine, copyLine };
@@ -511,7 +693,7 @@
       list.innerHTML = "";
       items.forEach((item) => {
         const isChecked = checked.has(item.id);
-        const scaled = item.qty !== null && item.qty !== undefined ? getScaledValue(item.qty, item.minOne) : 2;
+        const scaled = item.qty != null ? getScaledValue(item.qty, item.minOne) : 2;
         const qStr = formatHumanQty(item.qty, item.unit, item.minOne, item.prefix || "");
         const nameStr = pickLabelPlural(item.n, scaled);
         const prep = formatTokens(item.prep || "");
@@ -525,7 +707,7 @@
           </div>`;
         li.addEventListener("click", () => {
           if (checked.has(item.id)) checked.delete(item.id); else checked.add(item.id);
-          renderIngredients(); updateShoppingUI();
+          saveSessionState(); renderIngredients(); updateShoppingUI();
         });
         list.appendChild(li);
       });
@@ -533,8 +715,10 @@
       document.getElementById("openCounter").textContent = `${openLen} von ${items.length} offen`;
       document.getElementById("btnReset").style.display = checked.size > 0 ? "inline-block" : "none";
       document.getElementById("ingProgress").style.width = `${items.length ? Math.round((checked.size / items.length) * 100) : 0}%`;
+      document.getElementById("tabBadgeIng").textContent = checked.size === 0 ? String(items.length) : (openLen <= 0 ? "✓" : `${openLen} offen`);
     }
 
+    /* Standby-feste Echtzeit-Timer + „+1 Min.“ */
     function formatClock(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }
@@ -543,7 +727,7 @@
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         [0, 0.22, 0.44].forEach((offset) => {
-          const osc = ctx.createOscillator(); const gain = ctx.createGain();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
           osc.type = "sine"; osc.frequency.value = 740;
           gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.16);
@@ -553,10 +737,125 @@
       } catch (_) {}
     }
 
+    function updateTimerDOM(num) {
+      const t = timers[num];
+      if (!t) return;
+      const pct = `${Math.min(100, ((t.total - t.left) / Math.max(1, t.total)) * 100)}%`;
+      const txt = formatClock(Math.max(0, t.left));
+      ["", "cook-"].forEach((pfx) => {
+        const rEl = document.getElementById(`${pfx}t-read-${num}`);
+        const pEl = document.getElementById(`${pfx}t-prog-${num}`);
+        if (rEl) rEl.textContent = txt;
+        if (pEl) pEl.style.width = pct;
+      });
+    }
+
+    function tickTimer(num) {
+      const t = timers[num];
+      if (!t || !t.running) return;
+      t.left = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+      updateTimerDOM(num);
+      if (t.chimeAtSec && !t.chimeFired && t.left <= t.chimeAtSec && t.left > 0) {
+        t.chimeFired = true;
+        playTone();
+      }
+      if (t.left <= 0) {
+        clearInterval(t.id);
+        t.running = false;
+        t.ringing = true;
+        playTone();
+        renderSteps();
+        if (cookModalEl.classList.contains("open")) renderCookStep();
+      }
+      syncTopLiveTimer();
+    }
+
+    function toggleTimer(num) {
+      const t = timers[num];
+      if (!t) return;
+      if (t.running) {
+        t.left = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+        clearInterval(t.id);
+        t.running = false;
+      } else {
+        if (t.left <= 0) { t.left = t.total; t.chimeFired = false; }
+        t.ringing = false;
+        t.running = true;
+        t.endAt = Date.now() + t.left * 1000;
+        clearInterval(t.id);
+        t.id = setInterval(() => tickTimer(num), 500);
+      }
+      syncTopLiveTimer();
+      renderSteps();
+      if (cookModalEl.classList.contains("open")) renderCookStep();
+    }
+
+    function addMinuteTimer(num) {
+      const t = timers[num];
+      if (!t) return;
+      const curLeft = t.running ? Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000)) : Math.max(0, t.left);
+      t.left = curLeft + 60;
+      t.total = Math.max(t.total, t.left);
+      t.ringing = false;
+      t.running = true;
+      t.endAt = Date.now() + t.left * 1000;
+      clearInterval(t.id);
+      t.id = setInterval(() => tickTimer(num), 500);
+      syncTopLiveTimer();
+      renderSteps();
+      if (cookModalEl.classList.contains("open")) renderCookStep();
+    }
+
+    function resetTimer(num, baseSec) {
+      const t = timers[num];
+      if (!t) return;
+      clearInterval(t.id);
+      t.running = false;
+      t.ringing = false;
+      t.chimeFired = false;
+      if (baseSec) t.total = baseSec;
+      t.left = t.total;
+      syncTopLiveTimer();
+      renderSteps();
+      if (cookModalEl.classList.contains("open")) renderCookStep();
+    }
+
+    function buildTimerMarkup(num, pfx = "") {
+      const t = timers[num];
+      if (!t) return "";
+      const pct = Math.min(100, ((t.total - t.left) / Math.max(1, t.total)) * 100);
+      const stateClass = (t.running ? " running" : "") + (t.ringing ? " ringing" : "");
+      const showPlus = t.ringing || t.running;
+      return `
+        <div class="timer-wrap">
+          <div class="timer${stateClass}">
+            <span class="timer-readout" id="${pfx}t-read-${num}">${formatClock(t.left)}</span>
+            <button type="button" class="timer-btn" data-t-act="toggle">${t.running ? "Pause" : "Timer starten"}</button>
+            ${showPlus ? `<button type="button" class="timer-plus" data-t-act="plus" title="1 Minute verlängern">+1 Min.</button>` : ""}
+            <button type="button" class="timer-reset" data-t-act="reset" aria-label="Timer zurücksetzen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            </button>
+            <div class="timer-progress" id="${pfx}t-prog-${num}" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+    }
+
+    function bindTimerControls(rootEl, num, baseSec) {
+      const tog = rootEl.querySelector('[data-t-act="toggle"]');
+      const pls = rootEl.querySelector('[data-t-act="plus"]');
+      const rst = rootEl.querySelector('[data-t-act="reset"]');
+      if (tog) tog.addEventListener("click", () => toggleTimer(num));
+      if (pls) pls.addEventListener("click", () => addMinuteTimer(num));
+      if (rst) rst.addEventListener("click", () => resetTimer(num, baseSec));
+    }
+
     function syncTopLiveTimer() {
       const topBtn = document.getElementById("topLiveTimer");
       const topTxt = document.getElementById("topLiveTimerText");
-      const activeKey = Object.keys(timers).find((k) => timers[k].running || timers[k].ringing);
+      const keys = Object.keys(timers);
+      const ringingKey = keys.find((k) => timers[k].ringing);
+      const runningKeys = keys.filter((k) => timers[k].running).sort((a, b) => timers[a].left - timers[b].left);
+      const activeKey = ringingKey || runningKeys[0];
       if (!activeKey) { topBtn.style.display = "none"; return; }
       const t = timers[activeKey];
       topBtn.style.display = "inline-flex";
@@ -566,8 +865,16 @@
 
     document.getElementById("topLiveTimer").addEventListener("click", () => {
       const num = document.getElementById("topLiveTimer").dataset.step;
+      if (mqMobile.matches && mobileTab !== "steps") setMobileTab("steps", false);
       const el = document.getElementById(`step-el-${num}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        if (wantWakeLock && !wakeLock) acquireWakeLock();
+        Object.keys(timers).forEach((k) => { if (timers[k].running) tickTimer(Number(k)); });
+      }
     });
 
     function renderSteps() {
@@ -582,50 +889,33 @@
       } else {
         progWrap.style.display = "none";
       }
+      document.getElementById("tabBadgeSteps").textContent =
+        doneSteps.size === 0 ? String(steps.length) : (doneSteps.size >= steps.length ? "✓" : `${doneSteps.size}/${steps.length}`);
 
       steps.forEach((step, idx) => {
         const num = step.num || idx + 1;
         const isDone = doneSteps.has(num);
-        if (step.timerSec > 0 && !timers[num]) {
-          timers[num] = { total: step.timerSec, left: step.timerSec, running: false, ringing: false, id: null };
+        if (step.timerSec > 0) {
+          if (!timers[num]) {
+            timers[num] = { total: step.timerSec, left: step.timerSec, chimeAtSec: step.chimeAtSec || 0, chimeFired: false, endAt: 0, running: false, ringing: false, id: null };
+          } else if (!timers[num].running) {
+            timers[num].chimeAtSec = step.chimeAtSec || 0;
+          }
         }
+
         const el = document.createElement("article");
         el.id = `step-el-${num}`;
         el.className = "step" + (isDone ? " completed" : "");
 
-        const ingChips = (step.chips || []).filter((c) => !c.static && c.qty !== undefined && c.qty !== null);
-        const chipsMarkup = ingChips.map((c) => {
-          const scaled = getScaledValue(c.qty, c.minOne);
-          const qStr = formatHumanQty(c.qty, c.unit, c.minOne, c.prefix || "");
-          const lbl = pickLabelPlural(c.label, scaled);
-          return `<span class="chip"><strong>${esc(qStr)}</strong>${esc(lbl)}</span>`;
-        }).join("");
-
-        let timerMarkup = "";
-        if (step.timerSec > 0) {
-          const t = timers[num];
-          const pct = Math.min(100, ((t.total - t.left) / t.total) * 100);
-          const stateClass = (t.running ? " running" : "") + (t.ringing ? " ringing" : "");
-          timerMarkup = `
-            <div class="timer-wrap">
-              <div class="timer${stateClass}">
-                <span class="timer-readout" id="t-read-${num}">${formatClock(t.left)}</span>
-                <button type="button" class="timer-btn" id="t-toggle-${num}">${t.running ? "Pause" : "Timer starten"}</button>
-                <button type="button" class="timer-reset" id="t-reset-${num}" aria-label="Timer zurücksetzen">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-                </button>
-                <div class="timer-progress" id="t-prog-${num}" style="width:${pct}%"></div>
-              </div>
-            </div>`;
-        }
-
+        const chipsMarkup = buildChipsMarkup(step);
+        const timerMarkup = step.timerSec > 0 ? buildTimerMarkup(num) : "";
         const stepImgSrc = STEP_IMAGES[String(num)] || "";
         const stepPhotoMarkup = stepImgSrc
-          ? `<figure class="step-photo" id="s-photo-${num}"><img src="${esc(stepImgSrc)}" alt="Schritt ${num}: ${esc(step.title)}" loading="lazy" /></figure>`
+          ? `<figure class="step-photo"><img src="${esc(stepImgSrc)}" alt="Schritt ${num}: ${esc(step.title)}" loading="lazy" /></figure>`
           : "";
 
         el.innerHTML = `
-          <div class="step-top" id="s-top-${num}" role="button" tabindex="0" aria-pressed="${isDone}">
+          <div class="step-top" role="button" tabindex="0" aria-pressed="${isDone}">
             <div class="step-heading"><span class="step-index">${num}.</span><h3 class="step-name">${esc(step.title)}</h3></div>
             <span class="step-check" title="${isDone ? "Schritt wieder öffnen" : "Schritt erledigt"}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -638,64 +928,128 @@
         container.appendChild(el);
 
         if (stepImgSrc) {
-          document.getElementById(`s-photo-${num}`).addEventListener("click", () => {
-            openLightbox([stepImgSrc], 0, `Schritt ${num}: ${step.title}`);
-          });
+          el.querySelector(".step-photo").addEventListener("click", () => openLightbox([stepImgSrc], 0, `Schritt ${num}: ${step.title}`));
         }
 
-        const topRow = document.getElementById(`s-top-${num}`);
+        const topRow = el.querySelector(".step-top");
         const toggleDone = () => {
           if (doneSteps.has(num)) doneSteps.delete(num); else doneSteps.add(num);
-          renderSteps();
+          saveSessionState(); renderSteps();
         };
         topRow.addEventListener("click", toggleDone);
         topRow.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDone(); }
         });
 
-        if (step.timerSec > 0) {
-          const t = timers[num];
-          document.getElementById(`t-toggle-${num}`).addEventListener("click", () => {
-            if (t.running) { clearInterval(t.id); t.running = false; }
-            else {
-              if (t.left <= 0) t.left = t.total;
-              t.ringing = false; t.running = true;
-              t.id = setInterval(() => {
-                t.left--;
-                const rEl = document.getElementById(`t-read-${num}`);
-                const pEl = document.getElementById(`t-prog-${num}`);
-                if (rEl) rEl.textContent = formatClock(Math.max(0, t.left));
-                if (pEl) pEl.style.width = `${Math.min(100, ((t.total - t.left) / t.total) * 100)}%`;
-                if (step.chimeAtSec && t.left === step.chimeAtSec) playTone();
-                if (t.left <= 0) { clearInterval(t.id); t.running = false; t.ringing = true; playTone(); renderSteps(); }
-                syncTopLiveTimer();
-              }, 1000);
-            }
-            syncTopLiveTimer(); renderSteps();
-          });
-          document.getElementById(`t-reset-${num}`).addEventListener("click", () => {
-            clearInterval(t.id); t.running = false; t.ringing = false; t.left = t.total; syncTopLiveTimer(); renderSteps();
-          });
-        }
+        if (step.timerSec > 0) bindTimerControls(el, num, step.timerSec);
       });
       syncTopLiveTimer();
     }
 
-    document.getElementById("btnStepsReset").addEventListener("click", () => { doneSteps.clear(); renderSteps(); });
+    document.getElementById("btnStepsReset").addEventListener("click", () => {
+      doneSteps.clear(); saveSessionState(); renderSteps();
+    });
+
+    /* Vollbild-Kochmodus am Herd */
+    const cookModalEl = document.getElementById("cookModal");
+    const cookBodyEl = document.getElementById("cookBody");
+    let cookIdx = 0, wakeOpenedByCook = false;
+
+    function renderCookStep() {
+      const steps = (DATA.steps || []).map(resolveMode);
+      if (!steps.length) return;
+      cookIdx = Math.max(0, Math.min(steps.length - 1, cookIdx));
+      const step = steps[cookIdx];
+      const num = step.num || cookIdx + 1;
+      const isDone = doneSteps.has(num);
+
+      document.getElementById("cookProgressLbl").textContent = `Schritt ${cookIdx + 1} von ${steps.length}`;
+      const doneBtn = document.getElementById("cookDoneBtn");
+      doneBtn.classList.toggle("active", isDone);
+      doneBtn.textContent = isDone ? "Erledigt ✓" : "Als erledigt markieren";
+
+      const chipsMarkup = buildChipsMarkup(step);
+      const timerMarkup = step.timerSec > 0 ? buildTimerMarkup(num, "cook-") : "";
+      cookBodyEl.innerHTML = `
+        <div class="cook-heading">
+          <span class="cook-step-num">${num}.</span>
+          <h2 class="cook-step-title">${esc(step.title)}</h2>
+        </div>
+        ${chipsMarkup ? `<div class="chips">${chipsMarkup}</div>` : ""}
+        <div class="cook-prose">${formatStepParagraphs(step.text)}</div>
+        ${timerMarkup}`;
+
+      if (step.timerSec > 0) bindTimerControls(cookBodyEl, num, step.timerSec);
+
+      document.getElementById("cookPrevBtn").disabled = cookIdx === 0;
+      document.getElementById("cookNextBtn").textContent = cookIdx >= steps.length - 1 ? "Fertig gekocht ✓" : "Weiter →";
+    }
+
+    async function openCookMode() {
+      const steps = (DATA.steps || []).map(resolveMode);
+      if (!steps.length) return;
+      const firstOpen = steps.findIndex((s, i) => !doneSteps.has(s.num || i + 1));
+      cookIdx = firstOpen >= 0 ? firstOpen : 0;
+      renderCookStep();
+      cookModalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if ("wakeLock" in navigator && !wakeLock) { wakeOpenedByCook = true; wantWakeLock = true; await acquireWakeLock(); }
+    }
+
+    async function closeCookMode() {
+      cookModalEl.classList.remove("open");
+      if (!lbEl.classList.contains("open")) document.body.style.overflow = "";
+      if (wakeOpenedByCook && wakeLock) { wakeOpenedByCook = false; wantWakeLock = false; await wakeLock.release(); wakeLock = null; updateWakeUI(); }
+    }
+
+    document.getElementById("btnCookMode").addEventListener("click", openCookMode);
+    document.getElementById("cookCloseBtn").addEventListener("click", closeCookMode);
+    document.getElementById("cookDoneBtn").addEventListener("click", () => {
+      const steps = (DATA.steps || []).map(resolveMode);
+      const num = steps[cookIdx].num || cookIdx + 1;
+      if (doneSteps.has(num)) doneSteps.delete(num); else doneSteps.add(num);
+      saveSessionState(); renderSteps(); renderCookStep();
+    });
+    document.getElementById("cookPrevBtn").addEventListener("click", () => { if (cookIdx > 0) { cookIdx--; renderCookStep(); } });
+    document.getElementById("cookNextBtn").addEventListener("click", () => {
+      const steps = (DATA.steps || []).map(resolveMode);
+      if (cookIdx < steps.length - 1) { cookIdx++; renderCookStep(); }
+      else closeCookMode();
+    });
+    attachSwipe(
+      cookBodyEl,
+      () => { if (cookIdx > 0) { cookIdx--; renderCookStep(); } },
+      () => { const len = (DATA.steps || []).length; if (cookIdx < len - 1) { cookIdx++; renderCookStep(); } }
+    );
+
+    /* Tastatur-Steuerung (Lightbox, Kochmodus & Desktop-Portionskürzel +/-) */
+    document.addEventListener("keydown", (e) => {
+      if (lbEl.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
+      if (cookModalEl.classList.contains("open")) {
+        if (e.key === "Escape") closeCookMode();
+        else if (e.key === "ArrowLeft" && cookIdx > 0) { cookIdx--; renderCookStep(); }
+        else if (e.key === "ArrowRight" && cookIdx < (DATA.steps || []).length - 1) { cookIdx++; renderCookStep(); }
+        return;
+      }
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "+") { e.preventDefault(); updatePortions(portions + 1); }
+      else if (e.key === "-") { e.preventDefault(); updatePortions(portions - 1); }
+    });
 
     function renderClubNotes() {
       const section = document.getElementById("clubNotesSection");
       const list = document.getElementById("clubNotesList");
-      const rawNotes = Array.isArray(DATA.clubNotes) ? DATA.clubNotes : [];
-      const items = rawNotes
+      const items = (Array.isArray(DATA.clubNotes) ? DATA.clubNotes : [])
         .map((n) => (typeof n === "string" ? n : resolveMode(n).text || ""))
         .map((s) => s.trim())
         .filter(Boolean);
-      if (!items.length) {
-        section.style.display = "none";
-        list.innerHTML = "";
-        return;
-      }
+      if (!items.length) { section.style.display = "none"; list.innerHTML = ""; return; }
       section.style.display = "block";
       list.innerHTML = items.map((txt) => `<li>${esc(formatTokens(txt))}</li>`).join("");
     }
@@ -767,7 +1121,7 @@
       document.getElementById("exportCount").textContent = `${openItems.length} Artikel`;
 
       const recipeToken = encodeBase64Url({
-        t: DATA.title, a: "Comfort Kitchen Club", u: CANONICAL_URL, y: portions, i: openItems.map((x) => x.schemaLine)
+        t: DATA.title, a: "Comfort Kitchen Club", u: BASE_URL, y: portions, i: openItems.map((x) => x.schemaLine)
       });
       deeplink.href = `https://api.getbring.com/rest/bringrecipes/deeplink?url=${encodeURIComponent(SERVICE_URL + "/r/" + recipeToken)}&source=web&baseQuantity=${portions}&requestedQuantity=${portions}`;
 
@@ -834,11 +1188,15 @@
 
     function updatePortions(next) {
       portions = Math.max(1, Math.min(12, next));
+      saveSessionState();
       updatePortionLabel(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); renderNutrition(); updateShoppingUI();
+      if (cookModalEl.classList.contains("open")) renderCookStep();
     }
     document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
     document.getElementById("btnPlus").addEventListener("click", () => updatePortions(portions + 1));
-    document.getElementById("btnReset").addEventListener("click", () => { checked.clear(); renderIngredients(); updateShoppingUI(); });
+    document.getElementById("btnReset").addEventListener("click", () => {
+      checked.clear(); saveSessionState(); renderIngredients(); updateShoppingUI();
+    });
 
     updatePortionLabel(); renderModes(); renderSpecs(); renderIngredients(); renderSteps(); renderClubNotes(); renderNutrition(); updateShoppingUI();
   </script>
