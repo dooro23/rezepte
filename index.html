@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Comfort Kitchen Club" />
   <title>Comfort Kitchen Club</title>
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
-      if (params.get("chef") === "0") localStorage.removeItem("ckc-chef");
-      const manual = localStorage.getItem("ckc-theme-manual");
-      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", (manual ? manual === "dark" : sysDark) ? "dark" : "light");
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("chef") === "1") localStorage.setItem("ckc-chef", "1");
+      if (p.get("chef") === "0") localStorage.removeItem("ckc-chef");
+      const m = localStorage.getItem("ckc-theme-manual");
+      const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (m ? m === "dark" : d) ? "dark" : "light");
     })();
   </script>
   <link rel="stylesheet" href="./style.css" />
@@ -31,7 +32,7 @@
           <span class="btn-text">Überrasch mich</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="shareBtn" title="Link zur Seite teilen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span class="btn-text" id="shareLabel">Teilen</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln" title="Hell / Dunkel wechseln">
@@ -44,24 +45,17 @@
 
   <div class="page">
     <header class="hero" id="heroSection">
-      <h1 class="hero-title">
-        <span id="uiTitleMain">Comfort Kitchen</span>
-        <em id="uiTitleAccent">Club.</em>
-      </h1>
-      <p class="hero-sub" id="uiSubtitle">
-        Offene Küche – nimm dir mit, worauf du Hunger hast.
-      </p>
+      <h1 class="hero-title">Comfort Kitchen <em>Club.</em></h1>
+      <p class="hero-sub">Offene Küche – nimm dir mit, worauf du Hunger hast.</p>
     </header>
 
     <section class="editorial-nav" aria-label="Rezepte durchsuchen und filtern">
       <div class="toolbar-row">
-        <div class="search-wrap">
-          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
+        <div class="search-wrap" id="searchWrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="search" id="searchInput" class="search-input" placeholder="Gericht oder Zutat suchen…" />
           <button type="button" class="clear-btn" id="clearSearch" aria-label="Suche leeren">×</button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
         <div class="toolbar-meta">
           <span class="recipe-count" id="recipeCount"></span>
@@ -79,6 +73,15 @@
       <nav class="nav-tabs" id="filterTabs" aria-label="Kategorien"></nav>
     </section>
 
+    <div class="saved-bar" id="savedBar">
+      <span class="saved-info" id="savedInfo"></span>
+      <div class="saved-actions">
+        <button type="button" class="nav-btn" id="btnCombinedCopy">Kombinierte Einkaufsliste kopieren</button>
+        <button type="button" class="nav-btn" id="btnCombinedBring" style="display:none;">Alle an Bring! senden</button>
+        <button type="button" class="text-btn" id="btnClearSaved">Merkliste leeren</button>
+      </div>
+    </div>
+
     <main id="recipeContainer" class="recipe-grid"></main>
 
     <footer class="guest-footer">
@@ -90,11 +93,11 @@
         </div>
         <div class="guest-feat">
           <h3>Entspannt am Herd</h3>
-          <p>Vorhandene Zutaten abhaken, Garzeiten per eingebautem Timer starten und das Display beim Kochen eingeschaltet lassen.</p>
+          <p>Zutaten abhaken, am Handy per Wisch zu den Schritten wechseln, im Vollbild-Kochmodus kochen und Timer starten.</p>
         </div>
         <div class="guest-feat">
-          <h3>Einkaufsliste &amp; Ausdruck</h3>
-          <p>Fehlende Zutaten lassen sich mit einem Tipp als fertige Einkaufsliste kopieren (z.&nbsp;B. für WhatsApp oder Notizen) oder sauber auf DIN&nbsp;A4 drucken.</p>
+          <h3>Merkliste &amp; Einkauf</h3>
+          <p>Rezepte für die Woche merken und alle Zutaten gebündelt als kombinierte Einkaufsliste kopieren oder auf DIN&nbsp;A4 drucken.</p>
         </div>
       </div>
 
@@ -106,17 +109,10 @@
   </div>
 
   <script>
-    const COOKBOOK_INFO = {
-      pageTitle: "Comfort Kitchen Club",
-      titleMain: "Comfort Kitchen",
-      titleAccent: "Club.",
-      subtitle: "Offene Küche – nimm dir mit, worauf du Hunger hast."
-    };
-
-    document.title = COOKBOOK_INFO.pageTitle;
-    document.getElementById("uiTitleMain").textContent = COOKBOOK_INFO.titleMain;
-    document.getElementById("uiTitleAccent").textContent = COOKBOOK_INFO.titleAccent;
-    document.getElementById("uiSubtitle").textContent = COOKBOOK_INFO.subtitle;
+    const SAVED_KEY = "ckc-saved";
+    const HOME_STATE_KEY = "ckc-home-filter";
+    const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
+    const isChef = localStorage.getItem("ckc-chef") === "1";
 
     document.getElementById("homeTopLink").addEventListener("click", (e) => {
       e.preventDefault();
@@ -128,9 +124,9 @@
     const topBrand = document.getElementById("topBrandScroll");
     if ("IntersectionObserver" in window && heroEl) {
       new IntersectionObserver(([entry]) => {
-        const scrolledPast = !entry.isIntersecting;
-        siteHeader.classList.toggle("is-scrolled", scrolledPast);
-        topBrand.style.display = scrolledPast ? "inline" : "none";
+        const past = !entry.isIntersecting;
+        siteHeader.classList.toggle("is-scrolled", past);
+        topBrand.style.display = past ? "inline" : "none";
       }, { threshold: 0.15 }).observe(heroEl);
     }
 
@@ -141,19 +137,16 @@
       document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
     }
     syncThemeUI();
-
     mqDark.addEventListener("change", (e) => {
       if (!localStorage.getItem("ckc-theme-manual")) {
         document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
         syncThemeUI();
       }
     });
-
     document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      const sysNow = mqDark.matches ? "dark" : "light";
-      if (next === sysNow) localStorage.removeItem("ckc-theme-manual");
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
       else localStorage.setItem("ckc-theme-manual", next);
       syncThemeUI();
     });
@@ -162,7 +155,7 @@
       const url = window.location.href.split("?")[0].split("#")[0];
       const lbl = document.getElementById("shareLabel");
       if (navigator.share) {
-        try { await navigator.share({ title: COOKBOOK_INFO.pageTitle, url }); return; } catch (_) {}
+        try { await navigator.share({ title: document.title, url }); return; } catch (_) {}
       }
       try {
         await navigator.clipboard.writeText(url);
@@ -174,53 +167,161 @@
     function esc(str = "") {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
-    function roundTo5(mins) {
-      return Math.max(5, Math.round(mins / 5) * 5);
+    function roundTo5(mins) { return Math.max(5, Math.round(mins / 5) * 5); }
+    function getSavedSlugs() {
+      try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch (_) { return []; }
     }
+    function setSavedSlugs(arr) { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); }
 
     let allRecipes = [];
     let activeCategory = "Alle";
     const QUICK_30 = "Unter 30 Min.";
+    const SAVED_TAB = "Gemerkt";
     const PRIMARY_FILTERS = ["Airfryer", "Ofen", "Pfanne", "One-Pot", "Vegetarisch"];
 
+    /* Such- & Filterzustand innerhalb der Sitzung wiederherstellen */
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    try {
+      const st = JSON.parse(sessionStorage.getItem(HOME_STATE_KEY) || "null");
+      if (st) {
+        if (st.q) searchInput.value = st.q;
+        if (st.sort) sortSelect.value = st.sort;
+        if (st.cat) activeCategory = st.cat;
+      }
+    } catch (_) {}
+
+    function persistHomeState() {
+      try {
+        sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify({
+          q: searchInput.value, sort: sortSelect.value, cat: activeCategory
+        }));
+      } catch (_) {}
+    }
+
+    /* Desktop-Tastaturkürzel: "/" fokussiert Suche, "Escape" leert sie */
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        if (searchInput.value) { searchInput.value = ""; renderView(); }
+        else searchInput.blur();
+      }
+    });
+
     function buildFilterTabs() {
+      const savedSet = new Set(getSavedSlugs());
+      const savedCount = allRecipes.filter((r) => savedSet.has(r.slug)).length;
+      if (activeCategory === SAVED_TAB && savedCount === 0) activeCategory = "Alle";
+
       let fastCount = 0;
       const counts = {};
       allRecipes.forEach((r) => {
         if ((r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell")) fastCount++;
-        (r.categories || []).forEach((c) => {
-          if (PRIMARY_FILTERS.includes(c)) counts[c] = (counts[c] || 0) + 1;
-        });
+        (r.categories || []).forEach((c) => { if (PRIMARY_FILTERS.includes(c)) counts[c] = (counts[c] || 0) + 1; });
       });
 
       const tabsWrap = document.getElementById("filterTabs");
       tabsWrap.innerHTML = "";
 
-      const items = ["Alle"];
-      if (fastCount > 0 && fastCount < allRecipes.length) items.push(QUICK_30);
-      PRIMARY_FILTERS.forEach((c) => {
-        if (counts[c] && counts[c] < allRecipes.length) items.push(c);
-      });
+      const items = [{ key: "Alle", label: "Alle" }];
+      if (savedCount > 0) items.push({ key: SAVED_TAB, label: `Gemerkt (${savedCount})` });
+      if (fastCount > 0 && fastCount < allRecipes.length) items.push({ key: QUICK_30, label: QUICK_30 });
+      PRIMARY_FILTERS.forEach((c) => { if (counts[c] && counts[c] < allRecipes.length) items.push({ key: c, label: c }); });
 
-      items.forEach((key) => {
+      items.forEach(({ key, label }) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "nav-tab" + (activeCategory === key ? " active" : "");
-        btn.textContent = key;
-        btn.addEventListener("click", () => { activeCategory = key; buildFilterTabs(); renderView(); });
+        btn.textContent = label;
+        btn.addEventListener("click", () => { activeCategory = key; persistHomeState(); buildFilterTabs(); renderView(); });
         tabsWrap.appendChild(btn);
       });
     }
 
-    function renderCardHTML(r) {
+    function buildCombinedIngredients() {
+      const savedSet = new Set(getSavedSlugs());
+      const picked = allRecipes.filter((r) => savedSet.has(r.slug));
+      const map = new Map();
+      picked.forEach((r) => {
+        (r.ingItems || []).forEach((it) => {
+          const name = it.bn || (it.n || "").replace("|", "/");
+          const rawU = (it.u || "").includes("|") ? it.u.split("|")[1] : (it.u === "Stück" ? "" : (it.u || ""));
+          const key = `${name.toLowerCase()}__${rawU.toLowerCase()}`;
+          if (!map.has(key)) map.set(key, { name, unit: rawU, qty: 0, hasQty: false });
+          const entry = map.get(key);
+          if (it.q != null) { entry.qty += Number(it.q); entry.hasQty = true; }
+        });
+      });
+      return {
+        recipes: picked,
+        items: [...map.values()].sort((a, b) => a.name.localeCompare(b.name, "de")).map((e) => {
+          if (!e.hasQty) return { n: e.name, s: "", line: e.name };
+          const qVal = (e.unit === "g" || e.unit === "ml")
+            ? (e.qty >= 50 ? Math.round(e.qty / 5) * 5 : Math.round(e.qty))
+            : String(Math.round(e.qty * 10) / 10).replace(".", ",");
+          const s = `${qVal}${e.unit ? " " + e.unit : ""}`;
+          return { n: e.name, s, line: `${s} ${e.name}` };
+        })
+      };
+    }
+
+    function updateSavedBar() {
+      const bar = document.getElementById("savedBar");
+      const { recipes: picked, items } = buildCombinedIngredients();
+      const show = activeCategory === SAVED_TAB && picked.length > 0;
+      bar.classList.toggle("visible", show);
+      if (!show) return;
+      document.getElementById("savedInfo").textContent =
+        `${picked.length} ${picked.length === 1 ? "gemerktes Rezept" : "gemerkte Rezepte"} · ${items.length} gebündelte Zutaten`;
+      document.getElementById("btnCombinedBring").style.display = isChef && items.length > 0 ? "inline-flex" : "none";
+    }
+
+    document.getElementById("btnCombinedCopy").addEventListener("click", async () => {
+      const { recipes: picked, items } = buildCombinedIngredients();
+      if (!items.length) return;
+      const btn = document.getElementById("btnCombinedCopy");
+      const text = [
+        `Einkaufsliste (${picked.map((r) => r.title).join(", ")})`,
+        "",
+        ...items.map((x) => `• ${x.line}`)
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = `${items.length} Zutaten kopiert ✓`;
+        setTimeout(() => (btn.textContent = "Kombinierte Einkaufsliste kopieren"), 2400);
+      } catch (_) {}
+    });
+
+    document.getElementById("btnCombinedBring").addEventListener("click", async () => {
+      const { items } = buildCombinedIngredients();
+      if (!items.length) return;
+      const btn = document.getElementById("btnCombinedBring");
+      btn.disabled = true; btn.textContent = "Sende an Bring!…";
+      try {
+        const bytes = new TextEncoder().encode(JSON.stringify({ i: items.map((x) => ({ n: x.n, s: x.s })) }));
+        let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b)));
+        const token = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        const res = await fetch(`${SERVICE_URL}/push?d=${token}&t=${Date.now()}`);
+        const d = await res.json();
+        btn.textContent = res.ok && d.ok !== false ? `${items.length} Zutaten gesendet ✓` : "Fehler beim Senden";
+      } catch (_) { btn.textContent = "Fehler beim Senden"; }
+      setTimeout(() => { btn.disabled = false; btn.textContent = "Alle an Bring! senden"; }, 2500);
+    });
+
+    document.getElementById("btnClearSaved").addEventListener("click", () => {
+      setSavedSlugs([]); activeCategory = "Alle"; persistHomeState(); buildFilterTabs(); renderView();
+    });
+
+    function renderCardHTML(r, isFav) {
       const titleHtml = r.titleDisplay || esc(r.title);
       const perUnit = r.unitSingular || "Portion";
+      const favBtn = `<button type="button" class="fav-btn${isFav ? " is-fav" : ""}" data-fav="${esc(r.slug)}" aria-label="${isFav ? "Aus Merkliste entfernen" : "Rezept merken"}" title="${isFav ? "Gemerkt" : "Rezept merken"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button>`;
 
       const cells = [];
-      if (r.totalMin) {
-        cells.push(`<div class="stat-cell"><span class="stat-lbl">Zeit</span><span class="stat-val is-primary">ca. ${roundTo5(r.totalMin)} Min.</span></div>`);
-      }
+      if (r.totalMin) cells.push(`<div class="stat-cell"><span class="stat-lbl">Zeit</span><span class="stat-val is-primary">ca. ${roundTo5(r.totalMin)} Min.</span></div>`);
       if (r.kcal) {
         cells.push(`<div class="stat-cell"><span class="stat-lbl">Pro ${esc(perUnit)}</span><span class="stat-val">${r.kcal} kcal</span></div>`);
         cells.push(`<div class="stat-cell"><span class="stat-lbl">Eiweiß</span><span class="stat-val">${r.protein} g</span></div>`);
@@ -231,8 +332,9 @@
       return `
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
           <div>
-            ${r.image ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" /></div>` : ""}
-            <h2 class="card-title">${titleHtml}</h2>
+            ${r.image
+              ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" loading="lazy" />${favBtn}</div><h2 class="card-title">${titleHtml}</h2>`
+              : `<div class="card-head-row"><h2 class="card-title">${titleHtml}</h2>${favBtn}</div>`}
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
           </div>
           <div class="card-stats">
@@ -243,21 +345,22 @@
     }
 
     function renderView() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const query = searchInput.value.trim().toLowerCase();
       document.getElementById("clearSearch").style.display = query ? "inline-flex" : "none";
+      document.getElementById("searchWrap").classList.toggle("has-query", Boolean(query));
+      persistHomeState();
 
-      const sortBy = document.getElementById("sortSelect").value;
+      const sortBy = sortSelect.value;
       const container = document.getElementById("recipeContainer");
+      const savedSet = new Set(getSavedSlugs());
 
-      let filtered = allRecipes.filter((r) => {
-        if (activeCategory === QUICK_30) {
-          if (!((r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell"))) return false;
-        } else if (activeCategory !== "Alle" && !(r.categories || []).includes(activeCategory)) {
-          return false;
-        }
+      const filtered = allRecipes.filter((r) => {
+        if (activeCategory === SAVED_TAB) { if (!savedSet.has(r.slug)) return false; }
+        else if (activeCategory === QUICK_30) { if (!((r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell"))) return false; }
+        else if (activeCategory !== "Alle" && !(r.categories || []).includes(activeCategory)) return false;
         if (!query) return true;
         const haystack = [r.title, r.summary, r.equipment, ...(r.categories || []), ...(r.ingredients || [])].join(" ").toLowerCase();
-        return query.split(/\s+/).every((word) => haystack.includes(word));
+        return query.split(/\s+/).every((w) => haystack.includes(w));
       });
 
       filtered.sort((a, b) => {
@@ -267,11 +370,11 @@
         return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
+      updateSavedBar();
+
       const countEl = document.getElementById("recipeCount");
       if (allRecipes.length) {
-        countEl.textContent = filtered.length === allRecipes.length
-          ? `${allRecipes.length} Rezepte`
-          : `${filtered.length} von ${allRecipes.length}`;
+        countEl.textContent = filtered.length === allRecipes.length ? `${allRecipes.length} Rezepte` : `${filtered.length} von ${allRecipes.length}`;
       }
 
       if (!filtered.length) {
@@ -281,16 +384,29 @@
       }
 
       container.className = "recipe-grid";
-      container.innerHTML = filtered.map((r) => renderCardHTML(r)).join("");
+      container.innerHTML = filtered.map((r) => renderCardHTML(r, savedSet.has(r.slug))).join("");
     }
+
+    document.getElementById("recipeContainer").addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (!favBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const slug = favBtn.dataset.fav;
+      const list = getSavedSlugs();
+      const idx = list.indexOf(slug);
+      if (idx >= 0) list.splice(idx, 1); else list.push(slug);
+      setSavedSlugs(list);
+      buildFilterTabs();
+      renderView();
+    });
 
     async function loadRecipes() {
       try {
-        const res = await fetch(`./recipes.json?v=${Date.now()}`);
+        const res = await fetch("./recipes.json");
         if (!res.ok) throw new Error("Kein Index");
         const data = await res.json();
         allRecipes = data.recipes || [];
-
         const rndBtn = document.getElementById("randomBtn");
         if (allRecipes.length > 1) {
           rndBtn.style.display = "inline-flex";
@@ -303,9 +419,10 @@
       } catch (_) {}
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderView);
-    document.getElementById("clearSearch").addEventListener("click", () => { document.getElementById("searchInput").value = ""; renderView(); });
-    document.getElementById("sortSelect").addEventListener("change", renderView);
+    searchInput.addEventListener("input", renderView);
+    document.getElementById("clearSearch").addEventListener("click", () => { searchInput.value = ""; renderView(); });
+    sortSelect.addEventListener("change", renderView);
+    window.addEventListener("pageshow", () => { if (allRecipes.length) { buildFilterTabs(); renderView(); } });
     loadRecipes();
   </script>
 </body>
