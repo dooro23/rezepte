@@ -137,14 +137,14 @@
     <section class="ws-pane" id="paneImport">
       <div class="imp-box">
         <div class="ws-bar" style="margin-bottom:10px;">
-          <span style="font-size:13.8px;color:var(--ink-secondary);">Komplette Chat-Antwort (auch mehrere Blöcke nacheinander) oder reines JSON einfügen:</span>
+          <span style="font-size:13.8px;color:var(--ink-secondary);">Chat-Antwort oder JSON hier einfügen (wird beim Einfügen direkt übernommen):</span>
           <button type="button" class="nav-btn" id="copyPromptBtn">Master-Prompt kopieren</button>
         </div>
         <textarea id="impInput" class="imp-textarea" placeholder="Dateiname: mein-rezept.json&#10;{ ... }"></textarea>
         <div class="ws-actions" style="margin-top:12px;">
-          <button type="button" class="btn-save-solid" id="impAddBtn">Zur Liste hinzufügen</button>
           <button type="button" class="btn-save-solid" id="impDownloadBtn" disabled>Herunterladen (0)</button>
           <button type="button" class="nav-btn" id="impDirBtn" style="display:none;" disabled>Direkt in Ordner speichern</button>
+          <button type="button" class="nav-btn" id="impAddBtn">Manuell hinzufügen</button>
           <button type="button" class="text-btn" id="impClearBtn" style="margin-left:auto;">Liste leeren</button>
         </div>
       </div>
@@ -153,7 +153,7 @@
       <div class="imp-box" id="impListBox">
         <div class="imp-list-head">
           <span id="impCountLbl">Noch keine Rezepte in der Liste.</span>
-          <span style="font-size:12.4px;color:var(--ink-muted);">Live-Abgleich &amp; Stil-Check aktiv</span>
+          <span style="font-size:12.4px;color:var(--ink-muted);">Auto-Import &amp; Stil-Check aktiv</span>
         </div>
         <div id="impFileList"></div>
       </div>
@@ -558,19 +558,27 @@ AUSGABE-FORMAT:
 2. Darunter ein einziger, 100 % valider \`json\`-Codeblock exakt nach dem Schema unten (keine Kommentare, keine fehlenden Kommas).
 
 TITEL-, SPRACH- & REDAKTIONS-STANDARD (ZERO-BIAS & ANTI-KI):
-1. Knackige, moderne Kochbuch-Titel ohne KI-Füllwörter („Knusprige…“, „Cremige…“, „Mediterrane…“, „Große…“), ohne Werbe-Superlative, ohne Diät-Framing und ohne Geräte-Anhang („aus dem Airfryer“). Keine 4-Zutaten-Bandwürmer.
+1. Knackige, moderne Kochbuch-Titel ohne KI-Füllwörter („Knusprige…“, „Cremige…“, „Mediterrane…“, „Große…“, „XXL…“, „-Style“), ohne Werbe-Superlative, ohne Diät-Framing und ohne Geräte-Anhang („aus dem Airfryer“). Keine 4-Zutaten-Bandwürmer.
 2. Zurückhaltendes Titel-Highlight: Setze in \`titleDisplay\` ausschließlich 1 bis maximal 2 zentrale Wörter in \`<em>...</em>\` (\`&\` als \`&amp;\`).
 3. Aktive Magazin-Summary (\`summary\`): 1–2 Sätze mit echten Verben, die den Clou oder Charakter des Gerichts benennen – keine Partizip-Zutatenliste.
 4. Airfryer-Pflichtregel: Bei Airfryer-Rezepten IMMER einen \`modes\`-Umschalter mit kochhandwerklich stimmiger Alternative (\`Backofen\` oder \`Pfanne\`) einbauen und Garzeit, \`specs\`, Schritte, Timer und \`categories\` anpassen.
-5. Natürliche Kochbuchsprache ohne UI-/App- oder Laborbegriffe: niemals „im Pfannen-Modus“, „im Backofen-Modus“, „Umschalter“, „beim Signalton“, „siehe Hinweise unten“, „Zellwasser“, „Emulsion“, „Käsestruktur“ oder Pleonasmen wie „goldbraun gebräunt“. Abweichende Mengen/Texte sauber über \`byMode\` trennen.
-6. Einheitliche \`specs\`-Labels: Für Gerät/Gefäß im JSON immer \`Zubereitung\` nutzen (wird automatisch als \`Setup\` ausgegeben) – niemals \`Geschirr\`, \`Gerät\` oder \`Methode\`.
-7. Kurze Stations-Überschriften (\`steps[].title\`): NUR 1 bis maximal 3 Wörter (z. B. „Vorbereitung“, „Anrösten“, „Sauce binden“).
-8. Reine, einheitliche \`steps[].chips\`: Nur echte Zutaten mit Menge (nie Temperatur/Zeit/Gerät, keine \`Salz & Pfeffer\`-Chips ohne Menge; Adjektive am Anfang kleinschreiben wie \`griechischer Joghurt\`). Ohne neue Zutaten \`"chips": []\`.
-9. Natürliches Deutsch bei Mengen & Pluralen: Zählbare Zutaten mit \`"unit": "Stück"\` und Plural-Pipe \`|\` (\`Zwiebel|Zwiebeln\`, \`Zehe|Zehen\`, \`Stange|Stangen\`, \`Prise|Prisen\`, \`Blatt|Blätter\`), optional \`bringName\` und \`prefix\` (z. B. \`"je "\`). Skalierende Mengen im Text als \`{Menge:Einheit}\` (z. B. \`{200:g}\`, \`{1.5:EL}\`).
-10. Ehrliche Makros pro 1 normaler Portion (kein Schönrechnen, kein Xylit), 100 % konsistente Mengen zwischen \`ingredients\`, \`chips\` und \`steps[].text\` sowie klare sensorische Garpunkte.
-11. Abwechslungsreiche \`clubNotes\` („Aus dem Club.“): nur bei echtem Mehrwert (1–3 knappe Sätze für Spezialzutaten/Geräte-Alternativen/Entstehung), ohne die Schablone „Kein(e) X im Haus/Schrank/zur Hand?“. Komplett weglassen, wenn es nichts Sinnvolles zu ergänzen gibt.
-12. Bei Saucen/Dips/Cremes \`unitSingular\` auf \`"Portion Sauce"\` / \`"Portion Dip"\` / \`"Portion Creme"\` setzen und \`macroNote\` mit typischer Beilage angeben.
-13. Kategorien (\`categories\`, 2–5): \`Ofen\`, \`Airfryer\`, \`Pfanne\`, \`One-Pot\`, \`Schnell\` (≤ 30 Min.), \`High-Protein\`, \`Glutenfrei\`, \`Geflügel\`, \`Fleisch\`, \`Fisch\`, \`Vegetarisch\`, \`Frühstück\`, \`Süß\`, \`Snack\`.
+5. Natürliche Kochbuchsprache ohne UI-, Labor- oder Mantra-Sprache:
+   - Niemals „im Pfannen-Modus“, „im Backofen-Modus“, „Umschalter“, „beim Signalton“, „siehe Hinweise unten“, „Zellwasser“, „Emulsion“, „Käsestruktur“ oder Pleonasmen wie „goldbraun gebräunt“. Abweichende Mengen/Texte sauber über \`byMode\` trennen.
+   - Keine abgedroschenen Mantras: „zimmertemperiert“ nur bei empfindlichem Käsekuchenteig; „(Größe M)“ bei Eiern nur bei Gebäck/Pancakes; Hinweise wie „ungesalzen, damit…“ oder „3 Min. ruhen lassen“ nur dort, wo es technisch wirklich nötig ist (z. B. Käse-Fladen).
+6. Knappe Zutaten-Unterzeilen (\`prep\`):
+   - \`prep\` ist ein ruhiges Kochbuch-Telegramm für Schnitt und Zustand (max. 2–4 Wörter, z. B. \`fein gewürfelt\`, \`in halben Scheiben\`, \`trocken getupft\`, \`2 % Fett\`, \`geteilt\`).
+   - Keine ganzen Sätze, Begründungen („damit…“), Schritt-Verweise oder Aufteilungs-Formeln (\`{1:EL} für A + {1:EL} für B\` -> einfach \`geteilt\`).
+   - Selbstverständliches bleibt leer (\`""\`). „frisch“ bei Kräutern, Ingwer, Zitronensaft, Parmesan oder Pfeffer weglassen – nur Ausnahmen nennen (\`getrocknet\`, \`TK\`, \`eingelegt\`).
+7. Einheitliche \`specs\`-Labels: Für Gerät/Gefäß im JSON immer \`Zubereitung\` nutzen (wird automatisch als \`Setup\` ausgegeben) – niemals \`Geschirr\`, \`Gerät\` oder \`Methode\`.
+8. Kurze Stations-Überschriften (\`steps[].title\`): NUR 1 bis maximal 3 Wörter (z. B. „Vorbereitung“, „Anrösten“, „Sauce binden“).
+9. Reine, einheitliche \`steps[].chips\`: Nur echte Zutaten mit Menge (nie Temperatur/Zeit/Gerät, keine \`Salz & Pfeffer\`-Chips ohne Menge; Adjektive am Anfang kleinschreiben wie \`griechischer Joghurt\`). Ohne neue Zutaten \`"chips": []\`.
+10. Natürliches Deutsch, Großschreibung & Plurale: Zählbare Zutaten mit \`"unit": "Stück"\` und Plural-Pipe \`|\` (\`Zwiebel|Zwiebeln\`, \`Zehe|Zehen\`, \`Stange|Stangen\`, \`Prise|Prisen\`, \`Blatt|Blätter\`, \`Scheibe|Scheiben\`, \`Zweig|Zweige\`), optional \`bringName\` und \`prefix\` (z. B. \`"je "\`). Zutatennamen (\`n\`, \`bringName\`) am Anfang groß schreiben. Skalierende Mengen im Text als \`{Menge:Einheit}\` (z. B. \`{200:g}\`, \`{1.5:EL}\`).
+11. Ehrliche Makros, Küchen-Logik & Tag-Treue:
+   - Realistische \`macros\` pro 1 normaler Portion (kein Schönrechnen, kein Xylit), keine sinnlosen Handgriffe/Fette (kein Bräter-Einfetten vor Brühe, kein Extra-Öl bei ohnehin fetten Zutaten); statt Fertig-Aioli lieber simple selbstgemachte Joghurt-Knoblauch-Cremes verwenden (Fertig-Variante optional in \`clubNotes\`).
+   - \`Vegetarisch\` schließt Fischsauce/Sardellen aus; \`Glutenfrei\` schließt normale Soja-, Teriyaki- oder Hoisin-Sauce aus. Mengen zwischen \`ingredients\`, \`chips\` und \`steps[].text\` exakt abgleichen.
+12. Abwechslungsreiche \`clubNotes\` („Aus dem Club.“): nur bei echtem Mehrwert (1–3 knappe Sätze für Spezialzutaten/Geräte-Alternativen/Entstehung), ohne die Schablone „Kein(e) X im Haus/Schrank/zur Hand?“. Komplett weglassen, wenn es nichts Sinnvolles zu ergänzen gibt.
+13. Bei Saucen/Dips/Cremes \`unitSingular\` auf \`"Portion Sauce"\` / \`"Portion Dip"\` / \`"Portion Creme"\` setzen und \`macroNote\` mit typischer Beilage angeben.
+14. Kategorien (\`categories\`, 2–5): \`Ofen\`, \`Airfryer\`, \`Pfanne\`, \`One-Pot\`, \`Schnell\` (<= 30 Min.), \`High-Protein\`, \`Glutenfrei\`, \`Geflügel\`, \`Fleisch\`, \`Fisch\`, \`Vegetarisch\`, \`Frühstück\`, \`Süß\`, \`Snack\`.
 
 JSON-SCHEMA:
 {
@@ -593,13 +601,14 @@ JSON-SCHEMA:
     { "label": "Zubereitung", "value": "Airfryer", "byMode": { "oven": "Ofen · Backblech" } }
   ],
   "macros": { "kcal": 520, "protein": 38, "carbs": 42, "fat": 20, "fiber": 6 },
-  "macroNote": "Optional – nur bei Saucen/Dips für die Kombi mit Beilage.",
+  "macroNote": "Optional – nur bei Saucen/Dips/Cremes für die Kombi mit Beilage.",
   "clubNotes": [
     "Optionaler konkreter Ersatz-, Geräte- oder Küchen-Hinweis."
   ],
   "ingredients": [
     { "id": "zwiebel", "n": "Zwiebel|Zwiebeln", "bringName": "Zwiebeln", "qty": 2, "unit": "Stück", "bringNote": "mittelgroß", "prep": "fein gewürfelt" },
-    { "id": "salzpfeffer", "n": "Salz & schwarzer Pfeffer", "bringName": "Schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "frisch gemahlen" }
+    { "id": "knoblauch", "n": "Knoblauch", "qty": 2, "unit": "Zehe|Zehen", "bringNote": "", "prep": "fein gepresst" },
+    { "id": "salzpfeffer", "n": "Salz & schwarzer Pfeffer", "bringName": "Schwarzer Pfeffer", "qty": null, "unit": "", "bringNote": "nach Bedarf", "prep": "" }
   ],
   "steps": [
     {
@@ -608,9 +617,10 @@ JSON-SCHEMA:
       "timerSec": 600,
       "chimeAtSec": 300,
       "chips": [
-        { "label": "Zwiebel|Zwiebeln", "qty": 2, "unit": "Stück" }
+        { "label": "Zwiebel|Zwiebeln", "qty": 2, "unit": "Stück" },
+        { "label": "Knoblauch", "qty": 2, "unit": "Zehe|Zehen" }
       ],
-      "text": "Präzise Anleitung mit klarem sensorischem Garpunkt."
+      "text": "Präzise Anleitung mit klarem sensorischem Garpunkt (nach 5 Minuten wenden)."
     }
   ]
 }
@@ -681,8 +691,28 @@ OPTIONALE FELDER:
       });
       if (obj.titleDisplay && !/<em>[^<]+<\/em>/.test(obj.titleDisplay)) issues.push("titleDisplay ohne <em>-Akzent");
       if (obj.titleDisplay && /&(?!amp;|lt;|gt;|quot;|#)/.test(obj.titleDisplay)) issues.push("Unmaskiertes & in titleDisplay (&amp; nutzen)");
-      if ((obj.categories || []).includes("Airfryer") && (!Array.isArray(obj.modes) || obj.modes.length < 2)) {
+      const cats = obj.categories || [];
+      if (cats.includes("Airfryer") && (!Array.isArray(obj.modes) || obj.modes.length < 2)) {
         issues.push("Airfryer-Rezept ohne alternatives Setup (modes)");
+      }
+      const ingList = obj.ingredients || [];
+      const ingText = ingList.map((i) => `${i.n || ""} ${i.bringName || ""} ${i.prep || ""} ${i.bringNote || ""}`).join(" ");
+      if (cats.includes("Vegetarisch") && /fischsauce|sardell/i.test(ingText)) {
+        issues.push("„Vegetarisch“-Tag bei Fischsauce/Sardellen");
+      }
+      if (cats.includes("Glutenfrei") && ingList.some((i) => /sojasauce|teriyaki|hoisin/i.test(i.n || "") && !/tamari|glutenfrei/i.test(`${i.n || ""} ${i.prep || ""} ${i.bringNote || ""}`))) {
+        issues.push("„Glutenfrei“-Tag bei normaler Soja-/Teriyaki-/Hoisin-Sauce");
+      }
+      const isBaking = cats.some((c) => c === "Süß" || c === "Frühstück");
+      if (!isBaking && ingList.some((i) => /zimmertemperiert/i.test(i.prep || ""))) {
+        issues.push("„zimmertemperiert“ in prep (nur bei Gebäck nötig)");
+      }
+      if (!isBaking && ingList.some((i) => /größe m/i.test(`${i.n || ""} ${i.bringNote || ""}`))) {
+        issues.push("„(Größe M)“ bei Eiern (nur bei Gebäck nötig)");
+      }
+      const longPrep = ingList.filter((i) => (i.prep || "").length > 48 || /damit\b|schritt\s+\d/i.test(i.prep || ""));
+      if (longPrep.length) {
+        issues.push(`Lange prep-Zeile (${longPrep.map((p) => p.n).join(", ")})`);
       }
       const allStepText = (obj.steps || []).map((s) => [s.text || "", ...Object.values(s.byMode || {}).map((m) => m.text || "")].join(" ")).join(" ");
       const allClub = (obj.clubNotes || []).map((n) => (typeof n === "string" ? n : n.text || "")).join(" ");
@@ -691,7 +721,7 @@ OPTIONALE FELDER:
       if (/goldbraun gebräunt|dunkelbraun bräunen/i.test(allStepText)) issues.push("Pleonasmus („goldbraun gebräunt“)");
       if (/zellwasser|käsestruktur|\bemulsion\b/i.test(allStepText)) issues.push("Laborbegriff im Schritt-Text");
       if (/kein(?:e|en)?\s+[^?]{2,40}\s+(?:im haus|im schrank|zur hand)\?/i.test(allClub)) issues.push("Frage-Schablone in clubNotes");
-      const badUnits = (obj.ingredients || []).filter((i) => /^(Zehe|Zehen|Stange|Stangen|Prise|Prisen)$/.test(i.unit || ""));
+      const badUnits = ingList.filter((i) => /^(Zehe|Zehen|Stange|Stangen|Prise|Prisen|Blatt|Blätter|Scheibe|Scheiben|Zweig|Zweige)$/.test(i.unit || ""));
       if (badUnits.length) issues.push(`Plural-Pipe fehlt bei Einheit (${badUnits.map((u) => u.unit).join(", ")})`);
       return issues;
     }
@@ -767,14 +797,24 @@ OPTIONALE FELDER:
       }
     }
 
-    document.getElementById("impAddBtn").addEventListener("click", () => {
-      const raw = document.getElementById("impInput").value.trim();
-      if (!raw) return;
+    function importFromTextarea(fromPaste = false) {
+      const inp = document.getElementById("impInput");
+      const raw = inp.value.trim();
+      if (!raw) return false;
       const items = extractRecipes(raw);
-      if (!items.length) { alert("Kein gültiges Rezept-JSON im Text gefunden."); return; }
+      if (!items.length) {
+        if (!fromPaste) alert("Kein gültiges Rezept-JSON im Text gefunden.");
+        return false;
+      }
       items.forEach((it) => impQueue.set(it.filename, { obj: it.obj, content: it.content }));
-      document.getElementById("impInput").value = "";
+      inp.value = "";
       renderImportList(`✓ +${items.length} Rezept(e) hinzugefügt – gesamt ${impQueue.size} Datei(en) bereit.`);
+      return true;
+    }
+
+    document.getElementById("impAddBtn").addEventListener("click", () => importFromTextarea(false));
+    document.getElementById("impInput").addEventListener("paste", () => {
+      setTimeout(() => importFromTextarea(true), 20);
     });
 
     document.getElementById("impDownloadBtn").addEventListener("click", () => {
