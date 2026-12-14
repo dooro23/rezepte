@@ -61,14 +61,14 @@
 
     <div class="mobile-tabs" id="mobileTabs" data-active="ing" data-nosnippet>
       <div class="mobile-tabs-track" role="tablist" aria-label="Rezeptansicht">
-        <span class="mobile-tab-line" aria-hidden="true"></span>
+        <span class="mobile-tab-line" id="mobileTabLine" aria-hidden="true"></span>
         <button type="button" class="mobile-tab active" id="tabBtnIng" role="tab" aria-selected="true" aria-controls="panelIng">
           <span>Zutaten</span>
-          <span class="mobile-tab-badge" id="tabBadgeIng"></span>
+          <span class="mobile-tab-badge" id="tabBadgeIng" hidden aria-hidden="true"></span>
         </button>
         <button type="button" class="mobile-tab" id="tabBtnSteps" role="tab" aria-selected="false" aria-controls="panelSteps" tabindex="-1">
           <span>Zubereitung</span>
-          <span class="mobile-tab-badge" id="tabBadgeSteps"></span>
+          <span class="mobile-tab-badge" id="tabBadgeSteps" hidden aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -152,7 +152,10 @@
         <div class="steps-header" id="stepsHeader">
           <h2 class="section-title">Zubereitung</h2>
           <div class="steps-tools" data-nosnippet>
-            <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
+            <div class="mode-control" id="modeControl" style="display:none;">
+              <span class="mode-prefix" id="modePrefix" style="display:none;"></span>
+              <div class="mode-group" id="modeGroup" role="group"></div>
+            </div>
             <div style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <button type="button" class="nav-btn cook-launch-btn" id="btnCookMode" title="Große Schritt-für-Schritt-Ansicht am Herd">Kochmodus</button>
               <button type="button" class="nav-btn cook-launch-btn" id="wakeLockBtn" style="display:none;" title="Display beim Kochen eingeschaltet lassen">
@@ -321,11 +324,15 @@
       syncFavUI();
     });
 
-    /* Mobile Tabs & Swipe (3A+ Editorial-Swipe) */
+    /* Mobile Tabs & fühlbarer Live-Swipe (3A+ Editorial-Swipe) */
     const mqMobile = window.matchMedia("(max-width: 860px)");
+    const mqReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobileTabsEl = document.getElementById("mobileTabs");
+    const mobileTabLineEl = document.getElementById("mobileTabLine");
     const mobileServingsBarEl = document.getElementById("mobileServingsBar");
     const gridEl = document.getElementById("recipeGrid");
+    const panelIngEl = document.getElementById("panelIng");
+    const panelStepsEl = document.getElementById("panelSteps");
     const tabBtnIng = document.getElementById("tabBtnIng");
     const tabBtnSteps = document.getElementById("tabBtnSteps");
     let mobileTab = "ing";
@@ -375,6 +382,13 @@
         wasPastHero = window.scrollY > anchorY + 4;
       }
 
+      [panelIngEl, panelStepsEl].forEach((p) => {
+        if (!p) return;
+        p.style.transition = "";
+        p.style.transform = "";
+        p.style.opacity = "";
+      });
+
       mobileTab = next;
       mobileTabsEl.dataset.active = next;
       gridEl.dataset.mobileTab = next;
@@ -416,26 +430,103 @@
     });
 
     (function initGridSwipe() {
-      let sx = 0, sy = 0, st = 0, valid = false, lastSwipeAt = 0;
+      let sx = 0, sy = 0, st = 0, tracking = false, locked = null, lastDx = 0, lastSwipeAt = 0;
+      let activePanel = null;
+
+      function resetTabLine() {
+        if (!mobileTabLineEl) return;
+        mobileTabLineEl.style.transition = "";
+        void mobileTabLineEl.offsetWidth;
+        mobileTabLineEl.style.transform = "";
+      }
+
+      function snapPanelBack(panel) {
+        if (!panel) return;
+        panel.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        panel.style.transform = "";
+        panel.style.opacity = "";
+        setTimeout(() => { panel.style.transition = ""; }, 240);
+      }
+
       gridEl.addEventListener("touchstart", (e) => {
-        valid = false;
+        tracking = false; locked = null; lastDx = 0; activePanel = null;
         if (!mqMobile.matches || e.touches.length !== 1) return;
+        if (lbEl.classList.contains("open") || cookModalEl.classList.contains("open")) return;
         const x = e.touches[0].clientX;
         if (x < 24 || x > window.innerWidth - 24) return;
-        sx = x; sy = e.touches[0].clientY; st = Date.now(); valid = true;
+        sx = x; sy = e.touches[0].clientY; st = Date.now();
+        activePanel = mobileTab === "ing" ? panelIngEl : panelStepsEl;
+        tracking = true;
       }, { passive: true });
 
-      gridEl.addEventListener("touchend", (e) => {
-        if (!valid || !e.changedTouches.length) return;
-        valid = false;
-        const dx = e.changedTouches[0].clientX - sx;
-        const dy = e.changedTouches[0].clientY - sy;
-        if (Date.now() - st > 650) return;
-        if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.65) {
-          if (dx < 0 && mobileTab === "ing") { lastSwipeAt = Date.now(); setMobileTab("steps"); }
-          else if (dx > 0 && mobileTab === "steps") { lastSwipeAt = Date.now(); setMobileTab("ing"); }
+      gridEl.addEventListener("touchmove", (e) => {
+        if (!tracking || !e.touches.length) return;
+        const dx = e.touches[0].clientX - sx;
+        const dy = e.touches[0].clientY - sy;
+
+        if (!locked) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (Math.abs(dx) > Math.abs(dy) * 1.35) locked = "x";
+          else { locked = "y"; tracking = false; return; }
+        }
+
+        if (locked === "x") {
+          lastDx = dx;
+          if (mqReducedMotion.matches || !activePanel) return;
+          const validDir = (mobileTab === "ing" && dx < 0) || (mobileTab === "steps" && dx > 0);
+          const shift = validDir
+            ? Math.max(-105, Math.min(105, dx * 0.42))
+            : Math.max(-22, Math.min(22, dx * 0.14));
+          activePanel.style.transition = "none";
+          activePanel.style.transform = `translateX(${shift}px)`;
+          activePanel.style.opacity = validDir ? String(Math.max(0.72, 1 - Math.abs(shift) / 340)) : "1";
+
+          if (mobileTabLineEl && validDir) {
+            const pct = Math.min(36, (Math.abs(dx) / 180) * 36);
+            mobileTabLineEl.style.transition = "none";
+            mobileTabLineEl.style.transform = mobileTab === "ing"
+              ? `translateX(${pct}%)`
+              : `translateX(${100 - pct}%)`;
+          }
         }
       }, { passive: true });
+
+      function finishSwipe(cancelled, endX) {
+        if (!tracking) return;
+        tracking = false;
+        const dx = cancelled ? 0 : (endX - sx);
+        const elapsed = Date.now() - st;
+        const panel = activePanel;
+        activePanel = null;
+
+        if (locked !== "x") {
+          locked = null;
+          return;
+        }
+        locked = null;
+        resetTabLine();
+
+        const validDir = (mobileTab === "ing" && dx < 0) || (mobileTab === "steps" && dx > 0);
+        const shouldSwitch = !cancelled && validDir && (
+          (Math.abs(dx) >= 54 && elapsed < 900) ||
+          (Math.abs(dx) >= 32 && elapsed < 260)
+        );
+
+        if (Math.abs(lastDx) > 14 || Math.abs(dx) > 14) lastSwipeAt = Date.now();
+
+        if (shouldSwitch) {
+          if (panel) { panel.style.transition = ""; panel.style.transform = ""; panel.style.opacity = ""; }
+          setMobileTab(dx < 0 ? "steps" : "ing", true);
+        } else {
+          snapPanelBack(panel);
+        }
+      }
+
+      gridEl.addEventListener("touchend", (e) => {
+        finishSwipe(false, e.changedTouches.length ? e.changedTouches[0].clientX : sx);
+      }, { passive: true });
+
+      gridEl.addEventListener("touchcancel", () => finishSwipe(true, sx), { passive: true });
 
       gridEl.addEventListener("click", (e) => {
         if (Date.now() - lastSwipeAt < 350) { e.stopPropagation(); e.preventDefault(); }
@@ -718,16 +809,53 @@
         .join(" ");
     }
 
+    /* Gemeinsames Präfix (z. B. „Finish: “ / „Aubergine: “) automatisch vor den Umschalter ziehen */
+    function parseModeLabels(modes = []) {
+      const labels = modes.map((m) => String(m.label || "").trim());
+      if (labels.length >= 2) {
+        const colonParts = labels.map((l) => {
+          const idx = l.indexOf(":");
+          return idx > 0 ? [l.slice(0, idx).trim(), l.slice(idx + 1).trim()] : null;
+        });
+        if (colonParts.every(Boolean) && colonParts.every(([p]) => p.toLowerCase() === colonParts[0][0].toLowerCase())) {
+          return { prefix: colonParts[0][0], labels: colonParts.map(([, rest]) => rest) };
+        }
+        if (labels.every((l) => /^mit\s+/i.test(l))) {
+          return {
+            prefix: "",
+            labels: labels.map((l) => {
+              const rest = l.replace(/^mit\s+/i, "").trim();
+              return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : l;
+            })
+          };
+        }
+      }
+      return { prefix: "", labels };
+    }
+
     function renderModes() {
+      const control = document.getElementById("modeControl");
+      const prefixEl = document.getElementById("modePrefix");
       const wrap = document.getElementById("modeGroup");
-      if (!activeMode) { wrap.style.display = "none"; return; }
-      wrap.style.display = "inline-flex";
+      if (!activeMode) { control.style.display = "none"; return; }
+
+      const { prefix, labels } = parseModeLabels(DATA.modes);
+      control.style.display = "inline-flex";
+      if (prefix) {
+        prefixEl.textContent = prefix;
+        prefixEl.style.display = "inline";
+      } else {
+        prefixEl.textContent = "";
+        prefixEl.style.display = "none";
+      }
+
+      wrap.setAttribute("aria-label", prefix || "Zubereitungsart");
       wrap.innerHTML = "";
-      DATA.modes.forEach((m) => {
+      DATA.modes.forEach((m, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "mode-btn" + (m.id === activeMode ? " mode-active" : "");
-        btn.textContent = m.label;
+        btn.textContent = labels[idx] || m.label;
         btn.addEventListener("click", () => {
           activeMode = m.id;
           (DATA.steps || []).forEach((rawStep, i) => {
@@ -805,7 +933,11 @@
       document.getElementById("openCounter").textContent = `${openLen} von ${items.length} offen`;
       document.getElementById("btnReset").style.display = checked.size > 0 ? "inline-block" : "none";
       document.getElementById("ingProgress").style.width = `${items.length ? Math.round((checked.size / items.length) * 100) : 0}%`;
-      document.getElementById("tabBadgeIng").textContent = checked.size === 0 ? String(items.length) : (openLen <= 0 ? "✓" : `${openLen} offen`);
+
+      const ingDoneEl = document.getElementById("tabBadgeIng");
+      const allIngDone = items.length > 0 && openLen <= 0;
+      ingDoneEl.textContent = allIngDone ? "✓" : "";
+      ingDoneEl.hidden = !allIngDone;
       syncMobileContextBar();
     }
 
@@ -986,8 +1118,12 @@
       } else {
         progWrap.style.display = "none";
       }
-      document.getElementById("tabBadgeSteps").textContent =
-        doneSteps.size === 0 ? String(steps.length) : (doneSteps.size >= steps.length ? "✓" : `${doneSteps.size}/${steps.length}`);
+
+      const stepsDoneEl = document.getElementById("tabBadgeSteps");
+      const allStepsDone = steps.length > 0 && doneSteps.size >= steps.length;
+      stepsDoneEl.textContent = allStepsDone ? "✓" : "";
+      stepsDoneEl.hidden = !allStepsDone;
+
       document.getElementById("bridgeSubText").textContent =
         `${steps.length} ${steps.length === 1 ? "Schritt" : "Schritte"} · antippen oder nach links wischen`;
       syncMobileContextBar();
