@@ -22,16 +22,15 @@
     <div class="header-inner">
       <a href="../index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
         <span class="back-pill" aria-hidden="true">←</span>
-        <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
+        <span class="brand-name">
+          <span class="brand-full">Comfort Kitchen <em>Club.</em></span>
+          <span class="brand-short" aria-hidden="true"><em>C.</em></span>
+        </span>
       </a>
       <div class="top-actions">
         <button type="button" class="nav-btn timer-live" id="topLiveTimer" style="display:none;" title="Zum laufenden Timer springen">
-          <span>⏱</span>
+          <span class="timer-dot" aria-hidden="true"></span>
           <span id="topLiveTimerText">00:00</span>
-        </button>
-        <button type="button" class="nav-btn compact-m" id="wakeLockBtn" style="display:none;" title="Display beim Kochen eingeschaltet lassen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-          <span class="btn-text" id="wakeLabel">Display wach</span>
         </button>
         <button type="button" class="nav-btn compact-m" id="favRecipeBtn" title="Rezept merken">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
@@ -41,7 +40,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
           <span class="btn-text" id="shareRecipeLabel">Teilen</span>
         </button>
-        <button type="button" class="nav-btn compact-m" id="printBtn" title="Auf DIN A4 drucken">
+        <button type="button" class="nav-btn compact-m hide-m" id="printBtn" title="Auf DIN A4 drucken">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           <span class="btn-text">Drucken</span>
         </button>
@@ -61,7 +60,7 @@
 
     <div class="mobile-tabs" id="mobileTabs" data-active="ing">
       <div class="mobile-tabs-track" role="tablist" aria-label="Rezeptansicht">
-        <span class="mobile-tab-slider" aria-hidden="true"></span>
+        <span class="mobile-tab-line" aria-hidden="true"></span>
         <button type="button" class="mobile-tab active" id="tabBtnIng" role="tab" aria-selected="true" aria-controls="panelIng">
           <span>Zutaten</span>
           <span class="mobile-tab-badge" id="tabBadgeIng"></span>
@@ -70,6 +69,18 @@
           <span>Zubereitung</span>
           <span class="mobile-tab-badge" id="tabBadgeSteps"></span>
         </button>
+      </div>
+    </div>
+
+    <div class="mobile-servings-bar" id="mobileServingsBar">
+      <div class="mobile-context-meta">
+        <span id="mobContextText"></span>
+        <button type="button" class="text-btn" id="mobContextReset" style="display:none;">Aufheben</button>
+      </div>
+      <div class="servings" aria-label="Portionsrechner">
+        <button type="button" class="servings-btn" id="mobBtnMinus" aria-label="Portion reduzieren">−</button>
+        <span class="servings-val" id="mobPortionLabel"></span>
+        <button type="button" class="servings-btn" id="mobBtnPlus" aria-label="Portion erhöhen">+</button>
       </div>
     </div>
 
@@ -125,16 +136,29 @@
             </div>
             <div class="feedback" id="bringFeedback"></div>
           </div>
+
+          <button type="button" class="mobile-next-bridge" id="btnNextToSteps">
+            <span class="mobile-bridge-copy">
+              <span class="mobile-bridge-title">Weiter zur Zubereitung</span>
+              <span class="mobile-bridge-sub" id="bridgeSubText"></span>
+            </span>
+            <span class="arrow-circle" aria-hidden="true">→</span>
+          </button>
         </div>
       </aside>
 
       <main id="panelSteps">
-        <div class="steps-header">
+        <div class="steps-header" id="stepsHeader">
           <h2 class="section-title">Zubereitung</h2>
           <div class="steps-tools">
             <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
-            <button type="button" class="nav-btn cook-launch-btn" id="btnCookMode" title="Große Schritt-für-Schritt-Ansicht am Herd">Kochmodus</button>
-            <div class="steps-progress" id="stepsProgressWrap">
+            <div style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="nav-btn cook-launch-btn" id="btnCookMode" title="Große Schritt-für-Schritt-Ansicht am Herd">Kochmodus</button>
+              <button type="button" class="nav-btn cook-launch-btn" id="wakeLockBtn" style="display:none;" title="Display beim Kochen eingeschaltet lassen">
+                <span id="wakeLabel">Display wach</span>
+              </button>
+            </div>
+            <div class="steps-progress hide-m" id="stepsProgressWrap">
               <span id="stepsCounter"></span>
               <span>·</span>
               <button type="button" class="text-btn" id="btnStepsReset">Zurücksetzen</button>
@@ -144,6 +168,10 @@
 
         <div id="stepList"></div>
 
+        <button type="button" class="mobile-back-ing" id="btnBackToIng">← Zurück zur Zutatenliste</button>
+      </main>
+
+      <div class="recipe-extras">
         <section class="club-notes" id="clubNotesSection" style="display:none;" aria-labelledby="clubNotesHeading">
           <h2 class="club-notes-title" id="clubNotesHeading">Aus dem <em>Club.</em></h2>
           <ul class="club-notes-list" id="clubNotesList"></ul>
@@ -154,7 +182,7 @@
           <div class="nutrition-row" id="nutritionRow"></div>
           <p class="nutrition-note" id="nutritionNote" style="display:none;"></p>
         </footer>
-      </main>
+      </div>
     </div>
 
     <footer class="legal-bar">
@@ -210,7 +238,6 @@
     const doneSteps = new Set();
     const timers = {};
 
-    /* Sitzungs-Status & URL-Parameter (?p=...&mode=...) wiederherstellen */
     (function restoreState() {
       try {
         const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
@@ -249,7 +276,7 @@
       return typeof ov === "object" && !Array.isArray(ov) ? { ...obj, ...ov } : { ...obj, value: ov };
     }
 
-    /* Merkliste (Local Storage) */
+    /* Merkliste */
     function getSavedSlugs() {
       try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch (_) { return []; }
     }
@@ -268,28 +295,57 @@
       syncFavUI();
     });
 
-    /* Mobile Tabs & Swipe („Zutaten“ <-> „Zubereitung“) */
+    /* Mobile Tabs & Swipe (3A+ Editorial-Swipe) */
     const mqMobile = window.matchMedia("(max-width: 860px)");
     const mobileTabsEl = document.getElementById("mobileTabs");
+    const mobileServingsBarEl = document.getElementById("mobileServingsBar");
     const gridEl = document.getElementById("recipeGrid");
     const tabBtnIng = document.getElementById("tabBtnIng");
     const tabBtnSteps = document.getElementById("tabBtnSteps");
     let mobileTab = "ing";
     const tabScroll = { ing: 0, steps: 0 };
 
-    function setMobileTab(next, animate = true) {
+    function getMobileAnchorY() {
+      const headerH = document.getElementById("siteHeader").offsetHeight || 54;
+      const tabsH = mobileTabsEl.offsetHeight || 46;
+      const servTop = mobileServingsBarEl.getBoundingClientRect().top + window.scrollY;
+      return Math.max(0, Math.round(servTop - headerH - tabsH));
+    }
+
+    function syncMobileContextBar() {
+      const ctxTxt = document.getElementById("mobContextText");
+      const ctxRst = document.getElementById("mobContextReset");
+      if (mobileTab === "ing") {
+        const total = getResolvedIngredients().length;
+        const openLen = total - checked.size;
+        ctxTxt.textContent = `${openLen} von ${total} offen`;
+        ctxRst.style.display = checked.size > 0 ? "inline-block" : "none";
+      } else {
+        const totalSteps = (DATA.steps || []).length;
+        if (doneSteps.size > 0) {
+          ctxTxt.textContent = `${doneSteps.size} von ${totalSteps} erledigt`;
+          ctxRst.style.display = "inline-block";
+        } else {
+          ctxTxt.textContent = `${totalSteps} ${totalSteps === 1 ? "Schritt" : "Schritte"}`;
+          ctxRst.style.display = "none";
+        }
+      }
+    }
+
+    document.getElementById("mobContextReset").addEventListener("click", () => {
+      if (mobileTab === "ing") { checked.clear(); saveSessionState(); renderIngredients(); updateShoppingUI(); }
+      else { doneSteps.clear(); saveSessionState(); renderSteps(); }
+    });
+
+    function setMobileTab(next, animate = true, forceTop = false) {
       if (next !== "ing" && next !== "steps") return;
-      if (next === mobileTab) return;
+      if (next === mobileTab && !forceTop) return;
 
       const isMob = mqMobile.matches;
       let anchorY = 0, wasPastHero = false;
       if (isMob) {
         tabScroll[mobileTab] = window.scrollY;
-        const headerH = document.getElementById("siteHeader").offsetHeight || 54;
-        const tabsStyle = getComputedStyle(mobileTabsEl);
-        const tabsTotalH = mobileTabsEl.offsetHeight + parseFloat(tabsStyle.marginBottom || "0");
-        const gridDocTop = gridEl.getBoundingClientRect().top + window.scrollY;
-        anchorY = Math.max(0, Math.round(gridDocTop - headerH - tabsTotalH));
+        anchorY = getMobileAnchorY();
         wasPastHero = window.scrollY > anchorY + 4;
       }
 
@@ -303,6 +359,7 @@
       tabBtnSteps.setAttribute("aria-selected", String(!isIng));
       tabBtnIng.tabIndex = isIng ? 0 : -1;
       tabBtnSteps.tabIndex = isIng ? -1 : 0;
+      syncMobileContextBar();
 
       if (isMob) {
         gridEl.classList.remove("anim-left", "anim-right");
@@ -310,7 +367,9 @@
           void gridEl.offsetWidth;
           gridEl.classList.add(next === "steps" ? "anim-right" : "anim-left");
         }
-        if (wasPastHero) {
+        if (forceTop) {
+          window.scrollTo({ top: anchorY, behavior: "smooth" });
+        } else if (wasPastHero) {
           window.scrollTo({ top: Math.max(anchorY, tabScroll[next] || anchorY), behavior: "instant" });
         }
       }
@@ -318,6 +377,9 @@
 
     tabBtnIng.addEventListener("click", () => setMobileTab("ing"));
     tabBtnSteps.addEventListener("click", () => setMobileTab("steps"));
+    document.getElementById("btnNextToSteps").addEventListener("click", () => setMobileTab("steps", true, true));
+    document.getElementById("btnBackToIng").addEventListener("click", () => setMobileTab("ing", true, true));
+
     mobileTabsEl.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
@@ -471,7 +533,7 @@
       syncThemeUI();
     });
 
-    /* Teilen inkl. eingestellter Portionen & Modus */
+    /* Teilen inkl. Portionen & Modus */
     function buildShareUrl() {
       const sp = new URLSearchParams();
       if (portions !== BASE_PORTIONS) sp.set("p", String(portions));
@@ -495,13 +557,13 @@
 
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-    /* Screen Wake Lock mit Auto-Reconnect nach App-Wechsel */
+    /* Screen Wake Lock (in der Zubereitungs-Leiste, kein Doppel-Sonnen-Icon) */
     let wakeLock = null, wantWakeLock = false;
     const wakeBtn = document.getElementById("wakeLockBtn");
     function updateWakeUI() {
       const on = Boolean(wakeLock);
       wakeBtn.classList.toggle("active", on);
-      document.getElementById("wakeLabel").textContent = on ? "Bleibt an" : "Display wach";
+      document.getElementById("wakeLabel").textContent = on ? "Display bleibt an ✓" : "Display wach";
     }
     async function acquireWakeLock() {
       if (!("wakeLock" in navigator) || wakeLock) return;
@@ -662,8 +724,9 @@
     function renderSpecs() {
       const specs = (DATA.specs || []).map(resolveMode);
       const html = specs.map((sp) => {
+        const lbl = sp.label === "Zubereitung" ? "Setup" : sp.label;
         const val = sp.scaleWithPortions ? `${portions} ${portions === 1 ? U_SING : U_PLUR}` : formatTokens(sp.value);
-        return `<div class="spec"><span class="spec-label">${esc(sp.label)}</span><span class="spec-val">${esc(val)}</span></div>`;
+        return `<div class="spec"><span class="spec-label">${esc(lbl)}</span><span class="spec-val">${esc(val)}</span></div>`;
       });
       if (DATA.macros && DATA.macros.kcal) {
         html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal</span></div>`);
@@ -716,9 +779,10 @@
       document.getElementById("btnReset").style.display = checked.size > 0 ? "inline-block" : "none";
       document.getElementById("ingProgress").style.width = `${items.length ? Math.round((checked.size / items.length) * 100) : 0}%`;
       document.getElementById("tabBadgeIng").textContent = checked.size === 0 ? String(items.length) : (openLen <= 0 ? "✓" : `${openLen} offen`);
+      syncMobileContextBar();
     }
 
-    /* Standby-feste Echtzeit-Timer + „+1 Min.“ */
+    /* Standby-feste Echtzeit-Timer (Papier & Tinte Design) */
     function formatClock(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }
@@ -743,7 +807,7 @@
       const pct = `${Math.min(100, ((t.total - t.left) / Math.max(1, t.total)) * 100)}%`;
       const txt = formatClock(Math.max(0, t.left));
       ["", "cook-"].forEach((pfx) => {
-        const rEl = document.getElementById(`${pfx}t-read-${num}`);
+        const rEl = document.getElementById(`${pfx}t-val-${num}`);
         const pEl = document.getElementById(`${pfx}t-prog-${num}`);
         if (rEl) rEl.textContent = txt;
         if (pEl) pEl.style.width = pct;
@@ -826,11 +890,12 @@
       const pct = Math.min(100, ((t.total - t.left) / Math.max(1, t.total)) * 100);
       const stateClass = (t.running ? " running" : "") + (t.ringing ? " ringing" : "");
       const showPlus = t.ringing || t.running;
+      const dot = t.running ? `<span class="timer-dot" aria-hidden="true"></span>` : "";
       return `
         <div class="timer-wrap">
           <div class="timer${stateClass}">
-            <span class="timer-readout" id="${pfx}t-read-${num}">${formatClock(t.left)}</span>
-            <button type="button" class="timer-btn" data-t-act="toggle">${t.running ? "Pause" : "Timer starten"}</button>
+            <span class="timer-readout">${dot}<span id="${pfx}t-val-${num}">${formatClock(t.left)}</span></span>
+            <button type="button" class="timer-btn" data-t-act="toggle">${t.running ? "Pause" : (t.ringing ? "Neu starten" : "Timer starten")}</button>
             ${showPlus ? `<button type="button" class="timer-plus" data-t-act="plus" title="1 Minute verlängern">+1 Min.</button>` : ""}
             <button type="button" class="timer-reset" data-t-act="reset" aria-label="Timer zurücksetzen">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -852,15 +917,21 @@
     function syncTopLiveTimer() {
       const topBtn = document.getElementById("topLiveTimer");
       const topTxt = document.getElementById("topLiveTimerText");
+      const headerEl = document.getElementById("siteHeader");
       const keys = Object.keys(timers);
       const ringingKey = keys.find((k) => timers[k].ringing);
       const runningKeys = keys.filter((k) => timers[k].running).sort((a, b) => timers[a].left - timers[b].left);
       const activeKey = ringingKey || runningKeys[0];
-      if (!activeKey) { topBtn.style.display = "none"; return; }
+      if (!activeKey) {
+        topBtn.style.display = "none";
+        headerEl.classList.remove("has-live-timer");
+        return;
+      }
       const t = timers[activeKey];
       topBtn.style.display = "inline-flex";
+      headerEl.classList.add("has-live-timer");
       topBtn.dataset.step = activeKey;
-      topTxt.textContent = t.ringing ? "Fertig!" : formatClock(Math.max(0, t.left));
+      topTxt.textContent = t.ringing ? "Fertig" : formatClock(Math.max(0, t.left));
     }
 
     document.getElementById("topLiveTimer").addEventListener("click", () => {
@@ -891,6 +962,9 @@
       }
       document.getElementById("tabBadgeSteps").textContent =
         doneSteps.size === 0 ? String(steps.length) : (doneSteps.size >= steps.length ? "✓" : `${doneSteps.size}/${steps.length}`);
+      document.getElementById("bridgeSubText").textContent =
+        `${steps.length} ${steps.length === 1 ? "Schritt" : "Schritte"} · antippen oder nach links wischen`;
+      syncMobileContextBar();
 
       steps.forEach((step, idx) => {
         const num = step.num || idx + 1;
@@ -1022,7 +1096,6 @@
       () => { const len = (DATA.steps || []).length; if (cookIdx < len - 1) { cookIdx++; renderCookStep(); } }
     );
 
-    /* Tastatur-Steuerung (Lightbox, Kochmodus & Desktop-Portionskürzel +/-) */
     document.addEventListener("keydown", (e) => {
       if (lbEl.classList.contains("open")) {
         if (e.key === "Escape") closeLightbox();
@@ -1184,6 +1257,7 @@
     function updatePortionLabel() {
       const label = U_SHORT.endsWith(".") ? `${portions} ${U_SHORT}` : `${portions} ${portions === 1 ? U_SING : U_PLUR}`;
       document.getElementById("portionLabel").textContent = label;
+      document.getElementById("mobPortionLabel").textContent = label;
     }
 
     function updatePortions(next) {
@@ -1194,6 +1268,8 @@
     }
     document.getElementById("btnMinus").addEventListener("click", () => updatePortions(portions - 1));
     document.getElementById("btnPlus").addEventListener("click", () => updatePortions(portions + 1));
+    document.getElementById("mobBtnMinus").addEventListener("click", () => updatePortions(portions - 1));
+    document.getElementById("mobBtnPlus").addEventListener("click", () => updatePortions(portions + 1));
     document.getElementById("btnReset").addEventListener("click", () => {
       checked.clear(); saveSessionState(); renderIngredients(); updateShoppingUI();
     });
