@@ -364,6 +364,8 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 
 .steps-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 25px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .steps-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mode-control { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mode-prefix { font-size: 12.6px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-muted); white-space: nowrap; }
 .mode-group { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); padding: 3px; border-radius: 8px; gap: 2px; }
 .mode-btn { background: transparent; border: none; color: var(--ink-secondary); border-radius: 6px; padding: 5px 11px; font-family: var(--sans); font-size: 13.2px; font-weight: 400; letter-spacing: 0.008em; cursor: pointer; transition: all 0.15s; }
 .mode-btn:hover { color: var(--ink); }
@@ -390,7 +392,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 
 .chips { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; row-gap: 4px; margin-bottom: 14px; overflow: clip; line-height: 1.55; }
 .chip { position: relative; font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 0.008em; word-spacing: 0.05em; color: var(--ink-secondary); }
-.chip strong { font-weight: 700; letter-spacing: 0.004em; color: var(--ink); margin-right: 4px; }
+.chip strong { font-weight: 700; letter-spacing: 0.004em; color: var(--ink); }
 .chip::before { content: "·"; position: absolute; left: -20px; top: 0; width: 20px; text-align: center; color: var(--line-strong); pointer-events: none; }
 
 .step-body { max-width: 510px; display: flex; flex-direction: column; gap: 11px; }
@@ -510,10 +512,10 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
   .mobile-tab-line { position: absolute; bottom: -1px; left: 0; width: 50%; height: 2px; background: var(--accent); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; }
   .mobile-tabs[data-active="steps"] .mobile-tab-line { transform: translateX(100%); }
 
-  .mobile-tab { height: 46px; border: none; background: transparent; color: var(--ink-muted); font-family: var(--sans); font-size: 15px; font-weight: 400; letter-spacing: 0.01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: color 0.15s; }
+  .mobile-tab { height: 46px; border: none; background: transparent; color: var(--ink-muted); font-family: var(--sans); font-size: 15px; font-weight: 400; letter-spacing: 0.01em; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: color 0.15s; }
   .mobile-tab.active { color: var(--ink); font-weight: 700; }
-  .mobile-tab-badge { font-size: 12px; font-weight: 400; padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); color: var(--ink-secondary); line-height: 1.4; }
-  .mobile-tab.active .mobile-tab-badge { background: var(--surface-warm); border: 1px solid var(--line-strong); color: var(--ink); }
+  .mobile-tab-badge { font-size: 12.5px; font-weight: 700; color: var(--sage); line-height: 1; -webkit-text-stroke-width: 0px; }
+  .mobile-tab-badge[hidden] { display: none; }
 
   /* Gemeinsame Portions- & Fortschrittsleiste für beide Tabs */
   .mobile-servings-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
@@ -537,7 +539,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
   .mobile-back-ing { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; background: none; border: none; color: var(--ink-muted); font-family: var(--sans); font-size: 13.4px; cursor: pointer; padding: 6px 0; }
   .mobile-back-ing:hover { color: var(--ink); }
 
-  .grid { overflow-x: clip; }
+  .grid { overflow-x: clip; touch-action: pan-y; }
   .grid[data-mobile-tab="ing"] > main { display: none; }
   .grid[data-mobile-tab="steps"] > .sidebar { display: none; }
   .grid.anim-right > main { animation: tabSlideRight 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
