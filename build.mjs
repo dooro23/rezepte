@@ -64,13 +64,20 @@ function escRegex(str = "") {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function cleanTokens(str = "") {
+  return String(str).replace(/\{([\d.]+):([^}]*)\}/g, (_, q, u) => {
+    const n = Number(q);
+    const unit = u.includes("|") ? u.split("|")[n <= 1 ? 0 : 1] : (u === "Stück" ? "" : u);
+    return `${String(q).replace(".", ",")}${unit ? " " + unit : ""}`;
+  });
+}
+
 const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='21' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E" />`;
 
 function finalizeHtmlAssets(html, fontsHref, extraHead = "") {
-  let out = html
-    .replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, "")
-    .replace(/<link[^>]*fonts\.gstatic\.com[^>]*>\s*/gi, "")
-    .replace(/style\.css(?:\?v=\d+)?/g, `style.css?v=${BUILD_VER}`);
+  const out = html
+    .replace(/style\.css(?:\?v=\d+)?/g, `style.css?v=${BUILD_VER}`)
+    .replace(/"\.\/recipes\.json"/g, `"./recipes.json?v=${BUILD_VER}"`);
   const parts = [FAVICON_TAG, fontsReady ? `  <link rel="stylesheet" href="${fontsHref}?v=${BUILD_VER}" />` : "", extraHead].filter(Boolean);
   return out.replace(/<\/head>/i, `${parts.join("\n")}\n</head>`);
 }
@@ -118,8 +125,7 @@ if (fs.existsSync(RECIPES_DIR)) {
 
   const collectImagesFromDir = (dir) => {
     if (!fs.existsSync(dir)) return;
-    const entries = fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, "de"));
-    for (const entry of entries) {
+    for (const entry of fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, "de"))) {
       const srcPath = path.join(dir, entry);
       if (!fs.statSync(srcPath).isFile()) continue;
       const ext = path.extname(entry).toLowerCase();
@@ -132,7 +138,6 @@ if (fs.existsSync(RECIPES_DIR)) {
     }
   };
 
-  // Primär aus rezepte/bilder/, Fallback auf rezepte/
   collectImagesFromDir(IMAGES_DIR);
   collectImagesFromDir(RECIPES_DIR);
   totalImages = imageEntries.length;
@@ -155,7 +160,6 @@ if (fs.existsSync(RECIPES_DIR)) {
     }
 
     const stat = fs.statSync(fullPath);
-
     const galleryRe = new RegExp(`^${escRegex(slugLower)}-(\\d+)$`);
     const stepRe = new RegExp(`^${escRegex(slugLower)}-schritt-(\\d+)$`);
 
@@ -164,10 +168,7 @@ if (fs.existsSync(RECIPES_DIR)) {
     const stepImages = {};
 
     for (const img of imageEntries) {
-      if (img.base === slugLower && !primaryFile) {
-        primaryFile = img.file;
-        continue;
-      }
+      if (img.base === slugLower && !primaryFile) { primaryFile = img.file; continue; }
       const gMatch = img.base.match(galleryRe);
       if (gMatch) {
         const idx = Number(gMatch[1]);
@@ -181,10 +182,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       }
     }
 
-    const extraFiles = [...extraGalleryMap.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([, f]) => f);
-
+    const extraFiles = [...extraGalleryMap.entries()].sort((a, b) => a[0] - b[0]).map(([, f]) => f);
     const heroFiles = [primaryFile, ...extraFiles].filter(Boolean);
     const heroLocalSrcs = heroFiles.map((f) => `./${encodeURIComponent(f)}`);
     if (!heroLocalSrcs.length && data.image) heroLocalSrcs.push(data.image);
@@ -210,14 +208,19 @@ if (fs.existsSync(RECIPES_DIR)) {
       ? `<div class="header-split"><div class="header-copy">${copyHtml}</div>${heroFigureHtml}</div>`
       : copyHtml;
 
-    const specsHtml = (data.specs || [])
-      .map((sp) => `<div class="spec"><span class="spec-label">${escHtml(sp.label)}</span><span class="spec-val">${escHtml(sp.value || "")}</span></div>`)
-      .join("");
+    const macros = data.macros || {};
+    const unitSing = data.unitSingular || "Portion";
+    const specItems = (data.specs || []).map(
+      (sp) => `<div class="spec"><span class="spec-label">${escHtml(sp.label)}</span><span class="spec-val">${escHtml(cleanTokens(sp.value || ""))}</span></div>`
+    );
+    if (macros.kcal) {
+      specItems.push(`<div class="spec"><span class="spec-label">Pro ${escHtml(unitSing)}</span><span class="spec-val">${macros.kcal} kcal</span></div>`);
+    }
+    const specsHtml = specItems.join("");
 
     const prepMin = Number(data.prepMin || 0);
     const cookMin = Number(data.cookMin || 0);
     const totalMin = Number(data.totalMin || prepMin + cookMin || 0);
-    const macros = data.macros || {};
     const pubDate = data.date || stat.mtime.toISOString().slice(0, 10);
 
     const schemaObj = {
@@ -236,7 +239,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       recipeInstructions: (data.steps || []).map((s) => ({
         "@type": "HowToStep",
         name: s.title,
-        text: (s.text || "").replace(/\{([\d.]+):([^}]*)\}/g, "$1 $2")
+        text: cleanTokens(s.text || "")
       }))
     };
     if (prepMin > 0) schemaObj.prepTime = `PT${prepMin}M`;
@@ -265,7 +268,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       `  <script type="application/ld+json">${JSON.stringify(schemaObj).replace(/<\/script>/gi, "<\\/script>")}</script>`
     ].filter(Boolean).join("\n");
 
-    const pageData = { ...data };
+    const pageData = { ...data, _slug: slug };
     if (heroLocalSrcs.length) pageData._gallery = heroLocalSrcs;
     if (Object.keys(stepImages).length) pageData._stepImages = stepImages;
 
@@ -281,7 +284,7 @@ if (fs.existsSync(RECIPES_DIR)) {
 
     recipes.push({
       slug,
-      url: `rezepte/${encodeURIComponent(slug + ".html")}`,
+      url: `rezepte/${encodeURIComponent(slug)}.html`,
       image: cardImageUrl,
       photoCount: heroLocalSrcs.length,
       title: data.title,
@@ -300,7 +303,13 @@ if (fs.existsSync(RECIPES_DIR)) {
       protein: Number(macros.protein || 0),
       carbs: Number(macros.carbs || 0),
       fat: Number(macros.fat || 0),
-      ingredients: (data.ingredients || []).map((i) => i.n.replace("|", "/")),
+      ingredients: (data.ingredients || []).map((i) => (i.n || "").replace("|", "/")),
+      ingItems: (data.ingredients || []).map((i) => ({
+        n: i.n || "",
+        bn: i.bringName || "",
+        q: i.qty ?? null,
+        u: i.unit || ""
+      })),
       date: pubDate
     });
   }
