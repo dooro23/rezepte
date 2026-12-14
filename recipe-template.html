@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
+  <header class="site-header" id="siteHeader" data-nosnippet>
     <div class="header-inner">
-      <a href="../index.html" class="brand-nav" title="Zurück zur Rezeptübersicht">
+      <a href="../" class="brand-nav" title="Zurück zur Rezeptübersicht">
         <span class="back-pill" aria-hidden="true">←</span>
         <span class="brand-name">
           <span class="brand-full">Comfort Kitchen <em>Club.</em></span>
@@ -59,7 +59,7 @@
       <div class="specs-bar" id="specsBar">{{SPECS_HTML}}</div>
     </header>
 
-    <div class="mobile-tabs" id="mobileTabs" data-active="ing">
+    <div class="mobile-tabs" id="mobileTabs" data-active="ing" data-nosnippet>
       <div class="mobile-tabs-track" role="tablist" aria-label="Rezeptansicht">
         <span class="mobile-tab-line" aria-hidden="true"></span>
         <button type="button" class="mobile-tab active" id="tabBtnIng" role="tab" aria-selected="true" aria-controls="panelIng">
@@ -73,7 +73,7 @@
       </div>
     </div>
 
-    <div class="mobile-servings-bar" id="mobileServingsBar">
+    <div class="mobile-servings-bar" id="mobileServingsBar" data-nosnippet>
       <div class="mobile-context-meta">
         <span id="mobContextText"></span>
         <button type="button" class="text-btn" id="mobContextReset" style="display:none;">Aufheben</button>
@@ -90,14 +90,14 @@
         <div class="panel">
           <div class="section-head">
             <h2 class="section-title">Zutaten</h2>
-            <div class="servings" aria-label="Portionsrechner">
+            <div class="servings" aria-label="Portionsrechner" data-nosnippet>
               <button type="button" class="servings-btn" id="btnMinus" aria-label="Portion reduzieren" title="Portion reduzieren (−)">−</button>
               <span class="servings-val" id="portionLabel"></span>
               <button type="button" class="servings-btn" id="btnPlus" aria-label="Portion erhöhen" title="Portion erhöhen (+)">+</button>
             </div>
           </div>
 
-          <div class="ing-toolbar">
+          <div class="ing-toolbar" data-nosnippet>
             <span id="openCounter"></span>
             <button type="button" class="text-btn" id="btnReset" style="display:none;">Auswahl aufheben</button>
           </div>
@@ -105,9 +105,9 @@
             <div class="progress-fill" id="ingProgress"></div>
           </div>
 
-          <ul class="ing-list" id="ingList"></ul>
+          <ul class="ing-list" id="ingList">{{INITIAL_ING}}</ul>
 
-          <div class="shopping-module" id="guestShopModule">
+          <div class="shopping-module" id="guestShopModule" data-nosnippet>
             <div class="shop-meta">
               <span>Einkaufsliste</span>
               <span id="guestExportCount"></span>
@@ -119,7 +119,7 @@
             <div class="feedback" id="copyFeedback"></div>
           </div>
 
-          <div class="shopping-module" id="chefBringModule" style="display:none;">
+          <div class="shopping-module" id="chefBringModule" style="display:none;" data-nosnippet>
             <div class="shop-meta">
               <span class="status-indicator">
                 <span class="dot" id="statusDot"></span>
@@ -138,7 +138,7 @@
             <div class="feedback" id="bringFeedback"></div>
           </div>
 
-          <button type="button" class="mobile-next-bridge" id="btnNextToSteps">
+          <button type="button" class="mobile-next-bridge" id="btnNextToSteps" data-nosnippet>
             <span class="mobile-bridge-copy">
               <span class="mobile-bridge-title">Weiter zur Zubereitung</span>
               <span class="mobile-bridge-sub" id="bridgeSubText"></span>
@@ -151,7 +151,7 @@
       <main id="panelSteps">
         <div class="steps-header" id="stepsHeader">
           <h2 class="section-title">Zubereitung</h2>
-          <div class="steps-tools">
+          <div class="steps-tools" data-nosnippet>
             <div class="mode-group" id="modeGroup" role="group" style="display:none;"></div>
             <div style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <button type="button" class="nav-btn cook-launch-btn" id="btnCookMode" title="Große Schritt-für-Schritt-Ansicht am Herd">Kochmodus</button>
@@ -167,35 +167,35 @@
           </div>
         </div>
 
-        <div id="stepList"></div>
+        <div id="stepList">{{INITIAL_STEPS}}</div>
 
-        <button type="button" class="mobile-back-ing" id="btnBackToIng">← Zurück zur Zutatenliste</button>
+        <button type="button" class="mobile-back-ing" id="btnBackToIng" data-nosnippet>← Zurück zur Zutatenliste</button>
       </main>
 
       <div class="recipe-extras">
-        <section class="club-notes" id="clubNotesSection" style="display:none;" aria-labelledby="clubNotesHeading">
+        <section class="club-notes" id="clubNotesSection" style="{{CLUB_NOTES_STYLE}}" aria-labelledby="clubNotesHeading">
           <h2 class="club-notes-title" id="clubNotesHeading">Aus dem <em>Club.</em></h2>
-          <ul class="club-notes-list" id="clubNotesList"></ul>
+          <ul class="club-notes-list" id="clubNotesList">{{INITIAL_CLUB_NOTES}}</ul>
         </section>
 
         <footer class="nutrition-footer">
-          <div class="nutrition-title" id="nutritionHeading"></div>
-          <div class="nutrition-row" id="nutritionRow"></div>
-          <p class="nutrition-note" id="nutritionNote" style="display:none;"></p>
+          <div class="nutrition-title" id="nutritionHeading">{{INITIAL_NUTRI_TITLE}}</div>
+          <div class="nutrition-row" id="nutritionRow">{{INITIAL_NUTRI_ROW}}</div>
+          <p class="nutrition-note" id="nutritionNote" style="{{NUTRI_NOTE_STYLE}}">{{INITIAL_NUTRI_NOTE}}</p>
         </footer>
       </div>
     </div>
 
-    <footer class="legal-bar">
+    <footer class="legal-bar" data-nosnippet>
       <span class="legal-brand" id="secretTrigger">Comfort Kitchen Club</span>
       <span class="legal-links">
-        <a href="../notizen.html" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
-        <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+        <a href="../notizen" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
+        <a href="../impressum">Impressum &amp; Datenschutz</a>
       </span>
     </footer>
   </div>
 
-  <div class="cook-modal" id="cookModal" role="dialog" aria-modal="true" aria-label="Kochmodus">
+  <div class="cook-modal" id="cookModal" role="dialog" aria-modal="true" aria-label="Kochmodus" data-nosnippet>
     <div class="cook-top">
       <span class="cook-progress-lbl" id="cookProgressLbl"></span>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -210,7 +210,7 @@
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoansicht">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoansicht" data-nosnippet>
     <button type="button" class="lightbox-close" id="lbClose" aria-label="Schließen">×</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Vorheriges Foto" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
     <img class="lightbox-img" id="lbImg" src="" alt="" />
@@ -258,7 +258,7 @@
 
     /* Diskreter Werkstatt-Link im Footer (nur im Chef-Modus sichtbar) */
     const werkstattLinkEl = document.getElementById("werkstattLink");
-    if (werkstattLinkEl) werkstattLinkEl.href = `../notizen.html?slug=${encodeURIComponent(SLUG)}`;
+    if (werkstattLinkEl) werkstattLinkEl.href = `../notizen?slug=${encodeURIComponent(SLUG)}`;
     function syncChefFooter() {
       if (werkstattLinkEl) werkstattLinkEl.style.display = isChef ? "inline" : "none";
     }
@@ -713,9 +713,9 @@
         .map((c) => {
           const scaled = getScaledValue(c.qty, c.minOne);
           const qStr = formatHumanQty(c.qty, c.unit, c.minOne, c.prefix || "");
-          return `<span class="chip"><strong>${esc(qStr)}</strong>${esc(pickLabelPlural(c.label, scaled))}</span>`;
+          return `<span class="chip"><strong>${esc(qStr)}</strong> ${esc(pickLabelPlural(c.label, scaled))}</span>`;
         })
-        .join("");
+        .join(" ");
     }
 
     function renderModes() {
@@ -753,12 +753,12 @@
       const html = specs.map((sp) => {
         const lbl = sp.label === "Zubereitung" ? "Setup" : sp.label;
         const val = sp.scaleWithPortions ? `${portions} ${portions === 1 ? U_SING : U_PLUR}` : formatTokens(sp.value);
-        return `<div class="spec"><span class="spec-label">${esc(lbl)}</span><span class="spec-val">${esc(val)}</span></div>`;
+        return `<div class="spec"><span class="spec-label">${esc(lbl)}</span> <span class="spec-val">${esc(val)}</span></div>`;
       });
       if (DATA.macros && DATA.macros.kcal) {
-        html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span><span class="spec-val">${DATA.macros.kcal} kcal</span></div>`);
+        html.push(`<div class="spec"><span class="spec-label">Pro ${esc(U_SING)}</span> <span class="spec-val">${DATA.macros.kcal} kcal</span></div>`);
       }
-      document.getElementById("specsBar").innerHTML = html.join("");
+      document.getElementById("specsBar").innerHTML = html.join(" ");
     }
 
     function getResolvedIngredients() { return (DATA.ingredients || []).map(resolveMode); }
@@ -792,7 +792,7 @@
         li.innerHTML = `
           <span class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
           <div class="ing-content">
-            <div class="ing-line-main"><span class="ing-name">${esc(nameStr)}</span>${qStr ? `<span class="ing-qty">${esc(qStr)}</span>` : ""}</div>
+            <div class="ing-line-main"><span class="ing-name">${esc(nameStr)}</span>${qStr ? ` <span class="ing-qty">${esc(qStr)}</span>` : ""}</div>
             ${prep ? `<span class="ing-prep">${esc(prep)}</span>` : ""}
           </div>`;
         li.addEventListener("click", () => {
@@ -919,7 +919,7 @@
       const showPlus = t.ringing || t.running;
       const dot = t.running ? `<span class="timer-dot" aria-hidden="true"></span>` : "";
       return `
-        <div class="timer-wrap">
+        <div class="timer-wrap" data-nosnippet>
           <div class="timer${stateClass}">
             <span class="timer-readout">${dot}<span id="${pfx}t-val-${num}">${formatClock(t.left)}</span></span>
             <button type="button" class="timer-btn" data-t-act="toggle">${t.running ? "Pause" : (t.ringing ? "Neu starten" : "Timer starten")}</button>
@@ -963,7 +963,7 @@
     document.getElementById("topLiveTimer").addEventListener("click", () => {
       const num = document.getElementById("topLiveTimer").dataset.step;
       if (mqMobile.matches && mobileTab !== "steps") setMobileTab("steps", false);
-      const el = document.getElementById(`step-el-${num}`);
+      const el = document.getElementById(`schritt-${num}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
@@ -1004,19 +1004,19 @@
         }
 
         const el = document.createElement("article");
-        el.id = `step-el-${num}`;
+        el.id = `schritt-${num}`;
         el.className = "step" + (isDone ? " completed" : "");
 
         const chipsMarkup = buildChipsMarkup(step);
         const timerMarkup = step.timerSec > 0 ? buildTimerMarkup(num) : "";
         const stepImgSrc = STEP_IMAGES[String(num)] || "";
         const stepPhotoMarkup = stepImgSrc
-          ? `<figure class="step-photo"><img src="${esc(stepImgSrc)}" alt="Schritt ${num}: ${esc(step.title)}" loading="lazy" /></figure>`
+          ? `<figure class="step-photo"><img src="${esc(stepImgSrc)}" alt="Schritt ${num}: ${esc(step.title)}" width="1200" height="800" loading="lazy" decoding="async" /></figure>`
           : "";
 
         el.innerHTML = `
           <div class="step-top" role="button" tabindex="0" aria-pressed="${isDone}">
-            <div class="step-heading"><span class="step-index">${num}.</span><h3 class="step-name">${esc(step.title)}</h3></div>
+            <div class="step-heading"><span class="step-index">${num}.</span> <h3 class="step-name">${esc(step.title)}</h3></div>
             <span class="step-check" title="${isDone ? "Schritt wieder öffnen" : "Schritt erledigt"}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </span>
@@ -1139,7 +1139,7 @@
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "+") { e.preventDefault(); updatePortions(portions + 1); }
       else if (e.key === "-") { e.preventDefault(); updatePortions(portions - 1); }
-      else if (e.shiftKey && e.key === "W") { e.preventDefault(); window.location.href = `../notizen.html?slug=${encodeURIComponent(SLUG)}`; }
+      else if (e.shiftKey && e.key === "W") { e.preventDefault(); window.location.href = `../notizen?slug=${encodeURIComponent(SLUG)}`; }
     });
 
     function renderClubNotes() {
@@ -1161,12 +1161,12 @@
       document.getElementById("nutritionHeading").textContent =
         `Nährwerte pro ${U_SING} (Gesamtansatz für ${portions} ${uWord}: ca. ${totalKcal} kcal)`;
       const cells = [];
-      if (m.kcal) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Energie</span><span class="nutri-val">${m.kcal} kcal</span></div>`);
-      if (m.protein !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Eiweiß</span><span class="nutri-val">${m.protein} g</span></div>`);
-      if (m.carbs !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Kohlenhydrate</span><span class="nutri-val">${m.carbs} g</span></div>`);
-      if (m.fat !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Fett</span><span class="nutri-val">${m.fat} g</span></div>`);
-      if (m.fiber !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Ballaststoffe</span><span class="nutri-val">${m.fiber} g</span></div>`);
-      document.getElementById("nutritionRow").innerHTML = cells.join("");
+      if (m.kcal) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Energie</span> <span class="nutri-val">${m.kcal} kcal</span></div>`);
+      if (m.protein !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Eiweiß</span> <span class="nutri-val">${m.protein} g</span></div>`);
+      if (m.carbs !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Kohlenhydrate</span> <span class="nutri-val">${m.carbs} g</span></div>`);
+      if (m.fat !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Fett</span> <span class="nutri-val">${m.fat} g</span></div>`);
+      if (m.fiber !== undefined) cells.push(`<div class="nutri-cell"><span class="nutri-lbl">Ballaststoffe</span> <span class="nutri-val">${m.fiber} g</span></div>`);
+      document.getElementById("nutritionRow").innerHTML = cells.join(" ");
 
       const noteEl = document.getElementById("nutritionNote");
       if (DATA.macroNote && String(DATA.macroNote).trim()) {
