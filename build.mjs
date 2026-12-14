@@ -209,10 +209,17 @@ if (fs.existsSync(RECIPES_DIR)) {
       : copyHtml;
 
     const macros = data.macros || {};
+    const baseServings = Number(data.servings || 4);
     const unitSing = data.unitSingular || "Portion";
-    const specItems = (data.specs || []).map(
-      (sp) => `<div class="spec"><span class="spec-label">${escHtml(sp.label)}</span><span class="spec-val">${escHtml(cleanTokens(sp.value || ""))}</span></div>`
-    );
+    const unitPlur = data.unitPlural || "Portionen";
+
+    const specItems = (data.specs || []).map((sp) => {
+      const lbl = sp.label === "Zubereitung" ? "Setup" : sp.label;
+      const val = sp.scaleWithPortions
+        ? `${baseServings} ${baseServings === 1 ? unitSing : unitPlur}`
+        : cleanTokens(sp.value || "");
+      return `<div class="spec"><span class="spec-label">${escHtml(lbl)}</span><span class="spec-val">${escHtml(val)}</span></div>`;
+    });
     if (macros.kcal) {
       specItems.push(`<div class="spec"><span class="spec-label">Pro ${escHtml(unitSing)}</span><span class="spec-val">${macros.kcal} kcal</span></div>`);
     }
@@ -230,7 +237,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       description: data.summary || "",
       author: { "@type": "Organization", name: "Comfort Kitchen Club" },
       datePublished: pubDate,
-      recipeYield: `${data.servings || 4} ${data.unitPlural || "Portionen"}`,
+      recipeYield: `${baseServings} ${unitPlur}`,
       recipeIngredient: (data.ingredients || []).map((i) => {
         const nm = (i.n || "").includes("|") ? i.n.split("|")[1] : (i.n || "");
         const u = (i.unit || "").includes("|") ? i.unit.split("|")[1] : (i.unit === "Stück" ? "" : (i.unit || ""));
@@ -295,7 +302,7 @@ if (fs.existsSync(RECIPES_DIR)) {
       cookMin,
       totalMin,
       equipment: data.equipment || "",
-      servings: Number(data.servings || 4),
+      servings: baseServings,
       unitSingular: data.unitSingular || "",
       unitPlural: data.unitPlural || "",
       unitShort: data.unitShort || "Port.",
