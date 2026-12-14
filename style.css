@@ -256,8 +256,9 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
   align-self: start;
 }
 
-.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.18s, transform 0.18s; }
-.card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { border-color: var(--control-border); box-shadow: 0 10px 28px rgba(25, 24, 23, 0.08); }
+[data-theme="dark"] .card:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5); }
 .card-img-wrap { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 2; margin-bottom: 18px; background: var(--surface-subtle); }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
 .card:hover .card-img-wrap img { transform: scale(1.03); }
@@ -279,8 +280,8 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .stat-lbl { font-size: 12.2px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-muted); white-space: nowrap; }
 .stat-val { font-size: 13.8px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-secondary); white-space: nowrap; word-spacing: 0.05em; }
 .stat-val.is-primary { color: var(--ink); font-weight: 700; letter-spacing: 0.004em; }
-.arrow-circle { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: var(--ink-secondary); flex-shrink: 0; transition: all 0.15s; }
-.card:hover .arrow-circle { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateX(2px); }
+.arrow-circle { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; padding-left: 0; font-size: 13px; color: var(--ink-secondary); flex-shrink: 0; transition: border-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease; }
+.card:hover .arrow-circle { border-color: var(--ink); color: var(--ink); padding-left: 4px; }
 
 /* Rezeptseite */
 .header { padding-bottom: 26px; margin-bottom: 36px; border-bottom: 1px solid var(--line-strong); }
