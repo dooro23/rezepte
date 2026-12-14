@@ -27,6 +27,7 @@
           <span class="brand-short" aria-hidden="true"><em>C.</em></span>
         </span>
       </a>
+      <button type="button" class="topbar-recipe-title" id="topRecipeTitle" title="Nach oben scrollen" aria-label="Nach oben scrollen"></button>
       <div class="top-actions">
         <button type="button" class="nav-btn timer-live" id="topLiveTimer" style="display:none;" title="Zum laufenden Timer springen">
           <span class="timer-dot" aria-hidden="true"></span>
@@ -186,8 +187,11 @@
     </div>
 
     <footer class="legal-bar">
-      <span>Comfort Kitchen Club</span>
-      <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+      <span class="legal-brand" id="secretTrigger">Comfort Kitchen Club</span>
+      <span class="legal-links">
+        <a href="../notizen.html" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
+        <a href="../impressum.html">Impressum &amp; Datenschutz</a>
+      </span>
     </footer>
   </div>
 
@@ -237,6 +241,28 @@
     const checked = new Set();
     const doneSteps = new Set();
     const timers = {};
+
+    /* Dezenter Desktop-Topbar-Titel beim Runterscrollen */
+    const siteHeaderEl = document.getElementById("siteHeader");
+    const topRecipeTitleEl = document.getElementById("topRecipeTitle");
+    const mainTitleEl = document.querySelector(".header .title");
+    if (topRecipeTitleEl) {
+      topRecipeTitleEl.textContent = DATA.title || "";
+      topRecipeTitleEl.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
+    if ("IntersectionObserver" in window && mainTitleEl && siteHeaderEl) {
+      new IntersectionObserver(([entry]) => {
+        siteHeaderEl.classList.toggle("show-recipe-title", !entry.isIntersecting);
+      }, { threshold: 0 }).observe(mainTitleEl);
+    }
+
+    /* Diskreter Werkstatt-Link im Footer (nur im Chef-Modus sichtbar) */
+    const werkstattLinkEl = document.getElementById("werkstattLink");
+    if (werkstattLinkEl) werkstattLinkEl.href = `../notizen.html?slug=${encodeURIComponent(SLUG)}`;
+    function syncChefFooter() {
+      if (werkstattLinkEl) werkstattLinkEl.style.display = isChef ? "inline" : "none";
+    }
+    syncChefFooter();
 
     (function restoreState() {
       try {
@@ -306,7 +332,7 @@
     const tabScroll = { ing: 0, steps: 0 };
 
     function getMobileAnchorY() {
-      const headerH = document.getElementById("siteHeader").offsetHeight || 54;
+      const headerH = siteHeaderEl.offsetHeight || 54;
       const tabsH = mobileTabsEl.offsetHeight || 46;
       const servTop = mobileServingsBarEl.getBoundingClientRect().top + window.scrollY;
       return Math.max(0, Math.round(servTop - headerH - tabsH));
@@ -557,7 +583,7 @@
 
     document.getElementById("printBtn").addEventListener("click", () => window.print());
 
-    /* Screen Wake Lock (in der Zubereitungs-Leiste, kein Doppel-Sonnen-Icon) */
+    /* Screen Wake Lock */
     let wakeLock = null, wantWakeLock = false;
     const wakeBtn = document.getElementById("wakeLockBtn");
     function updateWakeUI() {
@@ -585,6 +611,7 @@
     const UNIT_PLURALS = {
       Zehe: "Zehe|Zehen", Zehen: "Zehe|Zehen",
       Stange: "Stange|Stangen", Stangen: "Stange|Stangen",
+      Prise: "Prise|Prisen", Prisen: "Prise|Prisen",
       Dose: "Dose|Dosen", Dosen: "Dose|Dosen"
     };
 
@@ -631,7 +658,7 @@
         return `${rounded} ${unit}`;
       }
       const rounded = Math.round(scaled * 10) / 10;
-      const u = (unit || "").includes("|") ? unit.split("|")[1] : (unit === "Stück" ? "" : (unit || ""));
+      const u = (unit || "").includes("|") ? unit.split("|")[rounded <= 1 ? 0 : 1] : (unit === "Stück" ? "" : (unit || ""));
       return `${String(rounded).replace(".", ",")} ${u}`.trim();
     }
 
@@ -917,19 +944,18 @@
     function syncTopLiveTimer() {
       const topBtn = document.getElementById("topLiveTimer");
       const topTxt = document.getElementById("topLiveTimerText");
-      const headerEl = document.getElementById("siteHeader");
       const keys = Object.keys(timers);
       const ringingKey = keys.find((k) => timers[k].ringing);
       const runningKeys = keys.filter((k) => timers[k].running).sort((a, b) => timers[a].left - timers[b].left);
       const activeKey = ringingKey || runningKeys[0];
       if (!activeKey) {
         topBtn.style.display = "none";
-        headerEl.classList.remove("has-live-timer");
+        siteHeaderEl.classList.remove("has-live-timer");
         return;
       }
       const t = timers[activeKey];
       topBtn.style.display = "inline-flex";
-      headerEl.classList.add("has-live-timer");
+      siteHeaderEl.classList.add("has-live-timer");
       topBtn.dataset.step = activeKey;
       topTxt.textContent = t.ringing ? "Fertig" : formatClock(Math.max(0, t.left));
     }
@@ -1113,6 +1139,7 @@
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "+") { e.preventDefault(); updatePortions(portions + 1); }
       else if (e.key === "-") { e.preventDefault(); updatePortions(portions - 1); }
+      else if (e.shiftKey && e.key === "W") { e.preventDefault(); window.location.href = `../notizen.html?slug=${encodeURIComponent(SLUG)}`; }
     });
 
     function renderClubNotes() {
@@ -1242,17 +1269,24 @@
       } finally { pushBtn.disabled = false; btnLabel.textContent = prev; }
     });
 
-    let tapCount = 0, tapTimer = null;
-    document.getElementById("nutritionHeading").addEventListener("click", () => {
-      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => (tapCount = 0), 800);
-      if (tapCount >= 3) {
-        tapCount = 0; isChef = !isChef;
-        if (isChef) localStorage.setItem("ckc-chef", "1"); else localStorage.removeItem("ckc-chef");
-        updateShoppingUI();
-        document.getElementById("nutritionHeading").textContent = isChef ? "✓ Chef-Modus aktiviert (Bring! sichtbar)" : "Gäste-Ansicht aktiviert";
-        setTimeout(renderNutrition, 1800);
-      }
-    });
+    function toggleChefMode(feedbackEl, resetFn) {
+      isChef = !isChef;
+      if (isChef) localStorage.setItem("ckc-chef", "1"); else localStorage.removeItem("ckc-chef");
+      syncChefFooter();
+      updateShoppingUI();
+      feedbackEl.textContent = isChef ? "✓ Chef-Modus · Bring! & Werkstatt aktiv" : "Gäste-Ansicht aktiv";
+      setTimeout(resetFn, 1900);
+    }
+
+    function bindTripleTap(el, onTrigger) {
+      let count = 0, timer = null;
+      el.addEventListener("click", () => {
+        count++; clearTimeout(timer); timer = setTimeout(() => (count = 0), 800);
+        if (count >= 3) { count = 0; onTrigger(); }
+      });
+    }
+    bindTripleTap(document.getElementById("nutritionHeading"), () => toggleChefMode(document.getElementById("nutritionHeading"), renderNutrition));
+    bindTripleTap(document.getElementById("secretTrigger"), () => toggleChefMode(document.getElementById("secretTrigger"), () => { document.getElementById("secretTrigger").textContent = "Comfort Kitchen Club"; }));
 
     function updatePortionLabel() {
       const label = U_SHORT.endsWith(".") ? `${portions} ${U_SHORT}` : `${portions} ${portions === 1 ? U_SING : U_PLUR}`;
