@@ -247,7 +247,7 @@
     const topRecipeTitleEl = document.getElementById("topRecipeTitle");
     const mainTitleEl = document.querySelector(".header .title");
     if (topRecipeTitleEl) {
-      topRecipeTitleEl.textContent = DATA.title || "";
+      topRecipeTitleEl.innerHTML = DATA.titleDisplay || esc(DATA.title || "");
       topRecipeTitleEl.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     }
     if ("IntersectionObserver" in window && mainTitleEl && siteHeaderEl) {
