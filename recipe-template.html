@@ -143,7 +143,7 @@
               <span class="mobile-bridge-title">Weiter zur Zubereitung</span>
               <span class="mobile-bridge-sub" id="bridgeSubText"></span>
             </span>
-            <span class="card-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+            <span class="card-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           </button>
         </div>
       </aside>
@@ -622,7 +622,7 @@
       }, true);
     })();
 
-    /* Galerie & Vollbild-Lightbox */
+    /* Galerie (Variante D + Option 1 Haarlinien) & Vollbild-Lightbox */
     const lbEl = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
     const lbPrev = document.getElementById("lbPrev");
@@ -634,9 +634,12 @@
       if (!GALLERY.length) return;
       heroIdx = (nextIdx + GALLERY.length) % GALLERY.length;
       const imgEl = document.getElementById("heroGalleryImg");
-      const cntEl = document.getElementById("galleryCount");
       if (imgEl) imgEl.src = GALLERY[heroIdx];
-      if (cntEl) cntEl.textContent = `${heroIdx + 1} / ${GALLERY.length}`;
+      document.querySelectorAll("#galLines .bar-line-btn").forEach((btn, i) => {
+        const on = i === heroIdx;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-current", on ? "true" : "false");
+      });
     }
 
     function updateLightboxView() {
@@ -709,8 +712,11 @@
     if (heroGalleryEl && GALLERY.length) {
       const gPrev = document.getElementById("galleryPrev");
       const gNext = document.getElementById("galleryNext");
-      if (gPrev) gPrev.addEventListener("click", (e) => { e.stopPropagation(); setHeroSlide(heroIdx - 1); });
-      if (gNext) gNext.addEventListener("click", (e) => { e.stopPropagation(); setHeroSlide(heroIdx + 1); });
+      if (gPrev) gPrev.addEventListener("click", () => setHeroSlide(heroIdx - 1));
+      if (gNext) gNext.addEventListener("click", () => setHeroSlide(heroIdx + 1));
+      document.querySelectorAll("#galLines .bar-line-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setHeroSlide(Number(btn.dataset.galIdx)));
+      });
       attachSwipe(
         heroGalleryEl,
         () => { if (GALLERY.length > 1) setHeroSlide(heroIdx - 1); },
