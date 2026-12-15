@@ -584,6 +584,7 @@ if (fs.existsSync(RECIPES_DIR)) {
 recipes.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de"));
 
 /* SSR-Startseitenkarten für sofortiges Crawling ohne JS-Wartezeit */
+const CARD_ARROW_SVG = '<span class="card-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
 let eagerPhotoCount = 0;
 const initialCardsHtml = recipes.map((r) => {
   const perUnit = r.unitSingular || "Portion";
@@ -605,7 +606,7 @@ const initialCardsHtml = recipes.map((r) => {
     r.image
       ? `<div class="card-img-wrap"><img src="${escHtml(r.image)}" alt="${escHtml(r.title)}" ${imgAttrs} />${favBtn}</div><h2 class="card-title">${r.titleDisplay}</h2>`
       : `<div class="card-head-row"><h2 class="card-title">${r.titleDisplay}</h2>${favBtn}</div>`
-  }${r.summary ? `<p class="card-desc">${escHtml(r.summary)}</p>` : ""}</div><div class="card-stats"><div class="stat-grid">${cells.join(" ")}</div><span class="arrow-circle" aria-hidden="true">→</span></div></a>`;
+  }${r.summary ? `<p class="card-desc">${escHtml(r.summary)}</p>` : ""}</div><div class="card-stats"><div class="stat-grid">${cells.join(" ")}</div>${CARD_ARROW_SVG}</div></a>`;
 }).join("");
 
 const homeDesc = `${recipes.length} erprobte Alltagsrezepte für Airfryer, Ofen und Pfanne – werbefrei, mit Portionsrechner, ehrlichen Nährwerten und Einkaufsliste.`;
