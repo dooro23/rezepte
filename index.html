@@ -102,7 +102,11 @@
       </div>
 
       <div class="legal-bar" data-nosnippet>
-        <span class="legal-brand" id="secretTrigger">Comfort Kitchen Club</span>
+        <span class="legal-left">
+          <span class="legal-brand" id="secretTrigger">Comfort Kitchen Club</span>
+          <span class="legal-sep" aria-hidden="true">·</span>
+          <span class="legal-fb-note">Fehler entdeckt oder fehlt was? <button type="button" class="legal-feedback-btn" id="openFeedbackBtn">Feedback schicken</button></span>
+        </span>
         <span class="legal-links">
           <a href="./notizen" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
           <a href="./impressum">Impressum &amp; Datenschutz</a>
@@ -111,10 +115,30 @@
     </footer>
   </div>
 
+  <div class="fb-modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle" data-nosnippet>
+    <div class="fb-dialog">
+      <div class="fb-head">
+        <h2 class="fb-title" id="fbModalTitle">Kurzes <em>Feedback.</em></h2>
+        <button type="button" class="fb-close" id="fbCloseBtn" aria-label="Schließen">×</button>
+      </div>
+      <p class="fb-desc">Was gefällt dir, was hakt oder welches Rezept fehlt? Ganz kurz reicht — ohne Anmeldung und ohne E-Mail-Pflicht.</p>
+      <form id="fbForm">
+        <input type="text" class="fb-hp" id="fbWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <textarea class="fb-textarea" id="fbMessage" maxlength="2500" placeholder="Schreib einfach frei raus…" required></textarea>
+        <div class="fb-actions">
+          <span class="fb-note">Komplett anonym · keine Cookies</span>
+          <button type="submit" class="fb-send" id="fbSendBtn">Abschicken</button>
+        </div>
+      </form>
+      <div class="fb-status" id="fbStatus" role="status"></div>
+    </div>
+  </div>
+
   <script>
     const SAVED_KEY = "ckc-saved";
     const HOME_STATE_KEY = "ckc-home-filter";
     const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
+    const CARD_ARROW_SVG = '<span class="card-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
     let isChef = localStorage.getItem("ckc-chef") === "1";
 
     function syncChefUI() {
@@ -137,6 +161,70 @@
         syncChefUI();
         secretEl.textContent = isChef ? "✓ Chef-Modus · Werkstatt freigeschaltet" : "Gäste-Ansicht aktiv";
         setTimeout(() => (secretEl.textContent = "Comfort Kitchen Club"), 2000);
+      }
+    });
+
+    /* Anonymes Feedback-Modal */
+    const fbModal = document.getElementById("fbModal");
+    const fbForm = document.getElementById("fbForm");
+    const fbMsg = document.getElementById("fbMessage");
+    const fbHp = document.getElementById("fbWebsite");
+    const fbSend = document.getElementById("fbSendBtn");
+    const fbStatus = document.getElementById("fbStatus");
+    let fbOpenedAt = 0;
+
+    function openFeedbackModal() {
+      fbOpenedAt = Date.now();
+      fbForm.style.display = "block";
+      fbMsg.value = "";
+      fbHp.value = "";
+      fbSend.disabled = false;
+      fbSend.textContent = "Abschicken";
+      fbStatus.className = "fb-status";
+      fbStatus.textContent = "";
+      fbModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => fbMsg.focus(), 40);
+    }
+    function closeFeedbackModal() {
+      fbModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("openFeedbackBtn").addEventListener("click", openFeedbackModal);
+    document.getElementById("fbCloseBtn").addEventListener("click", closeFeedbackModal);
+    fbModal.addEventListener("click", (e) => { if (e.target === fbModal) closeFeedbackModal(); });
+    fbForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = fbMsg.value.trim();
+      if (message.length < 4) {
+        fbStatus.textContent = "Bitte schreib kurz ein paar Wörter.";
+        fbStatus.className = "fb-status err";
+        return;
+      }
+      fbSend.disabled = true;
+      fbSend.textContent = "Wird gesendet…";
+      fbStatus.className = "fb-status";
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message,
+            page: window.location.pathname || "/",
+            openedAt: fbOpenedAt,
+            website: fbHp.value
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error(data.error || "Senden fehlgeschlagen");
+        fbForm.style.display = "none";
+        fbStatus.textContent = "Danke dir! Deine Nachricht ist angekommen.";
+        fbStatus.className = "fb-status ok";
+      } catch (_) {
+        fbSend.disabled = false;
+        fbSend.textContent = "Abschicken";
+        fbStatus.innerHTML = 'Senden hat gerade nicht geklappt — schreib gern kurz per Mail an <a href="mailto:kontakt@comfortkitchenclub.de?subject=Feedback%20Comfort%20Kitchen%20Club">kontakt@comfortkitchenclub.de</a>.';
+        fbStatus.className = "fb-status err";
       }
     });
 
@@ -234,8 +322,12 @@
       } catch (_) {}
     }
 
-    /* Desktop-Tastaturkürzel: "/" Suche, "Escape" leert, "Shift+W" Werkstatt */
+    /* Desktop-Tastaturkürzel: "/" Suche, "Escape" schließt Modal / leert Suche, "Shift+W" Werkstatt */
     document.addEventListener("keydown", (e) => {
+      if (fbModal.classList.contains("open")) {
+        if (e.key === "Escape") closeFeedbackModal();
+        return;
+      }
       const tag = (e.target && e.target.tagName) || "";
       if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
@@ -379,7 +471,7 @@
           </div>
           <div class="card-stats">
             <div class="stat-grid">${cells.join(" ")}</div>
-            <span class="arrow-circle" aria-hidden="true">→</span>
+            ${CARD_ARROW_SVG}
           </div>
         </a>`;
     }
