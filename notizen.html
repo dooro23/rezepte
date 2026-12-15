@@ -23,10 +23,13 @@
 
     .ws-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .ws-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .ws-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+    .ws-filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .ws-filters { display: flex; gap: 7px; flex-wrap: wrap; }
+    .ws-todo-backup { display: inline-flex; align-items: center; gap: 10px; font-size: 12.4px; color: var(--ink-muted); }
     .ws-chip { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 12.8px; cursor: pointer; transition: all 0.15s; }
     .ws-chip:hover { border-color: var(--ink); color: var(--ink); }
     .ws-chip.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); font-weight: 700; -webkit-text-stroke-width: 0px; }
+    .ws-chip.has-todos:not(.active) { border-color: var(--accent-border); color: var(--accent); background: var(--accent-soft); }
 
     .btn-save-solid { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid var(--btn-bg); border-radius: 7px; height: 34px; padding: 0 13px; font-family: var(--sans); font-size: 13.2px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; -webkit-text-stroke-width: 0px; transition: background 0.15s; }
     .btn-save-solid:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); }
@@ -38,20 +41,49 @@
 
     .note-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow); transition: border-color 0.15s, background-color 0.15s; }
     .note-card.is-focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .note-card.has-todo { border-left: 3px solid var(--accent); }
     .note-card.drag-over { border-color: var(--accent); background: var(--surface-warm); }
-    .note-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-    .note-title-wrap { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
-    .note-title { font-family: var(--serif); font-size: calc(1.18rem * var(--serif-scale)); font-weight: 700; color: var(--ink); line-height: 1.18; }
-    .note-ext { color: var(--ink-muted); text-decoration: none; font-size: 13px; padding: 2px 5px; border-radius: 4px; -webkit-text-stroke-width: 0px; }
+
+    /* Einheitliches 2-Zeilen-Karten-Header-Layout: Titel immer volle Breite, Pills immer sauber darunter */
+    .note-card-head { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+    .note-title-wrap { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .note-title { font-family: var(--serif); font-size: calc(1.2rem * var(--serif-scale)); font-weight: 700; color: var(--ink); line-height: 1.18; }
+    .note-ext { color: var(--ink-muted); text-decoration: none; font-size: 13px; padding: 2px 5px; border-radius: 4px; flex-shrink: 0; -webkit-text-stroke-width: 0px; }
     .note-ext:hover { color: var(--ink); background: var(--surface-subtle); }
+
+    .note-tools-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .note-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    .badge-ok { font-size: 11.8px; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .badge-wait { display: inline-flex; align-items: center; gap: 5px; font-size: 11.8px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .badge-warn { font-size: 11.8px; color: var(--err); background: var(--err-soft); border: 1px solid rgba(155, 34, 38, 0.25); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .photo-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12.4px; color: var(--ink-secondary); border: 1px solid var(--line-strong); background: var(--surface-warm); padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
-    .photo-lbl:hover { border-color: var(--ink); color: var(--ink); }
+    .badge-ok { font-size: 11.8px; color: var(--sage); background: var(--sage-soft); border: 1px solid var(--sage-border); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-wait { display: inline-flex; align-items: center; gap: 5px; font-size: 11.8px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-warn { font-size: 11.8px; color: var(--err); background: var(--err-soft); border: 1px solid rgba(155, 34, 38, 0.25); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+
+    .photo-lbl, .todo-toggle-btn { display: inline-flex; align-items: center; gap: 5px; font-family: var(--sans); font-size: 12.4px; color: var(--ink-secondary); border: 1px solid var(--line-strong); background: var(--surface-warm); padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; white-space: nowrap; }
+    .photo-lbl:hover, .todo-toggle-btn:hover { border-color: var(--ink); color: var(--ink); }
     .photo-lbl input { display: none; }
+    .todo-toggle-btn.is-active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); font-weight: 700; -webkit-text-stroke-width: 0px; }
+
+    /* Aufklappbarer interner Überarbeiten-Streifen (strikt privat, nie in notizen.json) */
+    .todo-drawer { margin-bottom: 12px; padding: 12px 14px; border-radius: 9px; background: var(--surface-warm); border: 1px solid var(--accent-border); display: flex; flex-direction: column; gap: 10px; }
+    .todo-tags-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .todo-tags-lbl { font-size: 12px; color: var(--ink-muted); margin-right: 2px; }
+    .todo-tag { font-family: var(--sans); font-size: 12.2px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); cursor: pointer; transition: all 0.14s; }
+    .todo-tag:hover { border-color: var(--ink); color: var(--ink); }
+    .todo-tag.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; -webkit-text-stroke-width: 0px; }
+
+    .todo-reason-inp { width: 100%; padding: 8px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 13.6px; outline: none; }
+    .todo-reason-inp:focus { border-color: var(--accent); }
+
+    .todo-drawer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .todo-meta { font-size: 12px; color: var(--ink-muted); }
+    .todo-meta.ok { color: var(--sage); }
+    .todo-meta.err { color: var(--err); }
+    .todo-foot-actions { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .todo-btn-sm { font-family: var(--sans); font-size: 12.2px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); cursor: pointer; transition: all 0.14s; }
+    .todo-btn-sm:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+    .todo-btn-sm:disabled { opacity: 0.45; cursor: not-allowed; }
+    .todo-btn-done { border-color: var(--sage-border); background: var(--sage-soft); color: var(--sage); font-weight: 700; -webkit-text-stroke-width: 0px; }
+    .todo-btn-done:hover { border-color: var(--sage); color: var(--sage); }
 
     .thumb-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .thumb-item { width: 132px; background: var(--surface-warm); border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
@@ -100,8 +132,9 @@
       <h1 class="legal-h1"><em>Werkstatt.</em></h1>
     </div>
     <p class="ws-sub">
-      Lokales Redaktions-Werkzeug – nichts wird an einen Server gesendet. Fertige Dateien auf GitHub ablegen:
+      Lokales Redaktions-Werkzeug. Fertige Dateien auf GitHub ablegen:
       <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>.
+      Interne Überarbeiten-Notizen bleiben lokal im Browser (optional per 1 Klick als privates Issue).
     </p>
 
     <nav class="nav-tabs ws-tabs" role="tablist" aria-label="Werkstatt-Bereiche">
@@ -124,7 +157,16 @@
         </div>
       </div>
 
-      <div class="ws-filters" id="noteFilters"></div>
+      <div class="ws-filter-row">
+        <div class="ws-filters" id="noteFilters"></div>
+        <div class="ws-todo-backup">
+          <button type="button" class="text-btn" id="exportTodosBtn" title="Lokale Überarbeiten-Liste als Backup speichern">To-dos sichern</button>
+          <label class="text-btn" style="cursor:pointer;" title="Gespeicherte werkstatt-todos.json einlesen">
+            To-dos laden<input type="file" id="importTodosInp" accept="application/json,.json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
       <div class="ws-draft-bar" id="draftBar">
         <span id="draftText"></span>
         <button type="button" class="text-btn" id="discardDraftBtn">Änderungen verwerfen</button>
@@ -162,6 +204,9 @@
 
   <script>
     const DRAFT_KEY = "ckc-werkstatt-notes-draft";
+    const TODO_KEY = "ckc-werkstatt-todos-v1";
+    const TODO_TAGS = ["Foto", "Rezept", "Nährwerte", "Text", "Technik"];
+
     const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
     function syncThemeUI() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -265,6 +310,57 @@
       document.getElementById("fotoDirBtn").style.display = "inline-flex";
       document.getElementById("impDirBtn").style.display = "inline-flex";
     }
+
+    /* ================= INTERNE ÜBERARBEITEN-TO-DOS (SPEICHERORT C) ================= */
+    let todos = {};
+    const openDrawers = new Set();
+
+    function loadTodos() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(TODO_KEY) || "{}");
+        todos = raw && typeof raw === "object" ? raw : {};
+      } catch (_) { todos = {}; }
+    }
+    function saveTodos() {
+      try { localStorage.setItem(TODO_KEY, JSON.stringify(todos)); } catch (_) {}
+    }
+    function hasTodo(slug) {
+      return Boolean(todos[slug]);
+    }
+    function formatTodoBtnLabel(slug) {
+      const t = todos[slug];
+      if (!t) return "Überarbeiten";
+      if (Array.isArray(t.tags) && t.tags.length) return `Überarbeiten · ${t.tags.join(", ")}`;
+      return "Überarbeiten ✓";
+    }
+    loadTodos();
+
+    document.getElementById("exportTodosBtn").addEventListener("click", () => {
+      const count = Object.keys(todos).length;
+      if (!count) {
+        document.getElementById("statusMsg").textContent = "Keine offenen Überarbeiten-Markierungen zum Sichern.";
+        return;
+      }
+      triggerDownload(new Blob([JSON.stringify(todos, null, 2) + "\n"], { type: "application/json" }), "werkstatt-todos.json");
+      document.getElementById("statusMsg").textContent = `✓ ${count} Überarbeiten-Markierung(en) als werkstatt-todos.json gesichert.`;
+    });
+
+    document.getElementById("importTodosInp").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Ungültiges Format");
+        todos = { ...todos, ...parsed };
+        saveTodos();
+        renderFilters();
+        renderNotesList();
+        document.getElementById("statusMsg").textContent = `✓ To-do-Backup geladen (${Object.keys(todos).length} markierte Rezepte).`;
+      } catch (err) {
+        alert("Backup konnte nicht gelesen werden: " + err.message);
+      }
+    });
 
     /* ================= TAB 1: NOTIZEN & FOTOS ================= */
     let recipes = [], liveNotes = {}, notes = {}, activeFilter = "all";
@@ -388,11 +484,13 @@
     }
 
     function renderFilters() {
+      const todoCount = recipes.filter((r) => hasTodo(r.slug)).length;
       const noPhoto = recipes.filter((r) => !(r.photoCount || r.image)).length;
       const withPhoto = recipes.length - noPhoto;
       const withNote = recipes.filter((r) => (notes[r.slug] || "").trim()).length;
       const items = [
         ["all", `Alle (${recipes.length})`],
+        ["todo", `Überarbeiten (${todoCount})`],
         ["nophoto", `Ohne Foto (${noPhoto})`],
         ["photo", `Mit Foto (${withPhoto})`],
         ["note", `Mit Notiz (${withNote})`]
@@ -402,7 +500,9 @@
       items.forEach(([key, lbl]) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "ws-chip" + (activeFilter === key ? " active" : "");
+        b.className = "ws-chip"
+          + (activeFilter === key ? " active" : "")
+          + (key === "todo" && todoCount > 0 ? " has-todos" : "");
         b.textContent = lbl;
         b.addEventListener("click", () => { activeFilter = key; renderFilters(); renderNotesList(); });
         wrap.appendChild(b);
@@ -414,22 +514,33 @@
       const wrap = document.getElementById("notesList");
       const filtered = recipes.filter((r) => {
         const hasPhoto = Boolean(r.photoCount || r.image);
+        const isTodo = hasTodo(r.slug);
+        if (activeFilter === "todo" && !isTodo) return false;
         if (activeFilter === "nophoto" && hasPhoto) return false;
         if (activeFilter === "photo" && !hasPhoto) return false;
         if (activeFilter === "note" && !(notes[r.slug] || "").trim()) return false;
-        return !q || r.title.toLowerCase().includes(q) || r.slug.includes(q);
+        if (!q) return true;
+        const todoHay = isTodo ? `${(todos[r.slug].tags || []).join(" ")} ${todos[r.slug].reason || ""}`.toLowerCase() : "";
+        return r.title.toLowerCase().includes(q) || r.slug.includes(q) || todoHay.includes(q);
       });
-      if (!filtered.length) { wrap.innerHTML = `<div class="empty-state"><p>Keine passenden Rezepte.</p></div>`; return; }
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="empty-state"><p>${activeFilter === "todo" ? "Keine offenen Überarbeiten-Markierungen." : "Keine passenden Rezepte."}</p></div>`;
+        return;
+      }
 
       wrap.innerHTML = "";
       filtered.forEach((r) => {
         const primaryName = `${r.slug}.jpg`;
         const queued = getQueuedForSlug(r.slug);
         const onlineCount = Number(r.photoCount || (r.image ? 1 : 0));
+        const todoEntry = todos[r.slug] || null;
+        const showDrawer = Boolean(todoEntry) && (openDrawers.has(r.slug) || activeFilter === "todo");
 
         const card = document.createElement("div");
         card.id = `card-${r.slug}`;
-        card.className = "note-card" + (focusSlug && r.slug === focusSlug ? " is-focus" : "");
+        card.className = "note-card"
+          + (focusSlug && r.slug === focusSlug ? " is-focus" : "")
+          + (todoEntry ? " has-todo" : "");
 
         card.addEventListener("dragover", (e) => { e.preventDefault(); card.classList.add("drag-over"); });
         card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
@@ -441,9 +552,13 @@
           try { await addPhotosForRecipe(r, files, needPrimary); } catch (err) { alert(err.message); }
         });
 
+        /* Zeile 1: Titel volle Breite · Zeile 2: Foto-Pills links + Überarbeiten-Schalter rechts */
         const head = document.createElement("div");
         head.className = "note-card-head";
         head.innerHTML = `<span class="note-title-wrap"><span class="note-title">${esc(r.title)}</span><a class="note-ext" href="./${esc(r.url)}" target="_blank" rel="noopener" title="Live-Rezept öffnen">↗</a></span>`;
+
+        const toolsRow = document.createElement("div");
+        toolsRow.className = "note-tools-row";
 
         const tools = document.createElement("div");
         tools.className = "note-tools";
@@ -477,8 +592,148 @@
         });
         galLbl.appendChild(galInp);
         tools.appendChild(galLbl);
-        head.appendChild(tools);
+
+        const todoBtn = document.createElement("button");
+        todoBtn.type = "button";
+        todoBtn.className = "todo-toggle-btn" + (todoEntry ? " is-active" : "");
+        todoBtn.textContent = formatTodoBtnLabel(r.slug);
+        todoBtn.addEventListener("click", () => {
+          if (!todos[r.slug]) {
+            todos[r.slug] = { tags: [], reason: "", updatedAt: Date.now() };
+            saveTodos();
+            openDrawers.add(r.slug);
+            renderFilters();
+            renderNotesList();
+          } else {
+            if (openDrawers.has(r.slug)) openDrawers.delete(r.slug);
+            else openDrawers.add(r.slug);
+            if (activeFilter !== "todo") renderNotesList();
+          }
+        });
+
+        toolsRow.append(tools, todoBtn);
+        head.appendChild(toolsRow);
         card.appendChild(head);
+
+        /* Aufklappbarer interner Überarbeiten-Streifen */
+        if (showDrawer && todoEntry) {
+          const drawer = document.createElement("div");
+          drawer.className = "todo-drawer";
+
+          const tagsRow = document.createElement("div");
+          tagsRow.className = "todo-tags-row";
+          const tagsLbl = document.createElement("span");
+          tagsLbl.className = "todo-tags-lbl";
+          tagsLbl.textContent = "Bereich:";
+          tagsRow.appendChild(tagsLbl);
+
+          TODO_TAGS.forEach((tag) => {
+            const tb = document.createElement("button");
+            tb.type = "button";
+            const isSel = Array.isArray(todoEntry.tags) && todoEntry.tags.includes(tag);
+            tb.className = "todo-tag" + (isSel ? " selected" : "");
+            tb.textContent = tag;
+            tb.addEventListener("click", () => {
+              const list = Array.isArray(todoEntry.tags) ? todoEntry.tags : (todoEntry.tags = []);
+              const idx = list.indexOf(tag);
+              if (idx >= 0) list.splice(idx, 1); else list.push(tag);
+              todoEntry.updatedAt = Date.now();
+              saveTodos();
+              tb.classList.toggle("selected", idx < 0);
+              todoBtn.textContent = formatTodoBtnLabel(r.slug);
+            });
+            tagsRow.appendChild(tb);
+          });
+          drawer.appendChild(tagsRow);
+
+          const reasonInp = document.createElement("input");
+          reasonInp.type = "text";
+          reasonInp.className = "todo-reason-inp";
+          reasonInp.placeholder = "Interner Grund (bleibt privat in der Werkstatt – z. B. Foto bei Tageslicht, Titel kürzen)…";
+          reasonInp.value = todoEntry.reason || "";
+          reasonInp.addEventListener("input", () => {
+            todoEntry.reason = reasonInp.value;
+            todoEntry.updatedAt = Date.now();
+            saveTodos();
+          });
+          drawer.appendChild(reasonInp);
+
+          const foot = document.createElement("div");
+          foot.className = "todo-drawer-foot";
+
+          const meta = document.createElement("span");
+          meta.className = "todo-meta" + (todoEntry.issueSentAt ? " ok" : "");
+          meta.textContent = todoEntry.issueSentAt
+            ? `Im privaten Repo gemerkt (${todoEntry.issueSentAt})`
+            : "Lokal im Browser gespeichert";
+
+          const footActs = document.createElement("div");
+          footActs.className = "todo-foot-actions";
+
+          const issueBtn = document.createElement("button");
+          issueBtn.type = "button";
+          issueBtn.className = "todo-btn-sm";
+          issueBtn.textContent = todoEntry.issueSentAt ? "Nochmal als Issue senden" : "Als Issue merken";
+          issueBtn.addEventListener("click", async () => {
+            const tags = Array.isArray(todoEntry.tags) ? todoEntry.tags : [];
+            const reason = (todoEntry.reason || "").trim();
+            if (!tags.length && !reason) {
+              meta.className = "todo-meta err";
+              meta.textContent = "Bitte wähle mindestens einen Bereich oder schreib einen kurzen Grund.";
+              return;
+            }
+            issueBtn.disabled = true;
+            issueBtn.textContent = "Wird gesendet…";
+            meta.className = "todo-meta";
+            const msg = [
+              `[Werkstatt-To-do · ${tags.length ? tags.join(", ") : "Allgemein"}]`,
+              `Rezept: ${r.title}`,
+              reason ? `\nGrund: ${reason}` : ""
+            ].filter(Boolean).join("\n");
+            try {
+              const res = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  message: msg,
+                  page: `/${r.url}`,
+                  openedAt: Date.now() - 3000,
+                  website: ""
+                })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok || data.ok === false) throw new Error(data.error || "Senden fehlgeschlagen");
+              todoEntry.issueSentAt = new Date().toLocaleDateString("de-DE");
+              saveTodos();
+              meta.className = "todo-meta ok";
+              meta.textContent = `✓ Im privaten Repo gemerkt (${todoEntry.issueSentAt})`;
+              issueBtn.textContent = "Nochmal als Issue senden";
+            } catch (err) {
+              meta.className = "todo-meta err";
+              meta.textContent = `Fehler: ${err.message || "Issue-Versand nicht erreichbar"}`;
+              issueBtn.textContent = "Als Issue merken";
+            } finally {
+              issueBtn.disabled = false;
+            }
+          });
+
+          const doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = "todo-btn-sm todo-btn-done";
+          doneBtn.textContent = "Erledigt ✓";
+          doneBtn.addEventListener("click", () => {
+            delete todos[r.slug];
+            openDrawers.delete(r.slug);
+            saveTodos();
+            renderFilters();
+            renderNotesList();
+          });
+
+          footActs.append(issueBtn, doneBtn);
+          foot.append(meta, footActs);
+          drawer.appendChild(foot);
+          card.appendChild(drawer);
+        }
 
         if (queued.length > 0) {
           const strip = document.createElement("div");
@@ -500,7 +755,7 @@
 
         const ta = document.createElement("textarea");
         ta.className = "note-input";
-        ta.placeholder = "Persönliche Notiz ergänzen (leer = ausgeblendet) · Foto per Drag & Drop auf Karte ziehen…";
+        ta.placeholder = "Persönliche Nachkoch-Notiz (erscheint oben im Rezept · leer = ausgeblendet) · Foto per Drag & Drop auf Karte ziehen…";
         ta.value = notes[r.slug] || "";
         ta.addEventListener("input", () => { notes[r.slug] = ta.value; syncDraftBar(); });
         card.appendChild(ta);
@@ -858,6 +1113,8 @@ OPTIONALE FELDER:
         const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
         if (draft && typeof draft === "object") notes = { ...liveNotes, ...draft };
       } catch (_) {}
+
+      if (focusSlug && hasTodo(focusSlug)) openDrawers.add(focusSlug);
 
       renderFilters();
       renderNotesList();
