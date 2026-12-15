@@ -581,7 +581,7 @@ if (fs.existsSync(RECIPES_DIR)) {
 }
 
 /* Standardsortierung (Neueste zuerst, dann A–Z) identisch zur Startseite */
-recipes.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de"));
+recipes.sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0) || (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de"));
 
 /* SSR-Startseitenkarten für sofortiges Crawling ohne JS-Wartezeit */
 const CARD_ARROW_SVG = '<span class="card-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
