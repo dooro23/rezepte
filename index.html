@@ -499,7 +499,7 @@
         if (sortBy === "az") return a.title.localeCompare(b.title, "de");
         if (sortBy === "time") return (a.totalMin || 999) - (b.totalMin || 999);
         if (sortBy === "protein") return (b.protein || 0) - (a.protein || 0);
-        return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
+        return (b.image ? 1 : 0) - (a.image ? 1 : 0) || (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
       updateSavedBar();
