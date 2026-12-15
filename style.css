@@ -251,16 +251,15 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .saved-info { font-size: 14.2px; color: var(--ink-prose); }
 .saved-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-.recipe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.recipe-grid > .card:nth-child(odd):not(.has-photo):has(+ .card.has-photo),
-.recipe-grid > .card.has-photo:nth-child(odd) + .card:not(.has-photo) {
-  align-self: start;
-}
+/* Echtes 2-Spalten-Masonry am Desktop (flache 1-Spalte mobil & im SSR-Fallback) */
+.recipe-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.masonry-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 
-.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.card { position: relative; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 26px; text-decoration: none; color: inherit; box-shadow: var(--shadow); overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.card.has-photo { padding: 0 26px 24px; }
 .card:hover { border-color: var(--control-border); box-shadow: 0 10px 28px rgba(25, 24, 23, 0.08); }
 [data-theme="dark"] .card:hover { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5); }
-.card-img-wrap { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 2; margin-bottom: 18px; background: var(--surface-subtle); }
+.card-img-wrap { position: relative; border-radius: 0; overflow: hidden; border: none; border-bottom: 1px solid var(--line); aspect-ratio: 3 / 2; margin: 0 -26px 20px; background: var(--surface-subtle); }
 .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
 .card:hover .card-img-wrap img { transform: scale(1.03); }
 .card-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -268,7 +267,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .card-desc { font-size: 15px; font-weight: 400; letter-spacing: 0.01em; color: var(--ink-prose); line-height: 1.65; margin-bottom: 22px; }
 
 .fav-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.15s; z-index: 2; }
-.card.has-photo .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(25, 25, 27, 0.62); border-color: rgba(255, 255, 255, 0.22); color: #F5F2EC; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.card.has-photo .fav-btn { position: absolute; top: 12px; right: 12px; background: rgba(25, 25, 27, 0.62); border-color: rgba(255, 255, 255, 0.22); color: #F5F2EC; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .fav-btn svg { width: 14px; height: 14px; }
 .fav-btn:hover { border-color: var(--ink); color: var(--ink); transform: scale(1.05); }
 .card.has-photo .fav-btn:hover { background: rgba(25, 25, 27, 0.85); color: #fff; }
@@ -276,15 +275,16 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .fav-btn.is-fav svg { fill: currentColor; }
 
 .card-stats { display: flex; align-items: center; justify-content: space-between; padding-top: 15px; border-top: 1px solid var(--line); gap: 14px; }
-.stat-grid { display: grid; grid-template-columns: 88px 112px 52px 46px 46px; gap: 10px; }
+.stat-grid { display: grid; grid-template-columns: 84px minmax(112px, auto) 48px 42px 42px; gap: 10px 14px; }
 .stat-cell { display: flex; flex-direction: column; gap: 2px; }
 .stat-lbl { font-size: 12.2px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-muted); white-space: nowrap; }
 .stat-val { font-size: 13.8px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-secondary); white-space: nowrap; word-spacing: 0.05em; }
 .stat-val.is-primary { color: var(--ink); font-weight: 700; letter-spacing: 0.004em; }
 
-/* Schlanker SVG-Pfeil ohne Kreis (Option 1) */
-.card-arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-muted); padding: 4px 2px 4px 6px; transition: color 0.2s ease, transform 0.22s ease; }
+/* Präsenter, sauber sitzender SVG-Pfeil auf der Werte-Zeile (gleitet beim Hover bündig an die Kante) */
+.card-arrow { display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; flex-shrink: 0; color: var(--ink-secondary); padding: 2px 4px 1px 6px; transition: color 0.2s ease, transform 0.22s ease; }
 .card:hover .card-arrow, .mobile-next-bridge:hover .card-arrow { color: var(--ink); transform: translateX(4px); }
+.mobile-next-bridge .card-arrow { align-self: center; padding: 4px 2px 4px 6px; }
 
 /* Rezeptseite */
 .header { padding-bottom: 26px; margin-bottom: 36px; border-bottom: 1px solid var(--line-strong); }
