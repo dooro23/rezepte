@@ -355,9 +355,14 @@ if (fs.existsSync(RECIPES_DIR)) {
 
     let heroFigureHtml = "";
     if (heroLocalSrcs.length === 1) {
-      heroFigureHtml = `<figure class="hero-photo" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure>`;
+      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure></div>`;
     } else if (heroLocalSrcs.length > 1) {
-      heroFigureHtml = `<figure class="hero-photo has-gallery" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /><button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button><button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button><span class="gallery-count" id="galleryCount">1 / ${heroLocalSrcs.length}</span></figure>`;
+      const lineBtns = heroLocalSrcs
+        .map((_, idx) => `<button type="button" class="bar-line-btn${idx === 0 ? " active" : ""}" data-gal-idx="${idx}" aria-label="Foto ${idx + 1} von ${heroLocalSrcs.length}" aria-current="${idx === 0 ? "true" : "false"}"><span></span></button>`)
+        .join("");
+      const prevSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>`;
+      const nextSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo has-gallery" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure><div class="gal-bar" id="galBar" data-nosnippet><div class="bar-lines" id="galLines">${lineBtns}</div><div class="gal-arrows"><button type="button" class="gal-arrow" id="galleryPrev" aria-label="Vorheriges Foto">${prevSvg}</button><button type="button" class="gal-arrow" id="galleryNext" aria-label="Nächstes Foto">${nextSvg}</button></div></div></div>`;
     }
 
     const headerInner = heroFigureHtml
