@@ -105,14 +105,15 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .nav-tab.active, .stat-val.is-primary, .servings-val, .btn-primary,
 .mode-btn.mode-active, .mobile-tab.active, .mobile-bridge-title, .timer-readout,
 .timer-btn, .timer-plus, .gallery-count, .legal-panel h3, .btn-save-solid,
-.arrow-circle, .back-pill, .clear-btn, .servings-btn, .lightbox-close, .fav-btn, .search-kbd {
+.back-pill, .clear-btn, .servings-btn, .lightbox-close, .fav-btn, .search-kbd,
+.fb-close, .fb-send {
   -webkit-text-stroke-width: 0px;
 }
 
 /* Cormorant Infant: proportionale em-Tinte, null Faux-Bold/-Italic */
 .brand-mark, .brand-name, .hero-title, .card-title, .title, .section-title,
 .step-index, .step-name, .club-notes-title, .guest-feat h3, .legal-h1,
-.legal-panel h2, .note-title, .cook-step-title, .topbar-recipe-title {
+.legal-panel h2, .note-title, .cook-step-title, .topbar-recipe-title, .fb-title {
   font-synthesis: none;
   -webkit-text-stroke-width: var(--serif-stroke);
   paint-order: stroke fill;
@@ -120,7 +121,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 
 .brand-mark, .step-index, .cook-step-num,
 .brand-name em, .hero-title em, .card-title em, .title em,
-.club-notes-title em, .legal-h1 em {
+.club-notes-title em, .legal-h1 em, .fb-title em {
   font-style: italic;
   font-weight: 700;
   color: var(--accent);
@@ -130,7 +131,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 }
 
 .brand-name em, .hero-title em, .card-title em, .title em,
-.club-notes-title em, .legal-h1 em {
+.club-notes-title em, .legal-h1 em, .fb-title em {
   padding-inline: 0.04em;
 }
 
@@ -280,8 +281,10 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .stat-lbl { font-size: 12.2px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-muted); white-space: nowrap; }
 .stat-val { font-size: 13.8px; font-weight: 400; letter-spacing: 0.008em; color: var(--ink-secondary); white-space: nowrap; word-spacing: 0.05em; }
 .stat-val.is-primary { color: var(--ink); font-weight: 700; letter-spacing: 0.004em; }
-.arrow-circle { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; padding-left: 0; font-size: 13px; color: var(--ink-secondary); flex-shrink: 0; transition: border-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease; }
-.card:hover .arrow-circle { border-color: var(--ink); color: var(--ink); padding-left: 4px; }
+
+/* Schlanker SVG-Pfeil ohne Kreis (Option 1) */
+.card-arrow { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-muted); padding: 4px 2px 4px 6px; transition: color 0.2s ease, transform 0.22s ease; }
+.card:hover .card-arrow, .mobile-next-bridge:hover .card-arrow { color: var(--ink); transform: translateX(4px); }
 
 /* Rezeptseite */
 .header { padding-bottom: 26px; margin-bottom: 36px; border-bottom: 1px solid var(--line-strong); }
@@ -475,14 +478,41 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 .guest-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .guest-feat h3 { font-family: var(--serif); font-weight: 700; font-size: calc(1.12rem * var(--serif-scale)); line-height: 1.2; margin-bottom: 5px; color: var(--ink); }
 .guest-feat p { font-size: 14.6px; font-weight: 400; letter-spacing: 0.01em; color: var(--ink-prose); line-height: 1.6; }
-.legal-bar { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.4px; letter-spacing: 0.008em; color: var(--ink-muted); }
+.legal-bar { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 18px; font-size: 12.6px; letter-spacing: 0.008em; color: var(--ink-muted); }
+.legal-left { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; }
 .legal-brand { user-select: none; cursor: default; }
+.legal-sep { opacity: 0.5; user-select: none; }
+.legal-fb-note { color: var(--ink-muted); }
+.legal-feedback-btn { background: none; border: none; border-bottom: 1px solid var(--line-strong); padding: 0 0 1px; font: inherit; color: var(--ink-secondary); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+.legal-feedback-btn:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .legal-links { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .legal-bar a { color: var(--ink-secondary); text-decoration: none; }
 .legal-bar a:hover { color: var(--ink); text-decoration: underline; }
 .legal-secret { opacity: 0.72; }
 .legal-secret:hover { opacity: 1; }
 .empty-state { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 40px 24px; text-align: center; color: var(--ink-secondary); }
+
+/* Anonymes 1-Feld-Feedback-Modal */
+.fb-modal { position: fixed; inset: 0; z-index: 880; background: rgba(14, 14, 15, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.fb-modal.open { display: flex; }
+.fb-dialog { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 24px 24px 20px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24); }
+.fb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.fb-title { font-family: var(--serif); font-weight: 700; font-size: calc(1.5rem * var(--serif-scale)); line-height: 1.1; letter-spacing: -0.012em; color: var(--ink); }
+.fb-close { background: none; border: none; color: var(--ink-muted); font-size: 22px; line-height: 1; padding: 2px 6px; cursor: pointer; transition: color 0.15s; }
+.fb-close:hover { color: var(--ink); }
+.fb-desc { font-size: 14.2px; color: var(--ink-muted); line-height: 1.55; margin-bottom: 14px; }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.fb-textarea { width: 100%; min-height: 112px; resize: vertical; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.8px; line-height: 1.56; outline: none; transition: border-color 0.15s; }
+.fb-textarea:focus { border-color: var(--accent); }
+.fb-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; }
+.fb-note { font-size: 12.2px; color: var(--ink-muted); }
+.fb-send { padding: 8.5px 18px; border-radius: 8px; border: 1px solid var(--btn-bg); background: var(--btn-bg); color: var(--btn-fg); font-family: var(--sans); font-size: 13.8px; font-weight: 700; letter-spacing: 0.006em; cursor: pointer; transition: background 0.15s, opacity 0.15s; }
+.fb-send:hover:not(:disabled) { background: var(--btn-hover); }
+.fb-send:disabled { opacity: 0.45; cursor: not-allowed; }
+.fb-status { margin-top: 12px; padding: 9px 12px; border-radius: 7px; font-size: 13.4px; line-height: 1.5; display: none; }
+.fb-status.ok { display: block; background: var(--sage-soft); color: var(--sage); }
+.fb-status.err { display: block; background: var(--err-soft); color: var(--err); }
+.fb-status a { color: inherit; text-decoration: underline; }
 
 .legal-h1 { font-family: var(--serif); font-weight: 700; font-size: calc(clamp(2rem, 4.5vw, 2.8rem) * var(--serif-scale)); line-height: 1.08; letter-spacing: -0.012em; margin-bottom: 28px; }
 .legal-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow); }
@@ -557,7 +587,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-tab-line, .grid.anim-right > main, .grid.anim-left > .sidebar, .timer-dot, .topbar-recipe-title { transition: none; animation: none; }
+  .mobile-tab-line, .grid.anim-right > main, .grid.anim-left > .sidebar, .timer-dot, .topbar-recipe-title, .card-arrow { transition: none; animation: none; }
 }
 
 @media (max-width: 760px) {
@@ -598,7 +628,7 @@ strong, b, code, pre, .nav-btn.active, .nav-btn.is-fav, .nav-btn.timer-live, .so
   :root, [data-theme="dark"] { --bg: #FFF; --surface: #FFF; --surface-warm: #F5F5F5; --surface-subtle: #F3F3F3; --ink: #000; --ink-prose: #111; --ink-secondary: #222; --ink-muted: #555; --line: #DDD; --accent: #000; --accent-soft: #F3F3F3; --accent-border: #CCC; --stroke-400: 0px; --serif-stroke: 0em; --serif-em-stroke: 0em; }
   body { background: #FFF !important; font-size: 13px; }
   .brand-name, .brand-name em { -webkit-text-stroke-width: 0px !important; }
-  .site-header, .mobile-tabs, .mobile-servings-bar, .mobile-next-bridge, .mobile-back-ing, .hero-photo, .gallery-nav, .gallery-count, .step-photo, .lightbox, .cook-modal, .shopping-module, .ing-toolbar, .progress-track, .servings-btn, .step-check, .timer-wrap, .steps-tools, .legal-bar { display: none !important; }
+  .site-header, .mobile-tabs, .mobile-servings-bar, .mobile-next-bridge, .mobile-back-ing, .hero-photo, .gallery-nav, .gallery-count, .step-photo, .lightbox, .cook-modal, .fb-modal, .shopping-module, .ing-toolbar, .progress-track, .servings-btn, .step-check, .timer-wrap, .steps-tools, .legal-bar { display: none !important; }
   .header-split { display: block !important; }
   .page { padding: 0 !important; }
   .grid { grid-template-columns: 240px 1fr !important; column-gap: 28px !important; }
