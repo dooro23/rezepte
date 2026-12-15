@@ -1,0 +1,220 @@
+{
+  "title": "Grüner Ofenspargel mit Parmesankruste",
+  "titleDisplay": "Grüner Ofenspargel mit <em>Parmesankruste</em>",
+  "summary": "Grüner Spargel röstet im Ofen unter einer würzigen Parmesan-Panko-Kruste, während die freien Spitzen leicht knusprig werden. Süße Kirschtomaten, geschmolzener Feta, krosse Kapern und frische Zitrone machen daraus eine unkomplizierte Beilage oder ein leichtes Abendessen mit Brot.",
+  "categories": [
+    "Ofen",
+    "Schnell",
+    "Vegetarisch"
+  ],
+  "prepMin": 10,
+  "cookMin": 20,
+  "servings": 2,
+  "equipment": "Ofen · Auflaufform",
+  "date": "2026-12-15",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "18–20 Min. (190 °C Umluft)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Auflaufform"
+    }
+  ],
+  "macros": {
+    "kcal": 309,
+    "protein": 21,
+    "carbs": 19,
+    "fat": 16,
+    "fiber": 5
+  },
+  "clubNotes": [
+    "Panko ergibt eine gröbere, knusprigere Kruste als feine Semmelbrösel – beides funktioniert 1:1. Wer es gehaltvoller mag, greift einfach zu normalem Feta statt der leichten Variante.",
+    "Bei sehr dicken Spargelstangen verlängert sich die Backzeit auf 22 bis 24 Minuten; als reine Grillbeilage reicht die Menge locker für 3 bis 4 Portionen."
+  ],
+  "ingredients": [
+    {
+      "id": "gruener_spargel",
+      "n": "grüner Spargel",
+      "bringName": "Grüner Spargel",
+      "qty": 350,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gewaschen, holzige Enden abgeschnitten"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 1.5,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 2,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gepresst"
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "qty": 25,
+      "unit": "g",
+      "bringNote": "am Stück",
+      "prep": "frisch gerieben"
+    },
+    {
+      "id": "panko",
+      "n": "Panko oder Semmelbrösel",
+      "bringName": "Panko",
+      "qty": 25,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "bio_zitrone",
+      "n": "Bio-Zitrone|Bio-Zitronen",
+      "bringName": "Bio-Zitrone",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "unbehandelt",
+      "prep": "Schale fein abgerieben, Saft ausgepresst"
+    },
+    {
+      "id": "kirschtomaten",
+      "n": "Kirschtomaten",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "gewaschen und halbiert"
+    },
+    {
+      "id": "feta",
+      "n": "Feta light",
+      "bringName": "Feta light",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "halber Block, 9 % Fett",
+      "prep": "grob zerbröselt"
+    },
+    {
+      "id": "kapern",
+      "n": "Kapern",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "aus dem Glas",
+      "prep": "gut abgetropft und trocken getupft"
+    },
+    {
+      "id": "petersilie",
+      "n": "glatte Petersilie",
+      "bringName": "Petersilie",
+      "qty": 4,
+      "unit": "Stängel|Stängel",
+      "bringNote": "frisch, oder Basilikum",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "pfeffer",
+      "n": "schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Spargel einölen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "grüner Spargel",
+          "qty": 350,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1.5,
+          "unit": "EL"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehe|Zehen"
+        }
+      ],
+      "text": "Den Backofen auf 190 °C Umluft vorheizen. Den grünen Spargel waschen, die trockenen unteren Enden abschneiden und die Stangen nebeneinander in eine Auflaufform legen. Olivenöl mit dem gepressten Knoblauch verrühren und den Spargel damit rundum – inklusive der Spitzen – dünn einreiben, damit die Spitzen beim Rösten nicht verbrennen."
+    },
+    {
+      "num": 2,
+      "title": "Kruste & Belag",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Parmesan",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "label": "Panko oder Semmelbrösel",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "label": "Bio-Zitrone|Bio-Zitronen",
+          "qty": 0.5,
+          "unit": "Stück"
+        },
+        {
+          "label": "Kirschtomaten",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Feta light",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "label": "Kapern",
+          "qty": 2,
+          "unit": "EL"
+        }
+      ],
+      "text": "Geriebenen Parmesan, Panko, den feinen Zitronenabrieb und frisch gemahlenen schwarzen Pfeffer mischen, über den Spargel streuen und leicht andrücken. Die halbierten Kirschtomaten mit der Schnittfläche nach oben über den mittleren und unteren Teil der Stangen legen, damit die Kruste nicht aufweicht – die Spargelspitzen dabei frei lassen. Den Feta grob darüberbröseln und die trocken getupften Kapern ganz obenauf verteilen."
+    },
+    {
+      "num": 3,
+      "title": "Im Ofen rösten",
+      "timerSec": 1200,
+      "chimeAtSec": 900,
+      "chips": [],
+      "text": "Die Auflaufform auf der mittleren Schiene 18 bis 20 Minuten backen. Nach 15 Minuten kurz prüfen: Der Spargel ist fertig, sobald die freien Spitzen dunkelgrün-braun anrösten, die Stangen noch leichten Biss haben und Feta sowie Kapern goldene Kanten zeigen."
+    },
+    {
+      "num": 4,
+      "title": "Abschmecken & servieren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "glatte Petersilie",
+          "qty": 4,
+          "unit": "Stängel|Stängel"
+        }
+      ],
+      "text": "Die Form aus dem Ofen nehmen, den frisch ausgepressten Zitronensaft darüberträufeln und die grob gehackte Petersilie aufstreuen. Direkt aus der Form als Beilage oder mit frischem Brot servieren."
+    }
+  ]
+}
