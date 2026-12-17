@@ -710,7 +710,7 @@ const HOME_META = [
   `  <script type="application/ld+json">${JSON.stringify(homeItemListSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`
 ].filter(Boolean).join("\n");
 
-for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
+for (const rootPage of ["index.html", "impressum.html", "notizen.html", "404.html"]) {
   const src = path.join(ROOT, rootPage);
   if (!fs.existsSync(src)) continue;
   let html = fs.readFileSync(src, "utf8");
@@ -726,7 +726,8 @@ for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
       extra = `  <link rel="canonical" href="${SITE_URL}/impressum" />`;
     }
   }
-  fs.writeFileSync(path.join(OUT_DIR, rootPage), finalizeHtmlAssets(html, "./fonts", extra), "utf8");
+  const fontsHref = rootPage === "404.html" ? "/fonts" : "./fonts";
+  fs.writeFileSync(path.join(OUT_DIR, rootPage), finalizeHtmlAssets(html, fontsHref, extra), "utf8");
 }
 
 /* 5 statische SEO-Sammlungsseiten (100 % SSR-HTML, Pretty URLs ohne .html) */
