@@ -1,39 +1,67 @@
+const ALLOWED_ORIGINS = [
+  "https://comfortkitchenclub.de",
+  "https://www.comfortkitchenclub.de",
+  "https://hq.comfortkitchenclub.de"
+];
+
+function corsHeaders(origin) {
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    return {
+      "Access-Control-Allow-Origin": origin,
+      "Vary": "Origin"
+    };
+  }
+  return {};
+}
+
+export async function onRequestOptions(context) {
+  const origin = context.request.headers.get("Origin") || "";
+  if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+    return new Response(null, { status: 403 });
+  }
+  return new Response(null, {
+    status: 204,
+    headers: {
+      ...corsHeaders(origin),
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Max-Age": "86400"
+    }
+  });
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
   const origin = request.headers.get("Origin") || "";
-  const allowed = [
-    "https://comfortkitchenclub.de",
-    "https://www.comfortkitchenclub.de"
-  ];
-  if (origin && !allowed.includes(origin)) {
-    return json({ ok: false, error: "Ungültige Anfrage." }, 403);
+  if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+    return json({ ok: false, error: "Ungültige Anfrage." }, 403, origin);
   }
 
   let body;
   try {
     body = await request.json();
   } catch {
-    return json({ ok: false, error: "Ungültiges Format." }, 400);
+    return json({ ok: false, error: "Ungültiges Format." }, 400, origin);
   }
 
   // Unsichtbarer Bot-Schutz (Honeypot + zu schnelles Absenden)
   if (body.website && String(body.website).trim() !== "") {
-    return json({ ok: true }, 200);
+    return json({ ok: true }, 200, origin);
   }
   const openedAt = Number(body.openedAt || 0);
   if (openedAt && Date.now() - openedAt < 700) {
-    return json({ ok: true }, 200);
+    return json({ ok: true }, 200, origin);
   }
 
   const message = String(body.message || "").trim();
   const page = String(body.page || "/").slice(0, 200);
 
   if (message.length < 4) {
-    return json({ ok: false, error: "Bitte schreib mindestens ein paar Wörter." }, 400);
+    return json({ ok: false, error: "Bitte schreib mindestens ein paar Wörter." }, 400, origin);
   }
   if (message.length > 2500) {
-    return json({ ok: false, error: "Nachricht ist zu lang (max. 2.500 Zeichen)." }, 400);
+    return json({ ok: false, error: "Nachricht ist zu lang (max. 2.500 Zeichen)." }, 400, origin);
   }
 
   const isInternalTodo = message.startsWith("[Werkstatt-To-do");
@@ -101,25 +129,26 @@ export async function onRequestPost(context) {
   }
 
   if (!tasks.length) {
-    return json({ ok: false, error: "Feedback-Postfach ist noch nicht verbunden." }, 503);
+    return json({ ok: false, error: "Feedback-Postfach ist noch nicht verbunden." }, 503, origin);
   }
 
   const results = await Promise.allSettled(tasks);
   const anySuccess = results.some((r) => r.status === "fulfilled" && r.value === true);
 
   if (!anySuccess) {
-    return json({ ok: false, error: "Senden hat gerade nicht geklappt. Versuch es später nochmal." }, 502);
+    return json({ ok: false, error: "Senden hat gerade nicht geklappt. Versuch es später nochmal." }, 502, origin);
   }
 
-  return json({ ok: true }, 200);
+  return json({ ok: true }, 200, origin);
 }
 
-function json(data, status = 200) {
+function json(data, status = 200, origin = "") {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
+      ...corsHeaders(origin)
     }
   });
 }
