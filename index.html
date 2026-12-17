@@ -163,7 +163,9 @@
       const existing = document.getElementById("werkstattLink");
       if (isChef && linksEl && !existing) {
         const a = document.createElement("a");
-        a.href = "./notizen";
+        a.href = "https://hq.comfortkitchenclub.de/notizen";
+        a.target = "_blank";
+        a.rel = "noopener";
         a.className = "legal-secret";
         a.id = "werkstattLink";
         a.textContent = "Werkstatt";
@@ -354,7 +356,7 @@
       } catch (_) {}
     }
 
-    /* Desktop-Tastaturkürzel: "/" Suche, "Escape" schließt Modal / leert Suche, "Shift+W" Werkstatt */
+    /* Desktop-Tastaturkürzel: "/" Suche, "Escape" schließt Modal / leert Suche, "Shift+W" Werkstatt (nur Chef-Modus) */
     document.addEventListener("keydown", (e) => {
       if (fbModal.classList.contains("open")) {
         if (e.key === "Escape") closeFeedbackModal();
@@ -367,9 +369,9 @@
       } else if (e.key === "Escape" && document.activeElement === searchInput) {
         if (searchInput.value) { searchInput.value = ""; renderView(); }
         else searchInput.blur();
-      } else if (e.shiftKey && e.key === "W" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      } else if (isChef && e.shiftKey && e.key === "W" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        window.location.href = "./notizen";
+        window.open("https://hq.comfortkitchenclub.de/notizen", "_blank", "noopener");
       }
     });
 
