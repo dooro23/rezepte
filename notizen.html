@@ -133,7 +133,7 @@
     </div>
     <p class="ws-sub">
       Lokales Redaktions-Werkzeug. Fertige Dateien auf GitHub ablegen:
-      <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>, App-Icons in <code>assets/</code>.
+      <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>, App-Icons &amp; <code>og-default.jpg</code> in <code>assets/</code>.
       Interne Überarbeiten-Notizen bleiben lokal im Browser (optional per 1 Klick als privates Issue).
     </p>
 
@@ -160,7 +160,7 @@
       <div class="ws-filter-row">
         <div class="ws-filters" id="noteFilters"></div>
         <div class="ws-todo-backup">
-          <button type="button" class="text-btn" id="genAssetsBtn" title="Erzeugt icon-180.png, icon-192.png, icon-512.png & og-default.jpg als ZIP für den Ordner assets/">App-Icons &amp; OG (ZIP)</button>
+          <button type="button" class="text-btn" id="genAssetsBtn" title="Erzeugt icon-180/192/512.png, og-default.jpg (Hell) & og-dark.jpg (Dunkel) als ZIP">App-Icons &amp; OG (ZIP)</button>
           <button type="button" class="text-btn" id="exportTodosBtn" title="Lokale Überarbeiten-Liste als Backup speichern">To-dos sichern</button>
           <label class="text-btn" style="cursor:pointer;" title="Gespeicherte werkstatt-todos.json einlesen">
             To-dos laden<input type="file" id="importTodosInp" accept="application/json,.json" style="display:none;" />
@@ -312,7 +312,7 @@
       document.getElementById("impDirBtn").style.display = "inline-flex";
     }
 
-    /* ================= 1-KLICK APP-ICONS (180/192/512 PNG) & OG-BILD (1200×630 JPG) ================= */
+    /* ================= 1-KLICK APP-ICONS (180/192/512 PNG) & OG-MOTIVE (HELL + DUNKEL) ================= */
     function canvasToBytes(canvas, mime, quality) {
       return new Promise((resolve, reject) => {
         canvas.toBlob(async (blob) => {
@@ -340,7 +340,6 @@
       const c = document.createElement("canvas");
       c.width = size; c.height = size;
       const ctx = c.getContext("2d");
-      /* Vollflächiges Terrakotta-Quadrat (iOS & Android maskable schneiden selbst ab) */
       ctx.fillStyle = "#B84A24";
       ctx.fillRect(0, 0, size, size);
 
@@ -363,93 +362,164 @@
       return canvasToBytes(c, "image/png");
     }
 
-    async function renderOgDefaultJpg() {
+    async function renderOgPosterJpg(isDark = false) {
       const w = 1200, h = 630;
       const c = document.createElement("canvas");
       c.width = w; c.height = h;
       const ctx = c.getContext("2d");
 
-      /* Papier-Hintergrund + subtiler Terrakotta-Schimmer */
-      ctx.fillStyle = "#F6F3EC";
+      const pal = isDark ? {
+        bg: "#121213",
+        glow: "rgba(232, 122, 80, 0.065)",
+        frame: "rgba(255, 255, 255, 0.09)",
+        ink: "#F3F1EC",
+        sec: "#A6A198",
+        muted: "#8E8980",
+        accent: "#E87A50",
+        line: "rgba(255, 255, 255, 0.10)",
+        serifStroke: 0.42,
+        emStroke: 0.78,
+        preStroke: 0.30
+      } : {
+        bg: "#F6F3EC",
+        glow: "rgba(184, 74, 36, 0.06)",
+        frame: "#E2DBD0",
+        ink: "#151311",
+        sec: "#4E4840",
+        muted: "#6C645A",
+        accent: "#B84A24",
+        line: "#E2DBD0",
+        serifStroke: 0.56,
+        emStroke: 1.05,
+        preStroke: 0.42
+      };
+
+      /* Hintergrund & oberer Schimmer */
+      ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, w, h);
       const glow = ctx.createRadialGradient(w * 0.5, 0, 20, w * 0.5, 0, w * 0.58);
-      glow.addColorStop(0, "rgba(184, 74, 36, 0.08)");
-      glow.addColorStop(1, "rgba(184, 74, 36, 0)");
+      glow.addColorStop(0, pal.glow);
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      /* Feiner Editorial-Rahmen */
-      ctx.strokeStyle = "#E5E0D7";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(42, 42, w - 84, h - 84);
+      /* Äußerer Editorial-Rahmen */
+      ctx.strokeStyle = pal.frame;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(40, 40, w - 80, h - 80);
 
       /* C.-Markenzeichen oben links */
-      drawRoundedRect(ctx, 92, 92, 62, 62, 14);
+      drawRoundedRect(ctx, 92, 80, 58, 58, 13);
       ctx.fillStyle = "#B84A24";
       ctx.fill();
-      ctx.font = 'italic 700 40px "Cormorant Infant", Georgia, serif';
+      ctx.font = 'italic 700 36px "Cormorant Infant", Georgia, serif';
       ctx.fillStyle = "#FAF7F2";
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText("C.", 121, 136);
+      ctx.fillText("C.", 119.5, 120.5);
 
-      /* Haupttitel in Cormorant Infant (Comfort Kitchen + kursives Terrakotta Club.) */
-      const tx = 92, ty = 328;
+      /* Kern-Lockup: t, n & b rechtsbündig untereinander · Punkt hängt dahinter */
+      const lkSize = 108;
+      const stepY = lkSize * 0.90;
+      const preSize = Math.round(lkSize * 0.26);
+      const preGap = lkSize * 0.08;
+      const preLift = lkSize * 0.02;
+      const setTracking = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = px; };
+
+      setTracking("-1.5px");
+      ctx.font = `700 ${lkSize}px "Cormorant Infant", Georgia, serif`;
+      const wComfort = ctx.measureText("Comfort").width;
+      const wKitchen = ctx.measureText("Kitchen").width;
+
+      ctx.font = `italic 700 ${lkSize}px "Cormorant Infant", Georgia, serif`;
+      const wClub = ctx.measureText("Club").width;
+
+      setTracking("0.2px");
+      ctx.font = `italic 400 ${preSize}px "Arsenal", sans-serif`;
+      const wPre = ctx.measureText("Willkommen im").width;
+
+      const blockW = Math.max(wComfort, wKitchen, wClub + preGap + wPre);
+      const rightX = Math.round(w / 2 + blockW / 2);
+      const y1 = 252;
+      const y2 = y1 + stepY;
+      const y3 = y2 + stepY;
+
+      /* Comfort & Kitchen */
+      setTracking("-1.5px");
+      ctx.font = `700 ${lkSize}px "Cormorant Infant", Georgia, serif`;
+      ctx.textAlign = "right";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = pal.ink;
+      ctx.fillStyle = pal.ink;
+      ctx.lineWidth = pal.serifStroke;
+      ctx.strokeText("Comfort", rightX, y1);
+      ctx.fillText("Comfort", rightX, y1);
+      ctx.strokeText("Kitchen", rightX, y2);
+      ctx.fillText("Kitchen", rightX, y2);
+
+      /* Club + hängender Punkt */
+      ctx.font = `italic 700 ${lkSize}px "Cormorant Infant", Georgia, serif`;
+      ctx.strokeStyle = pal.accent;
+      ctx.fillStyle = pal.accent;
+      ctx.lineWidth = pal.emStroke;
+      ctx.strokeText("Club", rightX, y3);
+      ctx.fillText("Club", rightX, y3);
+
       ctx.textAlign = "left";
-      ctx.font = '700 100px "Cormorant Infant", Georgia, serif';
-      ctx.fillStyle = "#151311";
-      ctx.strokeStyle = "#151311";
-      ctx.lineWidth = 0.7;
-      const part1 = "Comfort Kitchen ";
-      ctx.strokeText(part1, tx, ty);
-      ctx.fillText(part1, tx, ty);
-      const w1 = ctx.measureText(part1).width;
+      ctx.strokeText(".", rightX, y3);
+      ctx.fillText(".", rightX, y3);
 
-      ctx.font = 'italic 700 100px "Cormorant Infant", Georgia, serif';
-      ctx.fillStyle = "#B84A24";
-      ctx.strokeStyle = "#B84A24";
-      ctx.lineWidth = 1.0;
-      ctx.strokeText("Club.", tx + w1 + 2, ty);
-      ctx.fillText("Club.", tx + w1 + 2, ty);
+      /* Willkommen im (Arsenal 400 Italic · 26 % · 8 % Abstand · -2 % Höhe) */
+      setTracking("0.2px");
+      ctx.font = `italic 400 ${preSize}px "Arsenal", sans-serif`;
+      ctx.textAlign = "right";
+      ctx.strokeStyle = pal.sec;
+      ctx.fillStyle = pal.sec;
+      ctx.lineWidth = pal.preStroke;
+      const preX = rightX - wClub - preGap;
+      const preY = y3 - preLift;
+      ctx.strokeText("Willkommen im", preX, preY);
+      ctx.fillText("Willkommen im", preX, preY);
 
-      /* Claim in Arsenal */
-      ctx.font = '400 36px "Arsenal", sans-serif';
-      ctx.fillStyle = "#201D1A";
-      ctx.fillText("Gegessen wird, was du willst.", tx, ty + 66);
-
-      /* Ruhige Fußzeile */
-      ctx.strokeStyle = "#CEC7BA";
-      ctx.lineWidth = 1;
+      /* Fußzeile */
+      setTracking("0px");
+      ctx.strokeStyle = pal.line;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(tx, h - 124);
-      ctx.lineTo(w - tx, h - 124);
+      ctx.moveTo(92, 502);
+      ctx.lineTo(w - 92, 502);
       ctx.stroke();
 
-      ctx.font = '400 24px "Arsenal", sans-serif';
-      ctx.fillStyle = "#6F685F";
-      ctx.fillText("comfortkitchenclub.de  ·  Erprobte Alltagsrezepte ohne Werbung", tx, h - 84);
+      ctx.font = '400 21px "Arsenal", sans-serif';
+      ctx.fillStyle = pal.muted;
+      ctx.textAlign = "left";
+      ctx.fillText("comfortkitchenclub.de", 92, 544);
+      ctx.textAlign = "right";
+      ctx.fillText("Gegessen wird, was du willst.", w - 92, 544);
 
-      return canvasToBytes(c, "image/jpeg", 0.9);
+      return canvasToBytes(c, "image/jpeg", 0.92);
     }
 
     document.getElementById("genAssetsBtn").addEventListener("click", async () => {
       const st = document.getElementById("statusMsg");
-      st.textContent = "Erzeuge App-Icons & Social-Vorschaubild…";
+      st.textContent = "Erzeuge App-Icons & beide OG-Bilder (Hell + Dunkel)…";
       try {
         await Promise.all([
           document.fonts.ready,
           document.fonts.load('italic 700 120px "Cormorant Infant"'),
-          document.fonts.load('700 100px "Cormorant Infant"'),
-          document.fonts.load('400 36px "Arsenal"')
+          document.fonts.load('700 108px "Cormorant Infant"'),
+          document.fonts.load('italic 400 28px "Arsenal"'),
+          document.fonts.load('400 21px "Arsenal"')
         ]);
         const entries = [
           ["icon-180.png", await renderAppIconPng(180)],
           ["icon-192.png", await renderAppIconPng(192)],
           ["icon-512.png", await renderAppIconPng(512)],
-          ["og-default.jpg", await renderOgDefaultJpg()]
+          ["og-default.jpg", await renderOgPosterJpg(false)],
+          ["og-dark.jpg", await renderOgPosterJpg(true)]
         ];
         triggerDownload(makeBinaryZip(entries), "ckc-assets.zip");
-        st.textContent = "✓ ckc-assets.zip geladen (icon-180/192/512.png & og-default.jpg) – entpacken und auf GitHub in den Ordner assets/ ziehen.";
+        st.textContent = "✓ ckc-assets.zip geladen: icon-180/192/512.png & og-default.jpg in assets/ legen (og-dark.jpg z. B. für GitHub Social Preview).";
       } catch (err) {
         st.textContent = "Fehler beim Erzeugen: " + err.message;
       }
