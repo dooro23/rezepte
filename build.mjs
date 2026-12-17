@@ -28,7 +28,10 @@ if (fs.existsSync(NOTES_PATH)) {
   }
 }
 
-/* Optionales Marken-Fallback für Social-Vorschauen (WhatsApp/Discord/Mastodon/Reddit) */
+/* Optionale Assets (App-Icons & Social-Fallback aus assets/) */
+const hasIcon180 = fs.existsSync(path.join(ROOT, "assets", "icon-180.png"));
+const hasIcon192 = fs.existsSync(path.join(ROOT, "assets", "icon-192.png"));
+const hasIcon512 = fs.existsSync(path.join(ROOT, "assets", "icon-512.png"));
 const DEFAULT_OG_IMG = fs.existsSync(path.join(ROOT, "assets", "og-default.jpg"))
   ? `${SITE_URL}/assets/og-default.jpg`
   : (fs.existsSync(path.join(ROOT, "assets", "og-default.png")) ? `${SITE_URL}/assets/og-default.png` : "");
@@ -36,7 +39,33 @@ const DEFAULT_OG_IMG = fs.existsSync(path.join(ROOT, "assets", "og-default.jpg")
 /* Terrakotta-C-Favicon als echte Datei für Google-Suche & Browser-Tabs */
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#B84A24"/><text x="31" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#FAF7F2">C.</text></svg>\n`;
 fs.writeFileSync(path.join(OUT_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
-const FAVICON_TAG = `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`;
+
+/* Home-Screen-App Manifest (PWA-Leichtgewicht, 0 Service-Worker-Overhead) */
+const manifestIcons = [
+  ...(hasIcon192 ? [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" }] : []),
+  ...(hasIcon512 ? [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] : []),
+  { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }
+];
+const manifestObj = {
+  name: "Comfort Kitchen Club",
+  short_name: "CKC",
+  description: "Erprobte Alltagsrezepte für Airfryer, Ofen und Pfanne – werbefrei, mit Portionsrechner und Einkaufsliste.",
+  start_url: "/",
+  scope: "/",
+  display: "standalone",
+  background_color: "#F6F3EC",
+  theme_color: "#B84A24",
+  lang: "de",
+  icons: manifestIcons
+};
+fs.writeFileSync(path.join(OUT_DIR, "manifest.json"), JSON.stringify(manifestObj, null, 2) + "\n", "utf8");
+
+const PWA_HEAD_TAGS = [
+  `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+  hasIcon180 ? `  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png" />` : "",
+  `  <link rel="manifest" href="/manifest.json" />`,
+  `  <meta name="theme-color" content="#B84A24" />`
+].filter(Boolean);
 
 const GOOGLE_FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Infant:ital,wght@0,700;1,700&display=swap";
@@ -243,7 +272,7 @@ function finalizeHtmlAssets(html, fontsDirHref, extraHead = "") {
     ? preloadFonts.map((f) => `  <link rel="preload" as="font" type="font/woff2" href="${fontsDirHref}/${f}" crossorigin />`)
     : [];
   const parts = [
-    FAVICON_TAG,
+    ...PWA_HEAD_TAGS,
     ...preloadTags,
     fontsReady ? `  <link rel="stylesheet" href="${fontsDirHref}/fonts.css?v=${BUILD_VER}" />` : "",
     extraHead
@@ -607,31 +636,38 @@ if (fs.existsSync(RECIPES_DIR)) {
 /* Standardsortierung: erst Rezepte mit Foto (neueste zuerst), dann ohne Foto (neueste zuerst) */
 recipes.sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0) || (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de"));
 
-/* SSR-Startseitenkarten für sofortiges Crawling ohne JS-Wartezeit */
+/* Gemeinsamer SSR-Karten-Renderer für Startseite & Sammlungsseiten */
 const CARD_ARROW_SVG = '<span class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
-let eagerPhotoCount = 0;
-const initialCardsHtml = recipes.map((r) => {
-  const perUnit = r.unitSingular || "Portion";
-  const favBtn = `<button type="button" class="fav-btn" data-fav="${escHtml(r.slug)}" aria-label="Rezept merken" title="Rezept merken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button>`;
-  const cells = [];
-  if (r.totalMin) cells.push(`<div class="stat-cell"><span class="stat-lbl">Zeit</span> <span class="stat-val is-primary">ca. ${roundTo5(r.totalMin)} Min.</span></div>`);
-  if (r.kcal) {
-    cells.push(`<div class="stat-cell"><span class="stat-lbl">Pro ${escHtml(perUnit)}</span> <span class="stat-val">${r.kcal} kcal</span></div>`);
-    cells.push(`<div class="stat-cell"><span class="stat-lbl">Eiweiß</span> <span class="stat-val">${r.protein} g</span></div>`);
-    cells.push(`<div class="stat-cell"><span class="stat-lbl">KH</span> <span class="stat-val">${r.carbs} g</span></div>`);
-    cells.push(`<div class="stat-cell"><span class="stat-lbl">Fett</span> <span class="stat-val">${r.fat} g</span></div>`);
-  }
-  let imgAttrs = `width="1200" height="800" loading="lazy" decoding="async"`;
-  if (r.image && eagerPhotoCount < 2) {
-    eagerPhotoCount++;
-    imgAttrs = `width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"`;
-  }
-  return `<a class="card ${r.image ? "has-photo" : ""}" href="${r.url}"><div>${
-    r.image
-      ? `<div class="card-img-wrap"><img src="${escHtml(r.image)}" alt="" ${imgAttrs} />${favBtn}</div><h2 class="card-title">${r.titleDisplay}</h2>`
-      : `<div class="card-head-row"><h2 class="card-title">${r.titleDisplay}</h2>${favBtn}</div>`
-  }${r.summary ? `<p class="card-desc">${escHtml(r.summary)}</p>` : ""}</div><div class="card-stats"><div class="stat-grid">${cells.join(" ")}</div>${CARD_ARROW_SVG}</div></a>`;
-}).join("");
+
+function renderCardsSSR(list, urlPrefix = "") {
+  let eagerPhotoCount = 0;
+  return list.map((r) => {
+    const perUnit = r.unitSingular || "Portion";
+    const favBtn = `<button type="button" class="fav-btn" data-fav="${escHtml(r.slug)}" aria-label="Rezept merken" title="Rezept merken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button>`;
+    const cells = [];
+    if (r.totalMin) cells.push(`<div class="stat-cell"><span class="stat-lbl">Zeit</span> <span class="stat-val is-primary">ca. ${roundTo5(r.totalMin)} Min.</span></div>`);
+    if (r.kcal) {
+      cells.push(`<div class="stat-cell"><span class="stat-lbl">Pro ${escHtml(perUnit)}</span> <span class="stat-val">${r.kcal} kcal</span></div>`);
+      cells.push(`<div class="stat-cell"><span class="stat-lbl">Eiweiß</span> <span class="stat-val">${r.protein} g</span></div>`);
+      cells.push(`<div class="stat-cell"><span class="stat-lbl">KH</span> <span class="stat-val">${r.carbs} g</span></div>`);
+      cells.push(`<div class="stat-cell"><span class="stat-lbl">Fett</span> <span class="stat-val">${r.fat} g</span></div>`);
+    }
+    let imgAttrs = `width="1200" height="800" loading="lazy" decoding="async"`;
+    if (r.image && eagerPhotoCount < 2) {
+      eagerPhotoCount++;
+      imgAttrs = `width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"`;
+    }
+    const href = `${urlPrefix}${r.url}`;
+    const imgSrc = r.image ? `${urlPrefix}${r.image}` : "";
+    return `<a class="card ${r.image ? "has-photo" : ""}" href="${href}"><div>${
+      imgSrc
+        ? `<div class="card-img-wrap"><img src="${escHtml(imgSrc)}" alt="" ${imgAttrs} />${favBtn}</div><h2 class="card-title">${r.titleDisplay}</h2>`
+        : `<div class="card-head-row"><h2 class="card-title">${r.titleDisplay}</h2>${favBtn}</div>`
+    }${r.summary ? `<p class="card-desc">${escHtml(r.summary)}</p>` : ""}</div><div class="card-stats"><div class="stat-grid">${cells.join(" ")}</div>${CARD_ARROW_SVG}</div></a>`;
+  }).join("");
+}
+
+const initialCardsHtml = renderCardsSSR(recipes, "");
 
 const homeDesc = `${recipes.length} erprobte Alltagsrezepte für Airfryer, Ofen und Pfanne – werbefrei, mit Portionsrechner, ehrlichen Nährwerten und Einkaufsliste.`;
 const homeWebsiteSchema = {
@@ -691,6 +727,412 @@ for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
   fs.writeFileSync(path.join(OUT_DIR, rootPage), finalizeHtmlAssets(html, "./fonts", extra), "utf8");
 }
 
+/* 5 statische SEO-Sammlungsseiten (100 % SSR-HTML, Pretty URLs ohne .html) */
+const COLLECTIONS = [
+  {
+    slug: "high-protein",
+    label: "High-Protein",
+    title: "High-Protein-Rezepte",
+    titleDisplay: "<em>High-Protein</em>-Rezepte",
+    metaTitle: "High-Protein-Rezepte – Alltagsküche · Comfort Kitchen Club",
+    metaDesc: "Eiweißreiche Alltagsrezepte für Pfanne, Ofen und Airfryer – werbefrei, mit ehrlichen Nährwerten, Portionsrechner und Einkaufsliste.",
+    intro: "Alltagstaugliche Gerichte mit ordentlich Eiweiß pro Teller – ganz ohne trockenes Diät-Gefühl. Vom schnellen Pfannengericht über Ofenbleche bis zu knusprigen Airfryer-Ideen sind alle Nährwerte ehrlich gerechnet und jede Menge lässt sich direkt im Rezept auf deine Portionszahl umrechnen.",
+    match: (r) => (r.categories || []).includes("High-Protein")
+  },
+  {
+    slug: "airfryer-und-ofen",
+    label: "Airfryer & Ofen",
+    title: "Airfryer- & Ofen-Rezepte",
+    titleDisplay: "<em>Airfryer</em>- &amp; Ofen-Rezepte",
+    metaTitle: "Airfryer- & Ofen-Rezepte – Alltagsküche · Comfort Kitchen Club",
+    metaDesc: "Erprobte Rezepte für Heißluftfritteuse, Backblech und Auflaufform – alle Airfryer-Gerichte mit abgestimmter Ofen- oder Pfannen-Alternative.",
+    intro: "Wenn Blech, Auflaufform oder Heißluftfritteuse die Arbeit übernehmen sollen: Hier stehen Ofengerichte, Bräter-Klassiker und Airfryer-Favoriten gesammelt an einem Ort. Jedes Airfryer-Rezept bringt direkt im Rezept eine abgestimmte Alternative für Backofen oder Pfanne mit.",
+    match: (r) => (r.categories || []).includes("Airfryer") || (r.categories || []).includes("Ofen")
+  },
+  {
+    slug: "unter-30-minuten",
+    label: "Unter 30 Min.",
+    title: "Schnelle Rezepte unter 30 Minuten",
+    titleDisplay: "Rezepte <em>unter 30 Minuten</em>",
+    metaTitle: "Schnelle Rezepte unter 30 Minuten · Comfort Kitchen Club",
+    metaDesc: "Schnelle Feierabend-Rezepte in maximal 30 Minuten – direkt kochbar mit Live-Portionsrechner, Timern und werbefreier Zutatenliste.",
+    intro: "Für Abende, an denen es ohne Umwege auf den Tisch muss: Alle Gerichte dieser Sammlung stehen in höchstens 30 Minuten bereit. Mit klar strukturierten Schritten, abhakbaren Zutaten und eingebauten Timern bleibt auch nach einem langen Tag alles entspannt.",
+    match: (r) => (r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell")
+  },
+  {
+    slug: "pfanne-und-one-pot",
+    label: "Pfanne & One-Pot",
+    title: "Pfannen- & One-Pot-Rezepte",
+    titleDisplay: "<em>Pfanne</em> &amp; One-Pot",
+    metaTitle: "Pfannen- & One-Pot-Rezepte · Comfort Kitchen Club",
+    metaDesc: "Schnelle Pfannengerichte, Schmortöpfe und One-Pot-Aufläufe mit wenig Abwasch – werbefrei, mit Portionsrechner und ehrlichen Nährwerten.",
+    intro: "Wenig Abwasch, viel Geschmack: Von schnellen Feierabend-Pfannen bis zu Brätern und One-Pot-Aufläufen gart hier alles gebündelt in einem Gefäß. Jede Menge skaliert direkt im Zubereitungstext mit, sobald du die Portionszahl anpasst.",
+    match: (r) => (r.categories || []).includes("Pfanne") || (r.categories || []).includes("One-Pot")
+  },
+  {
+    slug: "vegetarisch",
+    label: "Vegetarisch",
+    title: "Vegetarische Rezepte",
+    titleDisplay: "<em>Vegetarische</em> Rezepte",
+    metaTitle: "Vegetarische Rezepte – Alltagsküche · Comfort Kitchen Club",
+    metaDesc: "Herzhafte vegetarische Alltagsrezepte von Ofen-Kässpatzen bis Baba Ganoush – werbefrei, erprobt und mit ehrlichen Nährwerten.",
+    intro: "Herzhafte fleischlose Küche, die wirklich satt macht – von geschmorten Ofentomaten und Kässpatzen über Rösti bis zu schnellen Cremes und Dips. Alles erprobt, werbefrei und ohne lange Vorreden direkt nachkochbar.",
+    match: (r) => (r.categories || []).includes("Vegetarisch")
+  }
+];
+
+const collectionSitemapEntries = [];
+
+for (const col of COLLECTIONS) {
+  const colRecipes = recipes.filter(col.match);
+  const colUrl = `${SITE_URL}/${col.slug}`;
+  const colLastmod = colRecipes.reduce(
+    (max, r) => ((r.lastmod || "") > max ? r.lastmod : max),
+    ""
+  ) || new Date().toISOString().slice(0, 10);
+  collectionSitemapEntries.push({ url: colUrl, lastmod: colLastmod });
+
+  const colFirstImg = colRecipes.find((r) => r.absImgUrls && r.absImgUrls.length)?.absImgUrls[0] || DEFAULT_OG_IMG;
+  const colCardsHtml = renderCardsSSR(colRecipes, "/");
+
+  const colBreadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Rezepte", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: col.title, item: colUrl }
+    ]
+  };
+  const colItemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: col.title,
+    numberOfItems: colRecipes.length,
+    itemListElement: colRecipes.map((r, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE_URL}/rezepte/${encodeURIComponent(r.slug)}`,
+      name: r.title
+    }))
+  };
+
+  const colMeta = [
+    `  <meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `  <link rel="canonical" href="${colUrl}" />`,
+    `  <meta name="description" content="${escHtml(col.metaDesc)}" />`,
+    `  <meta property="og:locale" content="de_DE" />`,
+    `  <meta property="og:site_name" content="Comfort Kitchen Club" />`,
+    `  <meta property="og:type" content="website" />`,
+    `  <meta property="og:title" content="${escHtml(col.metaTitle)}" />`,
+    `  <meta property="og:description" content="${escHtml(col.metaDesc)}" />`,
+    `  <meta property="og:url" content="${colUrl}" />`,
+    colFirstImg ? `  <meta property="og:image" content="${colFirstImg}" />` : "",
+    colFirstImg ? `  <meta property="og:image:alt" content="${escHtml(col.title)}" />` : "",
+    `  <meta name="twitter:card" content="${colFirstImg ? "summary_large_image" : "summary"}" />`,
+    `  <script type="application/ld+json">${JSON.stringify(colBreadcrumbSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`,
+    `  <script type="application/ld+json">${JSON.stringify(colItemListSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`
+  ].filter(Boolean).join("\n");
+
+  const colNavTabs = [
+    `<a href="/" class="nav-tab">Alle Rezepte</a>`,
+    ...COLLECTIONS.map((c) =>
+      `<a href="/${c.slug}" class="nav-tab${c.slug === col.slug ? " active" : ""}"${c.slug === col.slug ? ' aria-current="page"' : ""}>${escHtml(c.label)}</a>`
+    )
+  ].join("");
+
+  const footerColLinks = [
+    `<a href="/">Alle Rezepte</a>`,
+    ...COLLECTIONS.map((c) =>
+      `<a href="/${c.slug}"${c.slug === col.slug ? ' aria-current="page"' : ""}>${escHtml(c.label)}</a>`
+    )
+  ].join(`<span class="legal-sep" aria-hidden="true">·</span>`);
+
+  const colPayload = colRecipes.map((r) => ({
+    slug: r.slug,
+    url: `/${r.url}`,
+    image: r.image ? `/${r.image}` : "",
+    title: r.title,
+    titleDisplay: r.titleDisplay,
+    summary: r.summary,
+    totalMin: r.totalMin,
+    unitSingular: r.unitSingular,
+    kcal: r.kcal,
+    protein: r.protein,
+    carbs: r.carbs,
+    fat: r.fat
+  }));
+
+  const colHtmlRaw = `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Comfort Kitchen Club" />
+  <title>${escHtml(col.metaTitle)}</title>
+  <script>
+    (function () {
+      const m = localStorage.getItem("ckc-theme-manual");
+      const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (m ? m === "dark" : d) ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader" data-nosnippet>
+    <div class="header-inner">
+      <a href="/" class="brand-nav" title="Zurück zu allen Rezepten">
+        <span class="back-pill" aria-hidden="true">←</span>
+        <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn compact-m" id="shareBtn" title="Link zur Sammlung teilen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="btn-text" id="shareLabel">Teilen</span>
+        </button>
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln" title="Hell / Dunkel wechseln">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <header class="col-hero">
+      <h1 class="title">${col.titleDisplay}</h1>
+      <p class="lead">${escHtml(col.intro)}</p>
+      <div class="col-meta-row" data-nosnippet>
+        <span class="recipe-count">${colRecipes.length} ${colRecipes.length === 1 ? "Rezept" : "Rezepte"}</span>
+      </div>
+      <nav class="nav-tabs col-nav-tabs" aria-label="Sammlungen" data-nosnippet>${colNavTabs}</nav>
+    </header>
+
+    <main id="recipeContainer" class="recipe-grid">${colCardsHtml}</main>
+
+    <footer class="guest-footer">
+      <nav class="footer-collections" aria-label="Rezept-Sammlungen">
+        <span class="footer-col-label">Sammlungen:</span>
+        <span class="footer-col-links">${footerColLinks}</span>
+      </nav>
+      <div class="legal-bar" data-nosnippet>
+        <span class="legal-left">
+          <span class="legal-brand">Comfort Kitchen Club</span>
+          <span class="legal-sep" aria-hidden="true">·</span>
+          <span class="legal-fb-note">Noch im Aufbau — Fehler entdeckt oder fehlt was? <button type="button" class="legal-feedback-btn" id="openFeedbackBtn">Feedback schicken</button></span>
+        </span>
+        <span class="legal-links" id="legalLinks">
+          <a href="/impressum">Impressum &amp; Datenschutz</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="fb-modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle" data-nosnippet>
+    <div class="fb-dialog">
+      <div class="fb-head">
+        <h2 class="fb-title" id="fbModalTitle">Kurzes <em>Feedback.</em></h2>
+        <button type="button" class="fb-close" id="fbCloseBtn" aria-label="Schließen">×</button>
+      </div>
+      <p class="fb-desc">Was gefällt dir, was hakt oder welches Rezept fehlt? Ganz kurz reicht — ohne Anmeldung und ohne E-Mail-Pflicht.</p>
+      <form id="fbForm">
+        <input type="text" class="fb-hp" id="fbWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <textarea class="fb-textarea" id="fbMessage" maxlength="2500" placeholder="Schreib einfach frei raus…" required></textarea>
+        <div class="fb-actions">
+          <span class="fb-note">Komplett anonym · keine Cookies</span>
+          <button type="submit" class="fb-send" id="fbSendBtn">Abschicken</button>
+        </div>
+      </form>
+      <div class="fb-status" id="fbStatus" role="status"></div>
+    </div>
+  </div>
+
+  <script id="col-data" type="application/json">${JSON.stringify(colPayload).replace(/<\/script>/gi, "<\\/script>")}</script>
+  <script>
+    const SAVED_KEY = "ckc-saved";
+    const CARD_ARROW_SVG = '${CARD_ARROW_SVG}';
+    const COL_RECIPES = JSON.parse(document.getElementById("col-data").textContent);
+    const mqDesktopMasonry = window.matchMedia("(min-width: 761px)");
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+    mqDark.addEventListener("change", (e) => {
+      if (!localStorage.getItem("ckc-theme-manual")) {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+        syncThemeUI();
+      }
+    });
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
+      else localStorage.setItem("ckc-theme-manual", next);
+      syncThemeUI();
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href.split("?")[0].split("#")[0];
+      const lbl = document.getElementById("shareLabel");
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        lbl.textContent = "Kopiert ✓";
+        setTimeout(() => (lbl.textContent = "Teilen"), 2200);
+      } catch (_) {}
+    });
+
+    function esc(str = "") {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function roundTo5(mins) { return Math.max(5, Math.round(mins / 5) * 5); }
+    function getSavedSlugs() {
+      try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch (_) { return []; }
+    }
+    function setSavedSlugs(arr) { localStorage.setItem(SAVED_KEY, JSON.stringify(arr)); }
+    function estimateCardHeight(r) {
+      let h = 152;
+      if (r.image) h += 315;
+      h += Math.ceil((r.title || "").length / 26) * 34;
+      h += Math.ceil((r.summary || "").length / 54) * 25;
+      return h;
+    }
+
+    function renderCardHTML(r, isFav) {
+      const perUnit = r.unitSingular || "Portion";
+      const favBtn = \`<button type="button" class="fav-btn\${isFav ? " is-fav" : ""}" data-fav="\${esc(r.slug)}" aria-label="\${isFav ? "Aus Merkliste entfernen" : "Rezept merken"}" title="\${isFav ? "Gemerkt" : "Rezept merken"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button>\`;
+      const cells = [];
+      if (r.totalMin) cells.push(\`<div class="stat-cell"><span class="stat-lbl">Zeit</span> <span class="stat-val is-primary">ca. \${roundTo5(r.totalMin)} Min.</span></div>\`);
+      if (r.kcal) {
+        cells.push(\`<div class="stat-cell"><span class="stat-lbl">Pro \${esc(perUnit)}</span> <span class="stat-val">\${r.kcal} kcal</span></div>\`);
+        cells.push(\`<div class="stat-cell"><span class="stat-lbl">Eiweiß</span> <span class="stat-val">\${r.protein} g</span></div>\`);
+        cells.push(\`<div class="stat-cell"><span class="stat-lbl">KH</span> <span class="stat-val">\${r.carbs} g</span></div>\`);
+        cells.push(\`<div class="stat-cell"><span class="stat-lbl">Fett</span> <span class="stat-val">\${r.fat} g</span></div>\`);
+      }
+      return \`<a class="card \${r.image ? "has-photo" : ""}" href="\${r.url}"><div>\${
+        r.image
+          ? \`<div class="card-img-wrap"><img src="\${esc(r.image)}" alt="" width="1200" height="800" loading="lazy" decoding="async" />\${favBtn}</div><h2 class="card-title">\${r.titleDisplay}</h2>\`
+          : \`<div class="card-head-row"><h2 class="card-title">\${r.titleDisplay}</h2>\${favBtn}</div>\`
+      }\${r.summary ? \`<p class="card-desc">\${esc(r.summary)}</p>\` : ""}</div><div class="card-stats"><div class="stat-grid">\${cells.join(" ")}</div>\${CARD_ARROW_SVG}</div></a>\`;
+    }
+
+    function renderGrid() {
+      const container = document.getElementById("recipeContainer");
+      const savedSet = new Set(getSavedSlugs());
+      if (mqDesktopMasonry.matches) {
+        const cols = [[], []], colH = [0, 0];
+        COL_RECIPES.forEach((r, i) => {
+          let target = i % 2;
+          if (colH[0] - colH[1] > 120) target = 1;
+          else if (colH[1] - colH[0] > 120) target = 0;
+          cols[target].push(renderCardHTML(r, savedSet.has(r.slug)));
+          colH[target] += estimateCardHeight(r) + 22;
+        });
+        container.className = "recipe-grid is-masonry";
+        container.innerHTML = \`<div class="masonry-col">\${cols[0].join("")}</div><div class="masonry-col">\${cols[1].join("")}</div>\`;
+      } else {
+        container.className = "recipe-grid";
+        container.innerHTML = COL_RECIPES.map((r) => renderCardHTML(r, savedSet.has(r.slug))).join("");
+      }
+    }
+
+    document.getElementById("recipeContainer").addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (!favBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const slug = favBtn.dataset.fav;
+      const list = getSavedSlugs();
+      const idx = list.indexOf(slug);
+      if (idx >= 0) list.splice(idx, 1); else list.push(slug);
+      setSavedSlugs(list);
+      renderGrid();
+    });
+
+    function syncChefLink() {
+      const isChef = localStorage.getItem("ckc-chef") === "1";
+      const linksEl = document.getElementById("legalLinks");
+      const existing = document.getElementById("werkstattLink");
+      if (isChef && linksEl && !existing) {
+        const a = document.createElement("a");
+        a.href = "/notizen";
+        a.className = "legal-secret";
+        a.id = "werkstattLink";
+        a.textContent = "Werkstatt";
+        linksEl.prepend(a);
+      } else if (!isChef && existing) {
+        existing.remove();
+      }
+    }
+
+    const fbModal = document.getElementById("fbModal");
+    const fbForm = document.getElementById("fbForm");
+    const fbMsg = document.getElementById("fbMessage");
+    const fbHp = document.getElementById("fbWebsite");
+    const fbSend = document.getElementById("fbSendBtn");
+    const fbStatus = document.getElementById("fbStatus");
+    let fbOpenedAt = 0;
+
+    function openFeedbackModal() {
+      fbOpenedAt = Date.now();
+      fbForm.style.display = "block";
+      fbMsg.value = ""; fbHp.value = "";
+      fbSend.disabled = false; fbSend.textContent = "Abschicken";
+      fbStatus.className = "fb-status"; fbStatus.textContent = "";
+      fbModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => fbMsg.focus(), 40);
+    }
+    function closeFeedbackModal() {
+      fbModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("openFeedbackBtn").addEventListener("click", openFeedbackModal);
+    document.getElementById("fbCloseBtn").addEventListener("click", closeFeedbackModal);
+    fbModal.addEventListener("click", (e) => { if (e.target === fbModal) closeFeedbackModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fbModal.classList.contains("open")) closeFeedbackModal(); });
+    fbForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = fbMsg.value.trim();
+      if (message.length < 4) { fbStatus.textContent = "Bitte schreib kurz ein paar Wörter."; fbStatus.className = "fb-status err"; return; }
+      fbSend.disabled = true; fbSend.textContent = "Wird gesendet…"; fbStatus.className = "fb-status";
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, page: window.location.pathname || "/${col.slug}", openedAt: fbOpenedAt, website: fbHp.value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error(data.error || "Senden fehlgeschlagen");
+        fbForm.style.display = "none";
+        fbStatus.textContent = "Danke dir! Deine Nachricht ist angekommen.";
+        fbStatus.className = "fb-status ok";
+      } catch (_) {
+        fbSend.disabled = false; fbSend.textContent = "Abschicken";
+        fbStatus.innerHTML = 'Senden hat gerade nicht geklappt — schreib gern kurz per Mail an <a href="mailto:kontakt@comfortkitchenclub.de?subject=Feedback%20Comfort%20Kitchen%20Club">kontakt@comfortkitchenclub.de</a>.';
+        fbStatus.className = "fb-status err";
+      }
+    });
+
+    renderGrid();
+    syncChefLink();
+    mqDesktopMasonry.addEventListener("change", renderGrid);
+    window.addEventListener("pageshow", () => { syncChefLink(); renderGrid(); });
+  </script>
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(OUT_DIR, `${col.slug}.html`), finalizeHtmlAssets(colHtmlRaw, "/fonts", colMeta), "utf8");
+}
+
 const publicRecipes = recipes.map(({ absImgUrls, lastmod, ...rest }) => rest);
 fs.writeFileSync(
   path.join(OUT_DIR, "recipes.json"),
@@ -698,7 +1140,7 @@ fs.writeFileSync(
   "utf8"
 );
 
-/* Sitemap inkl. Bild-Sitemap & echtem Änderungsdatum (updated || date) */
+/* Sitemap inkl. Sammlungsseiten, Bild-Sitemap & echtem Änderungsdatum (updated || date) */
 const latestLastmod = recipes.reduce(
   (max, r) => ((r.lastmod || "") > max ? r.lastmod : max),
   ""
@@ -706,6 +1148,9 @@ const latestLastmod = recipes.reduce(
 
 const sitemapUrls = [
   `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestLastmod}</lastmod>\n  </url>`,
+  ...collectionSitemapEntries.map((c) =>
+    `  <url>\n    <loc>${c.url}</loc>\n    <lastmod>${c.lastmod}</lastmod>\n  </url>`
+  ),
   ...recipes.map((r) => {
     const imgs = (r.absImgUrls || [])
       .map((u) => `\n    <image:image>\n      <image:loc>${escHtml(u)}</image:loc>\n      <image:title>${escHtml(r.title)}</image:title>\n    </image:image>`)
@@ -750,4 +1195,4 @@ const customRedirects = fs.existsSync(REDIRECTS_SRC)
 const mergedRedirects = [...new Set([...customRedirects, ...defaultRedirects])].join("\n") + "\n";
 fs.writeFileSync(path.join(OUT_DIR, "_redirects"), mergedRedirects, "utf8");
 
-console.log(`Fertig: ${recipes.length} Rezept(e) und ${totalImages} Foto(s) gebaut.`);
+console.log(`Fertig: ${recipes.length} Rezept(e), ${COLLECTIONS.length} Sammlungen und ${totalImages} Foto(s) gebaut.`);
