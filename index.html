@@ -62,6 +62,7 @@
           <div class="sort-wrap">
             <span>Sortierung:</span>
             <select id="sortSelect" class="sort-select" aria-label="Sortierung">
+              <option value="default">Standard</option>
               <option value="date">Neueste zuerst</option>
               <option value="time">Schnellste zuerst</option>
               <option value="protein">Meistes Eiweiß</option>
@@ -97,7 +98,7 @@
         </div>
         <div class="guest-feat">
           <h3>Merkliste &amp; Einkauf</h3>
-          <p>Rezepte für die Woche merken und alle Zutaten gebündelt als kombinierte Einkaufsliste kopieren oder auf DIN&nbsp;A4 drucken.</p>
+          <p>Rezepte für die Woche merken und gebündelt als Einkaufsliste kopieren – oder jedes Rezept sauber auf DIN&nbsp;A4 drucken.</p>
         </div>
       </div>
 
@@ -107,8 +108,7 @@
           <span class="legal-sep" aria-hidden="true">·</span>
           <span class="legal-fb-note">Noch im Aufbau — Fehler entdeckt oder fehlt was? <button type="button" class="legal-feedback-btn" id="openFeedbackBtn">Feedback schicken</button></span>
         </span>
-        <span class="legal-links">
-          <a href="./notizen" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
+        <span class="legal-links" id="legalLinks">
           <a href="./impressum">Impressum &amp; Datenschutz</a>
         </span>
       </div>
@@ -138,13 +138,24 @@
     const SAVED_KEY = "ckc-saved";
     const HOME_STATE_KEY = "ckc-home-filter";
     const SERVICE_URL = "https://rezeptebringimport.pkawan84.workers.dev";
+    const VALID_SORTS = new Set(["default", "date", "time", "protein", "az"]);
     const CARD_ARROW_SVG = '<span class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>';
     const mqDesktopMasonry = window.matchMedia("(min-width: 761px)");
     let isChef = localStorage.getItem("ckc-chef") === "1";
 
     function syncChefUI() {
-      const wl = document.getElementById("werkstattLink");
-      if (wl) wl.style.display = isChef ? "inline" : "none";
+      const linksEl = document.getElementById("legalLinks");
+      const existing = document.getElementById("werkstattLink");
+      if (isChef && linksEl && !existing) {
+        const a = document.createElement("a");
+        a.href = "./notizen";
+        a.className = "legal-secret";
+        a.id = "werkstattLink";
+        a.textContent = "Werkstatt";
+        linksEl.prepend(a);
+      } else if (!isChef && existing) {
+        existing.remove();
+      }
       if (allRecipes.length) updateSavedBar();
     }
 
@@ -232,7 +243,7 @@
     document.getElementById("homeTopLink").addEventListener("click", (e) => {
       e.preventDefault();
       searchInput.value = "";
-      sortSelect.value = "date";
+      sortSelect.value = "default";
       activeCategory = "Alle";
       try { sessionStorage.removeItem(HOME_STATE_KEY); } catch (_) {}
       buildFilterTabs();
@@ -292,6 +303,11 @@
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     function roundTo5(mins) { return Math.max(5, Math.round(mins / 5) * 5); }
+    function pickLabelPlural(label = "", qty = 2) {
+      if (!label.includes("|")) return label;
+      const [sing, plur] = label.split("|");
+      return qty <= 1 ? sing : plur;
+    }
     function getSavedSlugs() {
       try { return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"); } catch (_) { return []; }
     }
@@ -310,7 +326,7 @@
       const st = JSON.parse(sessionStorage.getItem(HOME_STATE_KEY) || "null");
       if (st) {
         if (st.q) searchInput.value = st.q;
-        if (st.sort) sortSelect.value = st.sort;
+        if (st.sort && VALID_SORTS.has(st.sort)) sortSelect.value = st.sort;
         if (st.cat) activeCategory = st.cat;
       }
     } catch (_) {}
@@ -372,38 +388,44 @@
       });
     }
 
-    function buildCombinedIngredients() {
+    function buildCombinedIngredients(forBring = false) {
       const savedSet = new Set(getSavedSlugs());
       const picked = allRecipes.filter((r) => savedSet.has(r.slug));
       const map = new Map();
       picked.forEach((r) => {
         (r.ingItems || []).forEach((it) => {
-          const name = it.bn || (it.n || "").replace("|", "/");
+          const rawName = forBring ? (it.bn || it.n || "") : (it.n || it.bn || "");
+          const normName = rawName.includes("|") ? rawName.split("|")[1] : rawName;
           const unitSpec = it.u === "Stück" ? "" : (it.u || "");
           const unitKey = unitSpec.includes("|") ? unitSpec.split("|")[1] : unitSpec;
-          const key = `${name.toLowerCase()}__${unitKey.toLowerCase()}`;
-          if (!map.has(key)) map.set(key, { name, unitSpec, qty: 0, hasQty: false });
+          const pfx = !forBring && it.p ? it.p : "";
+          const key = `${pfx.toLowerCase()}__${normName.toLowerCase()}__${unitKey.toLowerCase()}`;
+          if (!map.has(key)) map.set(key, { rawName, normName, unitSpec, pfx, qty: 0, hasQty: false });
           const entry = map.get(key);
           if (it.q != null) { entry.qty += Number(it.q); entry.hasQty = true; }
         });
       });
       return {
         recipes: picked,
-        items: [...map.values()].sort((a, b) => a.name.localeCompare(b.name, "de")).map((e) => {
-          if (!e.hasQty) return { n: e.name, s: "", line: e.name };
+        items: [...map.values()].sort((a, b) => a.normName.localeCompare(b.normName, "de")).map((e) => {
+          if (!e.hasQty) {
+            const displayName = pickLabelPlural(e.rawName, 2);
+            return { n: displayName, s: "", line: displayName };
+          }
+          const displayName = pickLabelPlural(e.rawName, e.qty);
           const unit = e.unitSpec.includes("|") ? e.unitSpec.split("|")[e.qty <= 1 ? 0 : 1] : e.unitSpec;
           const qVal = (unit === "g" || unit === "ml")
             ? (e.qty >= 50 ? Math.round(e.qty / 5) * 5 : Math.round(e.qty))
             : String(Math.round(e.qty * 10) / 10).replace(".", ",");
-          const s = `${qVal}${unit ? " " + unit : ""}`;
-          return { n: e.name, s, line: `${s} ${e.name}` };
+          const s = `${e.pfx}${qVal}${unit ? " " + unit : ""}`;
+          return { n: displayName, s, line: `${s} ${displayName}` };
         })
       };
     }
 
     function updateSavedBar() {
       const bar = document.getElementById("savedBar");
-      const { recipes: picked, items } = buildCombinedIngredients();
+      const { recipes: picked, items } = buildCombinedIngredients(false);
       const show = activeCategory === SAVED_TAB && picked.length > 0;
       bar.classList.toggle("visible", show);
       if (!show) return;
@@ -413,7 +435,7 @@
     }
 
     document.getElementById("btnCombinedCopy").addEventListener("click", async () => {
-      const { recipes: picked, items } = buildCombinedIngredients();
+      const { recipes: picked, items } = buildCombinedIngredients(false);
       if (!items.length) return;
       const btn = document.getElementById("btnCombinedCopy");
       const text = [
@@ -429,7 +451,7 @@
     });
 
     document.getElementById("btnCombinedBring").addEventListener("click", async () => {
-      const { items } = buildCombinedIngredients();
+      const { items } = buildCombinedIngredients(true);
       if (!items.length) return;
       const btn = document.getElementById("btnCombinedBring");
       btn.disabled = true; btn.textContent = "Sende an Bring!…";
@@ -474,7 +496,7 @@
         <a class="card ${r.image ? "has-photo" : ""}" href="${r.url}">
           <div>
             ${r.image
-              ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="${esc(r.title)}" width="1200" height="800" loading="lazy" decoding="async" />${favBtn}</div><h2 class="card-title">${titleHtml}</h2>`
+              ? `<div class="card-img-wrap"><img src="${esc(r.image)}" alt="" width="1200" height="800" loading="lazy" decoding="async" />${favBtn}</div><h2 class="card-title">${titleHtml}</h2>`
               : `<div class="card-head-row"><h2 class="card-title">${titleHtml}</h2>${favBtn}</div>`}
             ${r.summary ? `<p class="card-desc">${esc(r.summary)}</p>` : ""}
           </div>
@@ -508,6 +530,7 @@
         if (sortBy === "az") return a.title.localeCompare(b.title, "de");
         if (sortBy === "time") return (a.totalMin || 999) - (b.totalMin || 999);
         if (sortBy === "protein") return (b.protein || 0) - (a.protein || 0);
+        if (sortBy === "date") return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
         return (b.image ? 1 : 0) - (a.image ? 1 : 0) || (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "de");
       });
 
