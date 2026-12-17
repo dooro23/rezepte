@@ -28,6 +28,11 @@ if (fs.existsSync(NOTES_PATH)) {
   }
 }
 
+/* Optionales Marken-Fallback für Social-Vorschauen (WhatsApp/Discord/Mastodon/Reddit) */
+const DEFAULT_OG_IMG = fs.existsSync(path.join(ROOT, "assets", "og-default.jpg"))
+  ? `${SITE_URL}/assets/og-default.jpg`
+  : (fs.existsSync(path.join(ROOT, "assets", "og-default.png")) ? `${SITE_URL}/assets/og-default.png` : "");
+
 /* Terrakotta-C-Favicon als echte Datei für Google-Suche & Browser-Tabs */
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#B84A24"/><text x="31" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#FAF7F2">C.</text></svg>\n`;
 fs.writeFileSync(path.join(OUT_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
@@ -349,20 +354,21 @@ if (fs.existsSync(RECIPES_DIR)) {
     const pageUrl = `${SITE_URL}/rezepte/${encodeURIComponent(slug)}`;
 
     const titleHtml = data.titleDisplay || escHtml(data.title);
+    const heroAlt = data.imageAlt || data.title;
     const noteText = (typeof centralNotes[slug] === "string" && centralNotes[slug].trim()) || data.note || "";
     const noteHtml = noteText ? `<p class="kitchen-note">${escHtml(noteText)}</p>` : "";
     const copyHtml = `<h1 class="title">${titleHtml}</h1><p class="lead">${escHtml(data.summary || "")}</p>${noteHtml}`;
 
     let heroFigureHtml = "";
     if (heroLocalSrcs.length === 1) {
-      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure></div>`;
+      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(heroAlt)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure></div>`;
     } else if (heroLocalSrcs.length > 1) {
       const lineBtns = heroLocalSrcs
         .map((_, idx) => `<button type="button" class="bar-line-btn${idx === 0 ? " active" : ""}" data-gal-idx="${idx}" aria-label="Foto ${idx + 1} von ${heroLocalSrcs.length}" aria-current="${idx === 0 ? "true" : "false"}"><span></span></button>`)
         .join("");
       const prevSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>`;
       const nextSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
-      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo has-gallery" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(data.title)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure><div class="gal-bar" id="galBar" data-nosnippet><div class="bar-lines" id="galLines">${lineBtns}</div><div class="gal-arrows"><button type="button" class="gal-arrow" id="galleryPrev" aria-label="Vorheriges Foto">${prevSvg}</button><button type="button" class="gal-arrow" id="galleryNext" aria-label="Nächstes Foto">${nextSvg}</button></div></div></div>`;
+      heroFigureHtml = `<div class="header-photo-col"><figure class="hero-photo has-gallery" id="heroGallery"><img id="heroGalleryImg" src="${heroLocalSrcs[0]}" alt="${escHtml(heroAlt)}" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" /></figure><div class="gal-bar" id="galBar" data-nosnippet><div class="bar-lines" id="galLines">${lineBtns}</div><div class="gal-arrows"><button type="button" class="gal-arrow" id="galleryPrev" aria-label="Vorheriges Foto">${prevSvg}</button><button type="button" class="gal-arrow" id="galleryNext" aria-label="Nächstes Foto">${nextSvg}</button></div></div></div>`;
     }
 
     const headerInner = heroFigureHtml
@@ -441,6 +447,8 @@ if (fs.existsSync(RECIPES_DIR)) {
     const cookMin = Number(data.cookMin || 0);
     const totalMin = Number(data.totalMin || prepMin + cookMin || 0);
     const pubDate = data.date || stat.mtime.toISOString().slice(0, 10);
+    const updatedDate = data.updated ? String(data.updated).trim() : "";
+    const lastmod = updatedDate || pubDate;
     const cats = data.categories || [];
 
     const diets = [];
@@ -461,7 +469,8 @@ if (fs.existsSync(RECIPES_DIR)) {
       recipeCuisine: inferRecipeCuisine(data),
       keywords: [...new Set([...cats, "Rezept"])].join(", "),
       recipeYield: `${baseServings} ${unitPlur}`,
-      recipeIngredient: (data.ingredients || []).map((i) => {
+      recipeIngredient: (data.ingredients || []).map((rawItem) => {
+        const i = resolveMode(rawItem, defaultMode);
         const q = i.qty;
         const isSing = q != null && Number(q) <= 1;
         const nm = (i.n || "").includes("|") ? i.n.split("|")[isSing ? 0 : 1] : (i.n || "");
@@ -470,7 +479,8 @@ if (fs.existsSync(RECIPES_DIR)) {
         const qFmt = q != null ? String(q).replace(".", ",") : "";
         return q != null ? `${pfx}${qFmt} ${u} ${nm}`.replace(/\s+/g, " ").trim() : nm;
       }),
-      recipeInstructions: (data.steps || []).map((s, idx) => {
+      recipeInstructions: (data.steps || []).map((rawStep, idx) => {
+        const s = resolveMode(rawStep, defaultMode);
         const num = s.num || idx + 1;
         const stepObj = {
           "@type": "HowToStep",
@@ -484,6 +494,7 @@ if (fs.existsSync(RECIPES_DIR)) {
         return stepObj;
       })
     };
+    if (updatedDate) schemaObj.dateModified = updatedDate;
     if (diets.length === 1) schemaObj.suitableForDiet = diets[0];
     else if (diets.length > 1) schemaObj.suitableForDiet = diets;
     if (prepMin > 0) schemaObj.prepTime = `PT${prepMin}M`;
@@ -513,6 +524,9 @@ if (fs.existsSync(RECIPES_DIR)) {
       ]
     };
 
+    const ogImg = primaryAbsImg || DEFAULT_OG_IMG;
+    const ogImgAlt = primaryAbsImg ? heroAlt : "Comfort Kitchen Club · Erprobte Rezepte für jeden Tag";
+
     const socialAndSeo = [
       `  <meta name="robots" content="index, follow, max-image-preview:large" />`,
       `  <link rel="canonical" href="${pageUrl}" />`,
@@ -522,9 +536,9 @@ if (fs.existsSync(RECIPES_DIR)) {
       `  <meta property="og:title" content="${escHtml(data.title)}" />`,
       `  <meta property="og:description" content="${escHtml(data.summary || "")}" />`,
       `  <meta property="og:url" content="${pageUrl}" />`,
-      primaryAbsImg ? `  <meta property="og:image" content="${primaryAbsImg}" />` : "",
-      primaryAbsImg ? `  <meta property="og:image:alt" content="${escHtml(data.title)}" />` : "",
-      `  <meta name="twitter:card" content="${primaryAbsImg ? "summary_large_image" : "summary"}" />`,
+      ogImg ? `  <meta property="og:image" content="${ogImg}" />` : "",
+      ogImg ? `  <meta property="og:image:alt" content="${escHtml(ogImgAlt)}" />` : "",
+      `  <meta name="twitter:card" content="${ogImg ? "summary_large_image" : "summary"}" />`,
       `  <script type="application/ld+json">${JSON.stringify(schemaObj).replace(/<\/script>/gi, "<\\/script>")}</script>`,
       `  <script type="application/ld+json">${JSON.stringify(breadcrumbObj).replace(/<\/script>/gi, "<\\/script>")}</script>`
     ].filter(Boolean).join("\n");
@@ -574,13 +588,18 @@ if (fs.existsSync(RECIPES_DIR)) {
       carbs: Number(macros.carbs || 0),
       fat: Number(macros.fat || 0),
       ingredients: (data.ingredients || []).map((i) => (i.n || "").replace("|", "/")),
-      ingItems: (data.ingredients || []).map((i) => ({
-        n: i.n || "",
-        bn: i.bringName || "",
-        q: i.qty ?? null,
-        u: i.unit || ""
-      })),
-      date: pubDate
+      ingItems: (data.ingredients || []).map((i) => {
+        const entry = {
+          n: i.n || "",
+          bn: i.bringName || "",
+          q: i.qty ?? null,
+          u: i.unit || ""
+        };
+        if (i.prefix) entry.p = i.prefix;
+        return entry;
+      }),
+      date: pubDate,
+      lastmod
     });
   }
 }
@@ -609,7 +628,7 @@ const initialCardsHtml = recipes.map((r) => {
   }
   return `<a class="card ${r.image ? "has-photo" : ""}" href="${r.url}"><div>${
     r.image
-      ? `<div class="card-img-wrap"><img src="${escHtml(r.image)}" alt="${escHtml(r.title)}" ${imgAttrs} />${favBtn}</div><h2 class="card-title">${r.titleDisplay}</h2>`
+      ? `<div class="card-img-wrap"><img src="${escHtml(r.image)}" alt="" ${imgAttrs} />${favBtn}</div><h2 class="card-title">${r.titleDisplay}</h2>`
       : `<div class="card-head-row"><h2 class="card-title">${r.titleDisplay}</h2>${favBtn}</div>`
   }${r.summary ? `<p class="card-desc">${escHtml(r.summary)}</p>` : ""}</div><div class="card-stats"><div class="stat-grid">${cells.join(" ")}</div>${CARD_ARROW_SVG}</div></a>`;
 }).join("");
@@ -646,10 +665,12 @@ const HOME_META = [
   `  <meta property="og:title" content="Comfort Kitchen Club · Erprobte Rezepte für jeden Tag" />`,
   `  <meta property="og:description" content="${escHtml(homeDesc)}" />`,
   `  <meta property="og:url" content="${SITE_URL}/" />`,
-  `  <meta name="twitter:card" content="summary" />`,
+  DEFAULT_OG_IMG ? `  <meta property="og:image" content="${DEFAULT_OG_IMG}" />` : "",
+  DEFAULT_OG_IMG ? `  <meta property="og:image:alt" content="Comfort Kitchen Club · Erprobte Rezepte für jeden Tag" />` : "",
+  `  <meta name="twitter:card" content="${DEFAULT_OG_IMG ? "summary_large_image" : "summary"}" />`,
   `  <script type="application/ld+json">${JSON.stringify(homeWebsiteSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`,
   `  <script type="application/ld+json">${JSON.stringify(homeItemListSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`
-].join("\n");
+].filter(Boolean).join("\n");
 
 for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
   const src = path.join(ROOT, rootPage);
@@ -670,22 +691,26 @@ for (const rootPage of ["index.html", "impressum.html", "notizen.html"]) {
   fs.writeFileSync(path.join(OUT_DIR, rootPage), finalizeHtmlAssets(html, "./fonts", extra), "utf8");
 }
 
-const publicRecipes = recipes.map(({ absImgUrls, ...rest }) => rest);
+const publicRecipes = recipes.map(({ absImgUrls, lastmod, ...rest }) => rest);
 fs.writeFileSync(
   path.join(OUT_DIR, "recipes.json"),
   JSON.stringify({ updatedAt: new Date().toISOString(), count: publicRecipes.length, recipes: publicRecipes }, null, 2),
   "utf8"
 );
 
-/* Sitemap inkl. Bild-Sitemap für schnellere Foto-Indexierung */
-const latestDate = recipes[0]?.date || new Date().toISOString().slice(0, 10);
+/* Sitemap inkl. Bild-Sitemap & echtem Änderungsdatum (updated || date) */
+const latestLastmod = recipes.reduce(
+  (max, r) => ((r.lastmod || "") > max ? r.lastmod : max),
+  ""
+) || new Date().toISOString().slice(0, 10);
+
 const sitemapUrls = [
-  `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestDate}</lastmod>\n  </url>`,
+  `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${latestLastmod}</lastmod>\n  </url>`,
   ...recipes.map((r) => {
     const imgs = (r.absImgUrls || [])
       .map((u) => `\n    <image:image>\n      <image:loc>${escHtml(u)}</image:loc>\n      <image:title>${escHtml(r.title)}</image:title>\n    </image:image>`)
       .join("");
-    return `  <url>\n    <loc>${SITE_URL}/rezepte/${encodeURIComponent(r.slug)}</loc>\n    <lastmod>${r.date}</lastmod>${imgs}\n  </url>`;
+    return `  <url>\n    <loc>${SITE_URL}/rezepte/${encodeURIComponent(r.slug)}</loc>\n    <lastmod>${r.lastmod}</lastmod>${imgs}\n  </url>`;
   })
 ].join("\n");
 
@@ -707,10 +732,16 @@ if (fs.existsSync(ROBOTS_SRC)) {
   );
 }
 
-/* 301-Weiterleitung für das umbenannte Cashew-Rezept (+ optionale _redirects aus Repo) */
+/* 301-Weiterleitungen für umbenannte Rezepte (+ optionale _redirects aus Repo) */
 const defaultRedirects = [
   "/rezepte/cashew-petersilien-aufstrich-mit-zitrone /rezepte/cashew-petersilien-creme-mit-zitrone 301",
-  "/rezepte/cashew-petersilien-aufstrich-mit-zitrone.html /rezepte/cashew-petersilien-creme-mit-zitrone 301"
+  "/rezepte/cashew-petersilien-aufstrich-mit-zitrone.html /rezepte/cashew-petersilien-creme-mit-zitrone 301",
+  "/rezepte/spitzkohl-auflauf-mit-riesenbohnen-aioli-feta /rezepte/spitzkohl-auflauf-mit-riesenbohnen-knoblauch-feta 301",
+  "/rezepte/spitzkohl-auflauf-mit-riesenbohnen-aioli-feta.html /rezepte/spitzkohl-auflauf-mit-riesenbohnen-knoblauch-feta 301",
+  "/rezepte/garnelen-spaghetti-mit-kirschtomaten /rezepte/garnelen-tagliatelle-mit-kirschtomaten 301",
+  "/rezepte/garnelen-spaghetti-mit-kirschtomaten.html /rezepte/garnelen-tagliatelle-mit-kirschtomaten 301",
+  "/rezepte/gruener-ofenspargel-mit-parmesankruste /rezepte/gruener-ofenspargel-mit-feta-parmesan-panko 301",
+  "/rezepte/gruener-ofenspargel-mit-parmesankruste.html /rezepte/gruener-ofenspargel-mit-feta-parmesan-panko 301"
 ];
 const REDIRECTS_SRC = path.join(ROOT, "_redirects");
 const customRedirects = fs.existsSync(REDIRECTS_SRC)
