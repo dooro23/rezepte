@@ -1,0 +1,239 @@
+{
+  "title": "Garnelen-Tagliatelle mit Kirschtomaten",
+  "titleDisplay": "<em>Garnelen-Tagliatelle</em> mit Kirschtomaten",
+  "summary": "Scharf angebratene Garnelen treffen auf eine schnelle Pfannensauce aus Frischkäse, Nudelwasser, geschmorten Kirschtomaten und Zitrone. Chiliflocken und angebratene Petersilienstiele geben der leichten Sauce Tiefe.",
+  "categories": [
+    "Pfanne",
+    "Schnell",
+    "Fisch",
+    "High-Protein"
+  ],
+  "prepMin": 8,
+  "cookMin": 12,
+  "servings": 2,
+  "equipment": "Große Pfanne & Topf",
+  "date": "2026-12-11T12:03:01+01:00",
+  "updated": "2026-12-17",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "8 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "12 Min."
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Große Pfanne & Topf"
+    }
+  ],
+  "macros": {
+    "kcal": 650,
+    "protein": 41,
+    "carbs": 81,
+    "fat": 16,
+    "fiber": 5
+  },
+  "clubNotes": [
+    "In Italien kommt zu Meeresfrüchten traditionell kein Käse – wer mag, hebt vor dem Servieren einfach 1 bis 2 EL geriebenen Parmesan oder alternativ geröstete Semmelbrösel als Knusper-Topping unter.",
+    "Mit Doppelrahm-Frischkäse wird die Sauce noch vollmundiger, bindet dank der Nudelstärke aber in beiden Varianten gleich glatt. Ein Schuss trockener Weißwein vor dem Nudelwasser rundet sie zusätzlich ab."
+  ],
+  "ingredients": [
+    {
+      "id": "tagliatelle",
+      "n": "Tagliatelle",
+      "qty": 200,
+      "unit": "g",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "garnelen",
+      "n": "Garnelen",
+      "qty": 250,
+      "unit": "g",
+      "bringNote": "geschält, entdarmt",
+      "prep": "roh oder aufgetaut, trocken getupft"
+    },
+    {
+      "id": "frischkaese",
+      "n": "Frischkäse leicht",
+      "bringName": "Frischkäse leicht",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "natur, ca. 16 % Fett",
+      "prep": ""
+    },
+    {
+      "id": "kirschtomaten",
+      "n": "Kirschtomaten",
+      "qty": 150,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "halbiert"
+    },
+    {
+      "id": "rote_zwiebel",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 1,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "qty": 3,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "petersilie",
+      "n": "Glatte Petersilie",
+      "bringName": "Petersilie",
+      "qty": 5,
+      "unit": "Stängel|Stängel",
+      "bringNote": "frisch",
+      "prep": "Stiele fein, Blätter grob gehackt"
+    },
+    {
+      "id": "olivenoel",
+      "n": "Olivenöl",
+      "qty": 3,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": "geteilt"
+    },
+    {
+      "id": "tomatenmark",
+      "n": "Tomatenmark",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "bio_zitrone",
+      "n": "Bio-Zitrone|Bio-Zitronen",
+      "bringName": "Bio-Zitrone",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "unbehandelt",
+      "prep": "Abrieb & Saft"
+    },
+    {
+      "id": "chiliflocken",
+      "n": "Chiliflocken",
+      "qty": 1,
+      "unit": "Prise|Prisen",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": ""
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Pasta & Vorbereitung",
+      "timerSec": 540,
+      "chips": [
+        {
+          "label": "Tagliatelle",
+          "qty": 200,
+          "unit": "g"
+        }
+      ],
+      "text": "Reichlich Salzwasser aufkochen und die Tagliatelle darin eine Minute kürzer als auf der Packung angegeben bissfest garen. Währenddessen die rote Zwiebel fein würfeln, Knoblauch und Petersilienstiele fein hacken, die Petersilienblätter grob schneiden, die Kirschtomaten halbieren sowie die Schale der Bio-Zitrone abreiben und den Saft auspressen."
+    },
+    {
+      "num": 2,
+      "title": "Garnelen anbraten",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "Garnelen",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Olivenöl",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "{1:TL} Olivenöl in einer großen Pfanne stark erhitzen. Die trocken getupften Garnelen darin rundherum 2 bis 3 Minuten scharf anbraten, bis sie rosa und fest sind. Sofort aus der Pfanne heben und auf einem Teller beiseitestellen."
+    },
+    {
+      "num": 3,
+      "title": "Sauce binden",
+      "timerSec": 300,
+      "chips": [
+        {
+          "label": "Olivenöl",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Kirschtomaten",
+          "qty": 150,
+          "unit": "g"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 3,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "glatte Petersilie",
+          "qty": 5,
+          "unit": "Stängel|Stängel"
+        },
+        {
+          "label": "Tomatenmark",
+          "qty": 0.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Chiliflocken",
+          "qty": 1,
+          "unit": "Prise|Prisen"
+        },
+        {
+          "label": "Frischkäse leicht",
+          "qty": 100,
+          "unit": "g"
+        }
+      ],
+      "text": "Die restlichen {2:TL} Olivenöl in dieselbe Pfanne geben und Zwiebeln sowie Kirschtomaten bei mittlerer Hitze 3 Minuten anbraten, bis die Tomaten weich werden. Knoblauch, die fein gehackten Petersilienstiele, Tomatenmark und Chiliflocken zugeben und nur 30 bis 60 Sekunden mitrösten, damit der Knoblauch nicht bitter wird. Hitze auf kleine Stufe drehen, mit {120:ml} heißem Nudelwasser ablöschen und den Frischkäse glatt einrühren."
+    },
+    {
+      "num": 4,
+      "title": "Schwenken & Servieren",
+      "timerSec": 60,
+      "chips": [
+        {
+          "label": "Bio-Zitrone|Bio-Zitronen",
+          "qty": 0.5,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Die bissfesten Tagliatelle direkt aus dem Topf samt Garnelen und deren Saft in die Pfanne geben. Etwa 1 Minute durchschwenken und bei Bedarf schluckweise weiteres Nudelwasser ergänzen, bis die Sauce die Bandnudeln glänzend überzieht. Vom Herd ziehen, Zitronenabrieb, Zitronensaft und die groben Petersilienblätter unterheben, mit schwarzem Pfeffer und Salz abschmecken und sofort servieren."
+    }
+  ]
+}

@@ -18,6 +18,7 @@
   "unitShort": "Stück",
   "equipment": "Airfryer (oder Pfanne & Backofen)",
   "date": "2026-12-11T12:22:00+01:00",
+  "updated": "2026-12-17",
   "modes": [
     {
       "id": "airfryer",
@@ -179,6 +180,11 @@
           "unit": "g"
         },
         {
+          "label": "Olivenöl oder Rapsöl",
+          "qty": 1.5,
+          "unit": "TL"
+        },
+        {
           "label": "griechischer Joghurt",
           "qty": 75,
           "unit": "g"
@@ -199,6 +205,11 @@
               "label": "Putenhackfleisch",
               "qty": 400,
               "unit": "g"
+            },
+            {
+              "label": "Olivenöl oder Rapsöl",
+              "qty": 1,
+              "unit": "TL"
             },
             {
               "label": "griechischer Joghurt",
@@ -272,6 +283,11 @@
           "label": "Ei|Eier",
           "qty": 2,
           "unit": "Stück"
+        },
+        {
+          "label": "Olivenöl oder Rapsöl",
+          "qty": 1,
+          "unit": "TL"
         }
       ],
       "text": "Reibekäse, ausgedrückte Salzgurken, Petersilie und die Knoblauch-Joghurtsauce unter das lauwarme Hack heben. Die Eier mit einem Schuss Wasser und {1:TL} Öl in einem flachen Teller verquirlen. Pro Schnecke 3 Reispapierblätter einzeln 3 bis 5 Sekunden durch das Ei-Bad ziehen und ca. 4 cm überlappend hintereinander zu einer langen Bahn auf ein feuchtes Brett legen. Die Füllung gleichmäßig als schmalen Strang am unteren Rand auslegen, eng aufrollen und zur Schnecke eindrehen."
@@ -282,6 +298,11 @@
       "timerSec": 720,
       "chimeAtSec": 420,
       "chips": [
+        {
+          "label": "Olivenöl oder Rapsöl",
+          "qty": 1,
+          "unit": "EL"
+        },
         {
           "label": "Sesam",
           "qty": 1.5,
@@ -295,6 +316,11 @@
           "timerSec": 1020,
           "chimeAtSec": 600,
           "chips": [
+            {
+              "label": "Olivenöl oder Rapsöl",
+              "qty": 1,
+              "unit": "EL"
+            },
             {
               "label": "Sesam",
               "qty": 1.5,

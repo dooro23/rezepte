@@ -16,6 +16,7 @@
   "unitShort": "Burger",
   "equipment": "Große Pfanne, kleine Schüssel (+ optional Airfryer)",
   "date": "2026-12-11T12:31:00+01:00",
+  "updated": "2026-12-17",
   "modes": [
     {
       "id": "airfryer",
@@ -177,12 +178,20 @@
       }
     },
     {
-      "id": "gewuerze",
-      "n": "Paprikapulver, Salz & schwarzer Pfeffer",
-      "bringName": "Paprikapulver",
+      "id": "paprikapulver",
+      "n": "Paprikapulver",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
       "qty": null,
       "unit": "",
-      "bringNote": "edelsüß",
+      "bringNote": "nach Bedarf",
       "prep": ""
     }
   ],
@@ -205,6 +214,21 @@
         {
           "label": "Senf",
           "qty": 1.5,
+          "unit": "TL"
+        },
+        {
+          "label": "Cornichons",
+          "qty": 8,
+          "unit": "Stück"
+        },
+        {
+          "label": "Schalotte|Schalotten",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 0.5,
           "unit": "TL"
         },
         {

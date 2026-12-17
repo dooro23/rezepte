@@ -12,6 +12,7 @@
   "servings": 4,
   "equipment": "Große tiefe Auflaufform (mind. 3,5 L)",
   "date": "2026-12-11T12:18:00+01:00",
+  "updated": "2026-12-17",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -132,7 +133,7 @@
     {
       "id": "zitronensaft",
       "n": "Zitronensaft",
-      "qty": 2,
+      "qty": 1.5,
       "unit": "EL",
       "bringNote": "",
       "prep": "geteilt"
@@ -178,12 +179,17 @@
           "unit": "Zehe|Zehen"
         },
         {
+          "label": "Petersilie",
+          "qty": 0.25,
+          "unit": "Bund"
+        },
+        {
           "label": "Olivenöl",
           "qty": 2,
           "unit": "EL"
         }
       ],
-      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Pfifferlinge, Schalotten, Knoblauch und die fein gehackten Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 8 bis 10 Minuten auf mittlerer Schiene anrösten, bis die Pilze duften und leicht zusammenfallen. Währenddessen die Gemüsebrühe kochend heiß bereitstellen (Brühpulver nur für ca. 700 ml dosieren, damit es beim Einkochen nicht zu salzig wird)."
+      "text": "Den Backofen auf 210 °C Ober-/Unterhitze (190 °C Umluft) vorheizen. Pfifferlinge, Schalotten, Knoblauch und die fein gehackten Petersilienstiele mit {2:EL} Olivenöl und reichlich Pfeffer in eine große, tiefe Auflaufform geben. 8 bis 10 Minuten auf mittlerer Schiene anrösten, bis die Pilze duften und leicht zusammenfallen. Währenddessen die Gemüsebrühe kochend heiß bereitstellen (Brühpulver nur für ca. {700:ml} dosieren, damit es beim Einkochen nicht zu salzig wird)."
     },
     {
       "num": 2,
@@ -232,12 +238,12 @@
         },
         {
           "label": "Petersilie",
-          "qty": 0.75,
+          "qty": 0.5,
           "unit": "Bund"
         },
         {
           "label": "Zitronensaft",
-          "qty": 2,
+          "qty": 1.5,
           "unit": "EL"
         },
         {
@@ -256,7 +262,7 @@
           "unit": "g"
         }
       ],
-      "text": "Die Form aus dem Ofen nehmen und 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt. Dann Joghurt, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht. Für den Salat Honig, restlichen Zitronensaft, {1:EL} Olivenöl, {1:EL} Wasser, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
+      "text": "Die Form aus dem Ofen nehmen und 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt. Dann Joghurt, Trüffel-Steinpilz-Pesto, Parmesan, gehackte Petersilienblätter und {1:TL} Zitronensaft unterheben, bis eine glänzende Sauce entsteht, und mit Salz sowie schwarzem Pfeffer abschmecken. Für den Salat Honig, den übrigen Zitronensaft ({1:EL}), {1:EL} Olivenöl, {1:EL} Wasser, Salz und Pfeffer verquirlen, den Pflücksalat darin schwenken und daneben anrichten."
     }
   ]
 }

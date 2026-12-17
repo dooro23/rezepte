@@ -17,6 +17,7 @@
   "unitShort": "Muffins",
   "equipment": "Airfryer & Silikonformen (oder Backofen & Muffinblech)",
   "date": "2026-12-11T12:27:00+01:00",
+  "updated": "2026-12-17",
   "modes": [
     {
       "id": "airfryer",
@@ -65,7 +66,7 @@
   },
   "clubNotes": [
     "Statt Puder-Erythrit funktionieren {100:g} normaler Puderzucker genauso (pro Muffin ca. 40 kcal mehr).",
-    "Ohne Silikonförmchen klappt im Backofen jedes normale 12er-Muffinblech mit Papierförmchen. Das Papier erst abziehen, wenn die Muffins komplett durchgekühlt sind, sonst klebt der Boden."
+    "Ohne Silikonförmchen klappt im Backofen jedes normale Muffinblech mit Papierförmchen. Das Papier erst abziehen, wenn die Muffins komplett durchgekühlt sind, sonst klebt der Boden."
   ],
   "ingredients": [
     {
@@ -172,7 +173,7 @@
           "unit": "Prise|Prisen"
         }
       ],
-      "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme beim Backen glatt bleibt und nicht reißt. 10 bis 12 normale Silikon-Muffinförmchen (oder 8 große XL-Förmchen) dünn einfetten. Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne unnötig Luft einzuschlagen.",
+      "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme beim Backen glatt bleibt und nicht reißt. {10:normale Silikon-Muffinförmchen} dünn einfetten. Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne unnötig Luft einzuschlagen.",
       "byMode": {
         "oven": {
           "title": "Creme rühren",
@@ -209,7 +210,7 @@
               "unit": "Prise|Prisen"
             }
           ],
-          "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme glatt bleibt. Den Backofen auf 160 °C Ober-/Unterhitze vorheizen und ein 12er-Muffinblech mit Papierförmchen auslegen (oder Silikonförmchen dünn einfetten). Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne Luft einzuschlagen."
+          "text": "Die gekühlten Zutaten möglichst 30 Minuten vorab aus dem Kühlschrank holen, damit die Creme glatt bleibt. Den Backofen auf 160 °C Ober-/Unterhitze vorheizen und {10:Papierförmchen} in ein Muffinblech setzen (oder {10:Silikonförmchen} dünn einfetten). Griechischen Joghurt, Frischkäse, saure Sahne, Puder-Erythrit, Zitronensaft und Salz mit einem Schneebesen ruhig glattrühren, ohne Luft einzuschlagen."
         }
       }
     },

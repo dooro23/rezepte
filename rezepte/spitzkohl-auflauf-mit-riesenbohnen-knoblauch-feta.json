@@ -13,6 +13,7 @@
   "servings": 4,
   "equipment": "Große Auflaufform",
   "date": "2026-12-11T12:10:00+01:00",
+  "updated": "2026-12-17",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -264,6 +265,11 @@
           "label": "Feta",
           "qty": 120,
           "unit": "g"
+        },
+        {
+          "label": "Petersilie",
+          "qty": 0.25,
+          "unit": "Bund"
         }
       ],
       "text": "Während das Gemüse röstet, griechischen Joghurt, Mayonnaise, gepressten Knoblauch, Eier und {1:TL} vom Zitronensaft glattrühren. Zwei Drittel des Fetas ({120:g}) mit einer Gabel direkt in die Masse zerdrücken, die Hälfte der Petersilie sowie reichlich schwarzen Pfeffer unterheben (Salz nur sparsam ergänzen)."

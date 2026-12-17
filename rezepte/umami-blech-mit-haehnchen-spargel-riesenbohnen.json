@@ -13,6 +13,7 @@
   "servings": 3,
   "equipment": "Großes Backblech mit Backpapier",
   "date": "2026-12-11T12:14:00+01:00",
+  "updated": "2026-12-17",
   "specs": [
     {
       "label": "Vorbereitung",
@@ -53,7 +54,7 @@
       "qty": 250,
       "unit": "g",
       "bringNote": "1 Bund",
-      "prep": ""
+      "prep": "holzige Enden gekürzt"
     },
     {
       "id": "spitzpaprika",
@@ -260,7 +261,7 @@
           "unit": "g"
         }
       ],
-      "text": "Das Blech kurz herausnehmen, die flachen Hähnchenstücke und Spargelspitzen gleichmäßig auf dem heißen Gemüse verteilen und 8 Minuten backen. Dann den Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern durch ist und der Parmesan goldgelb bräunt."
+      "text": "Das Blech kurz herausnehmen, die Hähnchenstücke und Spargelspitzen gleichmäßig auf dem heißen Gemüse verteilen und 8 Minuten backen. Dann den Parmesan darüberstreuen und weitere 6 bis 8 Minuten fertig garen, bis das Fleisch im Kern durch ist und der Parmesan goldgelb bräunt."
     },
     {
       "num": 3,

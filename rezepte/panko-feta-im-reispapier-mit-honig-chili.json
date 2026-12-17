@@ -14,6 +14,7 @@
   "servings": 2,
   "equipment": "Airfryer oder Backofen",
   "date": "2026-12-11T12:25:00+01:00",
+  "updated": "2026-12-17",
   "modes": [
     {
       "id": "standard",
@@ -63,7 +64,7 @@
       "qty": 200,
       "unit": "g",
       "bringNote": "1 Block",
-      "prep": "trocken getupft, in {4:Rechtecken} oder {6:Sticks}"
+      "prep": "trocken getupft, in {3:Rechtecken} oder {6:Sticks}"
     },
     {
       "id": "reispapier",
@@ -158,6 +159,12 @@
           "label": "Sesam",
           "qty": 2,
           "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver, Knoblauchpulver & Oregano",
+          "qty": 0.5,
+          "unit": "TL",
+          "prefix": "je "
         },
         {
           "label": "Olivenöl oder Rapsöl",
