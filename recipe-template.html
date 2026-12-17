@@ -195,8 +195,7 @@
         <span class="legal-sep" aria-hidden="true">·</span>
         <span class="legal-fb-note">Fehler im Rezept oder Idee? <button type="button" class="legal-feedback-btn" id="openFeedbackBtn">Feedback schicken</button></span>
       </span>
-      <span class="legal-links">
-        <a href="../notizen" class="legal-secret" id="werkstattLink" style="display:none;">Werkstatt</a>
+      <span class="legal-links" id="legalLinks">
         <a href="../impressum">Impressum &amp; Datenschutz</a>
       </span>
     </footer>
@@ -282,11 +281,20 @@
       }, { threshold: 0 }).observe(mainTitleEl);
     }
 
-    /* Diskreter Werkstatt-Link im Footer (nur im Chef-Modus sichtbar) */
-    const werkstattLinkEl = document.getElementById("werkstattLink");
-    if (werkstattLinkEl) werkstattLinkEl.href = `../notizen?slug=${encodeURIComponent(SLUG)}`;
+    /* Diskreter Werkstatt-Link im Footer (nur dynamisch im Chef-Modus ins DOM) */
     function syncChefFooter() {
-      if (werkstattLinkEl) werkstattLinkEl.style.display = isChef ? "inline" : "none";
+      const linksEl = document.getElementById("legalLinks");
+      const existing = document.getElementById("werkstattLink");
+      if (isChef && linksEl && !existing) {
+        const a = document.createElement("a");
+        a.href = `../notizen?slug=${encodeURIComponent(SLUG)}`;
+        a.className = "legal-secret";
+        a.id = "werkstattLink";
+        a.textContent = "Werkstatt";
+        linksEl.prepend(a);
+      } else if (!isChef && existing) {
+        existing.remove();
+      }
     }
     syncChefFooter();
 
@@ -654,7 +662,7 @@
       if (lbList === GALLERY) setHeroSlide(lbIdx);
     }
 
-    function openLightbox(list, startIdx = 0, altText = DATA.title || "") {
+    function openLightbox(list, startIdx = 0, altText = DATA.imageAlt || DATA.title || "") {
       if (!Array.isArray(list) || !list.length) return;
       lbList = list;
       lbIdx = Math.max(0, Math.min(list.length - 1, startIdx));
@@ -721,7 +729,7 @@
         heroGalleryEl,
         () => { if (GALLERY.length > 1) setHeroSlide(heroIdx - 1); },
         () => { if (GALLERY.length > 1) setHeroSlide(heroIdx + 1); },
-        () => openLightbox(GALLERY, heroIdx, DATA.title || "")
+        () => openLightbox(GALLERY, heroIdx, DATA.imageAlt || DATA.title || "")
       );
     }
 
