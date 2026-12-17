@@ -74,11 +74,15 @@
 }
 
 html {
+  background-color: var(--bg);
+  color-scheme: light;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  transition: background-color 0.2s;
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
