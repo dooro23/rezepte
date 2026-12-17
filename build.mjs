@@ -710,7 +710,7 @@ const HOME_META = [
   `  <script type="application/ld+json">${JSON.stringify(homeItemListSchema).replace(/<\/script>/gi, "<\\/script>")}</script>`
 ].filter(Boolean).join("\n");
 
-for (const rootPage of ["index.html", "impressum.html", "notizen.html", "404.html"]) {
+for (const rootPage of ["index.html", "impressum.html", "404.html"]) {
   const src = path.join(ROOT, rootPage);
   if (!fs.existsSync(src)) continue;
   let html = fs.readFileSync(src, "utf8");
@@ -1066,7 +1066,9 @@ for (const col of COLLECTIONS) {
       const existing = document.getElementById("werkstattLink");
       if (isChef && linksEl && !existing) {
         const a = document.createElement("a");
-        a.href = "/notizen";
+        a.href = "https://hq.comfortkitchenclub.de/notizen";
+        a.target = "_blank";
+        a.rel = "noopener";
         a.className = "legal-secret";
         a.id = "werkstattLink";
         a.textContent = "Werkstatt";
@@ -1175,7 +1177,7 @@ if (fs.existsSync(ROBOTS_SRC)) {
 } else {
   fs.writeFileSync(
     path.join(OUT_DIR, "robots.txt"),
-    `User-agent: *\nAllow: /\nDisallow: /notizen\nDisallow: /notizen.html\nDisallow: /rezept-export.html\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
     "utf8"
   );
 }
