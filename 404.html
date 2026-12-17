@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Seite nicht gefunden · Comfort Kitchen Club</title>
+  <script>
+    (function () {
+      const m = localStorage.getItem("ckc-theme-manual");
+      const d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", (m ? m === "dark" : d) ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-nav" title="Zurück zur Rezeptübersicht">
+        <span class="back-pill" aria-hidden="true">←</span>
+        <span class="brand-name">Comfort Kitchen <em>Club.</em></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="nav-btn compact-m" id="themeToggle" aria-label="Darstellung wechseln">
+          <span id="themeIcon">☾</span>
+          <span class="btn-text" id="themeLabel">Dunkel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-narrow" style="padding-top: 56px;">
+    <h1 class="legal-h1" style="margin-bottom: 14px;">Diese Seite gibt es <em>nicht.</em></h1>
+    <p class="lead">Vielleicht wurde das Rezept umbenannt oder in der Adresse steckt ein Tippfehler. Auf der Startseite stehen alle Rezepte bereit.</p>
+
+    <div style="margin-top: 26px;">
+      <a href="/" class="btn-primary" style="width: auto; padding: 11px 22px; text-decoration: none;">Alle Rezepte ansehen →</a>
+    </div>
+
+    <nav class="footer-collections" aria-label="Rezept-Sammlungen" style="margin-top: 56px;">
+      <span class="footer-col-label">Sammlungen:</span>
+      <span class="footer-col-links">
+        <a href="/high-protein">High-Protein</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/airfryer-und-ofen">Airfryer &amp; Ofen</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/unter-30-minuten">Unter 30 Min.</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/pfanne-und-one-pot">Pfanne &amp; One-Pot</a>
+        <span class="legal-sep" aria-hidden="true">·</span>
+        <a href="/vegetarisch">Vegetarisch</a>
+      </span>
+    </nav>
+
+    <footer class="legal-bar">
+      <span class="legal-left">
+        <span class="legal-brand">Comfort Kitchen Club</span>
+      </span>
+      <span class="legal-links">
+        <a href="/impressum">Impressum &amp; Datenschutz</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncThemeUI() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = isDark ? "Hell" : "Dunkel";
+    }
+    syncThemeUI();
+    mqDark.addEventListener("change", (e) => {
+      if (!localStorage.getItem("ckc-theme-manual")) {
+        document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+        syncThemeUI();
+      }
+    });
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      if (next === (mqDark.matches ? "dark" : "light")) localStorage.removeItem("ckc-theme-manual");
+      else localStorage.setItem("ckc-theme-manual", next);
+      syncThemeUI();
+    });
+  </script>
+</body>
+</html>
