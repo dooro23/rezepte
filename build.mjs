@@ -40,7 +40,7 @@ const DEFAULT_OG_IMG = fs.existsSync(path.join(ROOT, "assets", "og-default.jpg")
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#B84A24"/><text x="31" y="46" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="40" fill="#FAF7F2">C.</text></svg>\n`;
 fs.writeFileSync(path.join(OUT_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
 
-/* Home-Screen-App Manifest (PWA-Leichtgewicht, 0 Service-Worker-Overhead) */
+/* Home-Screen-App Manifest (ruhiger Papier-Hintergrund statt knalligem Orange) */
 const manifestIcons = [
   ...(hasIcon192 ? [{ src: "/assets/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" }] : []),
   ...(hasIcon512 ? [{ src: "/assets/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }] : []),
@@ -49,22 +49,24 @@ const manifestIcons = [
 const manifestObj = {
   name: "Comfort Kitchen Club",
   short_name: "CKC",
-  description: "Erprobte Alltagsrezepte für Airfryer, Ofen und Pfanne – werbefrei, mit Portionsrechner und Einkaufsliste.",
+  description: "Comfort-Food-Rezepte für Ofen, Pfanne und Airfryer – werbefrei, mit Nährwerten, Einkaufsliste und Portionsrechner.",
   start_url: "/",
   scope: "/",
   display: "standalone",
   background_color: "#F6F3EC",
-  theme_color: "#B84A24",
+  theme_color: "#F6F3EC",
   lang: "de",
   icons: manifestIcons
 };
 fs.writeFileSync(path.join(OUT_DIR, "manifest.json"), JSON.stringify(manifestObj, null, 2) + "\n", "utf8");
 
+/* Nahtlose Statusleiste & Gestenleiste: passt sich sofort & beim Umschalten an Hell (#F6F3EC) / Dunkel (#121213) an */
 const PWA_HEAD_TAGS = [
   `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
   hasIcon180 ? `  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png" />` : "",
   `  <link rel="manifest" href="/manifest.json" />`,
-  `  <meta name="theme-color" content="#B84A24" />`
+  `  <meta name="theme-color" id="metaThemeColor" content="#F6F3EC" />`,
+  `  <script>(function(){var m=document.getElementById("metaThemeColor");function s(){if(m)m.setAttribute("content",document.documentElement.getAttribute("data-theme")==="dark"?"#121213":"#F6F3EC");}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});})();</script>`
 ].filter(Boolean);
 
 const GOOGLE_FONTS_URL =
@@ -669,7 +671,7 @@ function renderCardsSSR(list, urlPrefix = "") {
 
 const initialCardsHtml = renderCardsSSR(recipes, "");
 
-const homeDesc = `${recipes.length} erprobte Alltagsrezepte für Airfryer, Ofen und Pfanne – werbefrei, mit Portionsrechner, ehrlichen Nährwerten und Einkaufsliste.`;
+const homeDesc = `${recipes.length} Comfort-Food-Rezepte für Ofen, Pfanne und Airfryer – werbefrei, mit Nährwerten, Einkaufsliste und Portionsrechner direkt im Text.`;
 const homeWebsiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -734,9 +736,9 @@ const COLLECTIONS = [
     label: "High-Protein",
     title: "High-Protein-Rezepte",
     titleDisplay: "<em>High-Protein</em>-Rezepte",
-    metaTitle: "High-Protein-Rezepte – Alltagsküche · Comfort Kitchen Club",
-    metaDesc: "Eiweißreiche Alltagsrezepte für Pfanne, Ofen und Airfryer – werbefrei, mit ehrlichen Nährwerten, Portionsrechner und Einkaufsliste.",
-    intro: "Alltagstaugliche Gerichte mit ordentlich Eiweiß pro Teller – ganz ohne trockenes Diät-Gefühl. Vom schnellen Pfannengericht über Ofenbleche bis zu knusprigen Airfryer-Ideen sind alle Nährwerte ehrlich gerechnet und jede Menge lässt sich direkt im Rezept auf deine Portionszahl umrechnen.",
+    metaTitle: "High-Protein-Rezepte · Comfort Kitchen Club",
+    metaDesc: "Eiweißreiche Rezepte für Ofen, Pfanne und Airfryer – normale Alltagsküche mit klaren Nährwerten pro Portion und Portionsrechner. Werbefrei.",
+    intro: "Gerichte mit viel Eiweiß pro Portion – normale Alltagsküche, die wirklich satt macht. Kalorien, Eiweiß, Kohlenhydrate und Fett stehen bei jedem Rezept dabei.",
     match: (r) => (r.categories || []).includes("High-Protein")
   },
   {
@@ -744,29 +746,29 @@ const COLLECTIONS = [
     label: "Airfryer & Ofen",
     title: "Airfryer- & Ofen-Rezepte",
     titleDisplay: "<em>Airfryer</em>- &amp; Ofen-Rezepte",
-    metaTitle: "Airfryer- & Ofen-Rezepte – Alltagsküche · Comfort Kitchen Club",
-    metaDesc: "Erprobte Rezepte für Heißluftfritteuse, Backblech und Auflaufform – alle Airfryer-Gerichte mit abgestimmter Ofen- oder Pfannen-Alternative.",
-    intro: "Wenn Blech, Auflaufform oder Heißluftfritteuse die Arbeit übernehmen sollen: Hier stehen Ofengerichte, Bräter-Klassiker und Airfryer-Favoriten gesammelt an einem Ort. Jedes Airfryer-Rezept bringt direkt im Rezept eine abgestimmte Alternative für Backofen oder Pfanne mit.",
+    metaTitle: "Airfryer- & Ofen-Rezepte · Comfort Kitchen Club",
+    metaDesc: "Rezepte für Airfryer, Backblech, Auflaufform und Bräter – jedes Airfryer-Gericht mit Alternative für Ofen oder Pfanne. Werbefrei mit Nährwerten.",
+    intro: "Rezepte für Heißluftfritteuse, Backblech, Auflaufform und Bräter. Jedes Airfryer-Gericht bietet im Rezept eine abgestimmte Alternative für Backofen oder Pfanne.",
     match: (r) => (r.categories || []).includes("Airfryer") || (r.categories || []).includes("Ofen")
   },
   {
     slug: "unter-30-minuten",
     label: "Unter 30 Min.",
-    title: "Schnelle Rezepte unter 30 Minuten",
+    title: "Rezepte unter 30 Minuten",
     titleDisplay: "Rezepte <em>unter 30 Minuten</em>",
-    metaTitle: "Schnelle Rezepte unter 30 Minuten · Comfort Kitchen Club",
-    metaDesc: "Schnelle Feierabend-Rezepte in maximal 30 Minuten – direkt kochbar mit Live-Portionsrechner, Timern und werbefreier Zutatenliste.",
-    intro: "Für Abende, an denen es ohne Umwege auf den Tisch muss: Alle Gerichte dieser Sammlung stehen in höchstens 30 Minuten bereit. Mit klar strukturierten Schritten, abhakbaren Zutaten und eingebauten Timern bleibt auch nach einem langen Tag alles entspannt.",
+    metaTitle: "Rezepte unter 30 Minuten · Comfort Kitchen Club",
+    metaDesc: "Schnelle Rezepte in höchstens 30 Minuten inklusive Vorbereitung – Pfannen, Pasta, Bowls und warme Snacks mit Nährwerten und Portionsrechner.",
+    intro: "Alle Rezepte, die inklusive Vorbereitung in höchstens 30 Minuten fertig sind – schnelle Pfannen, Pasta, Bowls und warme Snacks für Tage mit wenig Zeit.",
     match: (r) => (r.totalMin > 0 && r.totalMin <= 30) || (r.categories || []).includes("Schnell")
   },
   {
     slug: "pfanne-und-one-pot",
     label: "Pfanne & One-Pot",
-    title: "Pfannen- & One-Pot-Rezepte",
+    title: "Pfanne & One-Pot",
     titleDisplay: "<em>Pfanne</em> &amp; One-Pot",
-    metaTitle: "Pfannen- & One-Pot-Rezepte · Comfort Kitchen Club",
-    metaDesc: "Schnelle Pfannengerichte, Schmortöpfe und One-Pot-Aufläufe mit wenig Abwasch – werbefrei, mit Portionsrechner und ehrlichen Nährwerten.",
-    intro: "Wenig Abwasch, viel Geschmack: Von schnellen Feierabend-Pfannen bis zu Brätern und One-Pot-Aufläufen gart hier alles gebündelt in einem Gefäß. Jede Menge skaliert direkt im Zubereitungstext mit, sobald du die Portionszahl anpasst.",
+    metaTitle: "Pfanne & One-Pot · Comfort Kitchen Club",
+    metaDesc: "Pfannengerichte, Schmortöpfe, Bräter und One-Pot-Aufläufe für jeden Tag – werbefrei, mit Nährwerten, Einkaufsliste und Portionsrechner.",
+    intro: "Schnelle Pfannengerichte neben Schmortöpfen, Brätern und One-Pot-Aufläufen. Unkomplizierte Küche, die direkt aus Pfanne, Topf oder Form auf den Tisch kommt.",
     match: (r) => (r.categories || []).includes("Pfanne") || (r.categories || []).includes("One-Pot")
   },
   {
@@ -774,9 +776,9 @@ const COLLECTIONS = [
     label: "Vegetarisch",
     title: "Vegetarische Rezepte",
     titleDisplay: "<em>Vegetarische</em> Rezepte",
-    metaTitle: "Vegetarische Rezepte – Alltagsküche · Comfort Kitchen Club",
-    metaDesc: "Herzhafte vegetarische Alltagsrezepte von Ofen-Kässpatzen bis Baba Ganoush – werbefrei, erprobt und mit ehrlichen Nährwerten.",
-    intro: "Herzhafte fleischlose Küche, die wirklich satt macht – von geschmorten Ofentomaten und Kässpatzen über Rösti bis zu schnellen Cremes und Dips. Alles erprobt, werbefrei und ohne lange Vorreden direkt nachkochbar.",
+    metaTitle: "Vegetarische Rezepte · Comfort Kitchen Club",
+    metaDesc: "Vegetarische Rezepte für jeden Tag: warme Hauptgerichte, Aufläufe, Frühstück, Gebäck und Dips – werbefrei, mit Nährwerten und Portionsrechner.",
+    intro: "Warme Hauptgerichte, Aufläufe, Frühstück, Gebäck und Dips – die gesamte fleischlose Küche im Club. Eigenständige Rezepte für jeden Tag, mit klaren Nährwerten pro Portion.",
     match: (r) => (r.categories || []).includes("Vegetarisch")
   }
 ];
