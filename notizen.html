@@ -25,7 +25,7 @@
     .ws-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .ws-filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .ws-filters { display: flex; gap: 7px; flex-wrap: wrap; }
-    .ws-todo-backup { display: inline-flex; align-items: center; gap: 10px; font-size: 12.4px; color: var(--ink-muted); }
+    .ws-todo-backup { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.4px; color: var(--ink-muted); }
     .ws-chip { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); border-radius: 999px; padding: 4px 12px; font-family: var(--sans); font-size: 12.8px; cursor: pointer; transition: all 0.15s; }
     .ws-chip:hover { border-color: var(--ink); color: var(--ink); }
     .ws-chip.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); font-weight: 700; -webkit-text-stroke-width: 0px; }
@@ -133,7 +133,7 @@
     </div>
     <p class="ws-sub">
       Lokales Redaktions-Werkzeug. Fertige Dateien auf GitHub ablegen:
-      <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>.
+      <code>notizen.json</code> in den Hauptordner, Fotos in <code>rezepte/bilder/</code>, Rezept-JSONs in <code>rezepte/</code>, App-Icons in <code>assets/</code>.
       Interne Überarbeiten-Notizen bleiben lokal im Browser (optional per 1 Klick als privates Issue).
     </p>
 
@@ -160,6 +160,7 @@
       <div class="ws-filter-row">
         <div class="ws-filters" id="noteFilters"></div>
         <div class="ws-todo-backup">
+          <button type="button" class="text-btn" id="genAssetsBtn" title="Erzeugt icon-180.png, icon-192.png, icon-512.png & og-default.jpg als ZIP für den Ordner assets/">App-Icons &amp; OG (ZIP)</button>
           <button type="button" class="text-btn" id="exportTodosBtn" title="Lokale Überarbeiten-Liste als Backup speichern">To-dos sichern</button>
           <label class="text-btn" style="cursor:pointer;" title="Gespeicherte werkstatt-todos.json einlesen">
             To-dos laden<input type="file" id="importTodosInp" accept="application/json,.json" style="display:none;" />
@@ -310,6 +311,149 @@
       document.getElementById("fotoDirBtn").style.display = "inline-flex";
       document.getElementById("impDirBtn").style.display = "inline-flex";
     }
+
+    /* ================= 1-KLICK APP-ICONS (180/192/512 PNG) & OG-BILD (1200×630 JPG) ================= */
+    function canvasToBytes(canvas, mime, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(async (blob) => {
+          if (!blob) return reject(new Error("Export fehlgeschlagen"));
+          resolve(new Uint8Array(await blob.arrayBuffer()));
+        }, mime, quality);
+      });
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function renderAppIconPng(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      /* Vollflächiges Terrakotta-Quadrat (iOS & Android maskable schneiden selbst ab) */
+      ctx.fillStyle = "#B84A24";
+      ctx.fillRect(0, 0, size, size);
+
+      const fontSize = Math.round(size * 0.56);
+      ctx.font = `italic 700 ${fontSize}px "Cormorant Infant", Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      const metrics = ctx.measureText("C.");
+      const asc = metrics.actualBoundingBoxAscent || fontSize * 0.68;
+      const desc = metrics.actualBoundingBoxDescent || fontSize * 0.04;
+      const cx = size / 2 - size * 0.015;
+      const cy = size / 2 + (asc - desc) / 2;
+
+      ctx.strokeStyle = "#FAF7F2";
+      ctx.lineWidth = Math.max(1, size * 0.008);
+      ctx.lineJoin = "round";
+      ctx.strokeText("C.", cx, cy);
+      ctx.fillStyle = "#FAF7F2";
+      ctx.fillText("C.", cx, cy);
+      return canvasToBytes(c, "image/png");
+    }
+
+    async function renderOgDefaultJpg() {
+      const w = 1200, h = 630;
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+
+      /* Papier-Hintergrund + subtiler Terrakotta-Schimmer */
+      ctx.fillStyle = "#F6F3EC";
+      ctx.fillRect(0, 0, w, h);
+      const glow = ctx.createRadialGradient(w * 0.5, 0, 20, w * 0.5, 0, w * 0.58);
+      glow.addColorStop(0, "rgba(184, 74, 36, 0.08)");
+      glow.addColorStop(1, "rgba(184, 74, 36, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      /* Feiner Editorial-Rahmen */
+      ctx.strokeStyle = "#E5E0D7";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, w - 84, h - 84);
+
+      /* C.-Markenzeichen oben links */
+      drawRoundedRect(ctx, 92, 92, 62, 62, 14);
+      ctx.fillStyle = "#B84A24";
+      ctx.fill();
+      ctx.font = 'italic 700 40px "Cormorant Infant", Georgia, serif';
+      ctx.fillStyle = "#FAF7F2";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText("C.", 121, 136);
+
+      /* Haupttitel in Cormorant Infant (Comfort Kitchen + kursives Terrakotta Club.) */
+      const tx = 92, ty = 328;
+      ctx.textAlign = "left";
+      ctx.font = '700 100px "Cormorant Infant", Georgia, serif';
+      ctx.fillStyle = "#151311";
+      ctx.strokeStyle = "#151311";
+      ctx.lineWidth = 0.7;
+      const part1 = "Comfort Kitchen ";
+      ctx.strokeText(part1, tx, ty);
+      ctx.fillText(part1, tx, ty);
+      const w1 = ctx.measureText(part1).width;
+
+      ctx.font = 'italic 700 100px "Cormorant Infant", Georgia, serif';
+      ctx.fillStyle = "#B84A24";
+      ctx.strokeStyle = "#B84A24";
+      ctx.lineWidth = 1.0;
+      ctx.strokeText("Club.", tx + w1 + 2, ty);
+      ctx.fillText("Club.", tx + w1 + 2, ty);
+
+      /* Claim in Arsenal */
+      ctx.font = '400 36px "Arsenal", sans-serif';
+      ctx.fillStyle = "#201D1A";
+      ctx.fillText("Gegessen wird, was du willst.", tx, ty + 66);
+
+      /* Ruhige Fußzeile */
+      ctx.strokeStyle = "#CEC7BA";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(tx, h - 124);
+      ctx.lineTo(w - tx, h - 124);
+      ctx.stroke();
+
+      ctx.font = '400 24px "Arsenal", sans-serif';
+      ctx.fillStyle = "#6F685F";
+      ctx.fillText("comfortkitchenclub.de  ·  Erprobte Alltagsrezepte ohne Werbung", tx, h - 84);
+
+      return canvasToBytes(c, "image/jpeg", 0.9);
+    }
+
+    document.getElementById("genAssetsBtn").addEventListener("click", async () => {
+      const st = document.getElementById("statusMsg");
+      st.textContent = "Erzeuge App-Icons & Social-Vorschaubild…";
+      try {
+        await Promise.all([
+          document.fonts.ready,
+          document.fonts.load('italic 700 120px "Cormorant Infant"'),
+          document.fonts.load('700 100px "Cormorant Infant"'),
+          document.fonts.load('400 36px "Arsenal"')
+        ]);
+        const entries = [
+          ["icon-180.png", await renderAppIconPng(180)],
+          ["icon-192.png", await renderAppIconPng(192)],
+          ["icon-512.png", await renderAppIconPng(512)],
+          ["og-default.jpg", await renderOgDefaultJpg()]
+        ];
+        triggerDownload(makeBinaryZip(entries), "ckc-assets.zip");
+        st.textContent = "✓ ckc-assets.zip geladen (icon-180/192/512.png & og-default.jpg) – entpacken und auf GitHub in den Ordner assets/ ziehen.";
+      } catch (err) {
+        st.textContent = "Fehler beim Erzeugen: " + err.message;
+      }
+    });
 
     /* ================= INTERNE ÜBERARBEITEN-TO-DOS (SPEICHERORT C) ================= */
     let todos = {};
