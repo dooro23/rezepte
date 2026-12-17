@@ -813,7 +813,7 @@ AUSGABE-FORMAT:
 2. Darunter ein einziger, 100 % valider \`json\`-Codeblock exakt nach dem Schema unten (keine Kommentare, keine fehlenden Kommas).
 
 TITEL-, SPRACH- & REDAKTIONS-STANDARD (ZERO-BIAS & ANTI-KI):
-1. Knackige, moderne Kochbuch-Titel ohne KI-Füllwörter („Knusprige…“, „Cremige…“, „Mediterrane…“, „Große…“, „XXL…“, „-Style“), ohne Werbe-Superlative, ohne Diät-Framing und ohne Geräte-Anhang („aus dem Airfryer“). Keine 4-Zutaten-Bandwürmer.
+1. Knackige, moderne Kochbuch-Titel ohne KI-Füllwörter („Knusprige…“, „Cremige…“, „Mediterrane…“, „Große…“, „XXL…“, „-Style“), ohne Werbe-Superlative, ohne Diät-Framing und ohne sperrigen Geräte-Anhang („… aus dem Airfryer“). Kompakte Komposita („Ofen-…“, „…-Pfanne“, „…-Bräter“, „…-Blech“) sind erwünscht; keine 4-Zutaten-Bandwürmer (Richtwert: 3–7 Wörter, max. ~50 Zeichen für Mobil, Pinterest & 6×9″-Buch).
 2. Zurückhaltendes Titel-Highlight: Setze in \`titleDisplay\` ausschließlich 1 bis maximal 2 zentrale Wörter in \`<em>...</em>\` (\`&\` als \`&amp;\`).
 3. Aktive Magazin-Summary (\`summary\`): 1–2 Sätze mit echten Verben, die den Clou oder Charakter des Gerichts benennen – keine Partizip-Zutatenliste.
 4. Airfryer-Pflichtregel: Bei Airfryer-Rezepten IMMER einen \`modes\`-Umschalter mit kochhandwerklich stimmiger Alternative (\`Backofen\` oder \`Pfanne\`) einbauen und Garzeit, \`specs\`, Schritte, Timer und \`categories\` anpassen.
@@ -882,6 +882,7 @@ JSON-SCHEMA:
 
 OPTIONALE FELDER:
 - \`modes\`, \`macroNote\`, \`clubNotes\` weglassen, wenn sie nicht benötigt werden.
+- \`updated\` (\`"YYYY-MM-DD"\`) nur beim nachträglichen Überarbeiten bestehender Rezepte ergänzen (steuert Sitemap-lastmod, ohne die Sortierung zu verändern).
 - \`chimeAtSec\` weglassen, wenn kein Zwischen-Signalton nötig ist; \`timerSec: 0\` ohne Timer.
 - \`unitSingular\`, \`unitPlural\`, \`unitShort\` nur angeben, wenn nicht in normalen Portionen gerechnet wird (z. B. \`"Wrap"\`, \`"Burger"\`, \`"Portion Sauce"\`, \`"Portion Dip"\`, \`"Portion Creme"\`).`;
 
@@ -958,12 +959,24 @@ OPTIONALE FELDER:
       if (cats.includes("Glutenfrei") && ingList.some((i) => /sojasauce|teriyaki|hoisin/i.test(i.n || "") && !/tamari|glutenfrei/i.test(`${i.n || ""} ${i.prep || ""} ${i.bringNote || ""}`))) {
         issues.push("„Glutenfrei“-Tag bei normaler Soja-/Teriyaki-/Hoisin-Sauce");
       }
+      const lowerIng = ingList.filter((i) => /^[a-zäöüß]/.test((i.n || "").trim()) || /^[a-zäöüß]/.test((i.bringName || "").trim()));
+      if (lowerIng.length) {
+        issues.push(`Zutatenname kleingeschrieben (${lowerIng.map((x) => x.n || x.bringName).join(", ")})`);
+      }
       const isBaking = cats.some((c) => c === "Süß" || c === "Frühstück");
       if (!isBaking && ingList.some((i) => /zimmertemperiert/i.test(i.prep || ""))) {
         issues.push("„zimmertemperiert“ in prep (nur bei Gebäck nötig)");
       }
       if (!isBaking && ingList.some((i) => /größe m/i.test(`${i.n || ""} ${i.bringNote || ""}`))) {
         issues.push("„(Größe M)“ bei Eiern (nur bei Gebäck nötig)");
+      }
+      const redundantPrep = ingList.filter((i) => /(?:^|,\s*)gewaschen\b|frisch\s+(?:gerieben|gemahlen|gepresst|gehackt)/i.test(i.prep || ""));
+      if (redundantPrep.length) {
+        issues.push(`Überflüssiges „frisch“/„gewaschen“ in prep (${redundantPrep.map((p) => p.n).join(", ")})`);
+      }
+      const splitPrep = ingList.filter((i) => /\{\d+(?:\.\d+)?:[^}]+\}\s+für|\+\s*\{\d+/i.test(i.prep || ""));
+      if (splitPrep.length) {
+        issues.push(`Aufteilungsformel in prep – besser „geteilt“ (${splitPrep.map((p) => p.n).join(", ")})`);
       }
       const longPrep = ingList.filter((i) => (i.prep || "").length > 48 || /damit\b|schritt\s+\d/i.test(i.prep || ""));
       if (longPrep.length) {
@@ -975,6 +988,11 @@ OPTIONALE FELDER:
       if (/(?:pfannen|backofen|ofen|airfryer)-modus|\bumschalter\b/i.test(`${allStepText} ${allClub}`)) issues.push("UI-Begriff („…-Modus“ / „Umschalter“)");
       if (/goldbraun gebräunt|dunkelbraun bräunen/i.test(allStepText)) issues.push("Pleonasmus („goldbraun gebräunt“)");
       if (/zellwasser|käsestruktur|\bemulsion\b/i.test(allStepText)) issues.push("Laborbegriff im Schritt-Text");
+      const strippedStepText = allStepText.replace(/\{[\d.]+:[^}]*\}/g, "");
+      const rawGramMl = [...strippedStepText.matchAll(/\b\d+(?:[.,]\d+)?\s*(?:g|ml)\b/gi)].map((m) => m[0]);
+      if (rawGramMl.length) {
+        issues.push(`Unskalierte g/ml-Angabe im Schritttext (${[...new Set(rawGramMl)].join(", ")}) – besser {Menge:Einheit}`);
+      }
       if (/kein(?:e|en)?\s+[^?]{2,40}\s+(?:im haus|im schrank|zur hand)\?/i.test(allClub)) issues.push("Frage-Schablone in clubNotes");
       const badUnits = ingList.filter((i) => /^(Zehe|Zehen|Stange|Stangen|Prise|Prisen|Blatt|Blätter|Scheibe|Scheiben|Zweig|Zweige)$/.test(i.unit || ""));
       if (badUnits.length) issues.push(`Plural-Pipe fehlt bei Einheit (${badUnits.map((u) => u.unit).join(", ")})`);
