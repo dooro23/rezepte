@@ -22,9 +22,19 @@ https://:branch.:project.pages.dev/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-# Maximales Caching für gecache-bustete lokale Schriften
+# Maximales Caching für gecache-bustete lokale Schriften (+ HQ-Freigabe)
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: https://hq.comfortkitchenclub.de
+  Vary: Origin
+
+# Live-Daten für Werkstatt im privaten HQ freigeben
+/recipes.json
+  Access-Control-Allow-Origin: https://hq.comfortkitchenclub.de
+  Vary: Origin
+/notizen.json
+  Access-Control-Allow-Origin: https://hq.comfortkitchenclub.de
+  Vary: Origin
 
 # Langes Caching für Rezeptfotos (liegen nach dem Build unter /rezepte/)
 /rezepte/*.jpg
