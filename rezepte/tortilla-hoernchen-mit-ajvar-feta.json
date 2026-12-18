@@ -1,0 +1,257 @@
+{
+  "title": "Tortilla-Hörnchen mit Ajvar & Feta",
+  "titleDisplay": "<em>Tortilla-Hörnchen</em> mit Ajvar &amp; Feta",
+  "summary": "Mageres Rinderhack wandert mit mildem Ajvar roh und hauchdünn direkt auf geviertelte Tortillas – ganz ohne Pfanne und Vorbraten. Zusammen mit Feta, Mozzarella, Kalamata-Oliven und halbgetrockneten Tomaten backen die Rollen außen kross und innen saftig.",
+  "categories": [
+    "Airfryer",
+    "Ofen",
+    "Fleisch",
+    "High-Protein",
+    "Snack"
+  ],
+  "prepMin": 10,
+  "cookMin": 18,
+  "servings": 4,
+  "equipment": "Airfryer (oder Backblech mit Backpapier)",
+  "date": "2026-12-18",
+  "modes": [
+    {
+      "id": "airfryer",
+      "label": "Airfryer"
+    },
+    {
+      "id": "oven",
+      "label": "Backofen"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "10 Min."
+    },
+    {
+      "label": "Garzeit",
+      "value": "13–15 Min. pro Ladung (160 °C)",
+      "byMode": {
+        "oven": "16–18 Min. (180 °C Umluft)"
+      }
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Airfryer",
+      "byMode": {
+        "oven": "Ofen · Backblech"
+      }
+    }
+  ],
+  "macros": {
+    "kcal": 580,
+    "protein": 44,
+    "carbs": 32,
+    "fat": 29,
+    "fiber": 6
+  },
+  "clubNotes": [
+    "Normale Weizentortillas (Ø 25 cm) funktionieren genauso – sie liefern pro Portion rund 6 g weniger Eiweiß. Statt Röstzwiebeln binden {2:EL} Semmelbrösel den Fleischsaft ebenso zuverlässig, und geriebener Gouda ersetzt den Mozzarella 1:1.",
+    "Statt liegend lassen sich die belegten Tortillas auch ganz aufrollen, in offene Schnecken schneiden und mit der Schnittfläche nach oben in einer Muffinform backen – so bleibt der Boden trocken und die Hitze erreicht das Hack direkt.",
+    "Für etwas Frische daneben {150:g} griechischen Joghurt mit einem Spritzer Zitronensaft und einer Prise Salz verrühren; vor dem Backen haftet außerdem etwas Sesam gut auf dem dünnen Ölfilm."
+  ],
+  "ingredients": [
+    {
+      "id": "tortillas",
+      "n": "Protein-Weizentortilla|Protein-Weizentortillas",
+      "bringName": "High-Protein-Wraps",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "Ø ca. 25 cm",
+      "prep": ""
+    },
+    {
+      "id": "rinderhack",
+      "n": "Rinderhackfleisch",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "mager, 5 % Fett",
+      "prep": "5 % Fett"
+    },
+    {
+      "id": "feta",
+      "n": "Feta",
+      "qty": 120,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "grob zerbröselt"
+    },
+    {
+      "id": "mozzarella",
+      "n": "Mozzarella",
+      "bringName": "Geriebener Mozzarella",
+      "qty": 80,
+      "unit": "g",
+      "bringNote": "gerieben",
+      "prep": "gerieben"
+    },
+    {
+      "id": "ajvar",
+      "n": "Ajvar",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "mild",
+      "prep": "mild"
+    },
+    {
+      "id": "roestzwiebeln",
+      "n": "Röstzwiebeln",
+      "qty": 2,
+      "unit": "EL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "tomaten",
+      "n": "Halbgetrocknete Tomaten",
+      "bringName": "Halbgetrocknete Tomaten",
+      "qty": 45,
+      "unit": "g",
+      "bringNote": "ohne Öl (z. B. Snacktomaten)",
+      "prep": "fein gewürfelt"
+    },
+    {
+      "id": "oliven",
+      "n": "Kalamata-Oliven",
+      "qty": 45,
+      "unit": "g",
+      "bringNote": "ohne Stein",
+      "prep": "abgetropft, fein gehackt"
+    },
+    {
+      "id": "paprikapulver",
+      "n": "Paprikapulver",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "edelsüß",
+      "prep": "edelsüß"
+    },
+    {
+      "id": "knoblauchpulver",
+      "n": "Knoblauchpulver",
+      "qty": 0.5,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "rapsoel",
+      "n": "Rapsöl",
+      "qty": 1,
+      "unit": "EL",
+      "bringNote": "zum Bestreichen",
+      "prep": ""
+    },
+    {
+      "id": "pfeffer",
+      "n": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": ""
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Hackmasse anrühren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Rinderhackfleisch",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Ajvar",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Röstzwiebeln",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Paprikapulver",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Knoblauchpulver",
+          "qty": 0.5,
+          "unit": "TL"
+        }
+      ],
+      "text": "Das Rinderhackfleisch mit {2:EL} mildem Ajvar, {2:EL} Röstzwiebeln, {1:TL} Paprikapulver, {0.5:TL} Knoblauchpulver und reichlich schwarzem Pfeffer zu einer streichfähigen Masse verkneten. Zusätzliches Salz ist nicht nötig, da Feta, Oliven, Tomaten und Ajvar genug Würze mitbringen."
+    },
+    {
+      "num": 2,
+      "title": "Zutaten vorbereiten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Protein-Weizentortilla|Protein-Weizentortillas",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "halbgetrocknete Tomaten",
+          "qty": 45,
+          "unit": "g"
+        },
+        {
+          "label": "Kalamata-Oliven",
+          "qty": 45,
+          "unit": "g"
+        }
+      ],
+      "text": "Die geschlossene Tortilla-Packung einmal leicht knicken, damit sich die Fladen sauber lösen. Die {4:Tortilla|Tortillas} jeweils erst halbieren und dann vierteln, sodass {16:Dreieck|Dreiecke} entstehen. Die halbgetrockneten Tomaten fein würfeln. Die abgetropften Kalamata-Oliven mit Küchenpapier trocken tupfen und fein hacken."
+    },
+    {
+      "num": 3,
+      "title": "Belegen & rollen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Feta",
+          "qty": 120,
+          "unit": "g"
+        },
+        {
+          "label": "Mozzarella",
+          "qty": 80,
+          "unit": "g"
+        }
+      ],
+      "text": "Die rohe Hackmasse maximal 3 bis 4 mm dünn auf die Tortilla-Dreiecke streichen und zur schmalen Spitze etwa 1 cm frei lassen. Gewürfelte Tomaten, gehackte Oliven, grob zerbröselten Feta ({120:g}) und geriebenen Mozzarella ({80:g}) darauf verteilen. Von der breiten Seite locker zur Spitze aufrollen, damit die heiße Luft bis in die Mitte gelangt, und die schmale Spitze mit einem Tropfen Wasser leicht andrücken."
+    },
+    {
+      "num": 4,
+      "title": "Backen",
+      "timerSec": 840,
+      "chimeAtSec": 420,
+      "chips": [
+        {
+          "label": "Rapsöl",
+          "qty": 1,
+          "unit": "EL"
+        }
+      ],
+      "text": "Die {16:Hörnchen} mit der Spitze nach unten und etwas Abstand in den Korb legen und nicht stapeln – je nach Korbgröße in mehreren Ladungen garen. Außen dünn mit {1:EL} Rapsöl bestreichen oder besprühen und bei 160 °C 13 bis 15 Minuten backen; nach 7 Minuten wenden. Fertig sind sie, wenn die Ränder gebräunt und knusprig sind und das Hackfleisch in der Mitte durchgegart ist (im dicksten Hörnchen mindestens 70 °C für 2 Minuten oder 71 °C messen).",
+      "byMode": {
+        "oven": {
+          "timerSec": 1020,
+          "chimeAtSec": 600,
+          "text": "Den Backofen auf 180 °C Umluft vorheizen und ein Blech mit Backpapier auslegen. Alle {16:Hörnchen} mit der Spitze nach unten und etwas Abstand darauflegen, dünn mit {1:EL} Rapsöl bestreichen oder besprühen und 16 bis 18 Minuten backen. Nach 10 Minuten kurz nach den Spitzen schauen, da Protein-Tortillas etwas schneller bräunen. Fertig sind sie, wenn die Hüllen rundherum knusprig sind und das Hackfleisch innen durchgegart ist (im dicksten Hörnchen mindestens 70 °C für 2 Minuten oder 71 °C messen)."
+        }
+      }
+    }
+  ]
+}
