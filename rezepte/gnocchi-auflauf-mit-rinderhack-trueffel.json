@@ -1,118 +1,157 @@
 {
   "title": "Gnocchi-Auflauf mit Rinderhack & Trüffel",
   "titleDisplay": "<em>Gnocchi-Auflauf</em> mit Rinderhack &amp; Trüffel",
-  "summary": "Die ungekochten Gnocchi ziehen kurz in der Rinderhack-Brühe vor und binden die Sauce aus griechischem Joghurt und Steinpilz-Trüffelpesto mit ihrer eigenen Stärke – dazu geröstete Zucchini unter einer Parmesan-Kruste.",
+  "summary": "Gebräuntes Rinderhack, braune Champignons, Zucchini und ungekochte Gnocchi in samtiger Joghurt-Sauce unter einer knusprigen Gratinkäse-Parmesan-Kruste – direkt aus dem Ofen mit Trüffelöl und Petersilie verfeinert.",
   "categories": [
     "Ofen",
-    "Airfryer",
     "Pfanne",
     "High-Protein",
     "Fleisch"
   ],
-  "prepMin": 18,
-  "cookMin": 12,
-  "servings": 5,
-  "equipment": "Pfanne, Auflaufform (+ optional Airfryer)",
+  "prepMin": 20,
+  "cookMin": 25,
+  "servings": 4,
+  "equipment": "Große Pfanne, Messbecher, flache Auflaufform (ca. 22 × 32 cm)",
   "date": "2026-12-11T12:26:00+01:00",
-  "modes": [
-    {
-      "id": "airfryer",
-      "label": "Zucchini: Airfryer"
-    },
-    {
-      "id": "pan",
-      "label": "Zucchini: Pfanne"
-    }
-  ],
+  "updated": "2026-12-19",
   "specs": [
     {
       "label": "Vorbereitung",
-      "value": "18 Min."
+      "value": "20 Min."
     },
     {
       "label": "Überbacken",
-      "value": "12 Min. (220 °C O/U)"
+      "value": "22–25 Min. (190 °C Umluft)"
     },
     {
-      "label": "Zubereitung",
-      "value": "Ofen · Pfanne, Airfryer & Form",
-      "byMode": {
-        "pan": "Ofen · Pfanne & Auflaufform"
-      }
+      "label": "Setup",
+      "value": "Ofen · Pfanne & flache Form"
     }
   ],
   "macros": {
-    "kcal": 720,
-    "protein": 56,
-    "carbs": 59,
-    "fat": 26,
-    "fiber": 4
+    "kcal": 580,
+    "protein": 45,
+    "carbs": 50,
+    "fat": 21,
+    "fiber": 6
   },
+  "macroNote": "Berechnet mit fettreduziertem Rinderhackfleisch (ca. 7 % Fett), Gratinkäse light und Trüffelöl. Lässt du das Trüffelöl weg, sinkt der Wert um rund 2 g Fett (ca. 20 kcal) pro Portion.",
   "clubNotes": [
-    "Ohne Steinpilz-Trüffelpesto einfach 250 g braune Champignons scharf mit dem Hackfleisch anbraten und stattdessen 2 bis 3 EL grünes Pesto (gern mit 1 TL eingeweichten, fein gehackten Trocken-Steinpilzen) unterheben."
+    "Statt Trüffelöl: Wer das Trüffelaroma weglassen möchte, streut direkt nach dem Backen noch etwas geriebenen Parmesan, grob gemahlenen schwarzen Pfeffer und reichlich glatte Petersilie darüber. Durch die gebräunten Champignons, Thymian und Muskat bleibt der Auflauf auch pur wunderbar würzig.",
+    "Cremige Joghurt-Sauce: Rühre die Speisestärke immer zuerst im kalten Joghurt glatt und gib erst danach die warme Brühe dazu. So bilden sich keine Klümpchen, und die Sauce bindet im Ofen samtig statt auszuflocken.",
+    "Erst Hack, dann Gemüse: Wenn Hackfleisch und Champignons nacheinander in die heiße Pfanne kommen, entwickeln beide kräftige Röstaromen – die Pilze lösen dabei den Bratensatz vom Hack direkt vom Pfannenboden."
   ],
   "ingredients": [
     {
       "id": "rinderhack",
       "n": "Rinderhackfleisch",
-      "qty": 800,
+      "qty": 400,
       "unit": "g",
       "bringNote": "fettreduziert (ca. 7 % Fett)",
       "prep": "fettreduziert"
     },
     {
-      "id": "gnocchi",
-      "n": "Gnocchi",
-      "qty": 800,
+      "id": "bratoel",
+      "n": "Bratöl",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "neutral",
+      "prep": ""
+    },
+    {
+      "id": "champignons",
+      "n": "Braune Champignons",
+      "qty": 350,
       "unit": "g",
-      "bringNote": "frisch aus dem Kühlregal",
-      "prep": "Kühlregal, ungekocht"
+      "bringNote": "fest & geschlossen",
+      "prep": "in Scheiben"
     },
     {
       "id": "zucchini",
       "n": "Zucchini",
-      "qty": 300,
+      "qty": 250,
       "unit": "g",
       "bringNote": "ca. 1 mittelgroße",
+      "prep": "in halben Scheiben"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "",
       "prep": "gewürfelt"
     },
     {
-      "id": "schalotten",
-      "n": "Schalotte|Schalotten",
-      "bringName": "Schalotten",
-      "qty": 4,
+      "id": "knoblauch",
+      "n": "Knoblauchzehe|Knoblauchzehen",
+      "bringName": "Knoblauch",
+      "qty": 3,
       "unit": "Stück",
       "bringNote": "",
-      "prep": "fein gewürfelt"
+      "prep": "fein gehackt"
     },
     {
-      "id": "pesto",
-      "n": "Steinpilz-Trüffelpesto",
-      "qty": 95,
+      "id": "thymian",
+      "n": "Thymian",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "getrocknet oder Bund",
+      "prep": "getrocknet oder abgezupft"
+    },
+    {
+      "id": "gnocchi",
+      "n": "Gnocchi",
+      "qty": 500,
       "unit": "g",
-      "bringNote": "ca. 0,5 Glas",
-      "prep": ""
+      "bringNote": "aus dem Kühlregal",
+      "prep": "Kühlregal, ungekocht"
     },
     {
       "id": "joghurt",
       "n": "Griechischer Joghurt",
-      "qty": 200,
+      "qty": 250,
       "unit": "g",
       "bringNote": "2 % Fett",
       "prep": "2 % Fett"
     },
     {
+      "id": "speisestaerke",
+      "n": "Speisestärke",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
       "id": "bruehe",
-      "n": "Hühnerbrühe",
-      "qty": 350,
+      "n": "Gemüsebrühe",
+      "qty": 200,
       "unit": "ml",
-      "bringNote": "oder Brühpulver",
-      "prep": "heiß"
+      "bringNote": "oder Hühnerbrühe",
+      "prep": "warm"
+    },
+    {
+      "id": "sojasauce",
+      "n": "Sojasauce",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "muskatnuss",
+      "n": "Muskatnuss",
+      "qty": 1,
+      "unit": "Prise",
+      "bringNote": "",
+      "prep": "gerieben"
     },
     {
       "id": "gratinkaese",
       "n": "Gratinkäse light",
-      "qty": 120,
+      "qty": 80,
       "unit": "g",
       "bringNote": "gerieben",
       "prep": "gerieben"
@@ -120,42 +159,26 @@
     {
       "id": "parmesan",
       "n": "Parmesan",
-      "qty": 50,
+      "qty": 40,
       "unit": "g",
       "bringNote": "am Stück",
-      "prep": "fein gerieben, geteilt"
-    },
-    {
-      "id": "senf",
-      "n": "Senf",
-      "qty": 1,
-      "unit": "TL",
-      "bringNote": "mittelscharf",
-      "prep": "mittelscharf"
-    },
-    {
-      "id": "zitronensaft",
-      "n": "Zitronensaft",
-      "qty": 1,
-      "unit": "TL",
-      "bringNote": "",
-      "prep": ""
+      "prep": "fein gerieben"
     },
     {
       "id": "trueffeloel",
       "n": "Trüffelöl",
-      "qty": 1.5,
+      "qty": 2,
       "unit": "TL",
       "bringNote": "optional",
       "prep": "optional"
     },
     {
-      "id": "bratoel",
-      "n": "Bratöl",
-      "qty": 1,
+      "id": "petersilie",
+      "n": "Glatte Petersilie",
+      "qty": 3,
       "unit": "EL",
-      "bringNote": "neutral",
-      "prep": "geteilt"
+      "bringNote": "Bund",
+      "prep": "grob gehackt"
     },
     {
       "id": "salzpfeffer",
@@ -170,30 +193,40 @@
   "steps": [
     {
       "num": 1,
-      "title": "Vorbereitung",
+      "title": "Ofen vorheizen & vorbereiten",
       "timerSec": 0,
       "chips": [
         {
-          "label": "Schalotte|Schalotten",
-          "qty": 4,
-          "unit": "Stück"
+          "label": "Braune Champignons",
+          "qty": 350,
+          "unit": "g"
         },
         {
           "label": "Zucchini",
-          "qty": 300,
+          "qty": 250,
           "unit": "g"
+        },
+        {
+          "label": "Rote Zwiebel|Rote Zwiebeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauchzehe|Knoblauchzehen",
+          "qty": 3,
+          "unit": "Stück"
         }
       ],
-      "text": "Den Backofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen. Die Schalotten fein würfeln, die Zucchini in ca. 1,5 cm große Würfel schneiden und die heiße Hühnerbrühe bereitstellen."
+      "text": "Den Backofen auf 190 °C Umluft vorheizen und eine flache Auflaufform (ca. 22 × 32 cm) bereitstellen. {350:g} braune Champignons in Scheiben schneiden, {250:g} Zucchini längs halbieren und in ca. 5 mm dicke Scheiben schneiden. {2:Stück} rote Zwiebeln würfeln und {3:Stück} Knoblauchzehen fein hacken."
     },
     {
       "num": 2,
-      "title": "Zucchini vorrösten",
-      "timerSec": 540,
+      "title": "Hackfleisch scharf anbraten",
+      "timerSec": 300,
       "chips": [
         {
-          "label": "Zucchini",
-          "qty": 300,
+          "label": "Rinderhackfleisch",
+          "qty": 400,
           "unit": "g"
         },
         {
@@ -202,123 +235,104 @@
           "unit": "TL"
         }
       ],
-      "text": "Die Zucchiniwürfel mit {1:TL} Bratöl und etwas Salz mischen und im Airfryer bei 200 °C für 8 bis 10 Minuten rösten, bis die Kanten bräunen (nach der Hälfte der Zeit einmal schütteln).",
-      "byMode": {
-        "pan": {
-          "title": "Zucchini anbraten",
-          "timerSec": 240,
-          "chips": [
-            {
-              "label": "Zucchini",
-              "qty": 300,
-              "unit": "g"
-            },
-            {
-              "label": "Bratöl",
-              "qty": 1,
-              "unit": "TL"
-            }
-          ],
-          "text": "Die Zucchiniwürfel in einer stark erhitzten Pfanne mit {1:TL} Bratöl 3 bis 4 Minuten scharf anbraten, bis deutliche Röstkanten entstehen. Leicht salzen und auf einem Teller beiseitestellen."
-        }
-      }
+      "text": "{1:TL} Bratöl in einer großen Pfanne stark erhitzen. {400:g} Rinderhackfleisch krümelig und kräftig braun anbraten, mit Salz und schwarzem Pfeffer würzen und direkt in die Auflaufform geben."
     },
     {
       "num": 3,
-      "title": "Rinderhack bräunen",
-      "timerSec": 0,
+      "title": "Champignons & Zucchini rösten",
+      "timerSec": 540,
       "chips": [
         {
-          "label": "Rinderhackfleisch",
-          "qty": 800,
+          "label": "Braune Champignons",
+          "qty": 350,
           "unit": "g"
         },
         {
-          "label": "Schalotte|Schalotten",
-          "qty": 4,
-          "unit": "Stück"
+          "label": "Zucchini",
+          "qty": 250,
+          "unit": "g"
         },
         {
           "label": "Bratöl",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Hitze auf mittel-hoch stellen, {1:TL} Bratöl in dieselbe Pfanne geben und die Champignons 4 bis 5 Minuten goldbraun braten. Zucchini und Zwiebeln dazugeben und 3 bis 4 Minuten kräftig mitrösten, erst zum Schluss leicht salzen. Knoblauch und {1:TL} Thymian 30 bis 60 Sekunden mitschwenken, dann das gesamte Gemüse aufs Hackfleisch in die Auflaufform geben."
+    },
+    {
+      "num": 4,
+      "title": "Joghurt-Sauce im Messbecher rühren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Griechischer Joghurt",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "Speisestärke",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Gemüsebrühe",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "label": "Sojasauce",
           "qty": 2,
           "unit": "TL"
         }
       ],
-      "text": "Eine große Pfanne stark erhitzen und das Rinderhack in zwei getrennten Portionen (je ca. {400:g}) im übrigen Bratöl ({2:TL}) krümelig braun anbraten, damit es röstet statt im eigenen Saft zu dünsten. Das gesamte Fleisch mit den Schalotten vereinigen, 3 Minuten bei mittlerer Hitze glasig mitschwitzen und mit Salz sowie schwarzem Pfeffer würzen."
-    },
-    {
-      "num": 4,
-      "title": "Gnocchi vorgaren",
-      "timerSec": 120,
-      "chips": [
-        {
-          "label": "Senf",
-          "qty": 1,
-          "unit": "TL"
-        },
-        {
-          "label": "Hühnerbrühe",
-          "qty": 350,
-          "unit": "ml"
-        },
-        {
-          "label": "Gnocchi",
-          "qty": 800,
-          "unit": "g"
-        }
-      ],
-      "text": "Den Senf kurz unter das Fleisch rühren, mit der heißen Hühnerbrühe ablöschen und den Bratensatz vom Pfannenboden lösen. Die ungekochten Gnocchi direkt zugeben und 2 Minuten in der leicht köchelnden Brühe schwenken – sie garen leicht an und binden die Sauce mit ihrer Stärke."
+      "text": "{250:g} griechischen Joghurt und {2:TL} Speisestärke in einem Messbecher glattrühren. {200:ml} warme Gemüsebrühe, {2:TL} Sojasauce, {1:Prise} Muskatnuss sowie kräftig Salz und schwarzen Pfeffer einrühren."
     },
     {
       "num": 5,
-      "title": "Sauce binden",
-      "timerSec": 0,
+      "title": "Mischen & überbacken",
+      "timerSec": 1440,
       "chips": [
         {
-          "label": "griechischer Joghurt",
-          "qty": 200,
+          "label": "Gnocchi",
+          "qty": 500,
           "unit": "g"
         },
         {
-          "label": "Steinpilz-Trüffelpesto",
-          "qty": 95,
+          "label": "Gratinkäse light",
+          "qty": 80,
           "unit": "g"
         },
         {
           "label": "Parmesan",
-          "qty": 30,
+          "qty": 40,
           "unit": "g"
-        },
-        {
-          "label": "Zitronensaft",
-          "qty": 1,
-          "unit": "TL"
         }
       ],
-      "text": "Die Pfanne von der Herdplatte ziehen und 1 bis 2 Minuten abkühlen lassen, damit der Joghurt nicht gerinnt und das Trüffelaroma erhalten bleibt. Joghurt, Steinpilz-Trüffelpesto, {30:g} Parmesan und Zitronensaft glatt unterheben. Zuletzt die gerösteten Zucchiniwürfel untermischen und abschmecken."
+      "text": "{500:g} ungekochte Gnocchi in die Auflaufform geben, die Joghurt-Sauce darübergießen und alles direkt in der Form gründlich vermengen. {80:g} Gratinkäse light und {40:g} Parmesan mischen, über den Auflauf streuen und auf mittlerer Schiene 22 bis 25 Minuten goldbraun backen, bis die Sauce an den Rändern leicht blubbert."
     },
     {
       "num": 6,
-      "title": "Überbacken",
-      "timerSec": 720,
+      "title": "Kurz ruhen lassen & servieren",
+      "timerSec": 240,
       "chips": [
         {
-          "label": "Gratinkäse light",
-          "qty": 120,
-          "unit": "g"
-        },
-        {
-          "label": "Parmesan",
-          "qty": 20,
-          "unit": "g"
-        },
-        {
           "label": "Trüffelöl",
-          "qty": 1.5,
+          "qty": 2,
           "unit": "TL"
+        },
+        {
+          "label": "Glatte Petersilie",
+          "qty": 3,
+          "unit": "EL"
         }
       ],
-      "text": "Die Masse in eine große Auflaufform füllen. Gratinkäse und übrigen Parmesan ({20:g}) mischen und darüberstreuen. Im heißen Ofen auf mittlerer Schiene 10 bis 12 Minuten überbacken, bis die Kruste goldbraun blubbert. Vor dem Servieren nach Wunsch mit dem kalten Trüffelöl beträufeln."
+      "text": "Den Auflauf aus dem Ofen nehmen und 3 bis 5 Minuten stehen lassen, damit die Sauce leicht anzieht. Nach Wunsch mit {2:TL} Trüffelöl beträufeln, {3:EL} grob gehackte Petersilie sowie grob gemahlenen schwarzen Pfeffer darüberstreuen und servieren."
     }
   ]
 }
