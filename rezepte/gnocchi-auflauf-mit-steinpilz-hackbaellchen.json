@@ -1,0 +1,398 @@
+{
+  "title": "Gnocchi-Auflauf mit Steinpilz-Hackbällchen",
+  "titleDisplay": "Gnocchi-Auflauf mit <em>Steinpilz-Hackbällchen</em>",
+  "summary": "Saftige Rinderhackbällchen mit Trüffel-Steinpilzpesto treffen auf ungekochte Gnocchi und geröstete Zucchini in einer samtigen Joghurt-Sauce. Durch die eingeweichten Semmeln bleibt das Fleisch auch beim Aufwärmen am nächsten Tag zart.",
+  "categories": [
+    "Ofen",
+    "Pfanne",
+    "High-Protein",
+    "Fleisch"
+  ],
+  "prepMin": 30,
+  "cookMin": 35,
+  "servings": 8,
+  "equipment": "Großer Bräter & Pfanne",
+  "date": "2026-12-20",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "30 Min."
+    },
+    {
+      "label": "Überbacken",
+      "value": "28–32 Min. (190 °C Umluft)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Pfanne & großer Bräter"
+    }
+  ],
+  "macros": {
+    "kcal": 635,
+    "protein": 49,
+    "carbs": 52,
+    "fat": 25,
+    "fiber": 4
+  },
+  "clubNotes": [
+    "Speisestärke immer zuerst im kalten Joghurt glattrühren und erst danach die warme Brühe angießen – so bilden sich keine Klümpchen und die Sauce bindet im Ofen samtig, statt auszuflocken.",
+    "Wer keine Milch da hat, weicht die trockenen Semmeln einfach in lauwarmem Wasser ein; durch das Pesto direkt in der Masse bleiben die Hackbällchen auch beim Aufwärmen an Tag zwei und drei saftig."
+  ],
+  "ingredients": [
+    {
+      "id": "rinderhack",
+      "n": "Rinderhackfleisch",
+      "bringName": "Rinderhackfleisch",
+      "qty": 1000,
+      "unit": "g",
+      "bringNote": "fettreduziert (ca. 7 % Fett)",
+      "prep": "fettreduziert"
+    },
+    {
+      "id": "semmeln",
+      "n": "Trockene Semmel|Trockene Semmeln",
+      "bringName": "Brötchen",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "altbacken",
+      "prep": "grob gewürfelt"
+    },
+    {
+      "id": "milch",
+      "n": "Milch",
+      "bringName": "Milch 1,5 %",
+      "qty": 150,
+      "unit": "ml",
+      "bringNote": "1,5 % Fett (oder Wasser)",
+      "prep": "lauwarm, zum Einweichen"
+    },
+    {
+      "id": "eier",
+      "n": "Ei|Eier",
+      "bringName": "Eier",
+      "qty": 2,
+      "unit": "Stück",
+      "bringNote": "Größe M",
+      "prep": ""
+    },
+    {
+      "id": "pesto",
+      "n": "Trüffel-Steinpilzpesto",
+      "bringName": "Trüffel-Steinpilzpesto",
+      "qty": 6,
+      "unit": "EL",
+      "bringNote": "aus dem Glas",
+      "prep": "aufgeteilt für Hackbällchen und Sauce"
+    },
+    {
+      "id": "bratoel",
+      "n": "Bratöl",
+      "bringName": "Bratöl",
+      "qty": 4,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zucchini",
+      "n": "Zucchini",
+      "bringName": "Zucchini",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "",
+      "prep": "längs halbiert und in 5 mm dicke Scheiben geschnitten"
+    },
+    {
+      "id": "zwiebeln",
+      "n": "Rote Zwiebel|Rote Zwiebeln",
+      "bringName": "Rote Zwiebeln",
+      "qty": 4,
+      "unit": "Stück",
+      "bringNote": "mittelgroß",
+      "prep": "gewürfelt"
+    },
+    {
+      "id": "knoblauch",
+      "n": "Knoblauch",
+      "bringName": "Knoblauch",
+      "qty": 4,
+      "unit": "Zehe|Zehen",
+      "bringNote": "",
+      "prep": "fein gehackt"
+    },
+    {
+      "id": "thymian",
+      "n": "Thymian",
+      "bringName": "Thymian",
+      "qty": 2,
+      "unit": "TL",
+      "bringNote": "getrocknet oder frisch",
+      "prep": "getrocknet oder abgezupft"
+    },
+    {
+      "id": "gnocchi",
+      "n": "Gnocchi",
+      "bringName": "Gnocchi",
+      "qty": 800,
+      "unit": "g",
+      "bringNote": "Kühlregal",
+      "prep": "ungekocht"
+    },
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "bringName": "Griechischer Joghurt 2 %",
+      "qty": 400,
+      "unit": "g",
+      "bringNote": "2 % Fett",
+      "prep": "kalt"
+    },
+    {
+      "id": "speisestaerke",
+      "n": "Speisestärke",
+      "bringName": "Speisestärke",
+      "qty": 4,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "gemuesebruehe",
+      "n": "Gemüsebrühe",
+      "bringName": "Gemüsebrühe",
+      "qty": 400,
+      "unit": "ml",
+      "bringNote": "",
+      "prep": "warm"
+    },
+    {
+      "id": "sojasauce",
+      "n": "Sojasauce",
+      "bringName": "Sojasauce",
+      "qty": 4,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "muskat",
+      "n": "Muskatnuss",
+      "bringName": "Muskatnuss",
+      "qty": 2,
+      "unit": "Prise|Prisen",
+      "bringNote": "",
+      "prep": "frisch gerieben"
+    },
+    {
+      "id": "gratinkaese",
+      "n": "Gratinkäse light",
+      "bringName": "Gratinkäse light",
+      "qty": 160,
+      "unit": "g",
+      "bringNote": "gerieben",
+      "prep": ""
+    },
+    {
+      "id": "parmesan",
+      "n": "Parmesan",
+      "bringName": "Parmesan",
+      "qty": 60,
+      "unit": "g",
+      "bringNote": "am Stück oder gerieben",
+      "prep": "fein gerieben"
+    },
+    {
+      "id": "petersilie",
+      "n": "Glatte Petersilie",
+      "bringName": "Glatte Petersilie",
+      "qty": 4,
+      "unit": "EL",
+      "bringNote": "frisch",
+      "prep": "grob gehackt"
+    },
+    {
+      "id": "salzpfeffer",
+      "n": "Salz & schwarzer Pfeffer",
+      "bringName": "Schwarzer Pfeffer",
+      "qty": null,
+      "unit": "",
+      "bringNote": "nach Bedarf",
+      "prep": "frisch gemahlen"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Vorbereiten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "trockene Semmel|trockene Semmeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Milch",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 4,
+          "unit": "Zehe|Zehen"
+        }
+      ],
+      "text": "Den Backofen auf 190 °C Umluft vorheizen und einen großen Bräter oder eine tiefe Auflaufform bereitstellen. {2:trockene Semmel|trockene Semmeln} grob würfeln und in {150:ml} lauwarmer Milch etwa 5 Minuten einweichen. Währenddessen {500:g} Zucchini längs halbieren und in ca. 5 mm dicke Scheiben schneiden, {4:rote Zwiebel|rote Zwiebeln} würfeln und {4:Zehe|Zehen} Knoblauch fein hacken."
+    },
+    {
+      "num": 2,
+      "title": "Hackbällchen formen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Rinderhackfleisch",
+          "qty": 1000,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Trüffel-Steinpilzpesto",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die eingeweichten Semmeln mit den Händen sehr gut ausdrücken und in einer großen Schüssel mit {1000:g} Rinderhackfleisch, {2:Ei|Eier}, {2:EL} Trüffel-Steinpilzpesto, {1:TL} Thymian, Salz und schwarzem Pfeffer gründlich verkneten. Aus der Masse mit leicht angefeuchteten Händen etwa {32:Hackbällchen} in Walnussgröße formen."
+    },
+    {
+      "num": 3,
+      "title": "Bällchen anbraten",
+      "timerSec": 480,
+      "chips": [
+        {
+          "label": "Bratöl",
+          "qty": 2,
+          "unit": "TL"
+        }
+      ],
+      "text": "{2:TL} Bratöl in einer großen Pfanne auf hoher Stufe erhitzen. Die Hackbällchen in zwei Portionen jeweils rundherum 3 bis 4 Minuten scharf anbraten, bis sie außen eine schöne Bräunung haben; innen dürfen sie noch rosa sein. Die angebratenen Bällchen auf einem Teller zwischenparken."
+    },
+    {
+      "num": 4,
+      "title": "Zucchini rösten",
+      "timerSec": 300,
+      "chips": [
+        {
+          "label": "Bratöl",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 4,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 4,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "Thymian",
+          "qty": 1,
+          "unit": "TL"
+        }
+      ],
+      "text": "Die Hitze auf mittel-hoch stellen, {2:TL} Bratöl in dieselbe Pfanne geben und Zucchini sowie Zwiebeln 4 bis 5 Minuten kräftig anrösten, erst zum Schluss leicht salzen. Knoblauch und {1:TL} Thymian 30 bis 60 Sekunden mitschwenken und einen kleinen Schuss der warmen Gemüsebrühe angießen, um den Bratensatz vom Pfannenboden zu lösen. Alles direkt in den Bräter geben."
+    },
+    {
+      "num": 5,
+      "title": "Sauce anrühren",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "griechischer Joghurt",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Speisestärke",
+          "qty": 4,
+          "unit": "TL"
+        },
+        {
+          "label": "Gemüsebrühe",
+          "qty": 400,
+          "unit": "ml"
+        },
+        {
+          "label": "Sojasauce",
+          "qty": 4,
+          "unit": "TL"
+        },
+        {
+          "label": "Trüffel-Steinpilzpesto",
+          "qty": 4,
+          "unit": "EL"
+        },
+        {
+          "label": "Muskatnuss",
+          "qty": 2,
+          "unit": "Prise|Prisen"
+        }
+      ],
+      "text": "{400:g} kalten griechischen Joghurt und {4:TL} Speisestärke in einem großen Messbecher klümpchenfrei verrühren. Die restliche warme Gemüsebrühe (insgesamt {400:ml}), {4:TL} Sojasauce, {4:EL} Trüffel-Steinpilzpesto und {2:Prise|Prisen} Muskatnuss einrühren. Mit schwarzem Pfeffer und – wegen der Würze im Pesto – erst vorsichtig mit Salz abschmecken."
+    },
+    {
+      "num": 6,
+      "title": "Überbacken & Servieren",
+      "timerSec": 1800,
+      "chips": [
+        {
+          "label": "Gnocchi",
+          "qty": 800,
+          "unit": "g"
+        },
+        {
+          "label": "Gratinkäse light",
+          "qty": 160,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "label": "glatte Petersilie",
+          "qty": 4,
+          "unit": "EL"
+        }
+      ],
+      "text": "{800:g} ungekochte Gnocchi zum Gemüse in den Bräter geben, die Joghurt-Pesto-Sauce darübergießen und alles gründlich vermengen. Die Hackbällchen gleichmäßig in die Masse setzen. {160:g} Gratinkäse light und {60:g} Parmesan mischen, darüberstreuen und auf mittlerer Schiene 28 bis 32 Minuten goldbraun überbacken, bis die Sauce an den Rändern blubbert. Vor dem Servieren 5 Minuten ruhen lassen und mit {4:EL} grob gehackter Petersilie sowie frischem Pfeffer bestreuen."
+    }
+  ]
+}
