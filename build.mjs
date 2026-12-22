@@ -319,13 +319,12 @@ if (fs.existsSync(RECIPES_DIR)) {
       const base = entry.slice(0, -ext.length).toLowerCase();
       if (seenImageBases.has(base)) continue;
       seenImageBases.add(base);
-      imageEntries.push({ file: entry, base });
-      fs.copyFileSync(srcPath, path.join(OUT_RECIPES, entry));
+      imageEntries.push({ file: entry, base, srcPath });
     }
   };
 
   for (const dir of IMAGES_DIRS) collectImagesFromDir(dir);
-  totalImages = imageEntries.length;
+  totalImages = 0;
 
   const jsonFiles = allEntries.filter((f) => f.toLowerCase().endsWith(".json"));
 
@@ -341,6 +340,12 @@ if (fs.existsSync(RECIPES_DIR)) {
       if (!data || !data.title) throw new Error("Feld 'title' fehlt");
     } catch (err) {
       console.error(`Übersprungen wegen Fehler in ${file}:`, err.message);
+      continue;
+    }
+
+    const recipeStatus = String(data.status || "live").toLowerCase();
+    if (recipeStatus === "draft" || recipeStatus === "archived") {
+      console.log(`Ausgeblendet (${recipeStatus}): ${file}`);
       continue;
     }
 
@@ -376,6 +381,14 @@ if (fs.existsSync(RECIPES_DIR)) {
 
     const extraFiles = [...extraGalleryMap.entries()].sort((a, b) => a[0] - b[0]).map(([, f]) => f);
     const heroFiles = [primaryFile, ...extraFiles].filter(Boolean);
+    const imageSrcByFile = new Map(imageEntries.map((i) => [i.file, i.srcPath]));
+    for (const f of new Set([...heroFiles, ...Object.values(stepImageFiles)])) {
+      const src = imageSrcByFile.get(f);
+      if (src) {
+        fs.copyFileSync(src, path.join(OUT_RECIPES, f));
+        totalImages++;
+      }
+    }
     const heroLocalSrcs = heroFiles.map((f) => `./${encodeURIComponent(f)}`);
     if (!heroLocalSrcs.length && data.image) heroLocalSrcs.push(data.image);
 
