@@ -47,8 +47,8 @@ const manifestIcons = [
   { src: "/favicon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }
 ];
 const manifestObj = {
-  name: "Comfort Kitchen Club",
-  short_name: "CKC",
+  name: "Club.",
+  short_name: "Club.",
   description: "Comfort-Food-Rezepte für Ofen, Pfanne und Airfryer – werbefrei, mit Nährwerten, Einkaufsliste und Portionsrechner.",
   start_url: "/",
   scope: "/",
@@ -885,7 +885,7 @@ for (const col of COLLECTIONS) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Comfort Kitchen Club" />
+  <meta name="apple-mobile-web-app-title" content="Club." />
   <title>${escHtml(col.metaTitle)}</title>
   <script>
     (function () {
