@@ -2,16 +2,30 @@
   "title": "Gnocchi-Auflauf mit Steinpilz-Hackbällchen",
   "titleDisplay": "Gnocchi-Auflauf mit <em>Steinpilz-Hackbällchen</em>",
   "summary": "Saftige Rinderhackbällchen mit Trüffel-Steinpilzpesto treffen auf ungekochte Gnocchi und geröstete Zucchini in einer samtigen Joghurt-Sauce. Ein kaltes Trüffelöl-Finish nach dem Ofen bringt das Aroma voll zur Geltung, und durch die eingeweichte Semmel bleibt das Fleisch auch am nächsten Tag zart.",
-  "categories": ["Ofen", "Pfanne", "High-Protein", "Fleisch"],
+  "categories": [
+    "Ofen",
+    "Pfanne",
+    "High-Protein",
+    "Fleisch"
+  ],
   "prepMin": 20,
   "cookMin": 30,
   "servings": 4,
   "equipment": "Auflaufform & große Pfanne",
-  "date": "2026-12-20",
+  "date": "2026-12-20T12:00:00+01:00",
   "specs": [
-    { "label": "Vorbereitung", "value": "20 Min." },
-    { "label": "Überbacken", "value": "22–25 Min. (190 °C Umluft)" },
-    { "label": "Zubereitung", "value": "Ofen · Pfanne & Auflaufform" }
+    {
+      "label": "Vorbereitung",
+      "value": "20 Min."
+    },
+    {
+      "label": "Überbacken",
+      "value": "22–25 Min. (190 °C Umluft)"
+    },
+    {
+      "label": "Zubereitung",
+      "value": "Ofen · Pfanne & Auflaufform"
+    }
   ],
   "macros": {
     "kcal": 645,
@@ -221,11 +235,31 @@
       "title": "Vorbereiten",
       "timerSec": 0,
       "chips": [
-        { "label": "trockene Semmel|trockene Semmeln", "qty": 1, "unit": "Stück" },
-        { "label": "Milch", "qty": 75, "unit": "ml" },
-        { "label": "Zucchini", "qty": 250, "unit": "g" },
-        { "label": "rote Zwiebel|rote Zwiebeln", "qty": 2, "unit": "Stück" },
-        { "label": "Knoblauch", "qty": 2, "unit": "Zehe|Zehen" }
+        {
+          "label": "trockene Semmel|trockene Semmeln",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Milch",
+          "qty": 75,
+          "unit": "ml"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehe|Zehen"
+        }
       ],
       "text": "Den Backofen auf 190 °C Umluft vorheizen und eine Auflaufform (ca. 22 × 32 cm) bereitstellen. {1:trockene Semmel|trockene Semmeln} grob würfeln und in {75:ml} lauwarmer Milch etwa 5 Minuten einweichen. Währenddessen {250:g} Zucchini längs halbieren und in ca. 5 mm dicke Scheiben schneiden, {2:rote Zwiebel|rote Zwiebeln} würfeln und {2:Zehe|Zehen} Knoblauch fein hacken."
     },
@@ -234,10 +268,26 @@
       "title": "Hackbällchen formen",
       "timerSec": 0,
       "chips": [
-        { "label": "Rinderhackfleisch", "qty": 500, "unit": "g" },
-        { "label": "Ei|Eier", "qty": 1, "unit": "Stück" },
-        { "label": "Trüffel-Steinpilzpesto", "qty": 1, "unit": "EL" },
-        { "label": "Thymian", "qty": 0.5, "unit": "TL" }
+        {
+          "label": "Rinderhackfleisch",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Ei|Eier",
+          "qty": 1,
+          "unit": "Stück"
+        },
+        {
+          "label": "Trüffel-Steinpilzpesto",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Thymian",
+          "qty": 0.5,
+          "unit": "TL"
+        }
       ],
       "text": "Die eingeweichte Semmel mit den Händen gut ausdrücken und in einer Schüssel mit {500:g} Rinderhackfleisch, {1:Ei|Eier}, {1:EL} Trüffel-Steinpilzpesto, {0.5:TL} Thymian, Salz und schwarzem Pfeffer gründlich verkneten. Mit leicht angefeuchteten Händen etwa {16:Hackbällchen} in Walnussgröße formen."
     },
@@ -246,7 +296,11 @@
       "title": "Bällchen anbraten",
       "timerSec": 240,
       "chips": [
-        { "label": "Bratöl", "qty": 1, "unit": "TL" }
+        {
+          "label": "Bratöl",
+          "qty": 1,
+          "unit": "TL"
+        }
       ],
       "text": "{1:TL} Bratöl in einer großen Pfanne auf hoher Stufe erhitzen. Die Hackbällchen rundherum 3 bis 4 Minuten scharf anbraten, bis sie außen kräftig gebräunt sind; innen dürfen sie noch rosa bleiben. Die Bällchen auf einem Teller zwischenparken."
     },
@@ -255,11 +309,31 @@
       "title": "Zucchini rösten",
       "timerSec": 300,
       "chips": [
-        { "label": "Bratöl", "qty": 1, "unit": "TL" },
-        { "label": "Zucchini", "qty": 250, "unit": "g" },
-        { "label": "rote Zwiebel|rote Zwiebeln", "qty": 2, "unit": "Stück" },
-        { "label": "Knoblauch", "qty": 2, "unit": "Zehe|Zehen" },
-        { "label": "Thymian", "qty": 0.5, "unit": "TL" }
+        {
+          "label": "Bratöl",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Zucchini",
+          "qty": 250,
+          "unit": "g"
+        },
+        {
+          "label": "rote Zwiebel|rote Zwiebeln",
+          "qty": 2,
+          "unit": "Stück"
+        },
+        {
+          "label": "Knoblauch",
+          "qty": 2,
+          "unit": "Zehe|Zehen"
+        },
+        {
+          "label": "Thymian",
+          "qty": 0.5,
+          "unit": "TL"
+        }
       ],
       "text": "Die Hitze auf mittel-hoch stellen, {1:TL} Bratöl in dieselbe Pfanne geben und Zucchini sowie Zwiebeln 4 bis 5 Minuten anrösten, erst zum Schluss leicht salzen. Knoblauch und {0.5:TL} Thymian 30 bis 60 Sekunden mitschwenken und einen kleinen Schuss der warmen Gemüsebrühe angießen, um den Bratensatz vom Pfannenboden zu lösen. Alles direkt in die Auflaufform geben."
     },
@@ -268,12 +342,36 @@
       "title": "Sauce anrühren",
       "timerSec": 0,
       "chips": [
-        { "label": "griechischer Joghurt", "qty": 200, "unit": "g" },
-        { "label": "Speisestärke", "qty": 2, "unit": "TL" },
-        { "label": "Gemüsebrühe", "qty": 200, "unit": "ml" },
-        { "label": "Sojasauce", "qty": 2, "unit": "TL" },
-        { "label": "Trüffel-Steinpilzpesto", "qty": 2, "unit": "EL" },
-        { "label": "Muskatnuss", "qty": 1, "unit": "Prise|Prisen" }
+        {
+          "label": "griechischer Joghurt",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "label": "Speisestärke",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Gemüsebrühe",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "label": "Sojasauce",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "Trüffel-Steinpilzpesto",
+          "qty": 2,
+          "unit": "EL"
+        },
+        {
+          "label": "Muskatnuss",
+          "qty": 1,
+          "unit": "Prise|Prisen"
+        }
       ],
       "text": "{200:g} kalten griechischen Joghurt und {2:TL} Speisestärke in einem Messbecher klümpchenfrei verrühren. Die restliche warme Gemüsebrühe (insgesamt {200:ml}), {2:TL} Sojasauce, {2:EL} Trüffel-Steinpilzpesto und {1:Prise|Prisen} Muskatnuss einrühren. Mit schwarzem Pfeffer und – wegen der Würze im Pesto – sparsam mit Salz abschmecken."
     },
@@ -282,13 +380,34 @@
       "title": "Überbacken & Servieren",
       "timerSec": 1440,
       "chips": [
-        { "label": "Gnocchi", "qty": 400, "unit": "g" },
-        { "label": "Gratinkäse light", "qty": 80, "unit": "g" },
-        { "label": "Parmesan", "qty": 30, "unit": "g" },
-        { "label": "Trüffelöl", "qty": 2, "unit": "TL" },
-        { "label": "glatte Petersilie", "qty": 3, "unit": "EL" }
+        {
+          "label": "Gnocchi",
+          "qty": 400,
+          "unit": "g"
+        },
+        {
+          "label": "Gratinkäse light",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "label": "Parmesan",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "label": "Trüffelöl",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
+          "label": "glatte Petersilie",
+          "qty": 3,
+          "unit": "EL"
+        }
       ],
       "text": "{400:g} ungekochte Gnocchi zum Gemüse in die Auflaufform geben, die Joghurt-Pesto-Sauce darübergießen und alles direkt in der Form vermengen. Die Hackbällchen gleichmäßig in die Masse setzen. {80:g} Gratinkäse light und {30:g} Parmesan mischen, darüberstreuen und auf mittlerer Schiene 22 bis 25 Minuten goldbraun backen, bis die Sauce an den Rändern blubbert. Vor dem Servieren 3 bis 5 Minuten ruhen lassen, mit {2:TL} Trüffelöl beträufeln und mit {3:EL} grob gehackter Petersilie sowie schwarzem Pfeffer bestreuen."
     }
-  ]
+  ],
+  "status": "draft"
 }
