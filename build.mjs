@@ -37,7 +37,7 @@ const DEFAULT_OG_IMG = fs.existsSync(path.join(ROOT, "assets", "og-default.jpg")
   : (fs.existsSync(path.join(ROOT, "assets", "og-default.png")) ? `${SITE_URL}/assets/og-default.png` : "");
 
 /* CKC-Monogramm-Favicon (Icon A: Anthrazit, weißes C, Terrakotta-Punkt) für Google-Suche & Browser-Tabs */
-const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#151413"/><rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#2F2A27" stroke-width="14"/><text x="208" y="354" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="306" fill="#F6F3EC">C</text><circle cx="372" cy="320" r="48" fill="#E87A50"/></svg>\n`;
+const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#151413"/><rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#2F2A27" stroke-width="14"/><text x="224" y="365" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="312" fill="#F6F3EC">C</text><circle cx="370" cy="340" r="30" fill="#E87A50"/></svg>\n`;
 fs.writeFileSync(path.join(OUT_DIR, "favicon.svg"), FAVICON_SVG, "utf8");
 
 /* Home-Screen-App Manifest (ruhiger Papier-Hintergrund statt knalligem Orange) */
