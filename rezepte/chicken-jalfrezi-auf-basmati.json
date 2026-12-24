@@ -37,7 +37,6 @@
   },
   "clubNotes": [
     "Als Ersatz für Garam Masala passt eine Mischung aus gleichen Teilen Kreuzkümmel und gemahlenem Koriander mit etwas schwarzem Pfeffer und einer winzigen Prise Zimt oder Kardamom.",
-    "Limettensaft ersetzt den Zitronensaft mühelos 1:1 – am Ende erst behutsam dosieren und nach Geschmack auffüllen, da Limette aromatischer und herber wirkt.",
     "Wer Koriander lieber tauscht, greift zu glatter Petersilie oder feinen Frühlingszwiebelringen – die helle Säure trägt das Gericht ebenso gut.",
     "Ein kalter Klecks griechischer Joghurt auf dem Teller mildert die Schärfe der Chiliflocken und setzt einen kühlen Kontrast zur heißen Masala-Sauce."
   ],
@@ -309,7 +308,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "{1:EL} Öl in derselben Pfanne stark erhitzen. {2:Stück} Zwiebeln (geviertelt und in Schichten gelöst), {400:g} Brokkoli und {2:Stück} Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. {1:Stück} Zucchini und {4:EL} Wasser dazugeben und 3 Minuten offen weiterbraten, bis das Wasser verdampft und der Brokkoli bissfest ist. Das Gemüse zum Hähnchen auf den Teller oder in eine Schüssel heben."
+      "text": "{1:EL} Öl in derselben Pfanne stark erhitzen. {2:Stück} Zwiebeln (geviertelt und in Schichten gelöst), {400:g} Brokkoli und {2:Stück} Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. {1:Stück} Zucchini dazugeben und 2 Minuten trocken bei hoher Hitze kräftig mitbraten, bis auch die Zucchini leichte Röststellen bekommt. Zum Schluss {3:EL} Wasser in die Pfanne geben und etwa 1 Minute zischend verdampfen lassen, damit der Brokkoli bissfest wird. Das Gemüse sofort zum Hähnchen auf den Teller oder in eine Schüssel heben."
     },
     {
       "num": 4,
