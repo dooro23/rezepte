@@ -1,0 +1,170 @@
+{
+  "status": "draft",
+  "title": "Pistazien-Softeis mit griechischem Joghurt",
+  "titleDisplay": "<em>Pistazien-Softeis</em> mit griechischem Joghurt",
+  "summary": "Geröstete, eingeweichte Pistazien und abgetropfter griechischer Joghurt werden mit mildem Honig und Vanille zu einem löffelbaren Softeis gerührt. Grob gehackte Röstpistazien und Zitronenabrieb liefern beim Servieren Biss und Frische.",
+  "categories": [
+    "Süß",
+    "Snack",
+    "Vegetarisch",
+    "Glutenfrei"
+  ],
+  "prepMin": 15,
+  "cookMin": 150,
+  "servings": 4,
+  "equipment": "Kleine Pfanne, Schnellmixer (oder Pürierstab mit hohem Mixbecher), flache Gefrierform (ca. 20 × 25 cm)",
+  "date": "2026-12-24T12:14:00+01:00",
+  "specs": [
+    {
+      "label": "Vorbereitung",
+      "value": "15 Min."
+    },
+    {
+      "label": "Gefrierzeit",
+      "value": "2,5–3 Std."
+    },
+    {
+      "label": "Setup",
+      "value": "Schnellmixer (oder Pürierstab) · flache Form"
+    }
+  ],
+  "macros": {
+    "kcal": 285,
+    "protein": 17,
+    "carbs": 21,
+    "fat": 14,
+    "fiber": 3
+  },
+  "macroNote": "Berechnet mit abgetropftem griechischem Joghurt (2 % Fett, ca. 9–10 g Eiweiß pro 100 g) und ungesalzenen Pistazienkernen.",
+  "clubNotes": [
+    "Statt Schnellmixer funktioniert ein Pürierstab im schmalen, hohen Mixbecher: Dafür die eingeweichten Pistazien zuerst mit {3:EL} Joghurt und dem Honig 1 bis 2 Minuten sehr fein pürieren, erst dann den übrigen Joghurt untermixen. Die Creme bleibt so etwas fein-gesprenkelter, aber angenehm glatt.",
+    "Für die Zubereitung auf Vorrat oder wenn Reste über Nacht durchfrieren: Masse 15 bis 20 Minuten bei Raumtemperatur antauen lassen und kräftig mit einer Gabel durchrühren – im Schnellmixer lässt sie sich in Stücken mit {2:EL} Milch auch wieder zu Softeis aufschlagen.",
+    "Für einen herben Gegenpol {25:g} grob gehackte Zartbitterschokolade (70 %) zusammen mit den gerösteten Pistazien aufstreuen. Statt Akazienhonig passen auch milder Blütenhonig oder Ahornsirup."
+  ],
+  "ingredients": [
+    {
+      "id": "joghurt",
+      "n": "Griechischer Joghurt",
+      "bringName": "Griechischer Joghurt 2 %",
+      "qty": 500,
+      "unit": "g",
+      "bringNote": "2 % Fett, abgetropft",
+      "prep": "2 % Fett, abgetropft"
+    },
+    {
+      "id": "pistazien",
+      "n": "Pistazienkerne",
+      "bringName": "Pistazienkerne",
+      "qty": 100,
+      "unit": "g",
+      "bringNote": "geschält, ungesalzen",
+      "prep": "geschält, ungesalzen"
+    },
+    {
+      "id": "honig",
+      "n": "Milder Honig",
+      "bringName": "Akazienhonig",
+      "qty": 60,
+      "unit": "g",
+      "bringNote": "z. B. Akazienhonig, ca. 3–4 EL",
+      "prep": "z. B. Akazien- oder Blütenhonig"
+    },
+    {
+      "id": "vanilleextrakt",
+      "n": "Vanilleextrakt",
+      "bringName": "Vanilleextrakt",
+      "qty": 1,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "meersalz",
+      "n": "Feines Meersalz",
+      "bringName": "Meersalz",
+      "qty": 1,
+      "unit": "Prise|Prisen",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "zitrone",
+      "n": "Bio-Zitrone|Bio-Zitronen",
+      "bringName": "Bio-Zitrone",
+      "qty": 0.5,
+      "unit": "Stück",
+      "bringNote": "unbehandelt, nur Schale",
+      "prep": "fein abgeriebene Schale"
+    }
+  ],
+  "steps": [
+    {
+      "num": 1,
+      "title": "Pistazien rösten",
+      "timerSec": 180,
+      "chips": [
+        {
+          "label": "Pistazienkerne",
+          "qty": 100,
+          "unit": "g"
+        }
+      ],
+      "text": "Alle {100:g} Pistazienkerne in einer trockenen kleinen Pfanne bei mittlerer Hitze 2 bis 3 Minuten anrösten, bis sie kräftig duften, aber nicht bräunen. {30:g} herausnehmen, kurz abkühlen lassen und grob für das Topping hacken."
+    },
+    {
+      "num": 2,
+      "title": "Einweichen & trocknen",
+      "timerSec": 600,
+      "chips": [],
+      "text": "Die übrigen {70:g} Pistazienkerne in einer kleinen Schüssel mit kochendem Wasser bedecken und 10 Minuten weich ziehen lassen. Durch ein Sieb abgießen und auf einem sauberen Küchentuch gründlich trocken tupfen, damit kein überflüssiges Wasser in die Eismasse gelangt. Optional für ein besonders kräftiges Grün die Kerne im Tuch gegeneinander rubbeln, sodass sich die dunklen Häutchen größtenteils lösen."
+    },
+    {
+      "num": 3,
+      "title": "Eismasse mixen",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Griechischer Joghurt",
+          "qty": 500,
+          "unit": "g"
+        },
+        {
+          "label": "Milder Honig",
+          "qty": 60,
+          "unit": "g"
+        },
+        {
+          "label": "Vanilleextrakt",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Feines Meersalz",
+          "qty": 1,
+          "unit": "Prise|Prisen"
+        }
+      ],
+      "text": "Die abgetrockneten Pistazien mit {500:g} griechischem Joghurt, {60:g} mildem Honig, {1:TL} Vanilleextrakt und {1:Prise|Prisen} feinem Meersalz im Schnellmixer 60 bis 90 Sekunden auf hoher Stufe mixen, bis eine glatte, gleichmäßig grüne Creme entsteht."
+    },
+    {
+      "num": 4,
+      "title": "Flach anfrieren",
+      "timerSec": 2700,
+      "chips": [],
+      "text": "Die Creme höchstens 2 bis 3 cm hoch in eine flache, gefriergeeignete Form (ca. 20 × 25 cm) streichen und abgedeckt ins Gefrierfach stellen. Nach 45 Minuten und erneut nach 90 Minuten kräftig mit einer Gabel oder einem Schneebesen durchrühren und dabei besonders die schneller frierenden Ränder unterarbeiten. Nach insgesamt 2,5 bis 3 Stunden hat die Masse eine löffelbare Softeis-Konsistenz."
+    },
+    {
+      "num": 5,
+      "title": "Anrichten",
+      "timerSec": 0,
+      "chips": [
+        {
+          "label": "Bio-Zitrone|Bio-Zitronen",
+          "qty": 0.5,
+          "unit": "Stück"
+        }
+      ],
+      "text": "Das Softeis auf gekühlte Schalen verteilen. Die grob gehackten, gerösteten Pistazien ({30:g}) darüberstreuen, die Schale von {0.5:Bio-Zitrone|Bio-Zitronen} fein darüberreiben und sofort servieren."
+    }
+  ]
+}
