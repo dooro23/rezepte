@@ -1,7 +1,7 @@
 {
   "title": "Chicken Jalfrezi auf Basmati",
   "titleDisplay": "Chicken <em>Jalfrezi</em> auf Basmati",
-  "summary": "Scharf angebratenes Kurkuma-Hähnchen, angeröstete Zwiebelschichten, Paprika, Brokkoli und Zucchini landen erst zum Schluss in einer dichten Tomaten-Masala-Sauce. Garam Masala, Zitronensaft und Koriander geben die frische Würze zum lockeren Basmati.",
+  "summary": "Aromatisch mariniertes Hähnchen, knackige Zwiebelschichten, Paprika, Brokkoli und Zucchini landen erst zum Schluss in einer dichten Tomaten-Zwiebel-Masala-Sauce mit gemahlenem Koriander. Garam Masala, Zitronensaft und Koriander geben die frische Würze zum lockeren Basmati.",
   "categories": [
     "Pfanne",
     "High-Protein",
@@ -9,7 +9,7 @@
     "Geflügel"
   ],
   "prepMin": 15,
-  "cookMin": 20,
+  "cookMin": 25,
   "servings": 4,
   "equipment": "Große, tiefe Pfanne · Topf",
   "date": "2026-12-10T12:04:00+01:00",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Garzeit",
-      "value": "20 Min."
+      "value": "25 Min."
     },
     {
       "label": "Setup",
@@ -29,15 +29,16 @@
     }
   ],
   "macros": {
-    "kcal": 570,
-    "protein": 46,
-    "carbs": 64,
-    "fat": 12,
+    "kcal": 600,
+    "protein": 47,
+    "carbs": 65,
+    "fat": 15,
     "fiber": 10
   },
   "clubNotes": [
-    "Statt Garam Masala passt eine Mischung aus etwas mehr Kreuzkümmel, mildem Currypulver und einer winzigen Prise Zimt oder Kardamom.",
-    "Wer Koriander lieber ersetzt, greift zu glatter Petersilie oder feinen Frühlingszwiebelringen – die frische Zitrone trägt das Gericht ebenso gut.",
+    "Als Ersatz für Garam Masala passt eine Mischung aus gleichen Teilen Kreuzkümmel und gemahlenem Koriander mit etwas schwarzem Pfeffer und einer winzigen Prise Zimt oder Kardamom.",
+    "Limettensaft ersetzt den Zitronensaft mühelos 1:1 – am Ende erst behutsam dosieren und nach Geschmack auffüllen, da Limette aromatischer und herber wirkt.",
+    "Wer Koriander lieber tauscht, greift zu glatter Petersilie oder feinen Frühlingszwiebelringen – die helle Säure trägt das Gericht ebenso gut.",
     "Ein kalter Klecks griechischer Joghurt auf dem Teller mildert die Schärfe der Chiliflocken und setzt einen kühlen Kontrast zur heißen Masala-Sauce."
   ],
   "ingredients": [
@@ -86,10 +87,10 @@
       "id": "zwiebel",
       "n": "Zwiebel|Zwiebeln",
       "bringName": "Zwiebeln",
-      "qty": 2,
+      "qty": 3,
       "unit": "Stück",
       "bringNote": "mittelgroß",
-      "prep": "geviertelt, in Schichten"
+      "prep": ""
     },
     {
       "id": "knoblauch",
@@ -105,7 +106,7 @@
       "bringName": "Ingwer",
       "qty": 30,
       "unit": "g",
-      "bringNote": "ca. großes daumengroßes Stück",
+      "bringNote": "ca. 1 großes daumengroßes Stück",
       "prep": "fein gerieben"
     },
     {
@@ -146,6 +147,15 @@
       "id": "cumin",
       "n": "Gemahlener Kreuzkümmel",
       "bringName": "Kreuzkümmel (gemahlen)",
+      "qty": 3,
+      "unit": "TL",
+      "bringNote": "",
+      "prep": ""
+    },
+    {
+      "id": "koriander_gemahlen",
+      "n": "Gemahlener Koriander",
+      "bringName": "Koriander (gemahlen)",
       "qty": 2,
       "unit": "TL",
       "bringNote": "",
@@ -154,7 +164,7 @@
     {
       "id": "paprikapulver",
       "n": "Paprikapulver edelsüß",
-      "qty": 2,
+      "qty": 3,
       "unit": "TL",
       "bringNote": "",
       "prep": ""
@@ -178,7 +188,7 @@
     {
       "id": "zucker",
       "n": "Zucker",
-      "qty": 2,
+      "qty": 1,
       "unit": "Prise|Prisen",
       "bringNote": "",
       "prep": ""
@@ -196,7 +206,7 @@
       "id": "oel",
       "n": "Neutrales Speiseöl",
       "bringName": "Speiseöl",
-      "qty": 3,
+      "qty": 4,
       "unit": "EL",
       "bringNote": "z. B. Rapsöl",
       "prep": ""
@@ -233,12 +243,27 @@
           "unit": "TL"
         },
         {
+          "label": "Gemahlener Kreuzkümmel",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
+          "label": "Paprikapulver edelsüß",
+          "qty": 1,
+          "unit": "TL"
+        },
+        {
           "label": "Zitronensaft",
+          "qty": 1,
+          "unit": "EL"
+        },
+        {
+          "label": "Neutrales Speiseöl",
           "qty": 1,
           "unit": "EL"
         }
       ],
-      "text": "Den gründlich abgespülten Basmati-Reis ({200:g}) mit {300:ml} leicht gesalzenem Wasser aufkochen, zugedeckt 12 bis 14 Minuten auf kleinster Stufe quellen lassen und anschließend abgedeckt ruhen lassen. Währenddessen {600:g} Hähnchenwürfel mit {1:TL} Kurkuma, {1:EL} Zitronensaft und etwas Salz mischen und kurz durchziehen lassen."
+      "text": "Den gründlich abgespülten Basmati-Reis ({200:g}) mit {300:ml} leicht gesalzenem Wasser aufkochen, zugedeckt 12 bis 14 Minuten auf kleinster Stufe quellen lassen und anschließend abgedeckt ruhen lassen. Währenddessen {600:g} Hähnchenwürfel mit {1:TL} Kurkuma, {1:TL} Kreuzkümmel, {1:TL} Paprikapulver, {1:EL} Zitronensaft, {1:EL} Öl und etwas Salz mischen und kurz durchziehen lassen."
     },
     {
       "num": 2,
@@ -251,7 +276,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Eine große, tiefe Pfanne sehr stark erhitzen und das Hähnchen in zwei Durchgängen mit insgesamt {1:EL} Öl anbraten: Erst die Hälfte vom Öl hineingeben, die halbe Menge Fleisch nebeneinander verteilen und 3 bis 4 Minuten rundum scharf braten, bis deutliche Röststellen entstehen, das Fleisch innen aber saftig bleibt. Auf einen großen Teller heben und den zweiten Durchgang genauso braten."
+      "text": "Eine große, tiefe Pfanne kräftig erhitzen und das marinierte Hähnchen in zwei Durchgängen mit insgesamt {1:EL} Öl anbraten: Erst die Hälfte vom Öl hineingeben, die halbe Menge Fleisch nebeneinander verteilen und 3 bis 4 Minuten rundum bei mittel-hoher bis hoher Hitze braten, bis deutliche Röststellen entstehen, das Fleisch innen aber saftig bleibt und die Gewürze nicht verbrennen. Auf einen großen Teller heben und den zweiten Durchgang genauso braten."
     },
     {
       "num": 3,
@@ -284,17 +309,22 @@
           "unit": "Stück"
         }
       ],
-      "text": "{1:EL} Öl in derselben Pfanne stark erhitzen. Die Schichten von {2:Stück} Zwiebeln, {400:g} Brokkoli und {2:Stück} Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. {1:Stück} Zucchini und {4:EL} Wasser dazugeben und 3 Minuten offen weiterbraten, bis das Wasser verdampft und der Brokkoli bissfest ist. Das Gemüse zum Hähnchen auf den Teller oder in eine Schüssel heben."
+      "text": "{1:EL} Öl in derselben Pfanne stark erhitzen. {2:Stück} Zwiebeln (geviertelt und in Schichten gelöst), {400:g} Brokkoli und {2:Stück} Paprika 3 Minuten bei hoher Hitze anrösten, bis die Ränder leicht bräunen. {1:Stück} Zucchini und {4:EL} Wasser dazugeben und 3 Minuten offen weiterbraten, bis das Wasser verdampft und der Brokkoli bissfest ist. Das Gemüse zum Hähnchen auf den Teller oder in eine Schüssel heben."
     },
     {
       "num": 4,
       "title": "Masala kochen",
-      "timerSec": 300,
+      "timerSec": 660,
       "chips": [
         {
           "label": "Neutrales Speiseöl",
           "qty": 1,
           "unit": "EL"
+        },
+        {
+          "label": "Zwiebel|Zwiebeln",
+          "qty": 1,
+          "unit": "Stück"
         },
         {
           "label": "Knoblauch",
@@ -317,6 +347,11 @@
           "unit": "TL"
         },
         {
+          "label": "Gemahlener Koriander",
+          "qty": 2,
+          "unit": "TL"
+        },
+        {
           "label": "Paprikapulver edelsüß",
           "qty": 2,
           "unit": "TL"
@@ -333,11 +368,11 @@
         },
         {
           "label": "Zucker",
-          "qty": 2,
+          "qty": 1,
           "unit": "Prise|Prisen"
         }
       ],
-      "text": "Die Hitze auf mittlere Stufe reduzieren und das restliche Öl ({1:EL}) in die freie Pfanne geben. {4:Zehe|Zehen} Knoblauch, {30:g} Ingwer, {2:EL} Tomatenmark, {2:TL} Kreuzkümmel, {2:TL} Paprikapulver und {1:TL} Chiliflocken 45 bis 60 Sekunden anrösten, bis das Tomatenmark leicht nachdunkelt und intensiv duftet. Mit {500:ml} passierten Tomaten, {100:ml} Wasser und {2:Prise|Prisen} Zucker ablöschen und 4 bis 5 Minuten offen zu einer dichten, glänzenden Sauce einköcheln."
+      "text": "Die Hitze auf mittlere Stufe reduzieren und das restliche Öl ({1:EL}) in die freie Pfanne geben. {1:Stück} Zwiebel fein würfeln und 3 Minuten glasig und leicht goldbraun anschwitzen. {4:Zehe|Zehen} Knoblauch, {30:g} Ingwer, {2:EL} Tomatenmark, {2:TL} Kreuzkümmel, {2:TL} gemahlenen Koriander, {2:TL} Paprikapulver und {1:TL} Chiliflocken 45 bis 60 Sekunden mitrösten, bis das Tomatenmark leicht nachdunkelt und intensiv duftet. Mit {500:ml} passierten Tomaten, {100:ml} Wasser und {1:Prise|Prisen} Zucker ablöschen und 7 bis 8 Minuten offen zu einer dichten, glänzenden Sauce einköcheln."
     },
     {
       "num": 5,
@@ -360,7 +395,7 @@
           "unit": "Bund"
         }
       ],
-      "text": "{2:TL} Garam Masala in die heiße Sauce rühren. Hähnchen, geröstetes Gemüse und ausgetretenen Bratensaft zurück in die Pfanne geben und 1 bis 2 Minuten schwenken, bis alles heiß und gleichmäßig von der Sauce überzogen ist. Vom Herd ziehen, {2:EL} Zitronensaft unterrühren, mit Salz und Pfeffer abschmecken und {1:Bund} Koriander unterheben. Sofort mit dem locker aufgeschüttelten Basmati-Reis servieren."
+      "text": "{2:TL} Garam Masala in die heiße Sauce rühren. Hähnchen, geröstetes Gemüse und ausgetretenen Bratensaft zurück in die Pfanne geben und 1 bis 2 Minuten schwenken, bis alles heiß und dicht von der Sauce überzogen ist. Vom Herd ziehen, {2:EL} Zitronensaft unterrühren, mit Salz und Pfeffer abschmecken und {1:Bund} Koriander unterheben. Sofort mit dem locker aufgeschüttelten Basmati-Reis servieren."
     }
   ]
 }
