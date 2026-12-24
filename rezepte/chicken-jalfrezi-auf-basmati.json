@@ -29,9 +29,9 @@
     }
   ],
   "macros": {
-    "kcal": 660,
-    "protein": 48,
-    "carbs": 85,
+    "kcal": 570,
+    "protein": 46,
+    "carbs": 64,
     "fat": 12,
     "fiber": 10
   },
@@ -44,7 +44,7 @@
     {
       "id": "basmati",
       "n": "Basmati-Reis",
-      "qty": 300,
+      "qty": 200,
       "unit": "g",
       "bringNote": "",
       "prep": ""
@@ -219,7 +219,7 @@
       "chips": [
         {
           "label": "Basmati-Reis",
-          "qty": 300,
+          "qty": 200,
           "unit": "g"
         },
         {
@@ -238,7 +238,7 @@
           "unit": "EL"
         }
       ],
-      "text": "Den gründlich abgespülten Basmati-Reis ({300:g}) mit {450:ml} leicht gesalzenem Wasser aufkochen, zugedeckt 12 bis 14 Minuten auf kleinster Stufe quellen lassen und anschließend abgedeckt ruhen lassen. Währenddessen {600:g} Hähnchenwürfel mit {1:TL} Kurkuma, {1:EL} Zitronensaft und etwas Salz mischen und kurz durchziehen lassen."
+      "text": "Den gründlich abgespülten Basmati-Reis ({200:g}) mit {300:ml} leicht gesalzenem Wasser aufkochen, zugedeckt 12 bis 14 Minuten auf kleinster Stufe quellen lassen und anschließend abgedeckt ruhen lassen. Währenddessen {600:g} Hähnchenwürfel mit {1:TL} Kurkuma, {1:EL} Zitronensaft und etwas Salz mischen und kurz durchziehen lassen."
     },
     {
       "num": 2,
