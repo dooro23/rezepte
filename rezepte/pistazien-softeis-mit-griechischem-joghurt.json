@@ -1,44 +1,61 @@
 {
   "title": "Pistazien-Softeis mit griechischem Joghurt",
   "titleDisplay": "<em>Pistazien-Softeis</em> mit griechischem Joghurt",
-  "summary": "Geröstete, eingeweichte Pistazien und abgetropfter griechischer Joghurt werden mit mildem Honig und Vanille zu einem löffelbaren Softeis gerührt. Grob gehackte Röstpistazien und Zitronenabrieb liefern beim Servieren Biss und Frische.",
+  "summary": "Weich gezogene, trocken geröstete Pistazien machen aus stichfestem griechischem Joghurt und mildem Honig ein sattgrünes, löffelbares Softeis. Grob gehackte Röstpistazien und feine Zitronenschale bringen beim Servieren Biss und Frische auf die Schale.",
   "categories": [
     "Süß",
     "Snack",
     "Vegetarisch",
     "Glutenfrei"
   ],
-  "prepMin": 15,
-  "cookMin": 150,
+  "prepMin": 20,
+  "cookMin": 120,
   "servings": 4,
   "equipment": "Kleine Pfanne, Schnellmixer (oder Pürierstab mit hohem Mixbecher), flache Gefrierform (ca. 20 × 25 cm)",
   "date": "2026-12-24T12:14:00+01:00",
+  "updated": "2026-12-26",
+  "modes": [
+    {
+      "id": "mixer",
+      "label": "Schnellmixer"
+    },
+    {
+      "id": "handblender",
+      "label": "Pürierstab"
+    }
+  ],
   "specs": [
     {
       "label": "Vorbereitung",
-      "value": "15 Min."
+      "value": "20 Min."
     },
     {
       "label": "Gefrierzeit",
-      "value": "2,5–3 Std."
+      "value": "ca. 2 Std.",
+      "byMode": {
+        "handblender": "ca. 2,5 Std."
+      }
     },
     {
       "label": "Setup",
-      "value": "Schnellmixer (oder Pürierstab) · flache Form"
+      "value": "Schnellmixer · flache Form",
+      "byMode": {
+        "handblender": "Pürierstab · Mixbecher · flache Form"
+      }
     }
   ],
   "macros": {
-    "kcal": 285,
+    "kcal": 290,
     "protein": 17,
-    "carbs": 21,
+    "carbs": 23,
     "fat": 14,
     "fiber": 3
   },
-  "macroNote": "Berechnet mit abgetropftem griechischem Joghurt (2 % Fett, ca. 9–10 g Eiweiß pro 100 g) und ungesalzenen Pistazienkernen.",
+  "macroNote": "Berechnet mit abgetropftem griechischem Joghurt (2 % Fett, ca. 9–10 g Eiweiß pro 100 g), ungesalzenen Pistazienkernen und Akazienhonig.",
   "clubNotes": [
-    "Statt Schnellmixer funktioniert ein Pürierstab im schmalen, hohen Mixbecher: Dafür die eingeweichten Pistazien zuerst mit {3:EL} Joghurt und dem Honig 1 bis 2 Minuten sehr fein pürieren, erst dann den übrigen Joghurt untermixen. Die Creme bleibt so etwas fein-gesprenkelter, aber angenehm glatt.",
-    "Für die Zubereitung auf Vorrat oder wenn Reste über Nacht durchfrieren: Masse 15 bis 20 Minuten bei Raumtemperatur antauen lassen und kräftig mit einer Gabel durchrühren – im Schnellmixer lässt sie sich in Stücken mit {2:EL} Milch auch wieder zu Softeis aufschlagen.",
-    "Für einen herben Gegenpol {25:g} grob gehackte Zartbitterschokolade (70 %) zusammen mit den gerösteten Pistazien aufstreuen. Statt Akazienhonig passen auch milder Blütenhonig oder Ahornsirup."
+    "Skyr ersetzt den griechischen Joghurt 1:1 – er friert etwas fester durch, wird im Schnellmixer nach 2 Minuten längerem Antauen oder mit {2:EL} Milch aber genauso samtig. Wer sich besonders vollen Schmelz wünscht, greift zu griechischem Joghurt mit 10 % Fett.",
+    "Für eine besonders feine Basis ersetzen {75:g} reines Pistazienmus (100 %) die eingeweichten Kerne – so entfällt das Einweichen komplett. Auch geröstete, gesalzene Pistazien lassen sich verwenden: einfach kurz heiß abspülen und das Meersalz im Rezept weglassen.",
+    "Für mehr Tiefe beim Anrichten passen {25:g} grob gehackte Zartbitterschokolade (70 %), ein dünner Faden Honig oder eine Prise Flockensalz übers Topping; eine Spur gemahlener Kardamom in der Basis, Orangen- statt Zitronenschale oder Ahornsirup statt Honig variieren das Aroma. Über Nacht durchgefrorene Reste 15 bis 20 Minuten bei Raumtemperatur antauen lassen und mit einer Gabel auflockern oder im Schnellmixer mit {2:EL} Milch wieder cremig aufschlagen."
   ],
   "ingredients": [
     {
@@ -47,7 +64,7 @@
       "bringName": "Griechischer Joghurt 2 %",
       "qty": 500,
       "unit": "g",
-      "bringNote": "2 % Fett, abgetropft",
+      "bringNote": "2 % Fett, stichfest, mind. 9 g Eiweiß/100 g",
       "prep": "2 % Fett, abgetropft"
     },
     {
@@ -63,16 +80,16 @@
       "id": "honig",
       "n": "Milder Honig",
       "bringName": "Akazienhonig",
-      "qty": 60,
+      "qty": 70,
       "unit": "g",
       "bringNote": "z. B. Akazienhonig, ca. 3–4 EL",
-      "prep": "z. B. Akazien- oder Blütenhonig"
+      "prep": "Akazien- oder Blütenhonig"
     },
     {
       "id": "vanilleextrakt",
       "n": "Vanilleextrakt",
       "bringName": "Vanilleextrakt",
-      "qty": 1,
+      "qty": 0.5,
       "unit": "TL",
       "bringNote": "",
       "prep": ""
@@ -81,7 +98,7 @@
       "id": "meersalz",
       "n": "Feines Meersalz",
       "bringName": "Meersalz",
-      "qty": 1,
+      "qty": 2,
       "unit": "Prise|Prisen",
       "bringNote": "",
       "prep": ""
@@ -99,8 +116,8 @@
   "steps": [
     {
       "num": 1,
-      "title": "Pistazien rösten",
-      "timerSec": 180,
+      "title": "Einweichen & rösten",
+      "timerSec": 480,
       "chips": [
         {
           "label": "Pistazienkerne",
@@ -108,14 +125,14 @@
           "unit": "g"
         }
       ],
-      "text": "Alle {100:g} Pistazienkerne in einer trockenen kleinen Pfanne bei mittlerer Hitze 2 bis 3 Minuten anrösten, bis sie kräftig duften, aber nicht bräunen. {30:g} herausnehmen, kurz abkühlen lassen und grob für das Topping hacken."
+      "text": "{75:g} Pistazienkerne in einer kleinen Schüssel mit kochendem Wasser bedecken und 8 bis 10 Minuten weich ziehen lassen. Währenddessen die übrigen {25:g} Kerne in einer trockenen Pfanne bei mittlerer Hitze 2 bis 3 Minuten rösten, bis sie aromatisch duften, aber keine dunkle Farbe nehmen. Sofort herausnehmen, abkühlen lassen und grob fürs Topping hacken."
     },
     {
       "num": 2,
-      "title": "Einweichen & trocknen",
-      "timerSec": 600,
+      "title": "Abgießen & trocknen",
+      "timerSec": 120,
       "chips": [],
-      "text": "Die übrigen {70:g} Pistazienkerne in einer kleinen Schüssel mit kochendem Wasser bedecken und 10 Minuten weich ziehen lassen. Durch ein Sieb abgießen und auf einem sauberen Küchentuch gründlich trocken tupfen, damit kein überflüssiges Wasser in die Eismasse gelangt. Optional für ein besonders kräftiges Grün die Kerne im Tuch gegeneinander rubbeln, sodass sich die dunklen Häutchen größtenteils lösen."
+      "text": "Die eingeweichten {75:g} Pistazienkerne durch ein Sieb abgießen und auf Küchenpapier gründlich trocken tupfen. Für ein besonders sattes Grün die Kerne dabei kräftig zwischen dem Papier reiben, bis sich die dunklen Häutchen weitgehend lösen. Anschließend in der warmen, trockenen Pfanne bei mittlerer Hitze 1 bis 2 Minuten schwenken, bis sie rundum trocken sind und nussig duften, dann kurz auskühlen lassen."
     },
     {
       "num": 3,
@@ -129,28 +146,39 @@
         },
         {
           "label": "Milder Honig",
-          "qty": 60,
+          "qty": 70,
           "unit": "g"
         },
         {
           "label": "Vanilleextrakt",
-          "qty": 1,
+          "qty": 0.5,
           "unit": "TL"
         },
         {
           "label": "Feines Meersalz",
-          "qty": 1,
+          "qty": 2,
           "unit": "Prise|Prisen"
         }
       ],
-      "text": "Die abgetrockneten Pistazien mit {500:g} griechischem Joghurt, {60:g} mildem Honig, {1:TL} Vanilleextrakt und {1:Prise|Prisen} feinem Meersalz im Schnellmixer 60 bis 90 Sekunden auf hoher Stufe mixen, bis eine glatte, gleichmäßig grüne Creme entsteht."
+      "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {0.5:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz im Schnellmixer 45 bis 60 Sekunden auf hoher Stufe zu einer feinen, grünen Paste mixen; die Masse zwischendurch einmal vom Rand nach unten schieben. Die übrigen {400:g} kalten Joghurt zugeben und 20 bis 30 Sekunden mitmixen, bis eine gleichmäßig glatte Creme entsteht.",
+      "byMode": {
+        "handblender": {
+          "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {0.5:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz in einen hohen, schmalen Mixbecher geben und mit dem Pürierstab 1 bis 2 Minuten zu einer feinen Paste pürieren. Anschließend die übrigen {400:g} kalten Joghurt zugeben und kurz glatt untermixen."
+        }
+      }
     },
     {
       "num": 4,
-      "title": "Flach anfrieren",
-      "timerSec": 2700,
+      "title": "Gefrieren",
+      "timerSec": 7200,
       "chips": [],
-      "text": "Die Creme höchstens 2 bis 3 cm hoch in eine flache, gefriergeeignete Form (ca. 20 × 25 cm) streichen und abgedeckt ins Gefrierfach stellen. Nach 45 Minuten und erneut nach 90 Minuten kräftig mit einer Gabel oder einem Schneebesen durchrühren und dabei besonders die schneller frierenden Ränder unterarbeiten. Nach insgesamt 2,5 bis 3 Stunden hat die Masse eine löffelbare Softeis-Konsistenz."
+      "text": "Die Creme 1 bis 1,5 cm dünn in eine flache Gefrierform (ca. 20 × 25 cm) streichen oder in Eiswürfelformen füllen und abgedeckt etwa 2 Stunden durchfrieren lassen, bis sie fest ist. Die gefrorene Platte in grobe Stücke brechen, 3 bis 5 Minuten antauen lassen und im Schnellmixer 20 bis 30 Sekunden auf hoher Stufe cremig aufschlagen, bis eine samtige, geschmeidige Softeis-Textur entsteht; falls nötig, einmal vom Rand nach unten schieben.",
+      "byMode": {
+        "handblender": {
+          "timerSec": 2700,
+          "text": "Die Creme höchstens 2 cm hoch in eine vorgekühlte, flache Gefrierform (ca. 20 × 25 cm) streichen und abgedeckt ins Gefrierfach stellen. Nach 45, 90 und 135 Minuten mit einer Gabel oder einem Schneebesen kräftig durchrühren und die schneller gefrierenden Ränder gut unterarbeiten. Sobald die Masse nach rund 2,5 Stunden fest angezogen hat, ein letztes Mal gründlich cremig rühren, bis sie sich weich löffeln lässt."
+        }
+      }
     },
     {
       "num": 5,
@@ -163,7 +191,7 @@
           "unit": "Stück"
         }
       ],
-      "text": "Das Softeis auf gekühlte Schalen verteilen. Die grob gehackten, gerösteten Pistazien ({30:g}) darüberstreuen, die Schale von {0.5:Bio-Zitrone|Bio-Zitronen} fein darüberreiben und sofort servieren."
+      "text": "Das Softeis in gekühlte Schalen füllen, mit den {25:g} gehackten Röstpistazien bestreuen, die Schale von {0.5:Bio-Zitrone|Bio-Zitronen} fein darüberreiben und sofort servieren."
     }
   ]
 }
