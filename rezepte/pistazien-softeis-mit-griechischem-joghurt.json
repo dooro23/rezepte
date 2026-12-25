@@ -89,7 +89,7 @@
       "id": "vanilleextrakt",
       "n": "Vanilleextrakt",
       "bringName": "Vanilleextrakt",
-      "qty": 0.5,
+      "qty": 1,
       "unit": "TL",
       "bringNote": "",
       "prep": ""
@@ -151,7 +151,7 @@
         },
         {
           "label": "Vanilleextrakt",
-          "qty": 0.5,
+          "qty": 1,
           "unit": "TL"
         },
         {
@@ -160,10 +160,10 @@
           "unit": "Prise|Prisen"
         }
       ],
-      "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {0.5:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz im Schnellmixer 45 bis 60 Sekunden auf hoher Stufe zu einer feinen, grünen Paste mixen; die Masse zwischendurch einmal vom Rand nach unten schieben. Die übrigen {400:g} kalten Joghurt zugeben und 20 bis 30 Sekunden mitmixen, bis eine gleichmäßig glatte Creme entsteht.",
+      "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {1:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz im Schnellmixer 45 bis 60 Sekunden auf hoher Stufe zu einer feinen, grünen Paste mixen; die Masse zwischendurch einmal vom Rand nach unten schieben. Die übrigen {400:g} kalten Joghurt zugeben und 20 bis 30 Sekunden mitmixen, bis eine gleichmäßig glatte Creme entsteht.",
       "byMode": {
         "handblender": {
-          "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {0.5:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz in einen hohen, schmalen Mixbecher geben und mit dem Pürierstab 1 bis 2 Minuten zu einer feinen Paste pürieren. Anschließend die übrigen {400:g} kalten Joghurt zugeben und kurz glatt untermixen."
+          "text": "Die abgekühlten Pistazien mit {100:g} griechischem Joghurt, {70:g} mildem Honig, {1:TL} Vanilleextrakt und {2:Prise|Prisen} Meersalz in einen hohen, schmalen Mixbecher geben und mit dem Pürierstab 1 bis 2 Minuten zu einer feinen Paste pürieren. Anschließend die übrigen {400:g} kalten Joghurt zugeben und kurz glatt untermixen."
         }
       }
     },
